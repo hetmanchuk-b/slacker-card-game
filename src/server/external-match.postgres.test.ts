@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { request } from 'node:https';
+import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { test } from 'node:test';
 import type { TestContext } from 'node:test';
 import { Pool } from 'pg';
@@ -25,8 +26,10 @@ import { FakeClock } from '../runtime/testing/fake-clock.ts';
 import { PostgresGuestAccess } from './guest-access.ts';
 import { PostgresGameHost } from './game-host.ts';
 import { PenkyTransport } from './transport.ts';
+import { CaptureStore } from './capture-store.ts';
 
 const url = process.env.PENKY_TEST_DATABASE_URL;
+const capacityAcceptance = process.env.PENKY_ACCEPTANCE_CAPACITY === '1';
 const origin = 'https://localhost';
 const cert = readFileSync(new URL('./testing/localhost-cert.pem', import.meta.url));
 const key = readFileSync(new URL('./testing/localhost-key.pem', import.meta.url));
@@ -280,6 +283,7 @@ function assertPrivacy(peer: WireSeat, actors: ReadonlyMap<string, SeatId>) {
         sequence = 0;
       }
       assert.ok(message.delivery.sequence > sequence);
+      if (sequence > 0) assert.equal(message.delivery.sequence, sequence + 1, 'no stream gaps');
       sequence = message.delivery.sequence;
     }
     switch (message.type) {
@@ -409,7 +413,7 @@ function assertPrivacy(peer: WireSeat, actors: ReadonlyMap<string, SeatId>) {
 
 test(
   'external complete matches from authenticated lobby APIs',
-  { skip: !url, timeout: 240000 },
+  { skip: !url, timeout: capacityAcceptance ? 900000 : 240000 },
   async (t) => {
     assert.ok(new URL(url!).pathname.endsWith('_test'));
     const pool = new Pool({
@@ -421,11 +425,13 @@ test(
     pool.on('error', () => {});
     t.after(() => pool.end());
     await migrate(pool);
+    const captures = new CaptureStore();
 
     async function setup(t: TestContext, count: number) {
       let wall = 1000;
       const clock = new FakeClock(1000);
       const host = new PostgresGameHost(pool, {
+        captures,
         inputs: () => ({
           clock,
           randomInt: (upper) => upper - 1,
@@ -442,11 +448,17 @@ test(
       });
       const base = await transport.listen(0, '127.0.0.1');
       const peers: WireSeat[] = [];
-      t.after(async () => {
+      const close = async () => {
         peers.forEach((peer) => peer.socket.disconnect());
         await transport.close();
         await host.close();
-      });
+        peers.forEach((peer) => {
+          peer.messages.length = 0;
+          peer.state = null;
+          peer.socket.removeAllListeners();
+        });
+      };
+      t.after(close);
       let lobbyId: LobbyMembership['lobbyId'] | undefined;
       for (let index = 0; index < count; index++) {
         wall += 10001; // Exercise real limits without wall-clock sleeps or bypasses.
@@ -600,6 +612,7 @@ test(
         actors,
         duplicateIds,
         acceptAll,
+        close,
       };
     }
 
@@ -1027,5 +1040,271 @@ test(
         },
       );
     }
+    async function completeMixed(context: Context, count: number) {
+      const { peers, owner, clock, route, lobbyId } = context;
+      for (const peer of peers) {
+        peer.trump = undefined;
+        peer.messages.length = 0;
+      }
+      const absent = peers.at(-1)!;
+      const humans = peers.slice(0, -1);
+      const botId = absent.membership.seatId;
+      absent.socket.disconnect();
+      await owner.wait(
+        () => (owner.state!.view.control.paused ? true : undefined),
+        'absence pause',
+      );
+      await clock.advanceBy(30001);
+      accepted(
+        await owner.send({ type: 'propose-bot', ...route(), absentSeatId: botId }),
+        'control',
+      );
+      for (const human of humans) {
+        await human.wait(
+          () => human.state?.view.control.replacementVote ?? undefined,
+          'replacement ballot',
+        );
+        const vote = human.state!.view.control.replacementVote!;
+        accepted(
+          await human.send({
+            type: 'replacement-vote',
+            ...route(),
+            procedureId: vote.timer.id,
+            vote: 'yes',
+          }),
+          'control',
+        );
+      }
+      await owner.wait(
+        () =>
+          owner.state!.view.control.connections.some(
+            (c) => c.seatId === botId && c.controller === 'bot',
+          )
+            ? true
+            : undefined,
+        'installed bot',
+      );
+      const targets = new Map<number, number>();
+      let draws = 0;
+      // Only connected human seats are driven here. A bot turn must advance
+      // through the host-installed runner; a stall is a failing acceptance.
+      for (let step = 0; step < 1000; step++) {
+        await Promise.all(humans.map((human) => human.at(owner.state!.view.head)));
+        const view = owner.state!.view;
+        const phase = view.state!.phase;
+        if (phase.type === 'finished') break;
+        assert.equal(view.control.paused, false);
+        assert.equal(view.procedure, null);
+        const before = view.head;
+        if (phase.type === 'trump-reveal') {
+          await Promise.all(
+            humans.map((human) =>
+              human.wait(
+                () => (human.trump !== undefined ? true : undefined),
+                'own received reveal',
+              ),
+            ),
+          );
+          await clock.advanceBy(10000);
+        } else {
+          if (phase.type === 'round') {
+            const target = targets.get(phase.number);
+            if (target !== undefined)
+              assert.equal(phase.targetSize, target, 'fixed N within a round');
+            else targets.set(phase.number, phase.targetSize);
+          }
+          const actorId =
+            phase.type === 'dealing'
+              ? (() => {
+                  const last = owner.messages
+                    .filter((m) => m.type === 'action')
+                    .flatMap((m) => (m.type === 'action' ? m.view.observations : []))
+                    .filter((o) => o.type === 'card-drawn')
+                    .at(-1);
+                  if (last && 'seatId' in last)
+                    return peers[
+                      (peers.findIndex((p) => p.membership.seatId === last.seatId) + 1) % count
+                    ]!.membership.seatId;
+                  return peers.find((p) => p.state!.view.transient.initialRecipientNotice)!
+                    .membership.seatId;
+                })()
+              : phase.type === 'round'
+                ? phase.turnSeatId
+                : phase.type === 'between-rounds'
+                  ? phase.leaderId
+                  : assert.fail('unexpected phase');
+          if (actorId !== botId) {
+            const human = humans.find((p) => p.membership.seatId === actorId)!;
+            await human.at(before);
+            const result = accepted(
+              await human.send(
+                phase.type === 'dealing' ? { type: 'draw-card', ...route() } : human.choose(),
+              ),
+            );
+            // Command acknowledgments precede scheduled capture delivery. This
+            // functional driver waits for the accepted head, not a sleep; it
+            // is deliberately not an independently offered capacity workload.
+            await Promise.all(humans.map((peer) => peer.at(result.result.head)));
+            if (phase.type === 'dealing') draws++;
+          }
+        }
+        await owner.wait(
+          () => (owner.state!.view.head.version > before.version ? true : undefined),
+          `autonomous progress at ${JSON.stringify(phase)}`,
+        );
+        if (step === 999) assert.fail('mixed match exceeded finite action budget');
+      }
+      assert.equal(owner.state!.view.state!.phase.type, 'finished');
+      // A bot may advance beyond an intermediate head before at() returns.
+      // Check every received round state, not just driver iteration endpoints.
+      for (const message of owner.messages) {
+        if (message.type !== 'state' || message.view.state?.phase.type !== 'round') continue;
+        const phase = message.view.state.phase;
+        const target = targets.get(phase.number);
+        if (target !== undefined)
+          assert.equal(phase.targetSize, target, 'fixed N in every received state');
+        else targets.set(phase.number, phase.targetSize);
+      }
+      assert.ok(draws > 0);
+      const botActions = owner.messages
+        .filter((m) => m.type === 'action')
+        .flatMap((m) => (m.type === 'action' ? m.view.observations : []))
+        .filter((o) => 'seatId' in o && o.seatId === botId);
+      assert.ok(
+        botActions.some((o) => o.type === 'card-drawn'),
+        'runner deals',
+      );
+      assert.ok(
+        botActions.some((o) => o.type === 'card-played'),
+        'runner plays',
+      );
+      assert.equal(
+        botActions.some((o) => o.type === 'violation' || o.type === 'draw-rejected'),
+        false,
+        'bot turns remain legal',
+      );
+      for (const human of humans) assertPrivacy(human, context.actors);
+      // Return is a new authenticated connection, never a bot-driving socket.
+      await absent.connect();
+      await absent.send({ type: 'resync', lobbyId });
+      await owner.wait(
+        () =>
+          owner.state!.view.control.connections.every((c) => c.controller === 'human')
+            ? true
+            : undefined,
+        'human handback',
+      );
+      await context.acceptAll();
+      const finishedHead = owner.state!.view.head;
+      const successor = await owner.send({
+        type: 'start-match',
+        lobbyId,
+        expected: finishedHead,
+      });
+      assert.ok(successor.type === 'match-start-ack' && successor.result.type === 'started');
+      const successorGameId = successor.result.gameId;
+      assert.notEqual(successorGameId, finishedHead.gameId);
+      await Promise.all(
+        peers.map((peer) =>
+          peer.wait(
+            () => (peer.state?.view.head.gameId === successorGameId ? true : undefined),
+            'successor baseline',
+          ),
+        ),
+      );
+      return finishedHead.version;
+    }
+
+    for (const count of [2, 4, 8]) {
+      await t.test(
+        `${count} mixed seats complete with the installed autonomous runner`,
+        async (t) => {
+          await completeMixed(await setup(t, count), count);
+        },
+      );
+    }
+
+    async function measure(t: TestContext, name: string, work: () => Promise<void>) {
+      const baseline = process.memoryUsage();
+      const peak = { ...baseline };
+      const retained = { ...captures.stats() };
+      const cpu = process.cpuUsage();
+      const started = performance.now();
+      const delay = monitorEventLoopDelay({ resolution: 10 });
+      delay.enable();
+      const sample = () => {
+        const memory = process.memoryUsage();
+        for (const key of Object.keys(memory) as (keyof typeof memory)[])
+          peak[key] = Math.max(peak[key], memory[key]);
+        const stats = captures.stats();
+        for (const key of Object.keys(stats) as (keyof typeof stats)[])
+          retained[key] = Math.max(retained[key], stats[key]);
+      };
+      const timer = setInterval(sample, 10);
+      try {
+        await work();
+        // Diagnostic drain only, never gameplay pacing or a forced-GC pass condition.
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        sample();
+        assert.equal(captures.stats().bytes, 0);
+        assert.equal(captures.stats().handles, 0);
+      } finally {
+        clearInterval(timer);
+        delay.disable();
+        t.diagnostic(
+          JSON.stringify({
+            name,
+            elapsedMs: performance.now() - started,
+            cpuUs: process.cpuUsage(cpu),
+            baseline,
+            peak,
+            afterDrain: process.memoryUsage(),
+            retainedHighWater: retained,
+            afterDrainStore: captures.stats(),
+            eventLoopMs: { p99: delay.percentile(99) / 1e6, max: delay.max / 1e6 },
+            caveat:
+              'Functional accepted-head barriers, not open-loop offered capacity; 10ms memory samples, no forced GC.',
+          }),
+        );
+      }
+    }
+
+    await t.test(
+      'ten sequential mixed8 matches on one live host and transport',
+      { skip: !capacityAcceptance },
+      async (t) => {
+        await measure(t, 'ten-same-live-server', async () => {
+          const context = await setup(t, 8);
+          for (let match = 0; match < 10; match++) {
+            const version = await completeMixed(context, 8);
+            t.diagnostic(
+              JSON.stringify({
+                match: match + 1,
+                version,
+                memory: process.memoryUsage(),
+                store: captures.stats(),
+              }),
+            );
+          }
+          await context.close();
+        });
+      },
+    );
+
+    await t.test(
+      'two concurrent complete mixed8 matches share pool and capture budgets',
+      { skip: !capacityAcceptance },
+      async (t) => {
+        await measure(t, 'two-concurrent8', async () => {
+          // Distinct clocks/hosts/transports; one live Node process, DB pool,
+          // capture ledger, constructor and preparation scheduler. No alternating driver.
+          const a = await setup(t, 8);
+          const b = await setup(t, 8);
+          const versions = await Promise.all([completeMixed(a, 8), completeMixed(b, 8)]);
+          t.diagnostic(JSON.stringify({ concurrentFinishedVersions: versions }));
+          await Promise.all([a.close(), b.close()]);
+        });
+      },
+    );
   },
 );

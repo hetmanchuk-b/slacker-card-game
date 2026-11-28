@@ -163,7 +163,7 @@ type Peer = {
 };
 const DELIVERY = {
   jobs: 64,
-  captureBytes: 4194304,
+  captureBytes: 32 * 1024 * 1024,
   messages: 32,
   bytes: 262144,
   ackTimeoutMs: 2000,

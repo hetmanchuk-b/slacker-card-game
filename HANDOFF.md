@@ -1,142 +1,73 @@
 # Penky session handoff
 
-## State and objective
+## Current boundary
 
-- Branch: `main`. Implementation HEAD before this handoff: **`6d6398b`**; prior implementation commits were pushed.
-- **Active objective:** finish shared-capture migration increment5 / original **Stage10.9 production acceptance**, pragmatically, without another transport redesign.
-- **Stage10.9 is INCOMPLETE. Stage11 is untouched.** No validation, subagent or test process is currently running. All session-created disposable databases were removed.
-- Read `AGENTS.md`, `README.md`, relevant `IMPLEMENTATION_PLAN.md` sections and approved specifications first. Some older status paragraphs predate the latest experiments summarized here.
+- **Stage10.9 and shared-capture migration increment5 are complete within the approved acceptance envelope. Stage11/11a are untouched.** Stop here; do not begin Three.js or revision1.4/minigame work without a new task and its decision gates.
+- Branch `main`; prior HEAD `f14fce7`, implementation baseline `6d6398b`. This handoff accompanies the Stage10.9 acceptance changes; use `git log -1` for their eventual commit. Commit/push result is reported by the agent after final review/publication, not assumed here.
+- Source of truth: `AGENTS.md`, `README.md`, `IMPLEMENTATION_PLAN.md`, approved `docs/transport-capture-adr.md` and **`docs/stage-10-acceptance.md`**. The latter consolidates workload metrics, acceptance mapping, failure diagnoses and exact verification boundaries.
+- The session-created disposable compose PostgreSQL18 `penky_test` on loopback55432 is removed during final cleanup. No test/subagent should remain active at handoff.
 
-## Completed work / authoritative documents
+## Adopted configuration / preserved contracts
 
-Stages1–9 are implemented within their documented verification boundaries; Stage9 automated Chromium coverage is not manual/native-device certification. Stage10.1–10.8 bot foundations/policies/lifecycle are implemented. D013 added a narrow permitted opening-right proof. See the plan for detailed scope and historical gates.
+The operator approved and the final gates validated the **coupled** defaults: **8MiB source/publication and pending allowance,32MiB peer debt,32MiB/game,256MiB/global**. Only those four production constants changed (`src/runtime/capture-construction.ts`, `src/server/transport.ts`). No progressive increases, dependencies, architectural redesign, gameplay/schema/DTO changes or weakened safeguards.
 
-The approved [capture ADR](docs/transport-capture-adr.md) migration has completed increments1–4:
+Counts remain8 capture-active games/64 publications per game/2,048 handles,64 peer jobs; outbound32 packets/256KiB,64KiB prepared frames; separate2-second receipt and per-packet queued-age deadlines. Ingress remains four outstanding operations/socket,20 events/second/socket and120/minute/credential. These are **logical bounds, not heap ceilings**. Complete repetition/replay data remains intact; unknown bot knowledge still waits conservatively.
 
-| Commit | Verified increment |
+Keep post-commit immutable ordered captures, live action-free registration barriers, synchronous rollback sidecars, legacy detached contracts, fresh per-seat authorization/redaction, opaque IDs and explicit reset/no-gap semantics. Cancellation retains active ownership until settlement; no-human/nested timers and atomic persistence are unchanged. No compression, deltas or persistent-map work is authorized.
+
+## Delivered tests and review
+
+- Preserved/integrated inherited drafts: real installed-runner mixed2/4/8 matches in `src/server/external-match.postgres.test.ts`, real browser runner dealing/handback in `tests/browser/presence.spec.ts`.
+- Functional driver commands connected humans only, never the bot. Every received owner round state checks fixed N. Opt-in cases reuse one live host/transport for ten mixed8 matches and run two complete mixed8 matches concurrently in one Node process/shared pool/store/schedulers, with separate clocks/hosts/transports. Both ran in the final database gates.
+- `src/server/transport.postgres.test.ts`: six independent singleflight senders must deliver all12 actions to all seven healthy peers under delayed authorization/one withheld receipt. Original12-attempt single-socket overload is separately denied at the four-outstanding boundary; assertions occur after transport drain, allow only legitimate presence-clock transitions and forbid submitted gameplay in committed history.
+- Exact8MiB boundary/reservation tests and updated synthetic diagnostic labels remain in the gate.
+- Browser test-only fixes: returned Seat3's real bot can already have approved withdrawal, so omit only that redundant human click with explicit own confirmed-yes/recorded-response/no-button assertions. Successor race waits for actual rollback notice/restored version before releasing the captured stale start; RPC completion alone was not a capture-delivery barrier. No timeout increase or application change.
+- Independent read-only review approved quota/test scope, ingress-drain/intermediate-state fixed-N fixes and both browser corrections; reviewers ran no tests. Final independent publication review inspected the gate logs and consolidated diff, found no issues, and approved publication; it ran no tests.
+
+## Final executed gates
+
+All inherited drafts were included; no failed/empty/timeout-only invocation is counted as a pass:
+
+| Gate | Result |
 | --- | --- |
-| `3ade561` | Additive transitively immutable committed-capture contract |
-| `fff4e79` | One host owner / immutable fanout / peer references |
-| `9b80324` | Provenance-checked roots, accounting, explicit handles |
-| `6d6398b` | Scheduled construction, registration barriers, fair preparation, deadlines/resets |
+| Normal `npm run check` | **556pass / nine explicit DBskips**, format/lint/types/build pass |
+| PostgreSQL-enabled `npm run check`, `PENKY_ACCEPTANCE_CAPACITY=1` | **779pass / no skips**, format/lint/types/build pass |
+| Dedicated `npm run test:postgres`, same flag | **221pass / no skips** |
+| Complete Chromium suite | **91pass / no skips / no retries**,15.5minutes |
 
-Other anchors: `8036a63` original ADR; `81f8e70` D013 opening proof; `e505fe6` Stage10.8 lifecycle tests; `c5d010d` procedure policies; `157bb88` conservative play; `4f94431` dealing; `405c88b` runner; `e368914` durable memory.
+Additional earlier acceptance: five actual injected xorshift32 mixed8 seeds1/7/42/314159/3737844653 all finished, up to479 repetition positions with no observed sequence gaps; human and genuine mixed2/4/8 matches; focused host42/42 including saturation/ninth denial/recovery; ten-same-live-server and two-concurrent8 phases. Final database gates reran the functional multi-match tests with the strengthened fixed-N assertion. See the acceptance report for useful throughput, queue/pin diagnostics, CPU/event-loop, store and heap/external/RSS samples.
 
-References: [rules](docs/game-rules.md), [scenarios](docs/game-scenarios.md), [decisions D006–D013](docs/open-decisions.md), [architecture](docs/architecture.md), [runtime](docs/runtime.md), [host](docs/game-host.md), [transport](docs/transport.md), [PostgreSQL](docs/postgres.md), [coverage](docs/rule-test-matrix.md), [browser setup](docs/browser-client.md).
+Functional match drivers synchronize on received heads, not independently offered load. The separate short offered burst is not an eight-long-game fleet soak. No hard physical-memory guarantee, unrestricted repetition length, manual/native-device/Firefox/Safari or production release certification is claimed. One separately labeled diagnostic GC per seed was outside its workload and not a pass criterion; final repeated-workload gates used no forced GC.
 
-## Approved architecture and actual defaults
+## Failure history — resolved within scope
 
-- Complete immutable captures are shared through entry-owned fanout; canonical roots require trusted writer/game/branch/version provenance **and content consistency**.
-- New capture delivery may occur **after `dispatch()` resolves**. Registration must deliver a live, action-free baseline barrier; callers cannot substitute dispatch completion for capture completion.
-- Rollback sidecars are captured synchronously at commit. Legacy runtime/host subscriptions retain synchronous detached behavior through a compatibility lane.
-- One process-wide scheduled constructor; preparation rotates games/peers per DB pool and releases permits **before receipt waiting**. Cancellation retains active ownership until settlement. Queue deadlines rearm per packet.
-- No compression, deltas or persistent-map redesign is authorized.
+- Original burst overloaded unchanged ingress: debugger confirmed queued4,144,988B/two capture jobs. It was an invalid success workload; both realistic independent-client success and overload-denial coverage are now preserved.
+- Initial Chromium84pass/3fail/4unrun: four-seat helper attempted duplicate consent; successor page creation crashed; withdrawal worker exited3221225794. All failed tests were rerun individually before a full repeat. The process failures passed unchanged and did not recur in subsequent full runs; underlying OS cause remains unproven.
+- Later90/91 Chromium exposed ACK-versus-capture timing in the successor helper. Focused corrected race passed twice, then final full91/91 passed. Earlier failed gates were not hidden, retried into an aggregate pass, or waived.
+- A prior900-second command wait ended while its child continued; final failure output was collected after that child exited. Do not overlap another DB runner with a timed-out child still alive.
 
-**Shipped defaults remain unchanged:**
+## Reproduction / local artifacts
 
-| Bound | Current value / source |
-| --- | --- |
-| Source/publication and fixed pending reservation | **2MiB**, `src/runtime/capture-construction.ts` |
-| Per-game / global store | **8 / 64MiB** |
-| Capture-active games / publications per game / handles | **8 / 64 / 2,048** |
-| Peer logical debt / jobs | **4MiB / 64**, `src/server/transport.ts` |
-| Outbound | 32 packets / 256KiB; 64KiB prepared frame |
-| Receipt / per-packet queued age | **2 seconds each**, separate technical clocks |
-
-These are logical/resource admission bounds, **not heap ceilings**. Synchronous admission/equality and individual wide-object enumeration/freeze retain bounded residual event-loop cost. Repetition history grows with unique settled positions.
-
-## Git status: preserve this work
-
-Before adding this handoff, only these files were modified; nothing was staged:
-
-- `src/server/external-match.postgres.test.ts` — **156 added lines**, genuine mixed2/4/8 drafts and four-line accepted-head synchronization. Human automation never sends gameplay for the disconnected bot seat.
-- `tests/browser/presence.spec.ts` — **45 added lines**, actual bot dealing and human handback.
-
-Both are inherited acceptance drafts, deliberately uncommitted. Do not discard them. Temporary instrumentation/configuration changes were restored byte-for-byte; production code has no uncommitted changes. `HANDOFF.md` is the only new handoff deliverable.
-
-## Verified results and current blockers
-
-### Committed increment4 regression baseline
-
-Final normal `npm run check`: **556 pass / nine explicit DB skips**. PostgreSQL-enabled gate: **772 pass / no skips**, including format/lint/types/build. **Those gates temporarily excluded the two unfinished drafts and restored them afterward.** They do not prove the current acceptance drafts pass.
-
-Independent review fixed registration/owner/sidecar races and per-packet deadline rearming. Existing genuine8-human regression passed. An intermittent host corruption-cleanup assertion observed backend count1 instead of0; isolated/final reruns passed unchanged. Earlier failures/timeouts are recorded in the plan; do not weaken assertions or reclassify failures as passes.
-
-### Real runner acceptance with default limits
-
-- Genuine human2/4/8 and mixed2/4 matches passed.
-- Mixed8 repeatedly disconnected seven healthy humans at v213: active+queued debt3,577,676B plus incoming1,802,636B = **5,380,312B >4MiB**.
-- Pins were under184ms; latest receipt0.84ms; max preparation queue0.30ms. No demonstrated source/projection failure or preparation starvation.
-- Chromium presence/runner/handback **3/3**, host PostgreSQL **42/42**, transport **115/115** passed. This is focused evidence, not full acceptance.
-
-### Approved test-only peer8MiB experiment
-
-One actual deterministic mixed8 match passed in **28.78s**; default RNG always returned `upper-1`.
-
-- Peer high-water **5,836,924B / three jobs**; store **6,055,614B**.
-- 238 distinct captures delivered to every human, ~9.50/s; no unexpected disconnects/gaps.
-- Event-loop p99/max43.91/63.34ms; sampled RSS83.5→338.7→302.2MB after cleanup.
-- Functional all-human state barriers apply: **not open-loop/concurrent capacity evidence**. Production defaults were restored afterward.
-
-### Broader test-only peer8MiB validation: stopped at first new seed
-
-Xorshift32 **seed1**, injected into actual host randomness, failed at **v237 /196 repetition positions**:
-
-- Source admission **2,100,526B >2,097,152B**, excess3,374B. This happens **before construction/canonical finalization**.
-- Peer high-water4,107,080B; no peer overflow/queue expiry. All seven healthy streams failed closed through owner reporting.
--233 captures/human delivered before failure, ~9.35/s. Max packet waiting115ms; max pin200ms; store high-water5,233,102B.
-- Sampled RSS98.7→342.0MB. After harness release/drain heap was70.0MB; **one labeled diagnostic GC outside workload** reduced heap to16.5MB versus18.4MB baseline, while RSS remained170.6MB. **No proven leak; no repeated-workload stability proof.**
-
-Seeds7/42/314159/3737844653, ten same-live-server matches, concurrent8, offered-load/slow-peer and saturation phases are **UNRUN**. Full repository gates were not rerun for these stopped experiments.
-
-Metadata reports and reversible reproduction scripts, local-only and potentially subject to temp cleanup:
-
-- `C:/Users/Павел/AppData/Local/Temp/penky-production-acceptance-report.json`
-- `C:/Users/Павел/AppData/Local/Temp/penky-peer-debt-experiment-report.json` and `.py`
-- `C:/Users/Павел/AppData/Local/Temp/penky-peer-debt-validation-report.json` and `.py`
-
-Reports distinguish parent test counts from actual named matches. Wrappers propagate Node failures and restore temporary edits in `finally`. Inspect paths/config before reuse; scripts require sole-writer execution and an explicit disposable DB. No raw captures/credentials were persisted.
-
-## Rejected / deferred approaches
-
-- Compression under old ownership: good ratios, but no strict allocation proof; alternative scheduler trials lost work/starved slow peers and skipped failed jobs, violating production no-gap semantics. Investigation closed; do not restart it.
-- Slimming replay states or dropping repetition data: loses complete replay/integrity inputs; forbidden.
-- Isolated quota increases: peer8MiB cleared one failure but exposed source2MiB; evaluate a coupled package instead.
-- Deltas, persistent maps and further transport redesign: deferred complexity, not needed for the proposed configuration-first MVP path; require separate approval.
-
-## Latest read-only diagnosis — proposal, NOT approval
-
-No accounting leak was demonstrated. Source weights conservatively size a graph; canonical debt sums distinct roots plus metadata; retained-store charges reuse roots. They are different logical measures. One publication constant also controls source admission and **full-maximum pending reservations**, which overlap live roots/finalization. Raising only one limit is insufficient; store overrides alone do not bypass module-default source checks.
-
-Rough existing-evidence extrapolation for typical one-action sources:250 positions≈2.6MiB;500≈5.1MiB;750≈7.7MiB;1,000≈10.2MiB. **Not bounds or measured distributions**; identifiers, phase and multiple actions change size. Short-ID synthetic profiles underestimate production UUID cases.
-
-**Latest recommendation, independently reviewed as a validation candidate only:** evaluate together **8MiB source/publication,32MiB peer debt,32MiB/game,256MiB/global**; keep counts, wire limits, deadlines and pool headroom unchanged. This is constants/configuration work, not a redesign. Full reservations mean four allowances do not guarantee four admitted publications.8MiB does not promise1,000-position matches;256MiB is not a physical process limit.
-
-**The user has NOT approved implementing or testing this package. Exact next action: obtain approval for this coherent bounded configuration/envelope, then validate it together—not progressively raise isolated limits.** Do not change production defaults on a bare assumption that the proposal was approved.
-
-## Remaining mandatory acceptance / minimal route
-
-After quota approval: complete genuine runner mixed2/4/8 matches and five actual deterministic8-seat seeds; ten sequential matches on the **same live host/transport process**; two genuinely concurrent8 matches; long-match growth; slow-peer isolation, delayed auth/receipts, saturation/ninth denial/recovery; handback/no-human pause, rollback/recovery/successor and privacy; Chromium; independent review; full DB-enabled gates; docs and verified commit/push.
-
-Measure useful per-peer/game throughput, resets/starvation, queue age/pins, retained captures, CPU/event-loop and post-drain heap/external/RSS. Do not mistake ACK counts, zero counters, forced GC or dropped work for capacity. Eight simultaneous *long-game* soak/fleet certification can be optional prelaunch work, but **existing requested acceptance cannot silently be waived**. No additional architecture/experimentation is the default next step.
-
-## Commands and invariants
-
-Node24+ and npm; last environment Windows/Node26.13.1. Git Bash examples; start Docker Desktop if needed:
+Use Node24+ and npm; final environment Windows/Node26.13.1/Chromium/PostgreSQL18. Only a new disposable `_test` database may run these failure-injection/corruption/writer-termination tests. Run independent suites serially:
 
 ```sh
 npm run db:test:up
+npm run check # with no PENKY_TEST_DATABASE_URL configured
 export PENKY_TEST_DATABASE_URL='postgresql://postgres:penky-local-test@127.0.0.1:55432/penky_test'
-node --test src/server/external-match.postgres.test.ts
-node --test src/server/game-host.postgres.test.ts src/server/transport.postgres.test.ts
-npm run test:browser -- tests/browser/presence.spec.ts
-npm run check
-npm run test:postgres
+PENKY_ACCEPTANCE_CAPACITY=1 npm run check
+PENKY_ACCEPTANCE_CAPACITY=1 npm run test:postgres
+npm run test:browser
 npm run db:test:down
 ```
 
-Use **only a disposable `_test` database**: tests inject failures/corrupt frames/terminate writers. Do not run competing mutating suites against one DB. The current mixed8 draft is expected to fail at shipped defaults; full gates must report that honestly. Do not exclude drafts silently. Experimental scripts need their documented environment/seed/override; changing DB env alone does not enable proposed quotas. Chromium provisioning: `npx playwright install chromium` if absent.
+Extended functional capacity cases are opt-in and take several minutes; their explicit skips without the flag are not new acceptance evidence. Chromium may take15–22minutes, so allow an adequate **command wait**, not larger test deadlines.
 
-Preserve complete deterministic replay inputs, viewer-specific redaction and opaque IDs. Authenticate seat/owner/controller server-side; never feed authority/history to policies or send bot commands from the human driver. Keep post-commit publication, exact registration barriers, synchronous rollback sidecars, branch/epoch/expiry/revocation checks, per-peer order and explicit reset on overflow—**no silent gaps**. Cancellation is not settlement; retain active reservations until actual release. Preserve nested timers, fixed N, no-human suspension, legacy API contracts and idempotent receipts.
+Local metadata logs/profiles may expire; the durable summary is `docs/stage-10-acceptance.md`:
 
-No compression, deltas, persistent data structures, speculative optimizations or unrelated refactoring. No Stage11 or revision1.4/minigame implementation. Stage10.9 closes only after its acceptance passes, not after quota approval or one successful match.
+- `/tmp/penky-stage109-normal-final.log`, `penky-stage109-db-final.log`, `penky-stage109-postgres-final.log`, `penky-stage109-browser-final.log` — complete green gates.
+- `/tmp/penky-chromium-focused-four.log`, `penky-chromium-corrected-four.log`, `penky-chromium-focused-successor.log`, `penky-chromium-focused-withdrawal.log`, `penky-chromium-corrected-successor.log` — isolated diagnosis and fixes.
+- `/tmp/penky-chromium-original-artifacts/`, `/tmp/penky-chromium-final/` — prior error-context snapshots; traces/screenshots were disabled, so none were claimed inspected. No raw capture/credential archive was persisted.
+- `/tmp/penky-coupled-validation-profile.json`, `penky-coupled-validation-profile.seed-*.json`, restoration manifest/log — five measured seeds. The reversible script targeted the **pre-refactor** test layout; inspect anchors before reuse, never execute blindly.
+- `/tmp/penky-coupled-capacity.log`, `penky-coupled-host.log`, `penky-coupled-corrected-slice.log`, `penky-burst-diagnostic-6196.json` — earlier resource and exact-ingress evidence.
+
+No Stage11 work was started. Remaining fleet/long-game soak/deployment sizing and manual usability are prelaunch operational tasks, not permission to expand this completed increment.

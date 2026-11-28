@@ -9,7 +9,7 @@ import { CaptureStore } from './capture-store.ts';
 
 // Synthetic repetition-growth diagnostic, not a valid played match or capacity
 // acceptance. It keeps full private position strings and exercises the actual
-// estimator and provisional 2MiB publication/4MiB peer-debt candidates.
+// estimator and approved 8MiB publication/32MiB peer-debt configuration.
 function freeze<T>(value: T): T {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
     Object.values(value).forEach(freeze);
@@ -80,8 +80,8 @@ test('capture-store long repetition candidate profile (synthetic, not match acce
         positions,
         bytes,
         denied,
-        twoPeerJobsFit4MiB: !denied && bytes * 2 <= 4 * 1024 * 1024,
-        threePeerJobsFit4MiB: !denied && bytes * 3 <= 4 * 1024 * 1024,
+        twoPeerJobsFit32MiB: !denied && bytes * 2 <= 32 * 1024 * 1024,
+        threePeerJobsFit32MiB: !denied && bytes * 3 <= 32 * 1024 * 1024,
         highWater,
         cloneFreezeMs,
         sizingMs,

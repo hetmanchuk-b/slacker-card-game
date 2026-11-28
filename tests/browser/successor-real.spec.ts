@@ -245,6 +245,15 @@ test('real HTTPS/PG race: held UI next-start does not close rollback; authentica
     });
     if (rollback.type !== 'command-ack') throw Error('No rollback receipt');
     expect(rollback.result.type).toBe('accepted');
+    // A rollback RPC receipt is not a scheduled-capture delivery barrier. Wait
+    // for the browser's actual notice/restored baseline before releasing the
+    // captured stale start; otherwise a later baseline can clear its rejection
+    // feedback before the DOM assertion observes it.
+    await expect(owner.getByTestId('rollback-notice')).toBeVisible();
+    await expect(owner.getByTestId('game-version')).toHaveText(
+      String(rollback.result.head.version),
+    );
+    await expect(owner.getByTestId('match-results')).toHaveCount(0);
     // The serialized server rollback wins before delivery of the already-captured UI start.
     hold = false;
     (release as (() => void) | null)?.();

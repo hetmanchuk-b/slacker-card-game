@@ -290,7 +290,24 @@ async function procedures(pages: Page[], wall: { now: number }) {
   await expect(owner.getByTestId(`presence-${replaced}`)).toContainText('Human control');
   await expect(pages[2]!.getByTestId('draw-actor')).toBeEmpty();
 
-  for (const page of pages.slice(1)) await click(pages, page, 'Approve withdrawal', wall);
+  for (const page of pages.slice(1)) {
+    const consent = page.getByTestId('withdrawal-procedure');
+    // The installed bot may already have consented before Seat 3 returned.
+    // Handback preserves that accepted answer; a missing button alone is never
+    // grounds to skip a response, and no other seat can take this branch.
+    if (
+      page === pages[2] &&
+      (await consent.getByText('Your confirmed approval: yes.', { exact: true }).count()) === 1
+    ) {
+      await expect(consent).toContainText('Your response is recorded.');
+      await expect(
+        page.getByRole('button', { name: 'Approve withdrawal', exact: true }),
+      ).toHaveCount(0);
+    } else {
+      await expect(consent).toContainText('No confirmed approval from you.');
+      await click(pages, page, 'Approve withdrawal', wall);
+    }
+  }
   await expect(owner.getByTestId('claim-ballot')).toHaveCount(0);
   await expect(owner.getByTestId('chat-message')).toHaveText(retained);
   const first = await initialRecipient(pages);

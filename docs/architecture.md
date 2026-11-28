@@ -32,13 +32,13 @@ The runner now composes refusal with `src/bots/dealing.ts`. Policy inputs are on
 
 ## Runner lifecycle verification (10.8)
 
-Integration tests bind existing host-owned runners to rollback, recovery, live presence and successor lifetimes without adding production interfaces. Fresh-process recovery instantiates the real host/runner and restores only durable permitted memory. Rollback excludes abandoned-future knowledge and preserves live connections; multiple absences and no-human suspension retain timer remainder. Trusted match finishing is a successor-test precondition only, not autonomous-match evidence. Existing D010/D011 waits remain; full Stage10 acceptance stays10.9.
+Integration tests bind existing host-owned runners to rollback, recovery, live presence and successor lifetimes without adding production interfaces. Fresh-process recovery instantiates the real host/runner and restores only durable permitted memory. Rollback excludes abandoned-future knowledge and preserves live connections; multiple absences and no-human suspension retain timer remainder. Trusted match finishing is a successor-test precondition only, not autonomous-match evidence. Existing D010/D011 waits remain; subsequent Stage10.9 acceptance is recorded below.
 
 ## Exact play/pickup opening proof (D013 prerequisite to10.9)
 
 D013 supersedes the earlier simple-play-only knowledge ceiling, not the unknown-waiting policy. The reducer may learn a right at an exact fresh adjacent `round:n`/`between-rounds:n` → `between-rounds:n+1` action with nonempty play/pickup-only projected observations and an active empty-handed own seat with stumps. Final own counts establish the grant because the boundary ends automatic round movement and no suffix can consume/change the new right. Unrelated private transfers may be omitted; the proof does not require a globally event-free hidden suffix. Own transfer/opening/violation observations disqualify it. Gaps, missing/empty captures, same-head repair and unproven transitions remain unknown. No interface/schema/private authority hint changes.
 
-Real engine/projector tests cover manual/automatic/compound boundaries and negative contexts. Existing policy-loop traces now finish but are not installed-runner acceptance. Recovery can still break continuity conservatively; Stage10.9 remains open.
+Real engine/projector tests cover manual/automatic/compound boundaries and negative contexts. Existing policy-loop traces now finish but are not installed-runner acceptance. Recovery can still break continuity conservatively; subsequent installed-runner acceptance is recorded below.
 
 ## Shared capture migration — verified through increment3
 
@@ -50,7 +50,11 @@ Provisional quotas are logical bounds, not heap/capacity guarantees. Synthetic r
 
 The approved private timing amendment permits dispatch completion before new-seam capture delivery. One process-wide constructor admits sources before retention and incrementally copies/freezes supported owned graphs; exact head/content proof removes the duplicate final-state root only from the new source. Registration requires an invoked, live baseline/owner barrier. Narrow rollback sidecars are captured at commit, not reconstructed later. Legacy runtime and host subscriptions preserve synchronous detached behavior via a separate lazy compatibility lane.
 
-Pool-shared game/peer preparation releases before ACK waits; active capture/output ownership stays charged. Monotonic queued-age deadlines rearm per packet and are distinct from receipts/gameplay clocks; local pressure uses oldest original pin age. Quotas remain provisional. Synchronous bounded admission/equality and wide-object enumeration/freeze still have residual event-loop cost; no physical-memory or multi-match capacity claim. Independent review and baseline-plus-increment gates passed556normal/nine skips and772database/no skips. Increment5/Stage10.9 acceptance remains open.
+Pool-shared game/peer preparation releases before ACK waits; active capture/output ownership stays charged. Monotonic queued-age deadlines rearm per packet and are distinct from receipts/gameplay clocks; local pressure uses oldest original pin age. Quotas remain provisional. Synchronous bounded admission/equality and wide-object enumeration/freeze still have residual event-loop cost; no physical-memory or multi-match capacity claim. Independent review and baseline-plus-increment gates passed556normal/nine skips and772database/no skips. At that checkpoint increment5/Stage10.9 remained open.
+
+## Stage10.9 acceptance and adopted bounds
+
+Genuine installed-runner mixed2/4/8 matches, five seeded mixed8 matches, ten matches on one live host/transport, two concurrent mixed8 matches, real offered bursts/slow-reader isolation, saturation/ninth recovery and full lifecycle/privacy gates now pass. Adopt the approved coupled8MiB source/publication,32MiB peer debt,32MiB/game,256MiB/global limits; count, ingress, wire and deadline safeguards are unchanged. Earlier increment-specific candidate bounds above are historical. [Acceptance evidence](stage-10-acceptance.md) records final779database/221dedicated PostgreSQL/91Chromium results and operational scope. Logical accounting is not a heap ceiling; conservative unknown-knowledge waits, repetition growth, native/legacy scratch and bounded residual synchronous cost remain. No architecture, replay/schema or gameplay change was required for this acceptance. Stage11 untouched.
 
 ## Agreed implementation seams
 

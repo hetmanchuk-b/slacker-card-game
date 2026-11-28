@@ -239,16 +239,16 @@ test('cached logical publication debt counts distinct roots once but sums indepe
   assert.equal(store.stats().bytes, 0);
 });
 
-test('the provisional 2MiB publication boundary accepts exactly the limit and rejects the next weight step', async () => {
+test('the approved 8MiB publication boundary accepts exactly the limit and rejects the next weight step', async () => {
   const [initial] = await publications();
   const store = new CaptureStore();
   const writer = store.writer('boundary', initial!.snapshot.head.gameId);
   const base = writer.capture(freeze({ ...initial!, diagnosticPadding: '' }));
-  const padding = (2 * 1024 * 1024 - base.bytes) / 2;
+  const padding = (8 * 1024 * 1024 - base.bytes) / 2;
   assert.equal(Number.isSafeInteger(padding), true);
   base.release();
   const exact = writer.capture(freeze({ ...initial!, diagnosticPadding: 'x'.repeat(padding) }));
-  assert.equal(exact.bytes, 2 * 1024 * 1024);
+  assert.equal(exact.bytes, 8 * 1024 * 1024);
   exact.release();
   assert.throws(
     () => writer.capture(freeze({ ...initial!, diagnosticPadding: 'x'.repeat(padding + 1) })),
@@ -259,7 +259,7 @@ test('the provisional 2MiB publication boundary accepts exactly the limit and re
 
 test('pending source reservation shares quotas through fanout settlement; local pressure evicts oldest stable peer only', async () => {
   const [initial] = await publications();
-  const bytes = 2 * 1024 * 1024;
+  const bytes = 8 * 1024 * 1024;
   const store = new CaptureStore({ gameBytes: bytes, globalBytes: bytes });
   let delivered = 0;
   const pending = store.construct(initial!, () => {

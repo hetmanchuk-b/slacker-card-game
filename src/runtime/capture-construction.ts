@@ -4,9 +4,9 @@ import { setImmediate } from 'node:timers/promises';
 
 /** Logical admission bounds, not a physical heap limit. */
 export const CAPTURE_LIMITS = Object.freeze({
-  publicationBytes: 2 * 1024 * 1024,
-  gameBytes: 8 * 1024 * 1024,
-  globalBytes: 64 * 1024 * 1024,
+  publicationBytes: 8 * 1024 * 1024,
+  gameBytes: 32 * 1024 * 1024,
+  globalBytes: 256 * 1024 * 1024,
   games: 8,
   publicationsPerGame: 64,
   handles: 2048,

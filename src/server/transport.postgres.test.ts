@@ -2997,6 +2997,217 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
   );
 
   await t.test(
+    'default coupled quotas sustain an offered eight-seat burst with delayed auth and one withheld receipt',
+    async (t) => {
+      const context = await fixture(t, 8, 60000);
+      const sockets = await Promise.all(context.grants.map((_, index) => context.connect(index)));
+      for (const socket of sockets) await message(socket, resync(context.members[0]!.lobbyId));
+      await until(async () => context.captures.stats().handles === 1);
+      const received = sockets.map(() => [] as ServerMessage[]);
+      sockets.forEach((socket, index) =>
+        socket.on('server-message', (value: ServerMessage) => received[index]!.push(value)),
+      );
+      const inspect = context.access.inspectSeat.bind(context.access);
+      let delayed = false;
+      t.mock.method(context.access, 'inspectSeat', async (...args: Parameters<typeof inspect>) => {
+        if (!delayed && args[0] === context.grants[6]!.token) {
+          delayed = true;
+          await new Promise((resolve) => setTimeout(resolve, 150));
+        }
+        return inspect(...args);
+      });
+      const slow = sockets[7]!;
+      receiptEnabled.set(slow, false);
+      const ended = once(slow, 'disconnect');
+      const started = performance.now();
+      const highWater = { ...context.captures.stats() };
+      const sampler = setInterval(() => {
+        const stats = context.captures.stats();
+        for (const key of Object.keys(stats) as (keyof typeof stats)[])
+          highWater[key] = Math.max(highWater[key], stats[key]);
+      }, 10);
+      try {
+        const offered: Promise<ServerMessage>[] = [];
+        // Offer at a fixed cadence across six independent senders. Like the
+        // browser, each sender waits only for its own prior command ACK; there
+        // are no cross-client ACK or state-head barriers. All attempts are
+        // punishable out-of-turn draws, never privileged or bot-driving work.
+        const senders = sockets.slice(0, 6);
+        const pending: Promise<unknown>[] = senders.map(() => Promise.resolve());
+        for (let index = 0; index < 12; index++) {
+          const sender = index % senders.length;
+          const reply = pending[sender]!.then(() =>
+            message(senders[sender]!, {
+              protocolVersion: 1,
+              requestId: randomUUID(),
+              intent: {
+                type: 'draw-card',
+                gameId: context.start.gameId,
+                branchId: context.start.branchId,
+              },
+            }),
+          );
+          pending[sender] = reply;
+          offered.push(reply);
+          await new Promise((resolve) => setTimeout(resolve, 20));
+        }
+        const replies = await Promise.all(offered);
+        const acceptedReplies = replies
+          .map((reply) => accepted(reply, 'violation'))
+          .sort((a, b) => a.result.head.version - b.result.head.version);
+        const finalVersion = acceptedReplies.at(-1)!.result.head.version;
+        await until(async () =>
+          sockets
+            .slice(0, 7)
+            .every((socket) => (latestState.get(socket)?.view.head.version ?? -1) >= finalVersion),
+        );
+        const healthyMs = performance.now() - started;
+        assert.equal(delayed, true);
+        assert.equal(
+          slow.connected,
+          true,
+          'healthy burst drains before withheld receipt times out',
+        );
+        for (const messages of received.slice(0, 7)) {
+          const actions = messages.filter((m) => m.type === 'action');
+          assert.deepEqual(
+            actions.map((m) => m.view.commandId),
+            acceptedReplies.map((m) => m.requestId),
+          );
+          let sequence: number | undefined;
+          for (const value of messages) {
+            if (!('delivery' in value)) continue;
+            if (sequence !== undefined) assert.equal(value.delivery.sequence, sequence + 1);
+            sequence = value.delivery.sequence;
+          }
+        }
+        await ended;
+        assert.ok(sockets.slice(0, 7).every((socket) => socket.connected));
+        t.diagnostic(
+          JSON.stringify({
+            offered: 12,
+            offeredCadenceMs: 20,
+            senders: 6,
+            maxPendingPerSender: 1,
+            healthyPeers: 7,
+            usefulActionsPerHealthyPeer: 12,
+            healthyMs,
+            usefulActionsPerSecondPerPeer: 12000 / healthyMs,
+            slowResetMs: performance.now() - started,
+            retainedHighWater: highWater,
+            caveat: 'Short dealing burst under default quotas, not long-game fleet capacity.',
+          }),
+        );
+        sockets.slice(0, 7).forEach((socket) => socket.disconnect());
+        await until(async () => context.captures.stats().bytes === 0);
+      } finally {
+        clearInterval(sampler);
+      }
+    },
+  );
+
+  await t.test(
+    'single-socket pipelined burst is denied at the four-outstanding ingress boundary without harming healthy peers',
+    async (t) => {
+      const context = await fixture(t, 8, 60000);
+      const sockets = await Promise.all(context.grants.map((_, index) => context.connect(index)));
+      for (const socket of sockets) await message(socket, resync(context.members[0]!.lobbyId));
+      await until(async () => context.captures.stats().handles === 1);
+      const before = (await context.host.read(context.members[0]!.lobbyId))!.snapshot;
+      const priorActions = await context.host.observeHistory(
+        context.members[0]!.lobbyId,
+        context.start.gameId,
+        async (history) => history.active.actions.length,
+      );
+      const submitted = new Set<string>();
+      const membership = context.access.membership.bind(context.access);
+      const entered = Promise.withResolvers<void>();
+      const release = Promise.withResolvers<void>();
+      let held = false;
+      t.mock.method(
+        context.access,
+        'membership',
+        async (...args: Parameters<typeof membership>) => {
+          if (!held && args[0] === context.grants[0]!.token) {
+            held = true;
+            entered.resolve();
+            await release.promise;
+          }
+          return membership(...args);
+        },
+      );
+      const sender = sockets[0]!;
+      const ended = once(sender, 'disconnect');
+      const senderActions: ServerMessage[] = [];
+      sender.on('server-message', (value: ServerMessage) => senderActions.push(value));
+      try {
+        // Preserve the original twelve pipelined attempts at 20ms, but assert
+        // denial, not successful admission. Hold the first auth so the boundary
+        // is deterministic rather than depending on machine/DB throughput.
+        for (let index = 0; index < 12; index++) {
+          const requestId = randomUUID();
+          submitted.add(requestId);
+          sender.volatile.emit('client-message', {
+            protocolVersion: 1,
+            requestId,
+            intent: {
+              type: 'draw-card',
+              gameId: context.start.gameId,
+              branchId: context.start.branchId,
+            },
+          });
+          if (index === 0) await entered.promise;
+          if (index === 3) {
+            const healthy = sockets[1]!;
+            const baseline = await message(healthy, resync(context.members[0]!.lobbyId));
+            assert.equal(
+              baseline.type,
+              'state',
+              'another socket progresses while sender auth is held',
+            );
+            assert.equal(sender.connected, true, 'four outstanding operations are allowed');
+          }
+          if (index === 4) await ended;
+          await new Promise((resolve) => setTimeout(resolve, 20));
+        }
+        assert.equal(sender.connected, false, 'fifth outstanding operation disconnects the sender');
+        assert.ok(sockets.slice(1).every((socket) => socket.connected));
+      } finally {
+        release.resolve();
+      }
+      const returned = await context.connect(0);
+      assert.equal((await message(returned, resync(context.members[0]!.lobbyId))).type, 'state');
+      // Capture handles are not an ingress-drain barrier. Close settles every
+      // admitted job before proving no cancelled gameplay reached history.
+      await context.transport.close();
+      await context.host.observeHistory(
+        context.members[0]!.lobbyId,
+        context.start.gameId,
+        async (history) => {
+          for (const action of history.active.actions.slice(priorActions)) {
+            assert.equal(submitted.has(action.commandId), false, 'no burst command committed');
+            assert.ok(action.events.length > 0);
+            assert.ok(
+              action.events.every(
+                ({ event }) => event.type === 'clock-suspended' || event.type === 'clock-resumed',
+              ),
+              'only expected absence/return clock transitions commit',
+            );
+          }
+        },
+      );
+      const after = (await context.host.read(context.members[0]!.lobbyId))!.snapshot;
+      assert.deepEqual({ ...after.state, clock: before.state!.clock }, before.state);
+      assert.equal(
+        senderActions.some((value) => value.type === 'command-ack'),
+        false,
+        'denied burst has no accepted acknowledgment',
+      );
+      assert.equal(context.captures.stats().bytes, 0);
+    },
+  );
+
+  await t.test(
     'bounded private capture overflow drops one slow reader without blocking a fast reader',
     async (t) => {
       const context = await fixture(t, 2, 60000, { jobs: 2 });

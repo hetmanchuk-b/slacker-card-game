@@ -32,7 +32,7 @@ Memory lives only in server-private checkpoints, not generic runtime snapshots, 
 
 D013 amends the original10.2/10.6 play-only proof: a fresh contiguous numeric boundary from `round:n` or `between-rounds:n` to `between-rounds:n+1`, with nonempty play/pickup-only seat observations, can grant known entitlement to an active own seat with final empty hand and stumps. Own transfers/openings/violations exclude it; omitted unrelated transfers do not affect the seat's boundary counts. This does not authenticate freshness by itself: the runtime still supplies exact newly committed pairs. Missing/duplicate-redacted/gapped evidence and same-head retrospective repair remain forbidden. Recovery/rollback never replay archives to fill knowledge, and suspension may still clear continuity.
 
-The prior deterministic2/4/5/8 policy-driven runtime traces now finish, but remain human-bound policy loops, not installed-runner acceptance evidence. No runtime/checkpoint/projection contract or schema change is added; full10.9 is unverified.
+The prior deterministic2/4/5/8 policy-driven runtime traces now finish, but remain human-bound policy loops, not installed-runner acceptance evidence. No runtime/checkpoint/projection contract or schema change is added. Subsequent [Stage10.9 acceptance](stage-10-acceptance.md) verifies genuine installed-runner mixed2/4/8 matches, lifecycle/privacy and bounded multi-match delivery; conservative recovery/unknown-knowledge waiting remains unchanged.
 
 ## Runner lifecycle integration — Stage 10.8
 

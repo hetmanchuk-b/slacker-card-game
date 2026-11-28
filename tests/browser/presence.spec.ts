@@ -126,3 +126,48 @@ test('real replacement timeout during pause, no-human suspension, automatic huma
     await Promise.all(contexts.map((c) => c.close()));
   }
 });
+
+// The disconnected page never clicks a card: the installed host runner is the
+// only possible source of its draws. No trusted fixture or Node driver is used.
+test('real replacement runner draws from remembered dealing order and yields to returning human', async ({
+  browser,
+  origin,
+  wall,
+}) => {
+  test.setTimeout(65000);
+  const { pages, contexts } = await setup(browser, origin, wall, 2);
+  try {
+    const botIndex = await initialRecipient(pages);
+    const human = pages[1 - botIndex]!;
+    const returning = pages[botIndex]!;
+    const botId = await returning.getByTestId('seat-id').innerText();
+    await returning.getByRole('button', { name: 'Disconnect game', exact: true }).click();
+    await expect(human.getByTestId('game-paused')).toHaveText('Paused');
+    await new Promise((resolve) => setTimeout(resolve, 30100));
+    await human
+      .getByRole('button', { name: `Propose bot for Seat ${botIndex + 1}`, exact: true })
+      .click();
+    await expect(human.getByTestId('replacement-vote')).toBeVisible();
+    await human.getByRole('button', { name: 'Replacement vote yes', exact: true }).click();
+    await expect(human.getByTestId(`presence-${botId}`)).toContainText('Bot control');
+    await expect(human.getByTestId('deck-count')).toHaveText('35');
+    await expect(human.getByTestId('draw-actor')).toContainText(`Seat ${botIndex + 1}`);
+    wall.now += 1001;
+    await human.getByRole('button', { name: 'Draw card', exact: true }).click();
+    await expect(human.getByTestId('deck-count')).toHaveText('33');
+    await expect(human.getByTestId('draw-actor')).toContainText(`Seat ${botIndex + 1}`);
+    await returning.getByRole('button', { name: 'Connect game', exact: true }).click();
+    await expect(human.getByTestId(`presence-${botId}`)).toContainText('Human control');
+    await expect(returning.getByTestId('deck-count')).toHaveText('33');
+    await expect(returning.getByTestId('draw-actor')).toHaveText('');
+    wall.now += 1001;
+    await human.getByRole('button', { name: 'Draw card', exact: true }).click();
+    await expect(returning.getByTestId('deck-count')).toHaveText('32');
+    wall.now += 1001;
+    await returning.getByRole('button', { name: 'Draw card', exact: true }).click();
+    await expect(human.getByTestId('deck-count')).toHaveText('31');
+    await expect(returning.getByTestId('draw-result')).toHaveText('Draw accepted.');
+  } finally {
+    await Promise.all(contexts.map((context) => context.close()));
+  }
+});

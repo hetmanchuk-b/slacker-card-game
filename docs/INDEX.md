@@ -26,6 +26,7 @@
 | Document | Purpose / owner | When to read | Class |
 | --- | --- | --- | --- |
 | [Stage11](stages/stage-11.md) | Unchanged Three.js/presentation requirements, dependency and exit criteria | Stage11 planning or approved increment; not implicit implementation permission | Authoritative planned |
+| [Table presentation](table-presentation.md) | Stage11 visual/interaction owner: approved direction, draft layouts, materials, inputs, motion and approval questions | Presentation review or an explicitly approved Stage11 increment; proposals are not implementation permission | Authoritative presentation owner; design draft pending approval |
 | [Stage11a](stages/stage-11a.md) | Unchanged result/minigame requirements, approved parameters and unresolved gates | Only relevant post-game planning/decision work | Authoritative planned, partially decision-gated |
 | [Stage12](stages/stage-12.md) | Unchanged hardening/release/security/deployment/manual acceptance | Release planning after dependencies; existing checks do not waive these | Authoritative planned |
 | [Completion gates](stages/completion-gates.md) | Original milestones and global completion checklist | Scope/exit review for a remaining stage | Authoritative cross-stage |

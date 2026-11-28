@@ -1,31 +1,25 @@
 # Penky — current checkpoint
 
-**Purpose:** replaceable session state, not an implementation journal. Current requirements and evidence belong to the linked owners below; replace obsolete checkpoint text instead of accumulating experiments here.
+**Purpose:** replaceable session state, not an implementation journal. Requirements and evidence belong to the linked owners below.
 
 ## Status and baseline
 
-Stages1–10 are complete within the approved functional/acceptance scope. Stage10.9 implementation and acceptance shipped in **`d795539`**; the latest baseline before this documentation migration is **`9de7104`**. Use `git log -1` for the documentation commit and `git status --short` for live working-tree state. There was **no inherited uncommitted work** at task start; this migration changes documentation only. Concurrent `.pi/` edits later appeared in Git metadata: do not inspect, stage or overwrite them; preserve them outside this commit.
+Stages1–10 are complete within their approved functional/acceptance scope; Stage10.9 shipped in `d795539`. This documentation increment began at `f1b5004` with a clean working tree. Use `git log -1` and `git status --short` for current publication/worktree state. `.pi/` and global agent configuration are outside scope and must not be inspected or changed.
 
-Stage11, Stage11a and Stage12 have not started. The functional React browser game, server-owned rules/history and constrained bots are implemented. Current repetition results still follow revision1.3; revision1.4 outcome/minigame requirements remain approved-but-unimplemented and decision-gated. Do not treat them as already shipped.
+Stage11.1 now has a **draft presentation specification awaiting user review**. Stage11 production implementation, Stage11a and Stage12 have not started. Current repetition results remain revision1.3; revision1.4 result/minigame requirements are not incidental presentation work.
 
 ## Active objective and next action
 
-The authorized objective is documentation/context reorganization before Stage11, not gameplay development. The new roadmap/routes separate active requirements from completed-stage histories. After migration verification/publication, **stop before Stage11 implementation**.
+The user authorized 11.1 documentation only and approved the atmospheric wooden tabletop, fixed shallow-overhead camera and future direct Three.js dependency. Installation, final assets and 11.2 are not authorized.
 
-For a fresh Stage11 task, first identify the user-approved scope, inspect current Git status, then read [the roadmap](IMPLEMENTATION_PLAN.md), [Stage11's unchanged specification](docs/stages/stage-11.md) and the relevant entries in [docs/INDEX.md](docs/INDEX.md). Propose one small dependency-ready presentation increment and agree visual/interaction details before assets or implementation. Consult the current browser input/reset/privacy contracts before proposing new interactions; preserve the working multiplayer flows. Do not implement the minigame as incidental Three.js work.
+[Table presentation](docs/table-presentation.md) is the authoritative presentation owner. Its §1 records approved direction/boundaries; §§2–9 are proposals, and §10 lists P1–P6 decisions for user approval. Review those choices next; do not interpret the draft, its numerical examples or documentation publication as design acceptance or permission to implement.
 
-## Blockers and remaining gates
+After user review, record only the approved choices and obtain separate authorization for the next small implementation increment. [The roadmap](IMPLEMENTATION_PLAN.md), [Stage11 requirements](docs/stages/stage-11.md) and [documentation index](docs/INDEX.md) route the active contracts. Preserve existing browser command, disclosure, reset, privacy and multiplayer behavior.
 
-There is no known unresolved Stage10 acceptance blocker. Its executed checks, failed-run diagnoses and operational limits are owned by [Stage10 acceptance](docs/stage-10-acceptance.md), not repeated here. Those checks were executed for `d795539`; documentation validation is not a new runtime/browser/database pass.
+## Verification and remaining gates
 
-Stage11 still requires scope/visual approval. Stage11a additionally retains the unresolved rules§16.5 questions and its detailed lifecycle/input/rollback gates. Stage12 retains release, adversarial, recovery and manual-playtest obligations. Automated Chromium is not native/manual/other-engine certification; optional fleet/long-game soak is not a reason to reopen completed Stage10 work without regression evidence.
+This increment changes documentation only. No production code, tests, dependencies or final assets were changed; no browser/database/test process was started. Documentation link/diff/scope checks do not establish runtime or visual acceptance. The final task report owns executed documentation checks and commit/push outcome.
 
-## Relevant owners and constraints
+There is no known unresolved Stage10 acceptance blocker; [Stage10 acceptance](docs/stage-10-acceptance.md) owns its evidence and qualifications. Stage11 still needs detailed design approval and implementation/acceptance. Stage11a retains its unresolved rules/lifecycle/input/rollback gates; Stage12 retains release/recovery/manual obligations. [Shared completion gates](docs/stages/completion-gates.md) remain applicable; 11.1 does not complete Stage11 or milestone D.
 
-- [AGENTS.md](AGENTS.md): progressive context loading, execution/delegation and correctness invariants.
-- [docs/architecture.md](docs/architecture.md): current module boundaries; follow only relevant specialized-contract links.
-- [Decision register](docs/open-decisions.md) and [capture ADR](docs/transport-capture-adr.md): approved decisions; do not reopen settled investigations or retune quotas speculatively.
-- [Future specifications](docs/INDEX.md#stage-specifications) and [shared completion gates](docs/stages/completion-gates.md): exact remaining requirements.
-- [Archive router](docs/archive/README.md): historical evidence only, never active “next step” instructions.
-
-No code/tests/dependencies/global agent configuration were authorized to change in this migration. **`.pi/` is explicitly out of scope and must not be inspected or reorganized.** No database or test process was started for documentation work. Future fault-injection tests require a confirmed disposable DB and serial independent runners. Preserve any newly observed work rather than assuming this checkpoint overrides Git.
+Future real-DB verification requires a confirmed disposable database and serial independent mutating runners. Chromium automation is not native-device, assistive-technology, other-engine or human multiplayer certification. Preserve newly observed unrelated work rather than assuming this checkpoint overrides Git.

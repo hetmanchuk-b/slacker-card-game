@@ -1,10 +1,17 @@
-Continue the interrupted increment.
+Resume the current Penky task.
 
-First inspect the current Git diff, modified files, and relevant test results.
+Follow AGENTS.md.
 
-Identify what has already been completed and what remains unfinished.
+Read HANDOFF.md and relevant active-stage requirements.
 
-Do not repeat completed work.
-Continue from the last verified step.
+Inspect git status, existing changes and verification evidence.
 
-Follow AGENTS.md and IMPLEMENTATION_PLAN.md.
+Identify the last verified checkpoint and next approved action.
+
+Use docs/INDEX.md to locate additional context only when necessary.
+
+Preserve existing work and approved decisions.
+
+Do not repeat completed investigations or verification without justification.
+
+Continue within the approved scope. Stop at the next required approval or completion boundary.

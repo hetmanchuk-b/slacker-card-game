@@ -1,39 +1,25 @@
-You are the lead engineer responsible for planning the next development stage of the Penky multiplayer card game.
+Plan Stage $1 of Penky.
 
-Your task is to analyze Stage $1 in `IMPLEMENTATION_PLAN.md` and decompose it into small, independently verifiable implementation increments.
+Follow AGENTS.md.
 
-## Instructions
+Read HANDOFF.md and IMPLEMENTATION_PLAN.md. Locate the requested stage specification and shared completion gates.
 
-1. Read `AGENTS.md`, `IMPLEMENTATION_PLAN.md`, the approved game specifications, and relevant architecture documentation.
-2. Inspect the existing codebase to understand the current implementation.
-3. Use Scout subagents when parallel, read-only investigation would be beneficial.
-4. Identify dependencies, architectural constraints, and existing reusable components.
-5. Divide Stage $1 into small, ordered increments.
+Use docs/INDEX.md to identify relevant contracts. Inspect only necessary source files and tests.
 
-For each increment, define:
-- Goal and scope
-- Dependencies
-- Expected files or modules affected
-- Acceptance criteria
-- Required tests
-- Potential risks
+Propose small, ordered, dependency-ready increments.
 
-## Rules
+For each increment, identify:
+- Scope and dependencies.
+- Acceptance criteria.
+- Required verification.
+- Material risks and unresolved decisions.
 
-- Preserve all existing architectural invariants.
-- Follow the project's test-first approach.
-- Each increment should represent one cohesive, testable change.
-- Prefer vertical slices where practical.
-- Do not introduce unnecessary abstractions.
-- Do not invent game rules or undocumented requirements.
-- Do not modify application source code.
-- Do not begin implementation.
+Prefer existing interfaces and simple vertical slices.
 
-## Deliverables
+Use subagents selectively for bounded investigations.
 
-1. Proposed Stage $1 breakdown.
-2. Dependency order.
-3. Risks and unresolved decisions.
-4. Suggested first increment.
+Do not load historical documentation without a concrete reason.
 
-After presenting the plan, wait for my approval before modifying `IMPLEMENTATION_PLAN.md` or starting implementation.
+Do not modify files or begin implementation.
+
+Present the proposed plan and recommended first increment. Wait for approval.

@@ -1,8 +1,8 @@
 # Stage 11 — detailed requirements
 
-**Class:** Active planned specification; implementation has not started. This migration grants no implementation or design approval. **Owner:** this file owns the stage requirements/dependencies/exit criteria below; the [roadmap](../../IMPLEMENTATION_PLAN.md) owns current status. Consult [shared completion gates](completion-gates.md) and the [documentation index](../INDEX.md) for applicable contracts.
+**Class:** Active planned specification; 11.1 presentation approval is complete, implementation has not started. [Table presentation](../table-presentation.md) owns the approved design and tuning latitude; 11.2 requires separate authorization. **Owner:** this file owns the stage requirements/dependencies/exit criteria below; the [roadmap](../../IMPLEMENTATION_PLAN.md) owns current status. Consult [shared completion gates](completion-gates.md) and the [documentation index](../INDEX.md) for applicable contracts.
 
-The following body is extracted verbatim (apart from normalized line endings) from `IMPLEMENTATION_PLAN.md` at `9de7104`. Checkboxes record the original approval state, not newly completed implementation. Resolve open decisions through [the decision register](../open-decisions.md) and the referenced approved rules; never infer them from an archive.
+The following requirements were extracted from `IMPLEMENTATION_PLAN.md` at `9de7104`. Only the first checkbox has since been updated to record 11.1 user approval; the remaining implementation/acceptance gates are unchanged and incomplete. Resolve open decisions through [the decision register](../open-decisions.md) and the referenced approved rules; never infer them from an archive.
 
 ---
 
@@ -10,7 +10,7 @@ The following body is extracted verbatim (apart from normalized line endings) fr
 
 **Depends on:** Stage 10 and a complete functional client.
 
-- [ ] Agree on the visual direction and interaction details before building final assets.
+- [x] Agree on the visual direction and interaction details before building final assets.
 - [ ] Render a circular table for 2–8 seats with local-player orientation, private hands, stumps, deck, table stack, and discard pile.
 - [ ] Implement raycast selection and drag gestures that reuse the existing command interface.
 - [ ] Animate dealing, legal play, rejected card return, bottom pickup, penalty transfer, and discard.
@@ -22,4 +22,4 @@ The following body is extracted verbatim (apart from normalized line endings) fr
 
 **Exit criteria:** all previously working browser flows still pass; 2-, 4-, and 8-seat layouts are usable without secret leakage, duplicated commands, or animation-driven rules.
 
-<!-- End of preserved source excerpt. -->
+<!-- End of requirements originally extracted from the roadmap. -->

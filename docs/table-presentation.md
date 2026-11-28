@@ -1,22 +1,24 @@
 # Table presentation — Stage 11
 
-**Owner:** Stage11 visual and interaction specification. **Status:** increment 11.1 draft for user review; no presentation code or final assets exist. This is the authoritative home for presentation decisions, not approval of every proposal below. Only §1 and inherited contracts are approved; §§2–9 are proposed design choices pending §10 approval.
+**Owner:** Stage11 visual and interaction specification. **Status:** increment 11.1 complete; the user approved this specification and P1–P6 with the adjustments recorded below. No presentation code or final assets exist. Design approval is not authorization to start 11.2.
 
-[Stage11](stages/stage-11.md) owns stage scope and exit criteria; [completion gates](stages/completion-gates.md) own cross-stage obligations. [Browser client](browser-client.md) owns existing input, disclosure and reset behavior; [D002](open-decisions.md#d002--transient-disclosure-presentation) owns transient disclosure policy. Those contracts take precedence; this document does not redefine rules, protocol or architecture.
+[Stage11](stages/stage-11.md) owns stage scope and exit criteria; [completion gates](stages/completion-gates.md) own cross-stage obligations. [Browser client](browser-client.md) owns existing input, disclosure and reset behavior; [D002](open-decisions.md#d002--transient-disclosure-presentation) owns transient disclosure policy. Those contracts retain their gameplay, privacy, input and reset guarantees; this document does not redefine rules, protocol or architecture. The approved cosmetic drag preview in §5 replaces the stationary drag presentation, not the existing gesture/command semantics. The browser contract describes the currently shipped client; this specification describes its approved future presentation.
 
 ## 1. Approved direction and boundaries
 
-The user approved an atmospheric wooden tabletop: warm natural wood, cozy restrained lighting, classic highly readable playing cards, subtle depth and soft shadows, minimal clutter, a fixed shallow-overhead camera and a polished tabletop-game atmosphere. Readability and interaction quality take precedence over effects.
+The user approved an atmospheric wooden tabletop: warm natural wood, cozy restrained lighting, classic highly readable playing cards, subtle depth and soft shadows, minimal clutter, a fixed shallow-overhead camera and a polished tabletop-game atmosphere. Readability and interaction quality take precedence over effects. Prioritize a playable, attractive MVP over perfect visual realism; avoid unnecessary optimization.
 
 Direct Three.js is approved as the **future** rendering dependency, not installed by 11.1. No physics, orbit camera, elaborate environment, custom rendering framework, complex animation engine or speculative abstraction is authorized. This increment produces documentation only; 11.2 requires separate authorization.
 
+Exact colors, proportions, lighting intensity, card spacing, breakpoints and animation durations below are **initial design parameters**, not immutable contracts. Reasonable cosmetic tuning during implementation and browser inspection needs no separate approval while preserving the approved direction, readability, safe interaction and all existing guarantees. The fixed orthographic camera starts at 18° from the tabletop normal and may be visually tuned within approximately 15–30°. This latitude does not authorize gameplay, privacy, authorization, replay, accessibility, reset or command-interface changes.
+
 Presentation consumes authorized client state/observations and reuses client command interfaces. It cannot change rules, reveal secrets, infer private history or become timer/turn authority. Revision1.4 results/minigame work remains outside Stage11. Existing browser workflows and privacy rights, including after a player exits or the match finishes, remain unchanged.
 
-## 2. Proposed visual system
+## 2. Visual system
 
 **Principle:** the cards and people's actions are the focal point; the wood provides atmosphere, not decoration over information. No room, chairs, avatars, particles, decorative HUD gauges, bloom or camera shake.
 
-| Role | Proposed treatment |
+| Role | Initial treatment |
 | --- | --- |
 | Table | Honey-brown oiled oak `#96623D`, subdued grain; darker rounded rim `#583A29` |
 | Surround | Quiet dark brown `#29221D`; no modeled environment |
@@ -32,17 +34,17 @@ Use one broad warm key light from upper left with soft contact shadows and gentl
 
 Use a system sans-serif stack for UI labels; familiar, sturdy card-index lettering and conventional suit pips for faces. Maintain current English UI terminology; typography is not a localization change. Avoid ornamental titles around the play area.
 
-## 3. Proposed geometry, camera and cards
+## 3. Geometry, camera and cards
 
 Use card width **W** as the layout unit; a card is **1W × 1.4W**, corner radius approximately 0.06W and only enough thickness to separate layers. Table diameter starts at 18W with a narrow 0.4W rim. These are layout proportions, not physical simulation parameters.
 
-Use an orthographic camera tilted about 18° from the tabletop normal (72° above the plane), looking toward the center. Lock orientation with the local seat nearest the viewer. Fit the entire table and labels on resize; do not rotate, pan or zoom in response to turn changes. The circular table naturally projects as a shallow ellipse. No perspective-driven shrinking of distant labels: labels remain upright HTML.
+Use a fixed orthographic shallow-overhead camera, initially tilted about 18° from the tabletop normal (72° above the plane), looking toward the center; visual tuning within approximately 15–30° from the normal is permitted. Lock orientation with the local seat nearest the viewer. Fit the entire table and labels on resize; do not rotate, pan or zoom in response to turn changes. The circular table naturally projects as a shallow ellipse. No perspective-driven shrinking of distant labels: labels remain upright HTML.
 
 Cards use clear opposing corner rank/suit indices, conventional numbered pips and restrained traditional court illustrations. Provide all 36 faces (6–10, J/Q/K/A in four suits). Face artwork must remain readable without hover or animation. Use a common face-independent edge and identical opaque back for deck, closed stumps, opponent hands and discard. Do not create hidden face meshes/textures for unknown cards, even rotated away from the camera.
 
 Own hand cards remain viewer-facing; public table faces remain upright to the viewer. Opponent hand backs and stump pairs orient toward their seat. At normal desktop size aim for own cards around 72×101 CSSpx; never shrink them solely to fit a large hand. Screen-space hand sizing takes priority over strict world-scale consistency.
 
-## 4. Proposed seat and zone layout
+## 4. Seat and zone layout
 
 Preserve the server's clockwise roster and stable seat labels, including exited/absent seats; never close gaps when someone wins. Rotate the presentation around the confirmed local seat, not around the owner or current actor. Labels use existing seat numbers plus “you”; do not invent names or avatars.
 
@@ -64,9 +66,9 @@ Thus 2 seats are opposite; 4 seats are bottom/left/top/right; 8 seats add the fo
 
 | Zone | Placement and behavior |
 | --- | --- |
-| Deck | Left of center, aboutx=-4W; face down, exact public count and a separate HTML Draw card alternative |
+| Deck | Left of center, about x=-4W; face down, exact public count and a separate HTML Draw card alternative |
 | Public table | Center, allocated about 5W wide; bottom→top staggered stack, readable top face and bottom marker |
-| Discard | Right of center, aboutx=+4W; closed pile plus public count, no browsing or remembered-face display |
+| Discard | Right of center, about x=+4W; closed pile plus public count, no browsing or remembered-face display |
 | Stumps | Two separated backs per seat inward of its hand area; local backs have distinct reachable targets |
 | Own hand | Dedicated viewer-facing tray below the circular play field; separate from stump/deck hit areas |
 | Notices | HTML beside/below the table: actual draw actor, public reveal, private peek and command feedback retain their existing lifetimes |
@@ -82,34 +84,36 @@ For ordinary play only, outline the projected current-turn seat and show “Turn
 
 ### Large hands and overlap
 
-Preserve current server-projected hand order; no automatic legality sorting, grouping or auto-selection. Use a shallow fan only while each exposed index/hit region stays readable and independently selectable. Pointer hit-testing chooses the visually frontmost exposed card; it must not target a covered card behind it.
+Preserve current server-projected hand order; no automatic legality sorting, grouping or auto-selection. Prefer an adaptive overlapping fan while each exposed index/hit region stays readable and independently selectable. Pointer hit-testing chooses the visually frontmost exposed card; it must not target a covered card behind it.
 
-When that fails, switch the local tray to a horizontal, non-overlapping scroll row with previous/next scroll buttons. Keep all cards reachable, including a possible 36-card hand, without reducing face size. No pagination that hides card count or requires remembering a selected card. The HTML alternative lists every card with its existing Play action. The public stack uses its ordered HTML list for inspection rather than opening a historical card gallery.
+Use a horizontal, non-overlapping scroll row with previous/next scroll buttons as the fallback for large hands and narrow viewports when safe fan readability or hit targets cannot be maintained. Keep all cards reachable, including a possible 36-card hand, without reducing face size. No pagination that hides card count or requires remembering a selected card. The HTML alternative lists every card with its existing Play action. The public stack uses its ordered HTML list for inspection rather than opening a historical card gallery.
 
-## 5. Proposed input presentation
+## 5. Input presentation
 
 Input semantics remain owned by [browser click play](browser-client.md#click-based-play-bottom-pickup-and-own-stump--97) and [drag equivalence](browser-client.md#deckhand-drag-equivalence--98). The following describes their visual adaptation, not new commands.
 
-| Input | Proposed presentation |
+| Input | Approved presentation |
 | --- | --- |
 | Deck click/tap | Attempt existing draw; deck never promises a hand destination rather than a stump |
 | Own hand click/tap | Attempt existing play immediately; no select-then-confirm mode |
 | Own stump click/tap | One deliberate existing open-stump attempt; no confirmation, eligibility badge, hover peek or long-press preview |
 | Bottom pickup | Explicit labeled HTML button; no table-card selector |
 | Hover | Thin outline and optional small lift of an available input source; never an auto-action, face reveal or legality hint |
-| Drag | Intent/destination outline and status text only; no card relocation while held. Valid release attempts existing draw/play |
+| Drag | Lift a cosmetic card preview when the drag threshold is crossed; preview follows the pointer and highlights the destination. Valid release attempts existing draw/play through the same command path |
 | Touch | Same single-tap semantics, no hover dependency; provide comfortably separated targets and click alternatives to drag |
 | Keyboard | Native HTML controls provide Tab, Enter/Space; Escape cancels drag. No second canvas keyboard command system |
+
+The drag preview is non-authoritative: the source remains in its authorized zone and no ownership changes while held. Show only an already authorized own-hand face, or the common back for a deck draw; never fetch/reconstruct a hidden face or promise the draw's destination. The preview cannot intercept input, authorize actions or dispatch commands. On cancellation/invalid drop, return or remove it cosmetically without a command. On valid release, remove the preview; pending/uncertain feedback must not imply committed movement. Existing publication/reset boundaries cancel stale previews immediately, without a return animation or late callback; a fresh press is required to start another gesture.
 
 Preserve the existing 8 CSSpx drag threshold, post-drag pointer-click suppression, competing-contact cancellation and singleflight behavior. HTML/canvas inputs must not both dispatch for one physical action. A new accepted acknowledgment must not make a trailing pointer click eligible again. Opponent hands/stumps, discard and status labels have no gameplay hit targets.
 
 Target interactive areas of at least 44×44 CSSpx where practical; never rely on sub-24px exposed fan slivers. Use the non-overlapping hand row/HTML alternatives when the scene cannot provide safe targets. Scroll outside gesture sources normally. A narrowly scoped drag source may capture the gesture as today; do not disable touch scrolling/zoom for the whole page or table overview. Keep the existing temporary destination strip for narrow/long pages.
 
-## 6. Proposed animation and interruption policy
+## 6. Animation and interruption policy
 
-Motion explains **already committed** changes; it does not preview authoritative outcomes. Use short, restrained ease-out movement, no bounce/physics, camera motion or input locks tied to animation completion. Proposed durations: draw/play/pickup/transfer 180–240ms, discard 160–200ms, rejected-attempt settling 100–140ms. These are cosmetic, never gameplay deadlines.
+Game-movement animation explains **already committed** changes; it does not preview authoritative outcomes. The cosmetic pointer-following drag preview (§5) depicts only input intent, never an authoritative move. Use short, restrained ease-out movement, no bounce/physics, camera motion or input locks tied to animation completion. Starting durations: draw/play/pickup/transfer 180–240ms, discard 160–200ms, rejected-attempt settling 100–140ms. These are cosmetic, never gameplay deadlines.
 
-| Change | Proposed visual treatment and privacy boundary |
+| Change | Visual treatment and privacy boundary |
 | --- | --- |
 | Dealing | Back travels toward actual observed actor's stump/hand zone after commit; owner hand face comes only from authorized current state. Wrong-turn feedback may show a brief back-return cue, never a face or invented reinsertion position |
 | Play | Fresh public played-card observation animates to the table; handle a card that immediately leaves in the same atomic action |
@@ -121,13 +125,13 @@ Motion explains **already committed** changes; it does not preview authoritative
 
 Use current authorized state for final placement and fresh observations for short explanatory overlays. A transient face must not remain visible after its corresponding feedback/disclosure is cleared. No count-difference inference for hidden draws/transfers. On missing/ambiguous movement detail, update the baseline without inventing a path or face. No new projection field is approved to improve animation fidelity.
 
-**Interruption order:** cancel held input before every client publication as today; process current authorized state without waiting for visual work. Ordinary action→state delivery may finish its matching explanatory overlay once, but repeated publications must not restart it. A newer action supersedes unfinished overlays rather than building a replay queue. Same-head controls must not be ignored by a version filter.
+**Interruption order:** cancel held input and its cosmetic preview before every client publication as today; process current authorized state without waiting for visual work. Ordinary action→state delivery may finish its matching explanatory overlay once, but repeated publications must not restart it. A newer action supersedes unfinished overlays rather than building a replay queue. Same-head controls must not be ignored by a version filter.
 
 Rollback, resync, epoch/game/branch replacement, assigned-null state, disconnect/uncertainty, suspension or unmount immediately cancel overlays/callbacks and discard transient visual references. Hide expired/suspended reveal or cleared peek immediately even mid-animation. Rebuild from the latest authorized baseline; state-only reconnect does not replay movement. Hidden tabs stop visual work; return renders current state, not missed animation. Resize cancels drag and snaps geometry to current positions without issuing commands.
 
 Disclosures continue to use [D002](open-decisions.md#d002--transient-disclosure-presentation) and existing browser clocks/lifetimes, not the animation timeline. Retained chat and approved immutable retry references are not erased merely because the renderer resets.
 
-## 7. Proposed viewport, accessibility and fallback
+## 7. Viewport, accessibility and fallback
 
 **Wide desktop (starting breakpoint 1024 CSSpx):** primary table/own-hand column plus a roughly 300px HTML side column for procedures/chat. Fit width, allow document scrolling and keep card interactions out from under overlays. Keep agreements, connection, history, rollback and results reachable; this is not a lobby redesign.
 
@@ -148,15 +152,15 @@ No document-level horizontal overflow; only the labeled hand row scrolls horizon
 
 Keep native labeled forms/buttons and visible focus; the canvas is not the only route to information or action. Provide the same authorized current-state summary and gameplay alternatives in HTML without duplicate screen-reader announcements from decorative meshes. Do not hide focusable controls behind aria-hidden or canvas overlays. Focus follows ordinary HTML order and existing native modal behavior; renderer updates do not steal it. Show paused, unavailable and uncertain states as text, not merely dimming/color.
 
-Respect prefers-reduced-motion: no travel/lift/fan transitions; snap to committed state with equivalent text feedback and unchanged disclosure deadlines. Default effects must not flash or loop while idle. No new sound/haptics requirement.
+Respect prefers-reduced-motion: no animated travel/lift/fan transitions; snap to committed state with equivalent text feedback and unchanged disclosure deadlines. The functional drag preview tracks the pointer directly without interpolated travel or lift/return animation; cancellation removes it immediately. Default effects must not flash or loop while idle. No new sound/haptics requirement.
 
-If WebGL initialization fails, context is lost or rendering is unavailable, cancel canvas input/effects and retain a usable HTML game. Offer explicit renderer recovery without reconnecting sockets or replaying actions; recovery reconstructs only current authorized data. No new persisted preference or recovery service is proposed.
+If WebGL initialization fails, context is lost or rendering is unavailable, cancel canvas input/effects and retain a usable HTML game. Offer explicit renderer recovery without reconnecting sockets or replaying actions; recovery reconstructs only current authorized data. No new persisted preference or recovery service is authorized.
 
-## 8. Proposed assets and technical implementation limits
+## 8. Assets and technical implementation limits
 
 - Prefer an original small wood texture and original/procedural shared back pattern. Reuse geometry/materials and a compact face atlas; do not load an elaborate room or asset pack. Card edges, indices and backs must remain crisp at supported display densities.
 - Source court/pip artwork from original work or a verified license allowing distribution/modification. Prefer CC0; do not assume “free download” permits shipping. No copied commercial deck branding or unverified generated artwork.
-- Before final assets, record source URL/author, license/version, modification and required attribution for every shipped texture/illustration/font in an asset manifest with accompanying license files. Original assets also record authorship and grant. No asset is selected or created by this draft.
+- Before final assets, record source URL/author, license/version, modification and required attribution for every shipped texture/illustration/font in an asset manifest with accompanying license files. Original assets also record authorship and grant. Approval of the sourcing policy does not select or create final assets.
 - Prefer local bundled assets and system UI fonts: no third-party runtime asset requests or credential-bearing fetches. Failed assets fall back to readable flat cards/backs and labels, not invisible controls.
 - Stay at the existing seams: validated GameSnapshot/fresh observations from game-stream.ts and GameConnection state; existing drawCard(), playCard(), takeBottom(), openStump() and CardDrag semantics. No runtime imports of engine, server, history or persistence into the renderer.
 - No additional socket, protocol/schema change, hidden-card knowledge cache, new request queue or command retries. Cosmetic callback completion cannot publish game state, reveal a face or send a command. Receipt handling remains independent of React/GPU work.
@@ -168,23 +172,23 @@ This adds presentation-specific checks to, rather than repeats, [Stage11 exit cr
 
 - Review seat geometry for every count 2–8; inspect 2/4/8 at desktop and 360px portrait. Verify stable local orientation, readable counts/indices, bottom/top order and collision-free actual input targets, including a 36-card own hand.
 - Inspect rendered surfaces as well as wire data: no private face on an opponent/back/discard surface; no hover peek, reveal overrun, permanent trump or dealing-turn hint. Test actor-only peeks and donor/recipient-only transfers before/after reset.
-- Assert exact command counts through canvas click/drag and HTML alternatives, with touch, competing pointers, canceled drops and post-ack trailing clicks. Preserve intended punishable attempts and technical rejection/uncertainty distinctions.
+- Assert exact command counts through canvas click/drag and HTML alternatives, with touch, competing pointers, canceled drops and post-ack trailing clicks. Verify pointer-following previews show only authorized faces/backs, change no ownership, block no hit targets and disappear immediately at publication/reset boundaries. Preserve intended punishable attempts and technical rejection/uncertainty distinctions.
 - Interrupt each motion with rollback/resync/pause/disconnect/new epoch; verify no stale callbacks, returned private faces, replayed motion or commands. Verify immediate receipts during animation and fresh action/state delivery without duplicate effects.
 - Check keyboard/focus, reduced motion, page zoom, source-scoped touch behavior, WebGL failure/context loss, asset failure, repeated mount/unmount, resize and idle rendering. Record actual resource/render evidence; no unmeasured FPS/heap guarantee.
 - Extend existing dealing/play/drag/penalty/rollback/browser acceptance tests; retain the distinction between deterministic wire fixtures and real HTTPS/PostgreSQL UI-completed matches. Run full relevant gates at stage exit. DB checks require a confirmed disposable DB and serial mutating runners.
 - Obtain human visual/interaction review of 2/4/8 layouts. Chromium/CDP automation alone is not native-device, assistive-technology or other-engine certification; report unavailable checks explicitly.
 
-## 10. Unresolved design decisions requiring user approval
+## 10. Approved decisions and remaining authorization boundary
 
-All recommendations in §§2–9 remain draft, including the following decision groups. Approval must name exceptions rather than treating numerical examples as already agreed requirements.
+The user approved P1–P6 and this specification with the adjustments incorporated above. No design-approval question remains from 11.1; numerical examples are tunable starting parameters under §1, not frozen acceptance values.
 
-| ID | Decision | Recommended choice |
+| ID | Decision | Approved choice |
 | --- | --- | --- |
-| P1 | Exact materials, palette, typography and card artwork direction | Matte oak, navy symmetric backs, classic two-color indices/pips/courts; system UI font; no branding or environment |
-| P2 | Camera/proportions, seat examples and zone arrangement | Orthographic 18° tilt from normal, 18W table, clockwise equal-angle seats, deck left/discard right, local tray below |
-| P3 | Compact and large-hand interaction | Small fan only with safe exposed targets; otherwise non-overlapping scroll row. Below 600px use overview plus full-size HTML actions; no camera pan/zoom |
-| P4 | Status, hover and hit treatment | Text plus quiet outlines; projected ordinary turn/leader only, no dealing-next indicator or legality colors; 44px target goal |
-| P5 | Motion treatment, including rejection and partial observations | Short post-commit overlays and in-place rejected-return cue; no moving drag card, replay queue or invented hidden transfer; reduced motion snaps |
-| P6 | Assets and fallback presentation | Original/procedural wood/back, licensed classic faces with manifest; full HTML fallback and explicit renderer-only recovery |
+| P1 | Visual system | Warm oak, navy symmetric backs, classic readable faces, restrained lighting and minimal surroundings; system UI font. Cosmetic palette/light tuning permitted |
+| P2 | Camera/proportions, seat examples and zones | Fixed orthographic shallow-overhead camera, initially 18° from normal, tunable approximately 15–30°; clockwise seats, deck left/discard right and local tray below. Proportions/spacing may be visually tuned |
+| P3 | Compact and large-hand interaction | Prefer adaptive overlapping fan with safe readability/hit targets; non-overlapping scroll row fallback for large hands/narrow viewports. Compact overview with full-size HTML alternatives; tunable breakpoints |
+| P4 | Status, hover and hit treatment | Text plus quiet outlines; projected ordinary turn/leader only, no dealing-next indicator or legality colors; safe targets and unchanged accessibility |
+| P5 | Motion and drag preview | Short post-commit movement; cosmetic lifted pointer-following preview with destination highlight, cancel/invalid-drop return or removal, immediate stale-preview cancellation. Existing CardDrag semantics and exact command counts remain unchanged; no replay queue or invented hidden transfer. Durations tunable; reduced motion preserved |
+| P6 | Assets and fallback | Original/procedural wood/back, licensed classic faces with manifest; full HTML fallback and explicit renderer-only recovery |
 
-Any approved exceptions must preserve §1 and the linked contracts; a rule/API/privacy change requires its own decision, not a visual approval. After review, record approved choices here and update the checkpoint. **Stop before dependencies, final assets or 11.2 implementation until separately authorized.**
+Any tuning must preserve §1 and the linked guarantees; a rule/API/privacy change requires its own decision, not a cosmetic adjustment. **Increment 11.1 is complete. Stop before dependency installation, final assets or 11.2 implementation until separately authorized.**

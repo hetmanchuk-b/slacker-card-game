@@ -8,7 +8,7 @@ Stages **1–10 are complete within their documented acceptance boundaries**. St
 
 The rules document is revision1.4, but executable repetition results still follow revision1.3. Do not infer that approval of the future rules implements or authorizes their unresolved mechanics. Stage9/10 Chromium automation is not manual usability, native-device, Firefox/Safari, unrestricted fleet capacity or release certification.
 
-**Stage11.1 presentation specification is drafted for review; implementation has not started.** The user approved the atmospheric wooden-tabletop direction and future direct Three.js dependency (not installation). [Table presentation](docs/table-presentation.md) owns the approved direction, proposed details and unresolved design choices. Next: user review, then separate authorization before 11.2, dependencies or final assets.
+**Stage11.1 is complete: the presentation specification and P1–P6 are user-approved; implementation has not started.** [Table presentation](docs/table-presentation.md) owns the approved design, cosmetic tuning latitude and pointer-following drag preview guarantees. Direct Three.js remains an approved future dependency, not installed. Next: obtain separate authorization before 11.2, dependency installation or final assets.
 
 ## Stage index
 
@@ -24,7 +24,7 @@ The rules document is revision1.4, but executable repetition results still follo
 | 8 — Transport | Complete for approved server scope: identity, privacy, commands, chat, agreements | [Transport contract](docs/transport.md); [record](docs/archive/implementation-history.md#stage-8--private-projections-and-multiplayer-transport) |
 | 9 — Browser | Complete for approved automated Chromium matrix | [Browser contract](docs/browser-client.md); [record](docs/archive/implementation-history.md#stage-9--functional-browser-client) |
 | 10 — Bots | Complete: permitted memory, fenced runner, conservative policies, genuine mixed-match acceptance | [Acceptance](docs/stage-10-acceptance.md); [record](docs/archive/implementation-history.md#stage-10--bot-with-constrained-observations) |
-| 11 — Three.js | 11.1 design draft awaiting review; implementation not started | [Stage requirements](docs/stages/stage-11.md), [presentation specification](docs/table-presentation.md) |
+| 11 — Three.js | 11.1 specification approved/complete; implementation not started | [Stage requirements](docs/stages/stage-11.md), [presentation specification](docs/table-presentation.md) |
 | 11a — Post-game minigame | Approved requirements partially resolved; implementation not authorized | [Full Stage11a specification](docs/stages/stage-11a.md) |
 | 12 — Hardening/release | Planned, not started | [Full Stage12 specification](docs/stages/stage-12.md) |
 

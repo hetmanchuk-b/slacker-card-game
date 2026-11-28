@@ -1,4 +1,6 @@
-# Guest authentication and durable membership — Stage 8.5
+# Guest authentication and durable membership — current contract
+
+**Owner:** credential/cookie/expiry/revocation policy, session-to-seat/owner binding, membership/admission/acceptance transactions and legacy restrictions. This private service is not permanent network authorization. Read the relevant policy/transaction section; [transport](transport.md) owns its HTTP/socket integration.
 
 D004 records the approved policy. These are **server-side libraries**; Stage 8.15's separate `PenkyTransport` now exposes the approved HTTP creation/join routes (see `transport.md`). Existing lobby/storage APIs remain trusted internals; knowing a session ID, seat ID, display name or lobby code is not an authentication credential.
 
@@ -59,6 +61,8 @@ No game/runtime/frame/receipt schema changes are introduced. Existing `PostgresL
 Cookie refresh must be emitted only after successful authentication/access; no raw issuance grant or private binding goes into `ServerMessage`. Stage 8.6 supplies a separate server-private committed subscription seam, not network delivery. Stage 8.8 now integrates these gates into `PenkyTransport` for HTTPS session lifecycle, authenticated socket attachment/resync, non-refreshing expiry/revocation checks and initial byte/rate limits; see `transport.md`. Stage 8.9 adds ten explicitly bound gameplay intents with non-refreshing credential/roster/controller admission inside the runtime queue and safe durable acknowledgments. Stage 8.15 adds strict authenticated HTTP creation/join and canonical creation retries with an allowlisted own-membership response, final credential checks and explicit later resync; no socket attachment, discovery or game-state visibility is granted. Stage 8.18 adds the server agreements/acceptance workflow above; Stage 9.3 now supplies the bounded browser workflow with explicit snapshots, exact edits/own consent and original match terms (see `browser-client.md`). Stages 8.11–8.14 now bind claim/admin/chat and canonical start routing. Start requires fresh owner/socket authorization before receipt/configuration lookup and at queued handoff admission, then non-refreshing final membership checks; Stage 8.18 supplements new starts with the approved acceptance gate, while minigame policy remains deferred. Stage 8.10 now delivers bounded authorized live/action packets with non-refreshing seat checks; it is not reliable replay or a browser client.
 
 ## Verification
+
+The per-slice counts and fixtures below are historical service evidence, not current repository totals. [Stage10 acceptance](stage-10-acceptance.md#final-gates-and-reproduction) records the complete accepted gate; [coverage](rule-test-matrix.md) routes current test families.
 
 - `src/server/guest-session.test.ts`: credential entropy/format/verifier, cookie flags/expiry, strict parsing and exact HTTPS-origin helpers. These do not prove browser cookie behavior.
 - `src/server/guest-access.postgres.test.ts`: real disposable PostgreSQL, independent service instances and fresh Node recovery; concurrent capacity/uniqueness, expiry/revocation without seat release, original owner checks, creation failure atomicity, running/finished/pre-creation admission, durable rollback locking, stale-roster start rejection and corrupt-frame denial.

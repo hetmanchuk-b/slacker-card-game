@@ -1,4 +1,8 @@
-# Open decisions discovered during implementation
+# Decision register — approvals and remaining questions
+
+**Owner:** D001–D013 approval text and scope/amendments, retained below without changing any decision. All listed D-decisions are approved; origin-slice exclusions (for example “not implemented” at the time of approval) are historical scope, not today's architecture or a fresh authorization. [The roadmap](../IMPLEMENTATION_PLAN.md) owns implemented status; the [capture ADR](transport-capture-adr.md) owns its separately approved design.
+
+Remaining revision1.4 mechanics are not silently resolved here: follow [rules§16.5](game-rules.md#165-питання-до-реалізації), the unchanged [Stage11a specification](stages/stage-11a.md) and the existing operator approval workflow. Preserve already approved parameters/decisions. New contradictions require a decision before affected implementation, not reinterpretation of an archived checkpoint.
 
 ## D013 — Exact play/pickup opening proof (prerequisite to10.9)
 

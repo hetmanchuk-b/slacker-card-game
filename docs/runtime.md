@@ -1,4 +1,6 @@
-# Game runtime — Stage 6
+# Game runtime — current contract
+
+**Owner:** per-game serialization, clocks/presence, receipts/admission, committed subscriptions, permitted-memory capture and recovery. Stage labels identify introduction, not deferred current features. Read relevant headings; historical increment counts/approvals are in [the implementation archive](archive/implementation-history.md), current system status in [the roadmap](../IMPLEMENTATION_PLAN.md).
 
 ## Interface and test seam
 
@@ -92,7 +94,7 @@ A process-wide ready-game queue admits bounded sources before retaining them, th
 
 `subscribeCommittedCapture(receive, report?)` is an additive server-private subscription, not authorization or a wire/bot payload. Registration shares the existing runtime queue: one action-free baseline at that committed point, then ordered committed updates including same-head controls. Baselines are separately owned; each update is cloned once, transitively frozen across records/arrays, and shared only among this seam's listeners. Authority/history/caller graphs are never frozen. `read()` and existing `subscribe()` still return mutable isolated clones.
 
-Callbacks/reporters preserve existing nonblocking failure isolation and immediate unsubscribe semantics. Registration rejects closed/faulted runtimes; rejected storage commits publish no capture. Recovery/resync baselines replay no action observations. `src/runtime/committed-capture.test.ts` tests ownership, mutation attempts and registration across awaited commits, timeout, control and rollback work. Increment1 itself included no host/transport adoption. Increment2 now uses this seam through one host entry owner and shared transport references, while existing detached APIs remain unchanged. Increment3 canonicalizes roots and accounts owner/peer handles in the host store, without changing this runtime contract. Existing synchronous clone/freeze occurs before and outside the store ledger; deferred construction scheduling must address that separately. No performance/capacity claim follows; see `transport-capture-adr.md`.
+Callbacks/reporters preserve existing nonblocking failure isolation and immediate unsubscribe semantics. Registration rejects closed/faulted runtimes; rejected storage commits publish no capture. Recovery/resync baselines replay no action observations. `src/runtime/committed-capture.test.ts` tests ownership, mutation attempts and registration across awaited commits, timeout, control and rollback work. Increment1 itself included no host/transport adoption. Increment2 now uses this seam through one host entry owner and shared transport references, while existing detached APIs remain unchanged. Increment3 canonicalizes roots and accounts owner/peer handles in the host store, without changing this runtime contract. New-seam construction is scheduled as described above; only legacy detached synchronous cloning/native scratch remains outside the shared-store ledger. No performance/capacity claim follows; see `transport-capture-adr.md`.
 
 ## Committed publication subscriptions — Stage 8.6
 
@@ -138,7 +140,7 @@ Absence duration and the 10-second replacement vote belong to live runtime contr
 
 Live connections are not rolled back with cards. A disconnected human-controlled participant suspends gameplay. Replacing that seat with a bot removes that absence cause without changing the seat or round target. Human reconnection takes control back after the currently queued atomic action.
 
-Replacement control is available to connected, still-active human participants. Bot policy/decisions are Stage 10 work; Stage 6 assigns controller ownership only. Gameplay stays suspended if no active human participant is connected, so bots do not run a match alone. Finished seats and unknown spectator departures do not introduce participant-absence causes.
+Replacement control is available to connected, still-active human participants. The host-owned Stage10 runner supplies permitted policy decisions; this runtime controller seam does not make those policy choices. Gameplay stays suspended if no active human participant is connected, so bots do not run a match alone. Finished seats and unknown spectator departures do not introduce participant-absence causes.
 
 ## Recovery policy
 
@@ -158,6 +160,6 @@ Stage 8.14's approved optional handoff `options.admit(snapshot)` uses the existi
 
 `observe(operation)` orders read-only external operations, such as canonical chat context capture, against play/rollback without appending game actions. Stage 8.12's host also uses it to capture committed concrete owner history and resolve ordinal rollback targets, checking `runtime.read()` health before touching concrete history. It exits observe before dispatching the canonical rollback; intervening actions fail exact-head checks rather than retargeting. Existing runtime APIs, receipts and recovery contracts are unchanged. It is queued before database lookups; observer errors do not fault gameplay or stop its timers. Never re-enter the same runtime queue from an observer. Future Stage 11a must add its agreed minigame-completion gate.
 
-See `docs/history.md` for the in-memory rollback interface and remaining durable work. Checkpoint recovery and owner rollback are separate operations.
+See [history](history.md) for the implemented in-memory/durable rollback interfaces and preserved replay contracts. Checkpoint recovery and owner rollback are separate operations.
 
-All snapshots, receipts, and checkpoints contain private state and are not network payloads. Stage 8 must apply authorized projections and validate external commands before calling this module.
+All snapshots, receipts, and checkpoints contain private state and are not network payloads. The implemented projection/transport boundary must apply authorized projections and validate external commands before calling this module; this runtime never becomes a generic network payload.

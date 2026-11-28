@@ -1,0 +1,69 @@
+# Documentation index
+
+**Owner:** documentation routing, classification and ownership. This index is not another specification or progress journal. Change the owning document once; link it elsewhere instead of copying gate counts, requirements or histories.
+
+## Progressive loading
+
+1. Read [the checkpoint](../HANDOFF.md), user task and live Git status; identify the objective/approval boundary.
+2. Use [the roadmap](../IMPLEMENTATION_PLAN.md) to identify the active/planned stage; read its detailed specification, not completed-stage diaries.
+3. Select the relevant contract below. Search headings/symbols/callers before reading large files; read complete specifications when correctness requires it.
+4. Read only relevant source/tests. Use historical evidence only for a concrete regression or provenance question, not to discover today's next action.
+5. Delegate a bounded question with paths, constraints and expected findings, not the entire conversation or plan. [AGENTS.md](../AGENTS.md) owns execution/delegation rules.
+
+**Classes:** authoritative = approved requirements/guarantees; active = current status or working contract; evidence = scoped verification, not universal certification; historical = superseded chronology, never active instructions. A completed stage's requirements remain approved, but its old “next/stop/pending” directives do not.
+
+## Start here
+
+| Document | Purpose / owner | When to read | Class |
+| --- | --- | --- | --- |
+| [HANDOFF.md](../HANDOFF.md) | Replaceable current checkpoint, blockers, next action | Fresh session or interruption | Active |
+| [IMPLEMENTATION_PLAN.md](../IMPLEMENTATION_PLAN.md) | Stage status/index, dependencies and approval gates | Identify task scope; do not derive interfaces here | Active roadmap |
+| [AGENTS.md](../AGENTS.md) | Working practices and project invariants | Before repository work; shared child constraints | Active instructions |
+| [README.md](../README.md) | Project purpose, stack, practical setup/commands | Environment onboarding, not design history | Active entry point |
+
+## Stage specifications
+
+| Document | Purpose / owner | When to read | Class |
+| --- | --- | --- | --- |
+| [Stage11](stages/stage-11.md) | Unchanged Three.js/presentation requirements, dependency and exit criteria | Stage11 planning or approved increment; not implicit implementation permission | Authoritative planned |
+| [Stage11a](stages/stage-11a.md) | Unchanged result/minigame requirements, approved parameters and unresolved gates | Only relevant post-game planning/decision work | Authoritative planned, partially decision-gated |
+| [Stage12](stages/stage-12.md) | Unchanged hardening/release/security/deployment/manual acceptance | Release planning after dependencies; existing checks do not waive these | Authoritative planned |
+| [Completion gates](stages/completion-gates.md) | Original milestones and global completion checklist | Scope/exit review for a remaining stage | Authoritative cross-stage |
+
+## Gameplay and decisions
+
+| Document | Purpose / owner | When to read | Class |
+| --- | --- | --- | --- |
+| [Game rules](game-rules.md) | Complete approved gameplay revision1.4, including explicit future questions/parameters | Rule-affecting task; full relevant context, not excerpts that hide exceptions | Authoritative; future portions gated |
+| [Scenarios](game-scenarios.md) | Complete worked scenarios and approved expected consequences | Gameplay/acceptance work; pair with rules | Authoritative examples |
+| [Decision register](open-decisions.md) | D001–D013 approval scope/amendments; route open revision1.4 questions | Check a rule/design decision or contradiction; don't infer new approval | Authoritative decisions |
+| [Capture ADR](transport-capture-adr.md) | Approved immutable ownership, timing, accounting, lifetimes and adopted bounds | Capture/publication/resource change or relevant regression only | Authoritative approved architecture |
+
+Rules express approved product behavior, not automatic shipped status. Current executable repetition results remain revision1.3 until the gated Stage11a work. A historical decision's narrow original scope does not undo its recorded later amendments.
+
+## Current architecture and contracts
+
+| Document | Purpose / owner | When to read | Class |
+| --- | --- | --- | --- |
+| [Architecture](architecture.md) | Current module/data-flow map and cross-module invariants/constraints | Interface/seam design; overview then relevant heading | Active authoritative architecture |
+| [Runtime](runtime.md) | Serialization, timers/presence, admission/receipts, memory, subscriptions, recovery | Runtime/runner/queue or timer interaction | Active authoritative contract |
+| [History](history.md) | Actions, branches, rollback/closure/audit, snapshots/replay and owner selectors | Persistence/recovery/history/rollback work | Active authoritative contract |
+| [PostgreSQL](postgres.md) | SQL/migrations/frames/recovery limits and disposable DB operations | Storage changes or actual DB commands; heed safety first | Active contract + operations |
+| [Lobby persistence](lobby-persistence.md) | Retained chat/context and atomic old/new-game handoff/receipts | Lobby/chat/successor storage | Active authoritative contract |
+| [Guest access](guest-access.md) | Credential/cookie/expiry, membership/owner binding and admission/acceptance transactions | Identity/lobby security, expiry/revocation | Active authoritative contract |
+| [Protocol](protocol.md) | Exact external DTOs, validators, safe envelopes, staleness/retry responsibilities | Wire input/output or client decoder | Active authoritative contract |
+| [Transport](transport.md) | HTTPS/socket authentication/origin, admission, ordered-or-reset delivery and bounds | Network, reconnect, auth/receipt/overflow behavior | Active authoritative contract |
+| [Browser client](browser-client.md) | Identity/workflow/card/drag/procedure/history/reset privacy and local HTTPS setup | UI/presentation integration; read relevant interaction headings | Active authoritative contract + operations |
+
+Do not shorten these contracts merely to fit a context budget. A module's non-goal means another implemented module owns it; it does not imply the whole system lacks the feature. Component origin-stage labels are provenance. Preserve behavior and use section-based reads.
+
+## Coverage, evidence and audit
+
+| Document | Purpose / owner | When to read | Class |
+| --- | --- | --- | --- |
+| [Rule/test matrix](rule-test-matrix.md) | Complete spec/scenario-to-test index, real versus fixture boundaries | Acceptance planning, regression test selection and coverage updates | Current supporting index |
+| [Stage10 acceptance](stage-10-acceptance.md) | Final executed gates, genuine seed/multi-match/burst metrics, failed-run diagnoses and exclusions | Verify Stage10 claims or bounded operational evidence | Supporting acceptance evidence |
+| [Documentation audit](documentation-audit.md) | Migration inventory/sizes, preservation checks and context estimates | Review this reorganization, not ordinary development | Supporting migration evidence |
+| [Archive router](archive/README.md) | Completed-stage/history ledger directory and source provenance | Only a concrete old requirement, gate or regression question | Historical evidence router |
+
+[Archive entries](archive/README.md#archive-owners) explain each historical file's purpose and read trigger. They retain failed/partial runs and old proposals without turning them into today's commands. No archive is part of the default startup bundle. `.pi/` and global agent configuration are outside this migration.

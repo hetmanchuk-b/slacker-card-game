@@ -1,4 +1,6 @@
-# Branch history and rollback — Stage 7
+# Branch history and rollback — current contract
+
+**Owner:** atomic action/branch/rollback/replay semantics, owner selectors, closure/audit, snapshot recovery and permitted history privacy. Read relevant headings in full when changing these guarantees. Stage labels identify introduction; pure-library exclusions are not missing browser/transport features. [The roadmap](../IMPLEMENTATION_PLAN.md) owns stage status.
 
 ## Interface and scope
 
@@ -50,7 +52,7 @@ The browser uses only `owner-history-page` through the existing shared connectio
 
 `OwnerHistoryView` renders named active/abandoned branches, inherited origins, action summaries and audit-only numbered rollback records in a keyboard-scrollable semantic table. Only complete active/open rows with server-supplied selectors expose native radio selection. Selection is local presentation, bound to that history snapshot; refresh, stale/malformed pages, authoritative live changes and connection/route/epoch/rollback resets invalidate it. No previews, hidden IDs/cards, other ballots, warning confirmation or rollback dispatch are implemented. Finished/null-state owner metadata access does not require active-player status; the server remains the authority.
 
-Three browser cases distinguish real authorization and authenticated Node null/abandoned setup from explicitly engine/projector-fixtured finished and large-history rendering. No full UI-completed match or browser rollback is claimed. Large-history fixture measurements and verification limits are recorded in `IMPLEMENTATION_PLAN.md` and `docs/browser-client.md`.
+Three browser cases distinguish real authorization and authenticated Node null/abandoned setup from explicitly engine/projector-fixtured finished and large-history rendering. No full UI-completed match or browser rollback is claimed. Large-history fixture measurements and verification limits are preserved in the [browser verification ledger](archive/browser-verification.md); [the browser contract](browser-client.md) owns the current timeline/rollback behavior.
 
 ## Browser rollback — Stage 9.14
 

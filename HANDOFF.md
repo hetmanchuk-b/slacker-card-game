@@ -1,25 +1,30 @@
-# Penky — current checkpoint
+# Penky — fresh-session handoff
 
-**Purpose:** replaceable session state. Requirements/evidence belong to linked owners, not an accumulating journal.
+## Current objective and Git state
 
-## Status and baseline
+Prepare for the next bounded Stage11 increment, **11.4: mesh drag equivalence and the approved cosmetic pointer preview**. This handoff task authorizes documentation only; do not begin implementation until the next increment is authorized.
 
-Stages1–10 remain complete within their approved acceptance scope. This increment began at `6e82975` with a clean working tree. Use `git log -1` / `git status --short` for publication/current work. `.pi/` and global agent configuration remain out of scope.
+At preparation, `main` was clean at **`2368c5a`**, pushed to `origin/main`, with zero ahead/behind against the tracking ref. No inherited uncommitted work needed preservation. This checkpoint replaces the previous one; use `git log -1` and `git status --short` for its documentation commit and live state. Preserve newly observed unrelated changes. `.pi/` and global agent configuration remain out of scope.
 
-**Bounded increments 11.1–11.3 are complete:** approved design, static foundation and click equivalence. The continuation request authorized the next dependency-ready slice. Stage11 as a whole is not complete; Stage11a/12 have not started. Current executable repetition results remain revision1.3.
+## Verified progress and implementation boundary
 
-## Delivered boundary and next step
+Stages1–10 remain complete within their approved acceptance scope. **Bounded increments 11.1–11.3 are complete**, not Stage11 or milestone D. Stage11a/12 have not started; executable repetition results still follow revision1.3.
 
-[Table presentation](docs/table-presentation.md) owns approved P1–P6 and cosmetic tuning latitude. Deck/own-stump mesh clicks now use existing `GameConnection` methods; own hand-tray buttons remain HTML sources using `CardDrag`, not hand meshes. Original native controls remain available. Small/obscured/unpainted targets fail closed, with mouse/pen 24px and touch 44px minima; the confirmed lobby spans the main grid width. No turn/beat/stump-right solver or new server contract was added.
+The table has a viewport-lazy Three.js foundation and bounded click input. Deck/own-stump raycasts invoke existing `GameConnection` methods. Own hand-tray buttons are **HTML sources using `CardDrag`, not hand meshes**. Original native gameplay, procedure, chat, history and result controls remain available. Small, obscured or unpainted mesh targets fail closed; mouse/pen targets require 24 CSSpx and touch 44 CSSpx. No server rules, protocol, persistence format or dependency changed in 11.3.
 
-`GameConnectionView` cancels native and mesh input before every publication. `TableClick`/`useTableClick` implement click-only capture/cancellation; mesh admission also reserves the contact through `CardDrag.hold()` so mixed sources share cohort blocking and native trailing-click suppression. Do not fork that coordination or assume mesh dragging is already implemented.
+`GameConnectionView` cancels native and mesh input before every publication. `TableClick`/`useTableClick` currently implement click-only capture. Mesh admission reserves contacts through `CardDrag.hold()` so native/mesh sources share cohort blocking and native trailing-click suppression. The reviewed mixed-source takeover was reproduced and fixed; do not fork that coordination or reopen the completed investigation without regression evidence.
 
-[11.3 acceptance](docs/stage-11-3-acceptance.md) owns current gates, red runs, review fix and limits; it links [11.2 static evidence](docs/stage-11-2-acceptance.md). Provisional art is not final licensed artwork or completed visual acceptance.
+## Contracts and evidence to load
 
-**Next dependency-ready increment: 11.4 mesh drag equivalence and approved cosmetic pointer preview. Stop here; obtain authorization for that bounded slice.** Preserve existing CardDrag threshold, contact/click suppression, publication/reset fencing, privacy and exact command counts. No movement animations, final assets or Stage11a work should be combined into it.
+- [Roadmap](IMPLEMENTATION_PLAN.md), [Stage11 requirements](docs/stages/stage-11.md) and [shared completion gates](docs/stages/completion-gates.md): scope, dependencies and remaining acceptance.
+- [Table presentation](docs/table-presentation.md), especially §§1,5–7,10: approved P1–P6, cosmetic tuning latitude, preview/input/reset guarantees and fallback. Warm oak/navy/classic-card direction and fixed orthographic camera remain approved; reasonable cosmetic tuning needs no repeated decision.
+- [Browser click contract](docs/browser-client.md#table-click-equivalence--113) and existing drag/reset sections: current interfaces and lifecycle obligations. [D002](docs/open-decisions.md#d002--transient-disclosure-presentation) owns transient disclosure lifetimes; presentation must not extend them.
+- [11.3 acceptance](docs/stage-11-3-acceptance.md): current gates, red-run qualifications, review fix and real-versus-fixture limits; links earlier static evidence. Use [docs/INDEX.md](docs/INDEX.md) for additional owners only when needed.
 
-## Verification and remaining gates
+Verification for `2368c5a`: `npm run check` passed with 557 Node tests and 9 DB skips; full Chromium HTTPS/PostgreSQL browser suite **108/108 passed**; dedicated PostgreSQL **219 passed, 2 optional capacity skips**. Focused independent follow-up found no remaining issues. These are prior executed checks, not rerun by this documentation update. Mutating runners were serial against a task-created isolated tmpfs database, subsequently removed; do not assume a test DB or development server is running.
 
-Normal `npm run check` passed (557 Node passes, 9 DB skips), full Chromium HTTPS/PG browser gate 108/108, dedicated PostgreSQL 219 passes/2 optional capacity skips. Independent review's P1 mixed-source takeover was reproduced with actual CDP touch, fixed through shared contact admission, and closed on focused follow-up. No transport deadline, quota or assertion was loosened.
+## Blockers, remaining requirements and exact next step
 
-All mutating checks used a task-created isolated tmpfs DB serially, never an inherited/shared database. Future DB checks still need confirmed disposability. Build retains a large client-chunk warning. Human/native touch/assistive-technology/other-engine acceptance is unverified. [Stage11 requirements](docs/stages/stage-11.md) and [shared completion gates](docs/stages/completion-gates.md) remain applicable; 11.3 does not complete Stage11 or milestone D. The final task report records commit/push and environment cleanup.
+No unresolved 11.3 blocker is recorded. Remaining limits include provisional artwork, the approximately 932KB client-chunk warning, and unverified human/native-touch/assistive-technology/other-engine acceptance. Passing full matches verifies preserved HTML multiplayer, not an all-raycast match or finished Three.js presentation. Mesh dragging, pointer previews, movement animations and final assets remain incomplete; revision1.4 minigame decisions stay in Stage11a.
+
+**Next:** obtain 11.4 authorization, then inspect the current input/render interfaces and callers. Add failing observable tests at existing client/browser seams before adapting drag input and pointer-following previews. Preserve the 8px threshold, shared contact/click suppression, exact command counts, every-publication cancellation, rollback/resync cleanup and authorized-face boundaries. Keep previews cosmetic; retain native keyboard/touch fallbacks and immediate receipts. Use a confirmed disposable DB for real checks and run independent mutating suites serially. Stop after 11.4; do not combine movement animations, final assets or Stage11a work into it.

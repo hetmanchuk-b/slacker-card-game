@@ -65,6 +65,7 @@ Do not shorten these contracts merely to fit a context budget. A module's non-go
 | [Rule/test matrix](rule-test-matrix.md) | Complete spec/scenario-to-test index, real versus fixture boundaries | Acceptance planning, regression test selection and coverage updates | Current supporting index |
 | [Stage10 acceptance](stage-10-acceptance.md) | Final executed gates, genuine seed/multi-match/burst metrics, failed-run diagnoses and exclusions | Verify Stage10 claims or bounded operational evidence | Supporting acceptance evidence |
 | [Stage11.2 acceptance](stage-11-2-acceptance.md) | Read-only static table scope, executed gates, failed runs, review fixes and exclusions | Verify static presentation claims; not full Stage11 or native/manual certification | Supporting increment acceptance evidence |
+| [Stage11.3 acceptance](stage-11-3-acceptance.md) | Raycast/native click equivalence, shared contact cohort, current gates and review fixes | Verify click input/reset/privacy claims; not mesh drag or completed Stage11 | Supporting increment acceptance evidence |
 | [Documentation audit](documentation-audit.md) | Migration inventory/sizes, preservation checks and context estimates | Review this reorganization, not ordinary development | Supporting migration evidence |
 | [Archive router](archive/README.md) | Completed-stage/history ledger directory and source provenance | Only a concrete old requirement, gate or regression question | Historical evidence router |
 

@@ -8,7 +8,7 @@ Stages **1–10 are complete within their documented acceptance boundaries**. St
 
 The rules document is revision1.4, but executable repetition results still follow revision1.3. Do not infer that approval of the future rules implements or authorizes their unresolved mechanics. Stage9/10 Chromium automation is not manual usability, native-device, Firefox/Safari, unrestricted fleet capacity or release certification.
 
-**Stage11.1 and 11.2 are complete within their bounded scope:** approved presentation specification/P1–P6, then a read-only live Three.js overview with existing HTML gameplay intact. [Table presentation](docs/table-presentation.md) owns the approved design; [11.2 acceptance](docs/stage-11-2-acceptance.md) owns checks, failed-run qualifications and remaining limits. Three.js is installed; raycast input, cosmetic drag previews, movement animations and final artwork are not implemented. Next: bounded 11.3 raycast click equivalence through existing commands; stop until that next increment is authorized.
+**Stage11.1–11.3 are complete within their bounded scope:** approved design, static table, then deck/own-stump raycast clicks and native hand-tray play through existing commands. [Table presentation](docs/table-presentation.md) owns the approved design; [11.3 acceptance](docs/stage-11-3-acceptance.md) owns current checks/review fixes and links the earlier static evidence. Small/occluded targets retain HTML alternatives; no server rules, privacy or command contract changed. Mesh drag, cosmetic pointer previews, movement animations and final artwork remain unimplemented. Next: bounded 11.4 drag equivalence/preview; stop until that increment is authorized.
 
 ## Stage index
 
@@ -24,7 +24,7 @@ The rules document is revision1.4, but executable repetition results still follo
 | 8 — Transport | Complete for approved server scope: identity, privacy, commands, chat, agreements | [Transport contract](docs/transport.md); [record](docs/archive/implementation-history.md#stage-8--private-projections-and-multiplayer-transport) |
 | 9 — Browser | Complete for approved automated Chromium matrix | [Browser contract](docs/browser-client.md); [record](docs/archive/implementation-history.md#stage-9--functional-browser-client) |
 | 10 — Bots | Complete: permitted memory, fenced runner, conservative policies, genuine mixed-match acceptance | [Acceptance](docs/stage-10-acceptance.md); [record](docs/archive/implementation-history.md#stage-10--bot-with-constrained-observations) |
-| 11 — Three.js | 11.1 approved and 11.2 static slice complete; stage exit pending | [Stage requirements](docs/stages/stage-11.md), [presentation specification](docs/table-presentation.md) |
+| 11 — Three.js | 11.1–11.3 bounded slices complete; drag/animation/final polish and stage exit pending | [Stage requirements](docs/stages/stage-11.md), [presentation specification](docs/table-presentation.md) |
 | 11a — Post-game minigame | Approved requirements partially resolved; implementation not authorized | [Full Stage11a specification](docs/stages/stage-11a.md) |
 | 12 — Hardening/release | Planned, not started | [Full Stage12 specification](docs/stages/stage-12.md) |
 

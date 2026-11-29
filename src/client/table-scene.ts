@@ -1,5 +1,13 @@
 import * as THREE from 'three';
 import type { Card, GameSnapshot } from './game-stream.ts';
+import type { TableAction } from './table-click.ts';
+export type TableHit = Readonly<{
+  action: TableAction;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}>;
 
 export type TableSeat = Readonly<{
   number: number;
@@ -125,6 +133,9 @@ export function createTableScene(canvas: HTMLCanvasElement) {
     let height = 1;
     let disposed = false;
     let geometryKey = '';
+    const raycaster = new THREE.Raycaster();
+    let surfaces: THREE.Mesh[] = [];
+    let targets = new WeakMap<THREE.Object3D, TableAction>();
     function face(card: Card) {
       const key = `${card.face.rank}:${card.face.suit}`;
       let result = faces.get(key);
@@ -174,6 +185,8 @@ export function createTableScene(canvas: HTMLCanvasElement) {
       mesh.position.set(x, y, z);
       mesh.rotation.z = rotation;
       cards.add(mesh);
+      surfaces.push(mesh);
+      return mesh;
     }
     function seats(): TableSeat[] {
       const state = snapshot?.state;
@@ -221,6 +234,7 @@ export function createTableScene(canvas: HTMLCanvasElement) {
           localSeatId,
           view.state?.players.map((p) => [p.id, p.handCount, p.stumpCount]),
           view.state?.table,
+          view.state?.own.stumps,
           view.state?.deckCount,
           view.state?.discardCount,
         ]);
@@ -228,6 +242,8 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         if (geometryKey === nextKey) return seats();
         geometryKey = nextKey;
         scene.remove(cards);
+        surfaces = [];
+        targets = new WeakMap();
         cards = new THREE.Group();
         scene.add(cards);
         const state = view.state;
@@ -254,21 +270,59 @@ export function createTableScene(canvas: HTMLCanvasElement) {
             if (i !== local)
               for (let n = 0; n < Math.min(p.handCount, 3); n++)
                 cardAt(x * 7.4 + (n - 1) * 0.3, y * 7.4, 0.05 + n * 0.01, -angle);
-            for (let n = 0; n < p.stumpCount; n++)
-              cardAt(
-                x * 5.6 + (n - (p.stumpCount - 1) / 2) * Math.cos(angle) * 1.15,
-                y * 5.6 - (n - (p.stumpCount - 1) / 2) * Math.sin(angle) * 1.15,
+            for (let n = 0; n < p.stumpCount; n++) {
+              const spacing = i === local ? 1.6 : 1.15;
+              const stump = cardAt(
+                x * 5.6 + (n - (p.stumpCount - 1) / 2) * Math.cos(angle) * spacing,
+                y * 5.6 - (n - (p.stumpCount - 1) / 2) * Math.sin(angle) * spacing,
                 0.05,
                 -angle,
               );
+              if (i === local && state.own.stumps[n]) {
+                stump.scale.setScalar(1.3);
+                targets.set(stump, { type: 'open-stump', cardId: state.own.stumps[n]! });
+              }
+            }
           });
-          if (state.deckCount) cardAt(-3.8, 0, 0.06);
+          if (state.deckCount) {
+            const deck = cardAt(-3.8, 0, 0.06);
+            deck.scale.setScalar(1.3);
+            targets.set(deck, { type: 'draw-card' });
+          }
           if (state.discardCount) cardAt(3.8, 0, 0.06);
           state.table.forEach((c, i) =>
             cardAt((i - (state.table.length - 1) / 2) * 0.32, 0, 0.08 + i * 0.02, 0, c),
           );
         }
         return render();
+      },
+      pick(x: number, y: number, minimumSize: number): TableHit | null {
+        if (disposed || !snapshot?.state || x < 0 || y < 0 || x > width || y > height) return null;
+        scene.updateMatrixWorld(true);
+        raycaster.setFromCamera(
+          new THREE.Vector2((x / width) * 2 - 1, 1 - (y / height) * 2),
+          camera,
+        );
+        // A noninteractive frontmost card occludes targets behind it.
+        const mesh = raycaster.intersectObjects(surfaces, false)[0]?.object;
+        if (!mesh) return null;
+        const action = targets.get(mesh);
+        if (!action) return null;
+        const corners = [
+          [-0.5, -0.7],
+          [0.5, -0.7],
+          [-0.5, 0.7],
+          [0.5, 0.7],
+        ].map(([a, b]) =>
+          new THREE.Vector3(a!, b!, 0).applyMatrix4(mesh.matrixWorld).project(camera),
+        );
+        const left = Math.min(...corners.map((p) => ((p.x + 1) * width) / 2));
+        const top = Math.min(...corners.map((p) => ((1 - p.y) * height) / 2));
+        const w = Math.max(...corners.map((p) => ((p.x + 1) * width) / 2)) - left;
+        const h = Math.max(...corners.map((p) => ((1 - p.y) * height) / 2)) - top;
+        return w >= minimumSize && h >= minimumSize
+          ? { action, left, top, width: w, height: h }
+          : null;
       },
       resize(nextWidth: number, nextHeight: number) {
         const nextW = Math.max(1, nextWidth);

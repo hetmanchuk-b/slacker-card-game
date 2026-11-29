@@ -5,7 +5,7 @@ import { installScenario } from './play-fixture.ts';
 import { scenario, heart, club, spade } from '../../src/game/testing/scenarios.ts';
 import { createDeck } from '../../src/game/cards.ts';
 
-test('real two-seat table is read-only, locally oriented and clears on disconnect', async ({
+test('real two-seat table is idle, locally oriented and clears on disconnect', async ({
   browser,
   origin,
   wall,
@@ -91,7 +91,10 @@ for (const count of [3, 4, 5, 6, 7, 8]) {
       await table.scrollIntoViewIfNeeded();
       await expect(table.getByTestId('table-render-status')).toHaveText('Table ready');
       await expect(table.getByTestId('table-seat')).toHaveCount(count);
-      await expect(table.getByTestId('table-private-hand')).toHaveText('6 of hearts');
+      await expect(table.getByTestId('table-private-hand').locator('[title]')).toHaveAttribute(
+        'title',
+        '6 of hearts',
+      );
       await expect(page.getByTestId('public-table')).toContainText('6 of clubs — bottom');
       await expect(page.getByTestId('public-table')).toContainText('7 of clubs — top');
       await expect(table.getByTestId('table-seat').filter({ hasText: 'Turn' })).toContainText(
@@ -152,7 +155,10 @@ for (const count of [3, 4, 5, 6, 7, 8]) {
       ).toBeEnabled();
       await table.getByRole('button', { name: 'Restore table graphics', exact: true }).click();
       await expect(table.getByTestId('table-render-status')).toHaveText('Table ready');
-      await expect(table.getByTestId('table-private-hand')).toHaveText('6 of hearts');
+      await expect(table.getByTestId('table-private-hand').locator('[title]')).toHaveAttribute(
+        'title',
+        '6 of hearts',
+      );
       expect(fixture.commands).toHaveLength(0);
       await page.getByRole('button', { name: 'Play 6 of hearts', exact: true }).click();
       await expect(page.getByTestId('move-result')).toContainText('violation');

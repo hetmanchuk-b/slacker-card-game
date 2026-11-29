@@ -76,6 +76,7 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
       }),
   );
   const [connection, setConnection] = useState(client.current);
+  const cancelTable = useRef<() => void>(() => {});
   const drag = useCardDrag((intent) => {
     if (intent.type === 'draw-card') client.drawCard();
     else client.playCard(intent.cardId);
@@ -86,6 +87,7 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
       // Conservative fence: every publication, including same-head control/epoch updates,
       // cancels an in-flight local gesture before React can display replacement state.
       drag.cancel();
+      cancelTable.current();
       setConnection(next);
       if (next.view) {
         const current = JSON.stringify([next.view.head.gameId, next.view.head.branchId]);
@@ -202,6 +204,26 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
           key={JSON.stringify([view.head.gameId, view.head.branchId])}
           view={view}
           seatId={membership.seatId}
+          drawEnabled={
+            !busy &&
+            connection.status === 'observing' &&
+            !view.paused &&
+            !view.hasProcedure &&
+            view.state.phase === 'dealing'
+          }
+          moveEnabled={
+            !busy &&
+            connection.status === 'observing' &&
+            !view.paused &&
+            !view.hasProcedure &&
+            (view.state.phase === 'round' || view.state.phase === 'between-rounds') &&
+            view.state.players.some((p) => p.id === membership.seatId && p.status === 'active')
+          }
+          onDraw={() => client.drawCard()}
+          onStump={(id) => client.openStump(id)}
+          onPlay={(id) => client.playCard(id)}
+          drag={drag}
+          cancelRef={cancelTable}
         />
       ) : null}
       <p className="quiet">

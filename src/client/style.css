@@ -97,6 +97,9 @@ button:disabled {
   border-radius: 1rem;
   align-self: start;
 }
+.lobby-place {
+  grid-column: 1 / -1;
+}
 .seat {
   display: grid;
   place-items: center;
@@ -386,7 +389,13 @@ dialog::backdrop {
   display: block;
   inline-size: 100%;
   block-size: 100%;
+  touch-action: auto;
+}
+.table-hover {
+  position: absolute;
   pointer-events: none;
+  border: 2px solid #e9be70;
+  border-radius: 0.2rem;
 }
 .table-seat-labels {
   pointer-events: none;
@@ -450,6 +459,21 @@ dialog::backdrop {
   font-family: Georgia, serif;
   font-size: 0.9rem;
   line-height: 1.35;
+}
+.table-hand-card button {
+  inline-size: 100%;
+  min-block-size: 6.3rem;
+  padding: 0.2rem;
+  background: #fffcf3;
+  color: #191919;
+  border: 0;
+  overflow-wrap: normal;
+}
+.table-hand-card button:hover:not(:disabled) {
+  background: #f5e6c7;
+}
+.table-hand-card button:disabled {
+  opacity: 0.6;
 }
 @media (min-width: 600px) {
   .table-private-hand[data-fan='true'] .table-hand-card + .table-hand-card {

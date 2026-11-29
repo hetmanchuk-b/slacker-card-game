@@ -66,6 +66,23 @@ test('document capture cancellation cannot let a second primary source take over
   drag.finish(point(), false);
   assert.equal(drag.allowClick(deck, 1, 1), true);
 });
+test('mesh and native sources share admission and click suppression until the whole cohort ends', () => {
+  const drag = new CardDrag();
+  drag.press(1);
+  assert.equal(drag.hold(1), true);
+  drag.press(2);
+  assert.equal(drag.compete(2), true);
+  assert.equal(drag.begin(hand, { ...point(2), button: 0, isPrimary: true }), false);
+  drag.end(1);
+  assert.equal(drag.hold(3), false, 'a mesh cannot take over a remaining cancelled contact');
+  drag.end(2);
+  drag.end(3);
+  assert.equal(drag.allowClick(hand, 1, 2), false, 'native trailing click stays suppressed');
+  drag.press(4);
+  assert.equal(drag.begin(hand, { ...point(4), button: 0, isPrimary: true }), true);
+  drag.finish(point(4), false);
+  assert.equal(drag.allowClick(hand, 1, 4), true, 'fresh input remains usable');
+});
 test('nonprimary buttons and competing pointers cannot take over or finish another gesture', () => {
   const drag = new CardDrag();
   assert.equal(drag.begin(deck, { ...point(), button: 2, isPrimary: true }), false);

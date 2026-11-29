@@ -29,6 +29,16 @@ export class CardDrag {
   end(pointerId: number) {
     this.#blocked.delete(pointerId);
   }
+  /** Reserve a mesh press in the same contact cohort as native drag sources. */
+  hold(pointerId: number): boolean {
+    if (this.#active || this.#blocked.size > 0) {
+      this.cancel();
+      this.#blocked.add(pointerId);
+      return false;
+    }
+    this.#blocked.add(pointerId);
+    return true;
+  }
   begin(
     intent: DragIntent,
     point: Point & Readonly<{ button: number; isPrimary: boolean }>,

@@ -230,7 +230,10 @@ export function App() {
             </p>
           ) : null}
         </section>
-        <section className="place" aria-labelledby="place-title">
+        <section
+          className={membership ? 'place lobby-place' : 'place'}
+          aria-labelledby="place-title"
+        >
           <h2 id="place-title">{membership ? 'Your lobby' : 'Your place'}</h2>
           {membership ? (
             <>

@@ -14,6 +14,7 @@ export type CardDragUI = Readonly<{
   dragging: DragIntent | null;
   shortcutTarget: RefObject<HTMLDivElement | null>;
   cancel: () => void;
+  hold: (pointerId: number) => boolean;
 }>;
 export function useCardDrag(onDrop: (intent: DragIntent) => void, busy: boolean): CardDragUI {
   const [gesture] = useState(() => new CardDrag());
@@ -104,6 +105,7 @@ export function useCardDrag(onDrop: (intent: DragIntent) => void, busy: boolean)
     shortcutTarget,
     dragging,
     cancel,
+    hold: (pointerId) => gesture.hold(pointerId),
     source: (intent, disabled, click) => ({
       className: 'card-drag-source',
       draggable: false,

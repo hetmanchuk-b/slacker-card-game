@@ -1,20 +1,50 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { RefObject } from 'react';
+import { useTableClick } from './use-table-click.ts';
+import type { TableHit } from './table-scene.ts';
 import type { GameSnapshot } from './game-stream.ts';
 import { createTableScene } from './table-scene.ts';
 import type { TableSeat } from './table-scene.ts';
 import { cardLabel } from './DealingView.tsx';
+import type { CardDragUI } from './use-card-drag.ts';
 
-/** Decorative current-state view. All gameplay remains in the existing HTML controls. */
+/** Authorized current-state view; mesh input reuses existing client commands. */
 export function TablePresentation({
   view,
   seatId,
-}: Readonly<{ view: GameSnapshot; seatId: string }>) {
+  drawEnabled,
+  moveEnabled,
+  onDraw,
+  onStump,
+  onPlay,
+  drag,
+  cancelRef,
+}: Readonly<{
+  view: GameSnapshot;
+  seatId: string;
+  drawEnabled: boolean;
+  moveEnabled: boolean;
+  onDraw: () => void;
+  onStump: (id: string) => void;
+  onPlay: (id: string) => void;
+  drag: CardDragUI;
+  cancelRef: RefObject<() => void>;
+}>) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLDivElement>(null);
-  const latest = useRef({ view, seatId });
+  const latest = useRef({ view, seatId, drawEnabled, moveEnabled });
+  const pick = useRef<(x: number, y: number, minimum: number) => TableHit | null>(() => null);
+  const input = useTableClick(
+    (x, y, minimum) => pick.current(x, y, minimum),
+    (action) => (action.type === 'draw-card' ? onDraw() : onStump(action.cardId)),
+    cancelRef,
+    drawEnabled || moveEnabled,
+    drag.hold,
+  );
   const refresh = useRef<() => void>(() => {});
   const [status, setStatus] = useState('Preparing table');
   const [seats, setSeats] = useState<readonly TableSeat[]>([]);
+  const [paintedView, setPaintedView] = useState<GameSnapshot | null>(null);
   const [generation, setGeneration] = useState(0);
   useEffect(() => {
     const element = canvas.current!;
@@ -24,9 +54,38 @@ export function TablePresentation({
     let active = true;
     let failed = false;
     let visible = false;
+    let painted: GameSnapshot | null = null;
+    let paintedWidth = 0;
+    let paintedHeight = 0;
+    pick.current = (x, y, minimum) => {
+      if (
+        !active ||
+        failed ||
+        !visible ||
+        document.hidden ||
+        !current ||
+        painted !== latest.current.view
+      )
+        return null;
+      const box = element.getBoundingClientRect();
+      if (box.width !== paintedWidth || box.height !== paintedHeight) return null;
+      for (const label of container.querySelectorAll('.table-seat, .table-zone')) {
+        const r = label.getBoundingClientRect();
+        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return null;
+      }
+      const hit = current.pick(x - box.left, y - box.top, minimum);
+      if (
+        !hit ||
+        !(hit.action.type === 'draw-card' ? latest.current.drawEnabled : latest.current.moveEnabled)
+      )
+        return null;
+      return hit;
+    };
     const unavailable = () => {
       if (!active || failed) return;
       failed = true;
+      input.cancel();
+      pick.current = () => null;
       current?.dispose();
       current = null;
       setSeats([]);
@@ -46,21 +105,32 @@ export function TablePresentation({
           const box = container.getBoundingClientRect();
           current.resize(box.width, box.height);
           setSeats(current.update(latest.current.view, latest.current.seatId));
+          painted = latest.current.view;
+          setPaintedView(painted);
+          paintedWidth = box.width;
+          paintedHeight = box.height;
           setStatus('Table ready');
         } catch {
           unavailable();
         }
       }, 0);
     };
-    const observer = new ResizeObserver(draw);
+    const observer = new ResizeObserver(() => {
+      input.cancel();
+      painted = null;
+      draw();
+    });
     // Lazy initialization follows exact viewport visibility; HTML gameplay and
     // receipts remain live. Entering the viewport uses only the latest view.
     const visibility = new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);
       if (visible) draw();
-      else if (pending !== null) {
-        clearTimeout(pending);
-        pending = null;
+      else {
+        input.cancel();
+        if (pending !== null) {
+          clearTimeout(pending);
+          pending = null;
+        }
       }
     });
     const lost = (event: Event) => {
@@ -75,6 +145,8 @@ export function TablePresentation({
     draw();
     return () => {
       active = false;
+      pick.current = () => null;
+      input.cancel();
       refresh.current = () => {};
       if (pending !== null) clearTimeout(pending);
       observer.disconnect();
@@ -84,12 +156,13 @@ export function TablePresentation({
       current?.dispose();
       current = null;
     };
-  }, [generation]);
-  useEffect(() => {
-    latest.current = { view, seatId };
+  }, [generation, input.cancel]);
+  useLayoutEffect(() => {
+    latest.current = { view, seatId, drawEnabled, moveEnabled };
     refresh.current();
-  }, [view, seatId, generation]);
+  }, [view, seatId, drawEnabled, moveEnabled, generation]);
   const state = view.state;
+  const ordinary = state?.phase === 'round' || state?.phase === 'between-rounds';
   const unavailable = status.startsWith('Table unavailable');
   return (
     <section
@@ -110,8 +183,26 @@ export function TablePresentation({
           Restore table graphics
         </button>
       ) : null}
-      <div className="table-field" ref={host} hidden={unavailable}>
-        <canvas key={generation} ref={canvas} aria-hidden="true" />
+      <div className="table-field" ref={host} hidden={unavailable} aria-busy={paintedView !== view}>
+        <canvas
+          key={generation}
+          ref={canvas}
+          aria-hidden="true"
+          {...input.handlers}
+          style={{ cursor: input.hover ? 'pointer' : 'auto' }}
+        />
+        {input.hover ? (
+          <div
+            className="table-hover"
+            aria-hidden="true"
+            style={{
+              left: input.hover.left,
+              top: input.hover.top,
+              width: input.hover.width,
+              height: input.hover.height,
+            }}
+          />
+        ) : null}
         <div className="table-seat-labels" aria-hidden="true">
           {seats.map((seat) => (
             <div
@@ -137,18 +228,33 @@ export function TablePresentation({
       </div>
       <p data-testid="table-zones">
         Deck: {state?.deckCount ?? 0}; table: {state?.tableCount ?? 0}; discard:{' '}
-        {state?.discardCount ?? 0}. Overview only; use the HTML card controls below.
+        {state?.discardCount ?? 0}. Click the deck or your stumps where targets are large enough, or
+        use the HTML card controls below.
       </p>
       {!unavailable && state ? (
         <div
           className="table-private-hand"
           data-testid="table-private-hand"
           data-fan={state.own.hand.length <= 8}
-          aria-hidden="true"
+          role="group"
+          aria-label="Your table hand"
         >
           {state.own.hand.map((card) => (
             <div className="table-hand-card" key={card.id} title={cardLabel(card)}>
-              {cardLabel(card)}
+              {ordinary ? (
+                <button
+                  type="button"
+                  aria-label={`Play ${cardLabel(card)} from table hand`}
+                  disabled={!moveEnabled}
+                  {...drag.source({ type: 'play-card', cardId: card.id }, !moveEnabled, () =>
+                    onPlay(card.id),
+                  )}
+                >
+                  Play {cardLabel(card)}
+                </button>
+              ) : (
+                <span aria-hidden="true">{cardLabel(card)}</span>
+              )}
             </div>
           ))}
         </div>

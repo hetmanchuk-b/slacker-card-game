@@ -1,12 +1,29 @@
 import type { ConnectionState, PlayAttempt } from './game-connection.ts';
 import type { Card, Draw, GameSnapshot } from './game-stream.ts';
 
-type Baseline = Readonly<{ head: GameSnapshot['head']; dealing: boolean; playing: boolean }>;
-type MoveIdentity = Readonly<{ head: GameSnapshot['head']; key: string; seatId: string }>;
+type Baseline = Readonly<{
+  head: GameSnapshot['head'];
+  dealing: boolean;
+  playing: boolean;
+  tableSize: number;
+}>;
+export type PickupMove = Readonly<{
+  type: 'pickup';
+  seatId: string;
+  card: Card;
+  tableSize: number;
+}>;
+type MoveIdentity = Readonly<{
+  head: GameSnapshot['head'];
+  key: string;
+  seatId: string;
+  pickups?: readonly PickupMove[];
+}>;
 export type TableMove = MoveIdentity &
   (
     | Readonly<{ type: 'draw'; destination: 'hand' | 'stump' }>
     | Readonly<{ type: 'play'; card: Card }>
+    | Readonly<{ type: 'pickup'; card: Card; tableSize: number }>
     | Readonly<{ type: 'return'; card: Card; index: number }>
   );
 type Pending = MoveIdentity &
@@ -14,6 +31,7 @@ type Pending = MoveIdentity &
   (
     | Readonly<{ type: 'draw'; destination: 'hand' | 'stump' }>
     | Readonly<{ type: 'play'; card: Card }>
+    | Readonly<{ type: 'pickup'; card: Card; tableSize: number }>
     | Readonly<{ type: 'return'; attempt: PlayAttempt }>
   );
 const sameRoute = (a: GameSnapshot['head'], b: GameSnapshot['head']) =>
@@ -116,6 +134,22 @@ export class TableMotion {
       }
       const plays = next.playObservations.filter((o) => o.type === 'card-played');
       if (!reset && !blocked && action && this.#available !== false && this.#baseline?.playing) {
+        // Only explicit ordered observations establish transfers. Counts locate their
+        // source geometry; they never establish that a transfer happened.
+        const pickups: PickupMove[] = [];
+        let tableSize = this.#baseline.tableSize;
+        for (const observation of next.playObservations) {
+          if (observation.type === 'card-played') tableSize++;
+          if (observation.type === 'bottom-taken' && tableSize > 0) {
+            pickups.push({
+              type: 'pickup',
+              seatId: observation.seatId,
+              card: observation.card,
+              tableSize,
+            });
+            tableSize--;
+          }
+        }
         if (plays.length === 1) {
           const play = plays[0]!;
           this.#pending = {
@@ -124,9 +158,20 @@ export class TableMotion {
             head: play.head,
             seatId: play.seatId,
             card: play.card,
+            ...(pickups.length ? { pickups } : {}),
             before: this.#baseline,
           };
         } else if (plays.length === 0) {
+          const pickup = pickups[0];
+          const observation = next.playObservations.find((o) => o.type === 'bottom-taken');
+          if (pickup && observation?.type === 'bottom-taken')
+            this.#pending = {
+              ...pickup,
+              key: action,
+              head: observation.head,
+              ...(pickups.length > 1 ? { pickups: pickups.slice(1) } : {}),
+              before: this.#baseline,
+            };
           const attempt = next.playAttempt;
           const violation = next.playObservations.find(
             (o) =>
@@ -170,6 +215,16 @@ export class TableMotion {
               seatId: pending.seatId,
               destination: pending.destination,
             };
+          else if (pending.type === 'pickup')
+            this.current = {
+              type: 'pickup',
+              head: view.head,
+              key: pending.key,
+              seatId: pending.seatId,
+              card: pending.card,
+              tableSize: pending.tableSize,
+              ...(pending.pickups ? { pickups: pending.pickups } : {}),
+            };
           else
             this.current = {
               type: 'play',
@@ -177,6 +232,7 @@ export class TableMotion {
               key: pending.key,
               seatId: pending.seatId,
               card: pending.card,
+              ...(pending.pickups ? { pickups: pending.pickups } : {}),
             };
         }
         this.#pending = null;
@@ -185,6 +241,7 @@ export class TableMotion {
         ? null
         : {
             head: view.head,
+            tableSize: view.state?.table.length ?? 0,
             dealing: view.state?.phase === 'dealing',
             playing: view.state?.phase === 'round' || view.state?.phase === 'between-rounds',
           };

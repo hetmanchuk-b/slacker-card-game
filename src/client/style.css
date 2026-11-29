@@ -287,7 +287,7 @@ textarea:user-invalid {
   text-align: center;
 }
 .card-drag-preview[data-face='back'],
-.table-dealing-card {
+.table-motion-card[data-face='back'] {
   background: repeating-linear-gradient(45deg, #243b53 0 5px, #354f68 5px 7px);
 }
 .table-motion-effects {
@@ -306,6 +306,7 @@ textarea:user-invalid {
   pointer-events: none;
 }
 .table-play-card,
+.table-pickup-card[data-face='front'],
 .table-return-card {
   display: grid;
   place-items: center;
@@ -319,6 +320,8 @@ textarea:user-invalid {
 }
 .table-play-card[data-suit='hearts'],
 .table-play-card[data-suit='diamonds'],
+.table-pickup-card[data-suit='hearts'],
+.table-pickup-card[data-suit='diamonds'],
 .table-return-card[data-suit='hearts'],
 .table-return-card[data-suit='diamonds'] {
   color: #a12832;

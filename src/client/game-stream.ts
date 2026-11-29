@@ -53,7 +53,13 @@ export type ReplacementVote = Readonly<{
 export type Transfer = Readonly<{ fromSeatId: string; toSeatId: string; card: Card }>;
 export type PlayObservation =
   | Readonly<{ type: 'card-played'; head: GameSnapshot['head']; seatId: string; card: Card }>
-  | Readonly<{ type: 'bottom-taken'; seatId: string; card: Card; automatic: boolean }>
+  | Readonly<{
+      type: 'bottom-taken';
+      head: GameSnapshot['head'];
+      seatId: string;
+      card: Card;
+      automatic: boolean;
+    }>
   | Readonly<{ type: 'stump-opened'; seatId: string; card: Card | null }>
   | Readonly<{ type: 'violation'; head: GameSnapshot['head']; seatId: string; reason: string }>;
 export type Peek = Readonly<{ card: Card; penaltyId: string }>;
@@ -714,6 +720,7 @@ export class GameStream {
                 return 'invalid';
               plays.push({
                 type: 'bottom-taken',
+                head: { ...v.head },
                 seatId: o.seatId,
                 card: card(o.card)!,
                 automatic: o.automatic,

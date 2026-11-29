@@ -69,6 +69,7 @@ Do not shorten these contracts merely to fit a context budget. A module's non-go
 | [Stage11.4 acceptance](stage-11-4-acceptance.md) | Mesh deck drag/native hand previews, gates and graphics-loss review fix | Verify that input increment's drag/preview/reset/privacy claims | Supporting increment acceptance evidence |
 | [Stage11.5 acceptance](stage-11-5-acceptance.md) | Back-only post-commit dealing motion, gates and reviewed lifecycle/head-matching fixes | Verify that dealing increment's motion/reset/privacy claims | Supporting increment acceptance evidence |
 | [Stage11.6 acceptance](stage-11-6-acceptance.md) | Committed public-play motion, actor-only rejection settling, current gates and review | Verify play/return/reset/privacy claims; not remaining motion types or completed Stage11 | Supporting increment acceptance evidence |
+| [Stage11.7 acceptance](stage-11-7-acceptance.md) | Committed manual/automatic bottom-pickup groups, recipient-only overlay faces, current gates and review | Verify pickup/round/reset/privacy claims; not completed Stage11 or final assets | Supporting increment acceptance evidence |
 | [Documentation audit](documentation-audit.md) | Migration inventory/sizes, preservation checks and context estimates | Review this reorganization, not ordinary development | Supporting migration evidence |
 | [Archive router](archive/README.md) | Completed-stage/history ledger directory and source provenance | Only a concrete old requirement, gate or regression question | Historical evidence router |
 

@@ -830,6 +830,197 @@ test('play motion requires exact fresh commit metadata; accepted violations sett
   client.close();
 });
 
+test('bottom pickup waits for its exact committed baseline, consumes feedback once and cancels on suspension', () => {
+  const { client, sockets } = fixture();
+  const motion = new TableMotion();
+  const visible = () => motion.current;
+  client.subscribe((next) => motion.receive(next));
+  client.connect();
+  const socket = sockets[0]!;
+  socket.deliver(playing());
+  const action = (sequence: number, version: number, commandId: string) => ({
+    protocolVersion: 1,
+    type: 'action',
+    delivery: { epoch: 'opaque', sequence },
+    view: {
+      head: { gameId: 'assigned-game', branchId: 'branch', version },
+      commandId,
+      observations: [{ type: 'bottom-taken', seatId: 'own', card: donationCard, automatic: false }],
+    },
+  });
+  const state = (sequence: number, version: number, paused = false) => {
+    const message = playing(sequence);
+    message.view.head.version = version;
+    message.view.control.paused = paused;
+    return message;
+  };
+  socket.deliver(action(2, 99, 'wrong-head'));
+  socket.deliver(state(3, 2));
+  assert.equal(motion.current, null);
+  client.takeBottom();
+  const request = socket.sent.at(-1) as { requestId: string };
+  socket.deliver(action(4, 3, request.requestId));
+  assert.equal(motion.current, null, 'fresh feedback is not yet a commit');
+  socket.deliver(state(5, 3));
+  assert.equal(visible()?.type, 'pickup');
+  const original = visible();
+  socket.deliver({
+    protocolVersion: 1,
+    type: 'command-ack',
+    requestId: request.requestId,
+    result: {
+      type: 'accepted',
+      outcome: 'played',
+      duplicate: false,
+      head: client.current.view!.head,
+    },
+  });
+  assert.equal(
+    client.current.moveStatus,
+    'played',
+    'receipt is independent of cosmetic completion',
+  );
+  assert.equal(motion.current, original);
+  motion.consume(request.requestId);
+  socket.deliver(state(6, 3));
+  assert.equal(motion.current, null, 'same-head state cannot replay pickup');
+  socket.deliver(action(7, 4, 'fresh-take'));
+  socket.deliver(state(8, 4));
+  assert.equal(visible()?.type, 'pickup');
+  socket.deliver(state(9, 4, true));
+  assert.equal(motion.current, null);
+  socket.deliver(state(10, 4));
+  assert.equal(motion.current, null, 'resume cannot replay pickup');
+  client.close();
+});
+
+test('one committed play can explain multiple automatic pickups without changing the fixed round target', () => {
+  const { client, sockets } = fixture();
+  const motion = new TableMotion();
+  const visible = () => motion.current;
+  client.subscribe((next) => motion.receive(next));
+  client.connect();
+  const socket = sockets[0]!;
+  socket.deliver(playing());
+  socket.deliver({
+    protocolVersion: 1,
+    type: 'action',
+    delivery: { epoch: 'opaque', sequence: 2 },
+    view: {
+      head: { gameId: 'assigned-game', branchId: 'branch', version: 2 },
+      commandId: 'play-and-pickups',
+      observations: [
+        { type: 'card-played', seatId: 'other', card: donationCard },
+        {
+          type: 'bottom-taken',
+          seatId: 'own',
+          card: playing().view.state.table[0],
+          automatic: true,
+        },
+        { type: 'bottom-taken', seatId: 'other', card: donationCard, automatic: true },
+      ],
+    },
+  });
+  assert.equal(motion.current, null);
+  const after = playing(3);
+  after.view.head.version = 2;
+  socket.deliver(after);
+  assert.equal(visible()?.type, 'play', 'existing play explanation is preserved');
+  assert.deepEqual(
+    visible()?.pickups?.map((p) => [p.seatId, p.tableSize]),
+    [
+      ['own', 2],
+      ['other', 1],
+    ],
+  );
+  assert.equal(client.current.view?.state?.round?.targetSize, 3);
+  socket.disconnect();
+  assert.equal(motion.current, null, 'the whole atomic group cancels together');
+  client.close();
+});
+
+test('pickup groups fail closed on unavailable rendering, uncertainty, rollback, procedure, epoch and state-only jumps', () => {
+  for (const interruption of [
+    'unavailable',
+    'uncertain',
+    'rollback',
+    'procedure',
+    'epoch',
+    'jump',
+  ] as const) {
+    const { client, sockets, timeout } = fixture();
+    const motion = new TableMotion();
+    client.subscribe((next) => motion.receive(next));
+    client.connect();
+    const socket = sockets[0]!;
+    socket.deliver(playing());
+    const action = (sequence: number, version: number, commandId: string) => ({
+      protocolVersion: 1,
+      type: 'action',
+      delivery: { epoch: 'opaque', sequence },
+      view: {
+        head: { gameId: 'assigned-game', branchId: 'branch', version },
+        commandId,
+        observations: [
+          {
+            type: 'bottom-taken',
+            seatId: 'own',
+            card: playing().view.state.table[0],
+            automatic: false,
+          },
+        ],
+      },
+    });
+    socket.deliver(action(2, 2, 'take'));
+    const after = playing(3);
+    after.view.head.version = 2;
+    socket.deliver(after);
+    assert.equal(motion.current?.type, 'pickup', interruption);
+    if (interruption === 'unavailable') motion.setAvailable(client.current.view!, false);
+    else if (interruption === 'uncertain') {
+      client.takeBottom();
+      timeout();
+    } else if (interruption === 'rollback')
+      socket.deliver({
+        protocolVersion: 1,
+        type: 'rollback-notice',
+        delivery: { epoch: 'rollback', sequence: 1 },
+        notice: {
+          actorId: 'own',
+          target: {
+            expected: { gameId: 'assigned-game', branch: 1, version: 2 },
+            beforeActionVersion: 1,
+          },
+          head: { gameId: 'assigned-game', branch: 2, version: 0 },
+        },
+      });
+    else if (interruption === 'procedure') {
+      const message = penaltyBaseline(4);
+      message.view.head.version = 2;
+      socket.deliver(message);
+    } else {
+      const message = playing(4);
+      message.view.head.version = interruption === 'jump' ? 3 : 2;
+      if (interruption === 'epoch') {
+        message.delivery.epoch = 'replacement';
+        message.delivery.sequence = 1;
+      }
+      socket.deliver(message);
+    }
+    assert.equal(motion.current, null, interruption);
+    if (interruption === 'unavailable') {
+      // A fresh action received while unavailable must not be replayed on recovery.
+      socket.deliver(action(4, 3, 'unpainted-take'));
+      const message = playing(5);
+      message.view.head.version = 3;
+      socket.deliver(message);
+      motion.setAvailable(client.current.view!, true);
+      assert.equal(motion.current, null);
+    }
+    client.close();
+  }
+});
+
 test('uncertain moves clear face feedback and are not replayed; reset invalidates late acknowledgments', () => {
   const { client, sockets, timeout } = fixture();
   client.connect();

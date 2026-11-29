@@ -104,7 +104,13 @@ test('current-action play and automatic bottom pickup survive empty final table 
       seatId: 'other',
       card: face('played', 10),
     },
-    { type: 'bottom-taken', seatId: 'own', card: face('bottom', 7), automatic: true },
+    {
+      type: 'bottom-taken',
+      head: { gameId: 'game', branchId: 'branch', version: 2 },
+      seatId: 'own',
+      card: face('bottom', 7),
+      automatic: true,
+    },
   ]);
   stream.receive(action(2, []));
   assert.equal(stream.playObservations.length, 2);

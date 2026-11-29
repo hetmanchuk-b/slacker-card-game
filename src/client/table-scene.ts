@@ -383,6 +383,20 @@ export function createTableScene(canvas: HTMLCanvasElement) {
           seat: hand.seat,
         };
       },
+      pickupPath(actorId: string, tableSize: number) {
+        const hand = this.dealingPath(actorId, 'hand');
+        if (!hand || tableSize < 1) return null;
+        // Source is the bottom of the explicitly observed pre-pickup stack,
+        // not the (possibly empty/new-round) final table.
+        const point = new THREE.Vector3(-((tableSize - 1) / 2) * 0.32, 0, 0.08).project(camera);
+        return {
+          from: { x: ((point.x + 1) * width) / 2, y: ((1 - point.y) * height) / 2 },
+          to: hand.to,
+          width: hand.width / 1.3,
+          height: hand.height / 1.3,
+          seat: hand.seat,
+        };
+      },
       deckTarget(): TableHit | null {
         const mesh = surfaces.find((surface) => targets.get(surface)?.type === 'draw-card');
         return mesh ? bounds(mesh) : null;

@@ -7,7 +7,7 @@ import { createTableScene } from './table-scene.ts';
 import type { TableSeat } from './table-scene.ts';
 import { cardLabel } from './DealingView.tsx';
 import type { CardDragUI } from './use-card-drag.ts';
-import type { TableMotion } from './table-motion.ts';
+import type { TableMotion, TableMove, PickupMove } from './table-motion.ts';
 
 /** Authorized current-state view; mesh input reuses existing client commands. */
 export function TablePresentation({
@@ -63,15 +63,15 @@ export function TablePresentation({
     let painted: GameSnapshot | null = null;
     let paintedWidth = 0;
     let paintedHeight = 0;
-    let animation: Animation | null = null;
+    let animations: Animation[] = [];
     let motionKey: string | null = null;
     const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     const stopMotion = () => {
-      if (animation) {
+      for (const animation of animations) {
         animation.onfinish = null;
         animation.cancel();
-        animation = null;
       }
+      animations = [];
       if (motionKey !== null) motion.consume(motionKey);
       motionKey = null;
       effects.current?.replaceChildren();
@@ -90,19 +90,15 @@ export function TablePresentation({
         motion.consume(move.key);
       stopMotion();
     };
-    const animateMove = () => {
-      const move = motion.current;
-      if (!move || motionKey === move.key) return;
-      stopMotion();
+    const animateEffect = (move: TableMove | PickupMove) => {
       const layer = effects.current;
       const path =
         move.type === 'draw'
           ? current?.dealingPath(move.seatId, move.destination)
-          : current?.playPath(move.seatId, move.card.id);
-      if (!layer || !path || motionPreference.matches) {
-        motion.consume(move.key);
-        return;
-      }
+          : move.type === 'pickup'
+            ? current?.pickupPath(move.seatId, move.tableSize)
+            : current?.playPath(move.seatId, move.card.id);
+      if (!layer || !path) return;
       const field = container.getBoundingClientRect();
       const box = layer.getBoundingClientRect();
       const from = { ...path.from };
@@ -114,11 +110,8 @@ export function TablePresentation({
         const tray = layer.parentElement
           ?.querySelector('.table-private-hand')
           ?.getBoundingClientRect();
-        if (!tray) {
-          motion.consume(move.key);
-          return;
-        }
-        const point = move.type === 'draw' ? to : from;
+        if (!tray) return;
+        const point = move.type === 'draw' || move.type === 'pickup' ? to : from;
         point.x = tray.left + tray.width / 2 - field.left;
         point.y = tray.top + Math.min(tray.height / 2, 50) - field.top;
       }
@@ -137,7 +130,6 @@ export function TablePresentation({
           slot.bottom <= 0 ||
           slot.top >= innerHeight
         ) {
-          motion.consume(move.key);
           return;
         }
         from.x = to.x = slot.left + slot.width / 2 - field.left;
@@ -149,8 +141,11 @@ export function TablePresentation({
       const kind = move.type === 'draw' ? 'dealing' : move.type;
       card.className = `table-motion-card table-${kind}-card`;
       card.dataset.testid = `table-${kind}-card`;
+      const back =
+        move.type === 'draw' || (move.type === 'pickup' && move.seatId !== latest.current.seatId);
+      card.dataset.face = back ? 'back' : 'front';
       if (move.type === 'draw') card.dataset.destination = move.destination;
-      else {
+      else if (!back) {
         card.textContent = cardLabel(move.card);
         card.dataset.suit = move.card.face.suit;
       }
@@ -160,18 +155,14 @@ export function TablePresentation({
       card.style.top = `${field.top - box.top + from.y}px`;
       card.style.width = `${width}px`;
       card.style.height = `${height}px`;
-      if (move.type !== 'draw') {
+      if (!back) {
         card.style.fontSize = `${width * 0.2}px`;
         card.style.padding = `${width * 0.03}px`;
         card.style.borderWidth = `${width * 0.03}px`;
       }
-      if (typeof card.animate !== 'function') {
-        motion.consume(move.key);
-        return;
-      }
+      if (typeof card.animate !== 'function') return;
       layer.append(card);
-      motionKey = move.key;
-      animation = card.animate(
+      const animation = card.animate(
         move.type === 'return'
           ? [
               { transform: 'translate(-50%, -50%)' },
@@ -186,10 +177,21 @@ export function TablePresentation({
             ],
         { duration: move.type === 'return' ? 120 : 220, easing: 'ease-out', fill: 'both' },
       );
-      const running = animation;
+      animations.push(animation);
       animation.onfinish = () => {
-        if (animation === running) stopMotion();
+        if (animations.every((running) => running.playState === 'finished')) stopMotion();
       };
+    };
+    const animateMove = () => {
+      const move = motion.current;
+      if (!move || motionKey === move.key) return;
+      stopMotion();
+      motionKey = move.key;
+      if (!motionPreference.matches) {
+        animateEffect(move);
+        for (const pickup of move.pickups ?? []) animateEffect(pickup);
+      }
+      if (animations.length === 0) stopMotion();
     };
     pick.current = (x, y, minimum) => {
       if (

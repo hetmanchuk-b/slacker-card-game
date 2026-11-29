@@ -1402,6 +1402,260 @@ test('transfer motion rejects mismatched heads, missing/paused sources and block
   }
 });
 
+test('discard motion requires a fresh exact committed public stack completion, keeps the prior fixed target and never delays receipts or replays', () => {
+  const { client, sockets } = fixture();
+  const motion = new TableMotion();
+  const visible = () => motion.current;
+  client.subscribe((next) => motion.receive(next));
+  client.connect();
+  const socket = sockets[0]!;
+  const before = playing();
+  Object.assign(before.view.state, {
+    table: [
+      { id: 'bottom', face: { suit: 'hearts', rank: 6 } },
+      { id: 'middle', face: { suit: 'hearts', rank: 7 } },
+    ],
+  });
+  socket.deliver(before);
+  client.playCard('donation');
+  const request = socket.sent.at(-1) as { requestId: string };
+  socket.deliver({
+    protocolVersion: 1,
+    type: 'action',
+    delivery: { epoch: 'opaque', sequence: 2 },
+    view: {
+      head: { gameId: 'assigned-game', branchId: 'branch', version: 2 },
+      commandId: request.requestId,
+      observations: [{ type: 'card-played', seatId: 'own', card: donationCard }],
+    },
+  });
+  assert.equal(motion.current, null, 'no departure during the action/state gap');
+  socket.deliver({
+    protocolVersion: 1,
+    type: 'command-ack',
+    requestId: request.requestId,
+    result: {
+      type: 'accepted',
+      outcome: 'played',
+      duplicate: false,
+      head: { gameId: 'assigned-game', branchId: 'branch', version: 2 },
+    },
+  });
+  assert.equal(client.current.moveStatus, 'played', 'acknowledgment never waits for motion');
+  assert.equal(motion.current, null, 'acknowledgment is not a baseline');
+  const after = playing(3);
+  after.view.head.version = 2;
+  after.view.state.table = [];
+  after.view.state.discardCount = 3;
+  after.view.state.players[2]!.status = 'won';
+  after.view.state.players[2]!.handCount = 0;
+  after.view.state.players[2]!.stumpCount = 0;
+  Object.assign(after.view.state, {
+    phase: { type: 'between-rounds', leaderId: 'own', nextRoundNumber: 2 },
+  });
+  socket.deliver(after);
+  assert.equal(visible()?.type, 'play', 'fresh played-face explanation remains in the same group');
+  assert.equal(
+    visible()?.discard,
+    3,
+    'completion uses the prior target, not the two remaining active seats',
+  );
+  const original = visible();
+  const same = structuredClone(after);
+  same.delivery.sequence = 4;
+  socket.deliver(same);
+  assert.equal(motion.current, original);
+  motion.consume(request.requestId);
+  same.delivery.sequence = 5;
+  socket.deliver(same);
+  assert.equal(motion.current, null, 'same-head state never replays the departure');
+  client.close();
+});
+
+test('discard proof fails closed for count-only changes, pickups, mismatched heads and ambiguous public stack transitions', () => {
+  for (const variant of [
+    'state-only',
+    'no-observation',
+    'pickup',
+    'wrong-head',
+    'head-jump',
+    'wrong-delta',
+    'short-source',
+    'duplicate-card',
+    'mixed-feedback',
+    'retained-table',
+    'unfinished-round',
+    'paused',
+    'unavailable',
+  ] as const) {
+    const { client, sockets } = fixture();
+    const motion = new TableMotion();
+    const visible = () => motion.current;
+    client.subscribe((next) => motion.receive(next));
+    client.connect();
+    const socket = sockets[0]!;
+    const before = playing();
+    Object.assign(before.view.state, {
+      table: [
+        { id: 'bottom', face: { suit: 'hearts', rank: 6 } },
+        { id: 'middle', face: { suit: 'hearts', rank: 7 } },
+      ],
+    });
+    if (variant === 'pickup' || variant === 'short-source') before.view.state.table.pop();
+    socket.deliver(before);
+    assert.equal(client.current.status, 'observing');
+    if (variant === 'unavailable') motion.setAvailable(client.current.view!, false);
+    if (variant !== 'state-only') {
+      let observations: object[] = [{ type: 'card-played', seatId: 'own', card: donationCard }];
+      if (variant === 'no-observation') observations = [];
+      if (variant === 'pickup')
+        observations = [
+          {
+            type: 'bottom-taken',
+            seatId: 'own',
+            card: before.view.state.table[0],
+            automatic: false,
+          },
+        ];
+      if (variant === 'duplicate-card')
+        observations = [{ type: 'card-played', seatId: 'other', card: before.view.state.table[1] }];
+      if (variant === 'mixed-feedback')
+        observations.push({ type: 'stump-opened', seatId: 'other', card: null });
+      socket.deliver({
+        protocolVersion: 1,
+        type: 'action',
+        delivery: { epoch: 'opaque', sequence: 2 },
+        view: {
+          head: {
+            gameId: 'assigned-game',
+            branchId: 'branch',
+            version: variant === 'wrong-head' ? 99 : 2,
+          },
+          commandId: 'candidate',
+          observations,
+        },
+      });
+    }
+    const after = playing(variant === 'state-only' ? 2 : 3);
+    after.view.head.version = variant === 'head-jump' ? 3 : 2;
+    after.view.state.table =
+      variant === 'retained-table' ? before.view.state.table.slice(0, 1) : [];
+    after.view.state.discardCount = variant === 'wrong-delta' ? 2 : variant === 'pickup' ? 0 : 3;
+    after.view.control.paused = variant === 'paused';
+    if (variant !== 'unfinished-round')
+      Object.assign(after.view.state, {
+        phase: { type: 'between-rounds', leaderId: 'own', nextRoundNumber: 2 },
+      });
+    socket.deliver(after);
+    assert.equal(
+      client.current.status,
+      'observing',
+      `${variant}: used fields must be valid, not decoder rejection`,
+    );
+    assert.equal(visible()?.discard, undefined, variant);
+    if (variant === 'unavailable') motion.setAvailable(client.current.view!, true);
+    after.delivery.sequence++;
+    socket.deliver(after);
+    assert.equal(
+      visible()?.discard,
+      undefined,
+      'same-head refresh cannot turn skipped feedback into movement',
+    );
+    client.close();
+  }
+});
+
+test('committed discard groups cancel together on newer actions, pause, rollback, epoch, uncertainty and renderer availability', () => {
+  for (const boundary of [
+    'new-action',
+    'pause',
+    'rollback',
+    'epoch',
+    'uncertainty',
+    'unavailable',
+  ] as const) {
+    const { client, sockets, timeout } = fixture();
+    const motion = new TableMotion();
+    const visible = () => motion.current;
+    client.subscribe((next) => motion.receive(next));
+    client.connect();
+    const socket = sockets[0]!;
+    const before = playing();
+    Object.assign(before.view.state, {
+      table: [
+        { id: 'bottom', face: { suit: 'hearts', rank: 6 } },
+        { id: 'middle', face: { suit: 'hearts', rank: 7 } },
+      ],
+    });
+    socket.deliver(before);
+    const action = (
+      sequence: number,
+      version: number,
+      commandId: string,
+      observations: object[],
+    ) => ({
+      protocolVersion: 1,
+      type: 'action',
+      delivery: { epoch: 'opaque', sequence },
+      view: {
+        head: { gameId: 'assigned-game', branchId: 'branch', version },
+        commandId,
+        observations,
+      },
+    });
+    socket.deliver(
+      action(2, 2, 'complete', [
+        {
+          type: 'card-played',
+          seatId: 'other',
+          card: { id: 'played-other', face: { suit: 'hearts', rank: 10 } },
+        },
+      ]),
+    );
+    const after = playing(3);
+    after.view.head.version = 2;
+    after.view.state.table = [];
+    after.view.state.discardCount = 3;
+    Object.assign(after.view.state, {
+      phase: { type: 'between-rounds', leaderId: 'own', nextRoundNumber: 2 },
+    });
+    socket.deliver(after);
+    assert.equal(visible()?.discard, 3);
+    if (boundary === 'new-action') socket.deliver(action(4, 3, 'unrelated', []));
+    if (boundary === 'pause') {
+      after.delivery.sequence = 4;
+      after.view.control.paused = true;
+      socket.deliver(after);
+    }
+    if (boundary === 'rollback')
+      socket.deliver({
+        protocolVersion: 1,
+        type: 'rollback-notice',
+        delivery: { epoch: 'rollback', sequence: 1 },
+        notice: {
+          actorId: 'own',
+          target: {
+            expected: { gameId: 'assigned-game', branch: 1, version: 2 },
+            beforeActionVersion: 1,
+          },
+          head: { gameId: 'assigned-game', branch: 2, version: 0 },
+        },
+      });
+    if (boundary === 'epoch') {
+      after.delivery.epoch = 'replacement';
+      after.delivery.sequence = 1;
+      socket.deliver(after);
+    }
+    if (boundary === 'uncertainty') {
+      client.takeBottom();
+      timeout();
+    }
+    if (boundary === 'unavailable') motion.setAvailable(client.current.view!, false);
+    assert.equal(motion.current, null, boundary);
+    client.close();
+  }
+});
+
 test('uncertain moves clear face feedback and are not replayed; reset invalidates late acknowledgments', () => {
   const { client, sockets, timeout } = fixture();
   client.connect();

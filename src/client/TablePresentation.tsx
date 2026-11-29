@@ -101,7 +101,9 @@ export function TablePresentation({
               ? current?.openingPath(move.seatId, move.stumpCount, move.index)
               : move.type === 'transfer'
                 ? current?.transferPath(move.fromSeatId, move.seatId)
-                : current?.playPath(move.seatId, move.card.id);
+                : move.type === 'discard'
+                  ? current?.discardPath()
+                  : current?.playPath(move.seatId, move.card.id);
       if (!layer || !path) return;
       if (
         move.type === 'transfer' &&
@@ -114,6 +116,7 @@ export function TablePresentation({
       const from = { ...path.from };
       const to = { ...path.to };
       if (
+        move.type !== 'discard' &&
         (move.seatId === latest.current.seatId ||
           (move.type === 'transfer' && move.fromSeatId === latest.current.seatId)) &&
         (move.type !== 'draw' || move.destination === 'hand')
@@ -160,16 +163,18 @@ export function TablePresentation({
       card.dataset.testid = `table-${kind}-card`;
       const back =
         move.type === 'draw' ||
+        move.type === 'discard' ||
         ((move.type === 'pickup' || move.type === 'open') &&
           move.seatId !== latest.current.seatId) ||
         (move.type === 'open' && move.card === null);
       card.dataset.face = back ? 'back' : 'front';
       if (move.type === 'draw') card.dataset.destination = move.destination;
+      else if (move.type === 'discard') card.dataset.count = String(move.count);
       else if (!back && move.card) {
         card.textContent = cardLabel(move.card);
         card.dataset.suit = move.card.face.suit;
       }
-      card.dataset.seat = String(path.seat);
+      if (path.seat !== null) card.dataset.seat = String(path.seat);
       card.setAttribute('aria-hidden', 'true');
       card.style.left = `${field.left - box.left + from.x}px`;
       card.style.top = `${field.top - box.top + from.y}px`;
@@ -195,7 +200,11 @@ export function TablePresentation({
                 transform: `translate(calc(-50% + ${to.x - from.x}px), calc(-50% + ${to.y - from.y}px))`,
               },
             ],
-        { duration: move.type === 'return' ? 120 : 220, easing: 'ease-out', fill: 'both' },
+        {
+          duration: move.type === 'return' ? 120 : move.type === 'discard' ? 180 : 220,
+          easing: 'ease-out',
+          fill: 'both',
+        },
       );
       animations.push(animation);
       animation.onfinish = () => {
@@ -210,6 +219,14 @@ export function TablePresentation({
       if (!motionPreference.matches) {
         animateEffect(move);
         for (const pickup of move.pickups ?? []) animateEffect(pickup);
+        if (move.discard)
+          animateEffect({
+            type: 'discard',
+            count: move.discard,
+            key: move.key,
+            head: move.head,
+            seatId: move.seatId,
+          });
         for (const transfer of move.transfers ?? [])
           animateEffect({
             type: 'transfer',

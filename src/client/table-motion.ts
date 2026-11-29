@@ -7,6 +7,9 @@ type Baseline = Readonly<{
   playing: boolean;
   penaltyRecipient: string | null;
   tableSize: number;
+  tableIds: readonly string[];
+  targetSize: number | null;
+  discardCount: number;
   ownStumps: readonly string[];
   stumps: readonly Readonly<{ id: string; stumpCount: number }>[];
 }>;
@@ -22,6 +25,7 @@ type MoveIdentity = Readonly<{
   seatId: string;
   pickups?: readonly PickupMove[];
   transfers?: readonly Transfer[];
+  discard?: number;
 }>;
 export type TableMove = MoveIdentity &
   (
@@ -30,6 +34,7 @@ export type TableMove = MoveIdentity &
     | Readonly<{ type: 'pickup'; card: Card; tableSize: number }>
     | Readonly<{ type: 'open'; card: Card | null; index: number | null; stumpCount: number }>
     | Readonly<{ type: 'transfer'; fromSeatId: string; card: Card }>
+    | Readonly<{ type: 'discard'; count: number }>
     | Readonly<{ type: 'return'; card: Card; index: number }>
   );
 type Pending = MoveIdentity &
@@ -196,6 +201,15 @@ export class TableMotion {
             seatId: play.seatId,
             card: play.card,
             ...(pickups.length ? { pickups } : {}),
+            // Only an unambiguous fresh play can complete this authorized stack.
+            // Counts alone, a pickup-cleared table or a hidden transfer are not proof.
+            ...(next.playObservations.length === 1 &&
+            next.transfers.length === 0 &&
+            this.#baseline.targetSize !== null &&
+            this.#baseline.tableSize + 1 === this.#baseline.targetSize &&
+            !this.#baseline.tableIds.includes(play.card.id)
+              ? { discard: this.#baseline.targetSize }
+              : {}),
             before: this.#baseline,
           };
         } else if (plays.length === 0) {
@@ -315,6 +329,12 @@ export class TableMotion {
               seatId: pending.seatId,
               card: pending.card,
               ...(pending.pickups ? { pickups: pending.pickups } : {}),
+              ...(pending.discard &&
+              view.state?.table.length === 0 &&
+              (view.state.phase === 'between-rounds' || view.state.phase === 'finished') &&
+              view.state.discardCount - pending.before.discardCount === pending.discard
+                ? { discard: pending.discard }
+                : {}),
             };
         }
         this.#pending = null;
@@ -325,6 +345,9 @@ export class TableMotion {
           : {
               head: view.head,
               tableSize: view.state?.table.length ?? 0,
+              tableIds: view.state?.table.map((card) => card.id) ?? [],
+              targetSize: view.state?.round?.targetSize ?? null,
+              discardCount: view.state?.discardCount ?? 0,
               ownStumps: view.state?.own.stumps ?? [],
               stumps: view.state?.players.map(({ id, stumpCount }) => ({ id, stumpCount })) ?? [],
               penaltyRecipient: penaltySource ? view.penalty!.recipientId : null,

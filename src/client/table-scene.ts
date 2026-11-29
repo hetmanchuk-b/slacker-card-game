@@ -436,6 +436,20 @@ export function createTableScene(canvas: HTMLCanvasElement) {
           seat: to.seat,
         };
       },
+      discardPath() {
+        if (!snapshot?.state || disposed) return null;
+        const project = (x: number, y: number, z: number) => {
+          const point = new THREE.Vector3(x, y, z).project(camera);
+          return { x: ((point.x + 1) * width) / 2, y: ((1 - point.y) * height) / 2 };
+        };
+        return {
+          from: project(0, 0, 0.08),
+          to: project(3.8, 0, 0.06),
+          width: project(0.5, 0, 0.08).x - project(-0.5, 0, 0.08).x,
+          height: project(0, -0.7, 0.08).y - project(0, 0.7, 0.08).y,
+          seat: null,
+        };
+      },
       deckTarget(): TableHit | null {
         const mesh = surfaces.find((surface) => targets.get(surface)?.type === 'draw-card');
         return mesh ? bounds(mesh) : null;

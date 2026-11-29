@@ -91,7 +91,12 @@ test('own faces and closed handles are validated; fresh draw actors survive the 
     ),
     'meta',
   );
-  assert.deepEqual(stream.draw, { seatId: 'other', destination: 'stump', rejected: false });
+  assert.deepEqual(stream.draw, {
+    head: { gameId: 'game', branchId: 'branch', version: 1 },
+    seatId: 'other',
+    destination: 'stump',
+    rejected: false,
+  });
   assert.equal(stream.receive(state('epoch', 3)), 'state');
   assert.equal(stream.draw?.seatId, 'other');
   assert.equal(stream.receive(action(2, [{ type: 'draw-rejected', seatId: 'own' }])), 'ignored');

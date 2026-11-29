@@ -7,11 +7,13 @@ import { createTableScene } from './table-scene.ts';
 import type { TableSeat } from './table-scene.ts';
 import { cardLabel } from './DealingView.tsx';
 import type { CardDragUI } from './use-card-drag.ts';
+import type { DealingMotion } from './dealing-motion.ts';
 
 /** Authorized current-state view; mesh input reuses existing client commands. */
 export function TablePresentation({
   view,
   seatId,
+  dealingMotion,
   drawEnabled,
   moveEnabled,
   onDraw,
@@ -22,6 +24,7 @@ export function TablePresentation({
 }: Readonly<{
   view: GameSnapshot;
   seatId: string;
+  dealingMotion: DealingMotion;
   drawEnabled: boolean;
   moveEnabled: boolean;
   onDraw: () => void;
@@ -32,6 +35,7 @@ export function TablePresentation({
 }>) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLDivElement>(null);
+  const effects = useRef<HTMLDivElement>(null);
   const latest = useRef({ view, seatId, drawEnabled, moveEnabled });
   const pick = useRef<(x: number, y: number, minimum: number) => TableHit | null>(() => null);
   const input = useTableClick(
@@ -55,9 +59,91 @@ export function TablePresentation({
     let active = true;
     let failed = false;
     let visible = false;
+    let visibilityKnown = false;
     let painted: GameSnapshot | null = null;
     let paintedWidth = 0;
     let paintedHeight = 0;
+    let animation: Animation | null = null;
+    let motionKey: string | null = null;
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const stopMotion = () => {
+      if (animation) {
+        animation.onfinish = null;
+        animation.cancel();
+        animation = null;
+      }
+      if (motionKey !== null) dealingMotion.consume(motionKey);
+      motionKey = null;
+      effects.current?.replaceChildren();
+    };
+    const cancelMotion = () => {
+      // A retiring table can become nonvisible during an action/state gap.
+      // Consume its current overlay, not the next baseline's pending draw.
+      const move = dealingMotion.current;
+      const head = latest.current.view.head;
+      if (
+        move &&
+        move.head.gameId === head.gameId &&
+        move.head.branchId === head.branchId &&
+        move.head.version === head.version
+      )
+        dealingMotion.consume(move.key);
+      stopMotion();
+    };
+    const animateDraw = () => {
+      const move = dealingMotion.current;
+      if (!move || motionKey === move.key) return;
+      stopMotion();
+      const layer = effects.current;
+      const path = current?.dealingPath(move.seatId, move.destination);
+      if (!layer || !path || motionPreference.matches) {
+        dealingMotion.consume(move.key);
+        return;
+      }
+      const field = container.getBoundingClientRect();
+      const box = layer.getBoundingClientRect();
+      const to = { ...path.to };
+      if (move.seatId === latest.current.seatId && move.destination === 'hand') {
+        const tray = layer.parentElement
+          ?.querySelector('.table-private-hand')
+          ?.getBoundingClientRect();
+        if (!tray) {
+          dealingMotion.consume(move.key);
+          return;
+        }
+        to.x = tray.left + tray.width / 2 - field.left;
+        to.y = tray.top + Math.min(tray.height / 2, 50) - field.top;
+      }
+      const card = document.createElement('div');
+      card.className = 'table-dealing-card';
+      card.dataset.testid = 'table-dealing-card';
+      card.dataset.destination = move.destination;
+      card.dataset.seat = String(path.seat);
+      card.setAttribute('aria-hidden', 'true');
+      card.style.left = `${field.left - box.left + path.from.x}px`;
+      card.style.top = `${field.top - box.top + path.from.y}px`;
+      card.style.width = `${path.width}px`;
+      card.style.height = `${path.height}px`;
+      if (typeof card.animate !== 'function') {
+        dealingMotion.consume(move.key);
+        return;
+      }
+      layer.append(card);
+      motionKey = move.key;
+      animation = card.animate(
+        [
+          { transform: 'translate(-50%, -50%)' },
+          {
+            transform: `translate(calc(-50% + ${to.x - path.from.x}px), calc(-50% + ${to.y - path.from.y}px))`,
+          },
+        ],
+        { duration: 220, easing: 'ease-out', fill: 'both' },
+      );
+      const running = animation;
+      animation.onfinish = () => {
+        if (animation === running) stopMotion();
+      };
+    };
     pick.current = (x, y, minimum) => {
       if (
         !active ||
@@ -85,6 +171,8 @@ export function TablePresentation({
     const unavailable = () => {
       if (!active || failed) return;
       failed = true;
+      dealingMotion.setAvailable(latest.current.view, false);
+      cancelMotion();
       // Graphics failure removes the native tray as well as canvas sources.
       drag.cancel();
       input.cancel();
@@ -96,7 +184,20 @@ export function TablePresentation({
       observer.disconnect();
     };
     const draw = () => {
-      if (!active || failed || document.hidden || !visible) return;
+      if (
+        motionKey !== null &&
+        (dealingMotion.current?.key !== motionKey ||
+          latest.current.view.paused ||
+          latest.current.view.hasProcedure)
+      )
+        stopMotion();
+      if (!active) return;
+      if (failed || document.hidden || (visibilityKnown && !visible)) {
+        dealingMotion.setAvailable(latest.current.view, false);
+        cancelMotion();
+        return;
+      }
+      if (!visible) return;
       if (pending !== null) clearTimeout(pending);
       // Coalesce publications outside React's layout/receipt work. StrictMode's
       // first setup is canceled before it can allocate a second WebGL renderer.
@@ -114,23 +215,31 @@ export function TablePresentation({
           paintedWidth = box.width;
           paintedHeight = box.height;
           setStatus('Table ready');
+          dealingMotion.setAvailable(latest.current.view, true);
+          animateDraw();
         } catch {
           unavailable();
         }
       }, 0);
     };
     const observer = new ResizeObserver(() => {
+      if (!active) return;
       input.cancel();
+      if (paintedWidth > 0) cancelMotion();
       painted = null;
       draw();
     });
     // Lazy initialization follows exact viewport visibility; HTML gameplay and
     // receipts remain live. Entering the viewport uses only the latest view.
     const visibility = new IntersectionObserver((entries) => {
+      if (!active) return;
+      visibilityKnown = true;
       visible = entries.some((entry) => entry.isIntersecting);
       if (visible) draw();
       else {
         input.cancel();
+        dealingMotion.setAvailable(latest.current.view, false);
+        cancelMotion();
         if (pending !== null) {
           clearTimeout(pending);
           pending = null;
@@ -141,8 +250,14 @@ export function TablePresentation({
       event.preventDefault();
       unavailable();
     };
+    const hidden = () => {
+      if (document.hidden) cancelMotion();
+      else draw();
+    };
     element.addEventListener('webglcontextlost', lost);
-    document.addEventListener('visibilitychange', draw);
+    document.addEventListener('visibilitychange', hidden);
+    window.addEventListener('resize', cancelMotion);
+    motionPreference.addEventListener('change', cancelMotion);
     observer.observe(container);
     visibility.observe(container);
     refresh.current = draw;
@@ -151,16 +266,19 @@ export function TablePresentation({
       active = false;
       pick.current = () => null;
       input.cancel();
+      stopMotion();
       refresh.current = () => {};
       if (pending !== null) clearTimeout(pending);
       observer.disconnect();
       visibility.disconnect();
       element.removeEventListener('webglcontextlost', lost);
-      document.removeEventListener('visibilitychange', draw);
+      document.removeEventListener('visibilitychange', hidden);
+      window.removeEventListener('resize', cancelMotion);
+      motionPreference.removeEventListener('change', cancelMotion);
       current?.dispose();
       current = null;
     };
-  }, [generation, input.cancel, drag.cancel]);
+  }, [generation, input.cancel, drag.cancel, dealingMotion]);
   useLayoutEffect(() => {
     latest.current = { view, seatId, drawEnabled, moveEnabled };
     refresh.current();
@@ -174,6 +292,7 @@ export function TablePresentation({
       data-testid="table-presentation"
       aria-label="Table overview"
     >
+      <div ref={effects} className="table-dealing-effects" aria-hidden="true" />
       <h4>At the table</h4>
       <p data-testid="table-render-status">{status}</p>
       {unavailable ? (

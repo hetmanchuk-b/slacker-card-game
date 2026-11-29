@@ -331,6 +331,39 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         const hit = bounds(mesh);
         return hit && hit.width >= minimumSize && hit.height >= minimumSize ? hit : null;
       },
+      dealingPath(actorId: string, destination: 'hand' | 'stump') {
+        const state = snapshot?.state;
+        if (!state || disposed) return null;
+        const actor = state.players.findIndex((p) => p.id === actorId);
+        const local = state.players.findIndex((p) => p.id === seatId);
+        if (actor < 0 || local < 0) return null;
+        const angle =
+          (((actor - local + state.players.length) % state.players.length) * Math.PI * 2) /
+          state.players.length;
+        const x = -Math.sin(angle),
+          y = -Math.cos(angle);
+        const project = (a: number, b: number, z: number) => {
+          const point = new THREE.Vector3(a, b, z).project(camera);
+          return { x: ((point.x + 1) * width) / 2, y: ((1 - point.y) * height) / 2 };
+        };
+        const count = state.players[actor]!.stumpCount;
+        if (destination === 'stump' && count === 0) return null;
+        const offset = ((count - 1) / 2) * (actor === local ? 1.6 : 1.15);
+        return {
+          from: project(-3.8, 0, 0.06),
+          width: project(-3.15, 0, 0.06).x - project(-4.45, 0, 0.06).x,
+          height: project(-3.8, -0.91, 0.06).y - project(-3.8, 0.91, 0.06).y,
+          to:
+            destination === 'hand'
+              ? project(x * 7.4, y * 7.4, 0.05)
+              : project(
+                  x * 5.6 + offset * Math.cos(angle),
+                  y * 5.6 - offset * Math.sin(angle),
+                  0.05,
+                ),
+          seat: actor + 1,
+        };
+      },
       deckTarget(): TableHit | null {
         const mesh = surfaces.find((surface) => targets.get(surface)?.type === 'draw-card');
         return mesh ? bounds(mesh) : null;

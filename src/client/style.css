@@ -286,8 +286,24 @@ textarea:user-invalid {
     serif;
   text-align: center;
 }
-.card-drag-preview[data-face='back'] {
+.card-drag-preview[data-face='back'],
+.table-dealing-card {
   background: repeating-linear-gradient(45deg, #243b53 0 5px, #354f68 5px 7px);
+}
+.table-dealing-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.table-dealing-card {
+  position: absolute;
+  inline-size: 36px;
+  block-size: 50px;
+  border: 2px solid #fffcf3;
+  border-radius: 4px;
+  outline: 1px solid #243b53;
+  pointer-events: none;
 }
 .drag-area {
   min-block-size: 3rem;
@@ -406,6 +422,7 @@ dialog::backdrop {
   background: #0008;
 }
 .table-presentation {
+  position: relative;
   min-inline-size: 0;
   margin-block: 1.5rem;
 }

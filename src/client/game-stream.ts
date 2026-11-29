@@ -4,7 +4,12 @@ export type MatchResult =
   | Readonly<{ type: 'last-player'; loserId: string }>
   | Readonly<{ type: 'draw'; remainingSeatIds: readonly string[] }>;
 export type Card = Readonly<{ id: string; face: Readonly<{ suit: string; rank: number }> }>;
-export type Draw = Readonly<{ seatId: string; rejected: boolean; destination?: 'hand' | 'stump' }>;
+export type Draw = Readonly<{
+  head: GameSnapshot['head'];
+  seatId: string;
+  rejected: boolean;
+  destination?: 'hand' | 'stump';
+}>;
 export type Reveal = Readonly<{ card: Card; recipientId: string; expiresAt: number }>;
 export type DisplayTimer = Readonly<{
   id: string;
@@ -751,7 +756,7 @@ export class GameStream {
             return 'invalid';
           if (o.type === 'draw-rejected') {
             if (!exact(o, ['type', 'seatId'])) return 'invalid';
-            this.draw = { seatId: o.seatId, rejected: true };
+            this.draw = { head: { ...v.head }, seatId: o.seatId, rejected: true };
           } else {
             if (
               !exact(o, ['type', 'seatId', 'destination', 'card']) ||
@@ -760,7 +765,12 @@ export class GameStream {
                 (o.seatId !== this.#seatId || o.destination !== 'hand' || !card(o.card)))
             )
               return 'invalid';
-            this.draw = { seatId: o.seatId, rejected: false, destination: o.destination };
+            this.draw = {
+              head: { ...v.head },
+              seatId: o.seatId,
+              rejected: false,
+              destination: o.destination,
+            };
           }
         }
         this.actionIds = [...this.actionIds.filter((id) => id !== v.commandId), v.commandId].slice(

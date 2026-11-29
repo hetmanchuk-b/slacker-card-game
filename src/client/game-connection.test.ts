@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameConnection } from './game-connection.ts';
+import { DealingMotion } from './dealing-motion.ts';
 import type { GameSocket } from './game-connection.ts';
 class FakeSocket implements GameSocket {
   connected = false;
@@ -273,6 +274,107 @@ test('draw sends only the confirmed route, permits out-of-turn attempts and neve
   assert.equal(client.current.drawStatus, 'rejected');
   client.close();
 });
+test('dealing presentation consumes fresh connection observations once after their baseline, never receipts, retained feedback or resets', () => {
+  const { client, sockets } = fixture();
+  const motion = new DealingMotion();
+  const currentMotion = () => motion.current;
+  client.subscribe((next) => motion.receive(next));
+  client.connect();
+  const socket = sockets[0]!;
+  socket.deliver(dealing());
+  const state = (sequence: number, version: number, paused = false) => {
+    const wire = dealing(sequence);
+    wire.view.head.version = version;
+    wire.view.control.paused = paused;
+    return wire;
+  };
+  const action = (sequence: number, version: number, key: string, draw = true) => ({
+    protocolVersion: 1,
+    type: 'action',
+    delivery: { epoch: 'opaque', sequence },
+    view: {
+      head: { gameId: 'assigned-game', branchId: 'branch', version },
+      commandId: key,
+      observations: draw
+        ? [{ type: 'card-drawn', seatId: 'other', destination: 'stump', card: null }]
+        : [],
+    },
+  });
+  let receipt = false;
+  socket.listeners.get('server-message')!(action(2, 1, 'draw-1'), 'nonce', (value: string) => {
+    assert.equal(value, 'nonce');
+    assert.equal(motion.current, null, 'receipt does not wait for visual work');
+    receipt = true;
+  });
+  assert.equal(receipt, true);
+  assert.equal(motion.current, null, 'action/state gap cannot invent a committed destination');
+  socket.deliver(state(3, 1));
+  assert.deepEqual(motion.current, {
+    head: { gameId: 'assigned-game', branchId: 'branch', version: 1 },
+    key: 'draw-1',
+    seatId: 'other',
+    destination: 'stump',
+  });
+  const original = motion.current;
+  socket.deliver(state(4, 1));
+  assert.equal(motion.current, original, 'same-head publication does not restart motion');
+  motion.consume('draw-1');
+  socket.deliver(state(5, 1));
+  assert.equal(motion.current, null, 'finished motion never restarts from retained draw feedback');
+  socket.deliver(action(6, 2, 'other-action', false));
+  socket.deliver(state(7, 2));
+  assert.equal(motion.current, null, 'a newer non-draw action does not reuse old draw feedback');
+  socket.deliver(action(8, 3, 'draw-2'));
+  socket.deliver(state(9, 3));
+  assert.equal(currentMotion()?.key, 'draw-2');
+  socket.deliver(state(10, 3, true));
+  assert.equal(motion.current, null, 'same-head suspension cancels immediately');
+  socket.deliver(state(11, 3));
+  assert.equal(motion.current, null, 'resume cannot replay a cancelled draw');
+  socket.deliver(action(12, 4, 'draw-3'));
+  socket.deliver(state(13, 4));
+  assert.equal(currentMotion()?.key, 'draw-3');
+  socket.deliver(state(14, 5));
+  assert.equal(
+    motion.current,
+    null,
+    'a state-only head jump snaps without inferring or replaying motion',
+  );
+  socket.deliver(action(15, 6, 'draw-4'));
+  socket.deliver(state(16, 6));
+  assert.equal(currentMotion()?.key, 'draw-4');
+  const epoch = state(1, 6);
+  epoch.delivery.epoch = 'new-epoch';
+  socket.deliver(epoch);
+  assert.equal(motion.current, null);
+  client.close();
+});
+
+test('dealing motion rejects an observation whose validated action head does not match the following baseline', () => {
+  const { client, sockets } = fixture();
+  const motion = new DealingMotion();
+  client.subscribe((next) => motion.receive(next));
+  client.connect();
+  const socket = sockets[0]!;
+  socket.deliver(dealing());
+  socket.deliver({
+    protocolVersion: 1,
+    type: 'action',
+    delivery: { epoch: 'opaque', sequence: 2 },
+    view: {
+      head: { gameId: 'assigned-game', branchId: 'branch', version: 99 },
+      commandId: 'mismatched-draw',
+      observations: [{ type: 'card-drawn', seatId: 'other', destination: 'stump', card: null }],
+    },
+  });
+  const next = dealing(3);
+  next.view.head.version = 1;
+  socket.deliver(next);
+  assert.equal(client.current.view?.head.version, 1, 'current state remains authoritative');
+  assert.equal(motion.current, null, 'no motion from mismatched commit metadata');
+  client.close();
+});
+
 test('uncertain draws are not retried offline or silently retargeted after reconnect', () => {
   const { client, sockets, timeout } = fixture();
   client.connect();

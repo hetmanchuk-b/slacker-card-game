@@ -307,6 +307,7 @@ textarea:user-invalid {
 }
 .table-play-card,
 .table-pickup-card[data-face='front'],
+.table-open-card[data-face='front'],
 .table-return-card {
   display: grid;
   place-items: center;
@@ -320,6 +321,8 @@ textarea:user-invalid {
 }
 .table-play-card[data-suit='hearts'],
 .table-play-card[data-suit='diamonds'],
+.table-open-card[data-suit='hearts'],
+.table-open-card[data-suit='diamonds'],
 .table-pickup-card[data-suit='hearts'],
 .table-pickup-card[data-suit='diamonds'],
 .table-return-card[data-suit='hearts'],

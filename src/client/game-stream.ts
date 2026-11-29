@@ -60,7 +60,12 @@ export type PlayObservation =
       card: Card;
       automatic: boolean;
     }>
-  | Readonly<{ type: 'stump-opened'; seatId: string; card: Card | null }>
+  | Readonly<{
+      type: 'stump-opened';
+      head: GameSnapshot['head'];
+      seatId: string;
+      card: Card | null;
+    }>
   | Readonly<{ type: 'violation'; head: GameSnapshot['head']; seatId: string; reason: string }>;
 export type Peek = Readonly<{ card: Card; penaltyId: string }>;
 const violationReasons = [
@@ -733,6 +738,7 @@ export class GameStream {
                 return 'invalid';
               plays.push({
                 type: 'stump-opened',
+                head: { ...v.head },
                 seatId: o.seatId,
                 card: o.card === null ? null : card(o.card)!,
               });

@@ -6,6 +6,8 @@ type Baseline = Readonly<{
   dealing: boolean;
   playing: boolean;
   tableSize: number;
+  ownStumps: readonly string[];
+  stumps: readonly Readonly<{ id: string; stumpCount: number }>[];
 }>;
 export type PickupMove = Readonly<{
   type: 'pickup';
@@ -24,6 +26,7 @@ export type TableMove = MoveIdentity &
     | Readonly<{ type: 'draw'; destination: 'hand' | 'stump' }>
     | Readonly<{ type: 'play'; card: Card }>
     | Readonly<{ type: 'pickup'; card: Card; tableSize: number }>
+    | Readonly<{ type: 'open'; card: Card | null; index: number | null; stumpCount: number }>
     | Readonly<{ type: 'return'; card: Card; index: number }>
   );
 type Pending = MoveIdentity &
@@ -32,6 +35,7 @@ type Pending = MoveIdentity &
     | Readonly<{ type: 'draw'; destination: 'hand' | 'stump' }>
     | Readonly<{ type: 'play'; card: Card }>
     | Readonly<{ type: 'pickup'; card: Card; tableSize: number }>
+    | Readonly<{ type: 'open'; card: Card | null; index: number | null; stumpCount: number }>
     | Readonly<{ type: 'return'; attempt: PlayAttempt }>
   );
 const sameRoute = (a: GameSnapshot['head'], b: GameSnapshot['head']) =>
@@ -172,6 +176,24 @@ export class TableMotion {
               ...(pickups.length > 1 ? { pickups: pickups.slice(1) } : {}),
               before: this.#baseline,
             };
+          const openings = next.playObservations.filter((o) => o.type === 'stump-opened');
+          if (pickups.length === 0 && openings.length === 1) {
+            const opening = openings[0]!;
+            const stumpCount =
+              this.#baseline.stumps.find((p) => p.id === opening.seatId)?.stumpCount ?? 0;
+            const index = opening.card ? this.#baseline.ownStumps.indexOf(opening.card.id) : null;
+            if (stumpCount > 0 && (index === null || index >= 0))
+              this.#pending = {
+                type: 'open',
+                key: action,
+                head: opening.head,
+                seatId: opening.seatId,
+                card: opening.card,
+                index,
+                stumpCount,
+                before: this.#baseline,
+              };
+          }
           const attempt = next.playAttempt;
           const violation = next.playObservations.find(
             (o) =>
@@ -215,7 +237,24 @@ export class TableMotion {
               seatId: pending.seatId,
               destination: pending.destination,
             };
-          else if (pending.type === 'pickup')
+          else if (pending.type === 'open') {
+            // Confirm the observed opening against the authorized committed zones;
+            // never manufacture a transfer from a count difference alone.
+            if (
+              view.state?.players.find((p) => p.id === pending.seatId)?.stumpCount ===
+                pending.stumpCount - 1 &&
+              (!pending.card || view.state.own.hand.some((card) => card.id === pending.card!.id))
+            )
+              this.current = {
+                type: 'open',
+                head: view.head,
+                key: pending.key,
+                seatId: pending.seatId,
+                card: pending.card,
+                index: pending.index,
+                stumpCount: pending.stumpCount,
+              };
+          } else if (pending.type === 'pickup')
             this.current = {
               type: 'pickup',
               head: view.head,
@@ -242,6 +281,8 @@ export class TableMotion {
         : {
             head: view.head,
             tableSize: view.state?.table.length ?? 0,
+            ownStumps: view.state?.own.stumps ?? [],
+            stumps: view.state?.players.map(({ id, stumpCount }) => ({ id, stumpCount })) ?? [],
             dealing: view.state?.phase === 'dealing',
             playing: view.state?.phase === 'round' || view.state?.phase === 'between-rounds',
           };

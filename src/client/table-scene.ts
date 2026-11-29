@@ -397,6 +397,33 @@ export function createTableScene(canvas: HTMLCanvasElement) {
           seat: hand.seat,
         };
       },
+      openingPath(actorId: string, stumpCount: number, index: number | null) {
+        const hand = this.dealingPath(actorId, 'hand');
+        const state = snapshot?.state;
+        if (!hand || !state || stumpCount < 1) return null;
+        const actor = state.players.findIndex((p) => p.id === actorId);
+        const local = state.players.findIndex((p) => p.id === seatId);
+        const angle =
+          (((actor - local + state.players.length) % state.players.length) * Math.PI * 2) /
+          state.players.length;
+        // Own observations identify the old slot. Other viewers have only a
+        // public actor/zone, never an inferred hidden stump identity or side.
+        const offset =
+          index === null ? 0 : (index - (stumpCount - 1) / 2) * (actor === local ? 1.6 : 1.15);
+        const point = new THREE.Vector3(
+          -Math.sin(angle) * 5.6 + offset * Math.cos(angle),
+          -Math.cos(angle) * 5.6 - offset * Math.sin(angle),
+          0.05,
+        ).project(camera);
+        const scale = actor === local ? 1.3 : 1;
+        return {
+          from: { x: ((point.x + 1) * width) / 2, y: ((1 - point.y) * height) / 2 },
+          to: hand.to,
+          width: (hand.width / 1.3) * scale,
+          height: (hand.height / 1.3) * scale,
+          seat: hand.seat,
+        };
+      },
       deckTarget(): TableHit | null {
         const mesh = surfaces.find((surface) => targets.get(surface)?.type === 'draw-card');
         return mesh ? bounds(mesh) : null;

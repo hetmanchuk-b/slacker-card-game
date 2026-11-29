@@ -97,7 +97,9 @@ export function TablePresentation({
           ? current?.dealingPath(move.seatId, move.destination)
           : move.type === 'pickup'
             ? current?.pickupPath(move.seatId, move.tableSize)
-            : current?.playPath(move.seatId, move.card.id);
+            : move.type === 'open'
+              ? current?.openingPath(move.seatId, move.stumpCount, move.index)
+              : current?.playPath(move.seatId, move.card.id);
       if (!layer || !path) return;
       const field = container.getBoundingClientRect();
       const box = layer.getBoundingClientRect();
@@ -111,7 +113,8 @@ export function TablePresentation({
           ?.querySelector('.table-private-hand')
           ?.getBoundingClientRect();
         if (!tray) return;
-        const point = move.type === 'draw' || move.type === 'pickup' ? to : from;
+        const point =
+          move.type === 'draw' || move.type === 'pickup' || move.type === 'open' ? to : from;
         point.x = tray.left + tray.width / 2 - field.left;
         point.y = tray.top + Math.min(tray.height / 2, 50) - field.top;
       }
@@ -142,10 +145,13 @@ export function TablePresentation({
       card.className = `table-motion-card table-${kind}-card`;
       card.dataset.testid = `table-${kind}-card`;
       const back =
-        move.type === 'draw' || (move.type === 'pickup' && move.seatId !== latest.current.seatId);
+        move.type === 'draw' ||
+        ((move.type === 'pickup' || move.type === 'open') &&
+          move.seatId !== latest.current.seatId) ||
+        (move.type === 'open' && move.card === null);
       card.dataset.face = back ? 'back' : 'front';
       if (move.type === 'draw') card.dataset.destination = move.destination;
-      else if (!back) {
+      else if (!back && move.card) {
         card.textContent = cardLabel(move.card);
         card.dataset.suit = move.card.face.suit;
       }

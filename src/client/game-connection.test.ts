@@ -1021,6 +1021,177 @@ test('pickup groups fail closed on unavailable rendering, uncertainty, rollback,
   }
 });
 
+test('legal stump motion waits for the exact commit and retains the chosen old own slot without delaying receipts or replaying', () => {
+  const { client, sockets } = fixture();
+  const motion = new TableMotion();
+  const visible = () => motion.current;
+  client.subscribe((next) => motion.receive(next));
+  client.connect();
+  const socket = sockets[0]!;
+  const card = { ...donationCard, id: 'second-stump' };
+  const state = (sequence: number, version: number, opened = false, paused = false) => {
+    const message = playing(sequence);
+    message.view.head.version = version;
+    message.view.control.paused = paused;
+    message.view.state.own.hand = opened ? [card] : [];
+    message.view.state.own.stumps = opened ? ['first-stump'] : ['first-stump', 'second-stump'];
+    message.view.state.players[0]!.handCount = opened ? 1 : 0;
+    message.view.state.players[0]!.stumpCount = opened ? 1 : 2;
+    return message;
+  };
+  const action = (sequence: number, version: number, commandId: string) => ({
+    protocolVersion: 1,
+    type: 'action',
+    delivery: { epoch: 'opaque', sequence },
+    view: {
+      head: { gameId: 'assigned-game', branchId: 'branch', version },
+      commandId,
+      observations: [{ type: 'stump-opened', seatId: 'own', card }],
+    },
+  });
+  socket.deliver(state(1, 1));
+  socket.deliver(action(2, 99, 'wrong-head'));
+  socket.deliver(state(3, 2));
+  assert.equal(motion.current, null);
+  client.openStump('second-stump');
+  const request = socket.sent.at(-1) as { requestId: string };
+  socket.deliver(action(4, 3, request.requestId));
+  assert.equal(motion.current, null, 'fresh legal feedback is not the committed destination');
+  socket.deliver(state(5, 3, true));
+  assert.deepEqual(visible(), {
+    type: 'open',
+    key: request.requestId,
+    head: { gameId: 'assigned-game', branchId: 'branch', version: 3 },
+    seatId: 'own',
+    card,
+    index: 1,
+    stumpCount: 2,
+  });
+  const original = visible();
+  socket.deliver({
+    protocolVersion: 1,
+    type: 'command-ack',
+    requestId: request.requestId,
+    result: {
+      type: 'accepted',
+      outcome: 'played',
+      duplicate: false,
+      head: client.current.view!.head,
+    },
+  });
+  assert.equal(client.current.moveStatus, 'played');
+  assert.equal(motion.current, original, 'acknowledgment neither waits nor restarts');
+  socket.deliver(state(6, 3, true));
+  assert.equal(motion.current, original);
+  motion.consume(request.requestId);
+  socket.deliver(state(7, 3, true));
+  assert.equal(motion.current, null, 'same-head feedback cannot replay the opening');
+  client.close();
+});
+
+test('opponent opening uses no private face or guessed slot and fails closed on missing commit, count-only updates and reset boundaries', () => {
+  for (const interruption of [
+    'pause',
+    'disconnect',
+    'uncertain',
+    'epoch',
+    'rollback',
+    'procedure',
+    'jump',
+    'unavailable',
+    'unchanged-count',
+    'count-only',
+  ] as const) {
+    const { client, sockets, timeout } = fixture();
+    const motion = new TableMotion();
+    const visible = () => motion.current;
+    client.subscribe((next) => motion.receive(next));
+    client.connect();
+    const socket = sockets[0]!;
+    const state = (sequence: number, version: number, opened = false) => {
+      const message = playing(sequence);
+      message.view.head.version = version;
+      message.view.state.players[1]!.stumpCount = opened ? 1 : 2;
+      message.view.state.players[1]!.handCount = opened ? 4 : 3;
+      return message;
+    };
+    const action = (sequence: number, version: number, commandId: string) => ({
+      protocolVersion: 1,
+      type: 'action',
+      delivery: { epoch: 'opaque', sequence },
+      view: {
+        head: { gameId: 'assigned-game', branchId: 'branch', version },
+        commandId,
+        observations: [{ type: 'stump-opened', seatId: 'other', card: null }],
+      },
+    });
+    socket.deliver(state(1, 1));
+    if (interruption === 'count-only') {
+      socket.deliver(state(2, 2, true));
+      assert.equal(motion.current, null, 'counts never establish movement');
+      client.close();
+      continue;
+    }
+    socket.deliver(action(2, 2, 'open'));
+    socket.deliver(state(3, 2, interruption !== 'unchanged-count'));
+    if (interruption === 'unchanged-count') {
+      assert.equal(motion.current, null, 'a stale destination cannot commit the effect');
+      client.close();
+      continue;
+    }
+    assert.equal(visible()?.type, 'open');
+    assert.deepEqual(visible(), {
+      type: 'open',
+      key: 'open',
+      head: client.current.view!.head,
+      seatId: 'other',
+      card: null,
+      index: null,
+      stumpCount: 2,
+    });
+    if (interruption === 'disconnect') socket.disconnect();
+    else if (interruption === 'uncertain') {
+      client.openStump('stump');
+      timeout();
+    } else if (interruption === 'unavailable') motion.setAvailable(client.current.view!, false);
+    else if (interruption === 'procedure') {
+      const message = penaltyBaseline(4);
+      message.view.head.version = 2;
+      socket.deliver(message);
+    } else if (interruption === 'rollback')
+      socket.deliver({
+        protocolVersion: 1,
+        type: 'rollback-notice',
+        delivery: { epoch: 'rollback', sequence: 1 },
+        notice: {
+          actorId: 'own',
+          target: {
+            expected: { gameId: 'assigned-game', branch: 1, version: 2 },
+            beforeActionVersion: 1,
+          },
+          head: { gameId: 'assigned-game', branch: 2, version: 0 },
+        },
+      });
+    else {
+      const message = state(4, interruption === 'jump' ? 3 : 2, true);
+      if (interruption === 'pause') message.view.control.paused = true;
+      if (interruption === 'epoch') {
+        message.delivery.epoch = 'new';
+        message.delivery.sequence = 1;
+      }
+      socket.deliver(message);
+    }
+    assert.equal(motion.current, null, interruption);
+    if (interruption === 'unavailable') {
+      socket.deliver(action(4, 3, 'unpainted'));
+      socket.deliver(state(5, 3, true));
+      motion.setAvailable(client.current.view!, true);
+      assert.equal(motion.current, null, 'render recovery cannot replay a skipped opening');
+    }
+    client.close();
+  }
+});
+
 test('uncertain moves clear face feedback and are not replayed; reset invalidates late acknowledgments', () => {
   const { client, sockets, timeout } = fixture();
   client.connect();

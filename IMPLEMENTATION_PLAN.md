@@ -8,7 +8,7 @@ Stages **1–10 are complete within their documented acceptance boundaries**. St
 
 The rules document is revision1.4, but executable repetition results still follow revision1.3. Do not infer that approval of the future rules implements or authorizes their unresolved mechanics. Stage9/10 Chromium automation is not manual usability, native-device, Firefox/Safari, unrestricted fleet capacity or release certification.
 
-**Stage11.1–11.7 are complete within their bounded scope:** approved design, static table, raycast/native input and cosmetic pointer previews, then committed dealing/play/bottom-pickup motion and local rejected-play settling. [Table presentation](docs/table-presentation.md) owns the approved design; [11.7 acceptance](docs/stage-11-7-acceptance.md) owns current checks/review and links earlier evidence. Small/occluded targets retain HTML alternatives; no server rules, privacy or command contract changed. Stump-opening, penalty and discard motion plus final artwork remain unimplemented. Next: separately scope/authorize the bounded stump-opening motion increment; do not start it automatically.
+**Stage11.1–11.8 are complete within their bounded scope:** approved design, static table, raycast/native input and cosmetic pointer previews, then committed dealing/play/bottom-pickup/legal-stump-opening motion and local rejected-play settling. [Table presentation](docs/table-presentation.md) owns the approved design; [11.8 acceptance](docs/stage-11-8-acceptance.md) owns current checks/review, failed-run qualifications and earlier evidence links. Small/occluded targets retain HTML alternatives; no server rules, privacy or command contract changed. Penalty and discard motion plus final artwork remain unimplemented. Next: separately scope/authorize the bounded penalty-transfer motion increment; do not start it automatically.
 
 ## Stage index
 
@@ -24,7 +24,7 @@ The rules document is revision1.4, but executable repetition results still follo
 | 8 — Transport | Complete for approved server scope: identity, privacy, commands, chat, agreements | [Transport contract](docs/transport.md); [record](docs/archive/implementation-history.md#stage-8--private-projections-and-multiplayer-transport) |
 | 9 — Browser | Complete for approved automated Chromium matrix | [Browser contract](docs/browser-client.md); [record](docs/archive/implementation-history.md#stage-9--functional-browser-client) |
 | 10 — Bots | Complete: permitted memory, fenced runner, conservative policies, genuine mixed-match acceptance | [Acceptance](docs/stage-10-acceptance.md); [record](docs/archive/implementation-history.md#stage-10--bot-with-constrained-observations) |
-| 11 — Three.js | 11.1–11.7 bounded slices complete; remaining movement animation/final polish and stage exit pending | [Stage requirements](docs/stages/stage-11.md), [presentation specification](docs/table-presentation.md) |
+| 11 — Three.js | 11.1–11.8 bounded slices complete; remaining movement animation/final polish and stage exit pending | [Stage requirements](docs/stages/stage-11.md), [presentation specification](docs/table-presentation.md) |
 | 11a — Post-game minigame | Approved requirements partially resolved; implementation not authorized | [Full Stage11a specification](docs/stages/stage-11a.md) |
 | 12 — Hardening/release | Planned, not started | [Full Stage12 specification](docs/stages/stage-12.md) |
 

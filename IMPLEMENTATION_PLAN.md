@@ -8,7 +8,7 @@ Stages **1–10 are complete within their documented acceptance boundaries**. St
 
 The rules document is revision1.4, but executable repetition results still follow revision1.3. Do not infer that approval of the future rules implements or authorizes their unresolved mechanics. Stage9/10 Chromium automation is not manual usability, native-device, Firefox/Safari, unrestricted fleet capacity or release certification.
 
-**Stage11.1 is complete: the presentation specification and P1–P6 are user-approved; implementation has not started.** [Table presentation](docs/table-presentation.md) owns the approved design, cosmetic tuning latitude and pointer-following drag preview guarantees. Direct Three.js remains an approved future dependency, not installed. Next: obtain separate authorization before 11.2, dependency installation or final assets.
+**Stage11.1 and 11.2 are complete within their bounded scope:** approved presentation specification/P1–P6, then a read-only live Three.js overview with existing HTML gameplay intact. [Table presentation](docs/table-presentation.md) owns the approved design; [11.2 acceptance](docs/stage-11-2-acceptance.md) owns checks, failed-run qualifications and remaining limits. Three.js is installed; raycast input, cosmetic drag previews, movement animations and final artwork are not implemented. Next: bounded 11.3 raycast click equivalence through existing commands; stop until that next increment is authorized.
 
 ## Stage index
 
@@ -24,7 +24,7 @@ The rules document is revision1.4, but executable repetition results still follo
 | 8 — Transport | Complete for approved server scope: identity, privacy, commands, chat, agreements | [Transport contract](docs/transport.md); [record](docs/archive/implementation-history.md#stage-8--private-projections-and-multiplayer-transport) |
 | 9 — Browser | Complete for approved automated Chromium matrix | [Browser contract](docs/browser-client.md); [record](docs/archive/implementation-history.md#stage-9--functional-browser-client) |
 | 10 — Bots | Complete: permitted memory, fenced runner, conservative policies, genuine mixed-match acceptance | [Acceptance](docs/stage-10-acceptance.md); [record](docs/archive/implementation-history.md#stage-10--bot-with-constrained-observations) |
-| 11 — Three.js | 11.1 specification approved/complete; implementation not started | [Stage requirements](docs/stages/stage-11.md), [presentation specification](docs/table-presentation.md) |
+| 11 — Three.js | 11.1 approved and 11.2 static slice complete; stage exit pending | [Stage requirements](docs/stages/stage-11.md), [presentation specification](docs/table-presentation.md) |
 | 11a — Post-game minigame | Approved requirements partially resolved; implementation not authorized | [Full Stage11a specification](docs/stages/stage-11a.md) |
 | 12 — Hardening/release | Planned, not started | [Full Stage12 specification](docs/stages/stage-12.md) |
 
@@ -42,4 +42,4 @@ Follow [AGENTS.md](AGENTS.md): one small dependency-ready increment, test-first 
 
 Close only after full acceptance, focused independent review and relevant repository/real-integration gates; update owning documents, then commit/push verified related work. Report actual checks/skips/blockers. Unit tests/builds do not prove network/browser/database acceptance; fault injection requires a confirmed disposable DB.
 
-Historical checkpoints, failed experiments and old gate counts live under [docs/archive/](docs/archive/README.md); current scoped evidence lives in [the coverage index](docs/rule-test-matrix.md) and named acceptance reports. Do not reopen completed investigations without concrete new regression evidence. **Stop before Stage11 implementation until its next increment is explicitly agreed.**
+Historical checkpoints, failed experiments and old gate counts live under [docs/archive/](docs/archive/README.md); current scoped evidence lives in [the coverage index](docs/rule-test-matrix.md) and named acceptance reports. Do not reopen completed investigations without concrete new regression evidence. **Stop after the agreed increment; do not start the next Stage11 slice automatically.**

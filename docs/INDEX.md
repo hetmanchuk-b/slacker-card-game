@@ -25,7 +25,7 @@
 
 | Document | Purpose / owner | When to read | Class |
 | --- | --- | --- | --- |
-| [Stage11](stages/stage-11.md) | Unchanged Three.js/presentation requirements, dependency and exit criteria | Stage11 planning or approved increment; not implicit implementation permission | Authoritative planned |
+| [Stage11](stages/stage-11.md) | Three.js/presentation requirements, approval gate and stage exit criteria | Stage11 planning or approved increment; not implicit implementation permission | Authoritative planned |
 | [Table presentation](table-presentation.md) | Stage11 approved visual/interaction specification, P1–P6 decisions, cosmetic tuning latitude and drag-preview guarantees | An explicitly authorized Stage11 increment; design approval is not implementation permission | Authoritative approved presentation specification; 11.1 complete |
 | [Stage11a](stages/stage-11a.md) | Unchanged result/minigame requirements, approved parameters and unresolved gates | Only relevant post-game planning/decision work | Authoritative planned, partially decision-gated |
 | [Stage12](stages/stage-12.md) | Unchanged hardening/release/security/deployment/manual acceptance | Release planning after dependencies; existing checks do not waive these | Authoritative planned |
@@ -64,6 +64,7 @@ Do not shorten these contracts merely to fit a context budget. A module's non-go
 | --- | --- | --- | --- |
 | [Rule/test matrix](rule-test-matrix.md) | Complete spec/scenario-to-test index, real versus fixture boundaries | Acceptance planning, regression test selection and coverage updates | Current supporting index |
 | [Stage10 acceptance](stage-10-acceptance.md) | Final executed gates, genuine seed/multi-match/burst metrics, failed-run diagnoses and exclusions | Verify Stage10 claims or bounded operational evidence | Supporting acceptance evidence |
+| [Stage11.2 acceptance](stage-11-2-acceptance.md) | Read-only static table scope, executed gates, failed runs, review fixes and exclusions | Verify static presentation claims; not full Stage11 or native/manual certification | Supporting increment acceptance evidence |
 | [Documentation audit](documentation-audit.md) | Migration inventory/sizes, preservation checks and context estimates | Review this reorganization, not ordinary development | Supporting migration evidence |
 | [Archive router](archive/README.md) | Completed-stage/history ledger directory and source provenance | Only a concrete old requirement, gate or regression question | Historical evidence router |
 

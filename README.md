@@ -4,9 +4,9 @@ A multiplayer card game for 2–8 players. The server owns rules, randomness, ti
 
 ## Status and stack
 
-Stages1–10 are complete within their documented scope: deterministic engine, durable recovery/history/rollback, authenticated multiplayer transport, functional browser UI and constrained bots. **Stage11 (Three.js polish), Stage11a (post-game minigame/revision1.4 results) and Stage12 (release hardening) have not started.** Current repetition results still follow revision1.3; approved future rules are not silently active.
+Stages1–10 are complete within their documented scope: deterministic engine, durable recovery/history/rollback, authenticated multiplayer transport, functional browser UI and constrained bots. **Stage11 has an approved design and a read-only static table (11.2); interactive Three.js polish remains incomplete. Stage11a (post-game minigame/revision1.4 results) and Stage12 (release hardening) have not started.** Current repetition results still follow revision1.3; approved future rules are not silently active.
 
-Implemented stack: TypeScript, Node.js, React/Vite, Socket.IO, PostgreSQL through `pg`/SQL, Node test runner and Playwright. Three.js is planned, not an installed gameplay layer. There are no account/matchmaking services or production game-server launcher. Automated Chromium acceptance is not native-device/manual usability or production certification; see [Stage10 acceptance](docs/stage-10-acceptance.md) for verified scope and operational limits.
+Implemented stack: TypeScript, Node.js, React/Vite, Socket.IO, PostgreSQL through `pg`/SQL, Node test runner and Playwright. Direct Three.js supplies a read-only table overview; it is not a gameplay authority or a replacement command path. [11.2 acceptance](docs/stage-11-2-acceptance.md) records its scope and checks. There are no account/matchmaking services or production game-server launcher. Automated Chromium acceptance is not native-device/manual usability or production certification; see [Stage10 acceptance](docs/stage-10-acceptance.md) for verified scope and operational limits.
 
 ## Local development
 

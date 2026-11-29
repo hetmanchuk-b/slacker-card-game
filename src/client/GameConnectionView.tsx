@@ -1,3 +1,4 @@
+import { TablePresentation } from './TablePresentation.tsx';
 import { ResultsView } from './ResultsView.tsx';
 import { RollbackView } from './RollbackView.tsx';
 import { OwnerHistoryView } from './OwnerHistoryView.tsx';
@@ -196,6 +197,13 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
       ) : (
         <p>No current game baseline is displayed. Reconnect/resync to confirm it.</p>
       )}
+      {view?.state ? (
+        <TablePresentation
+          key={JSON.stringify([view.head.gameId, view.head.branchId])}
+          view={view}
+          seatId={membership.seatId}
+        />
+      ) : null}
       <p className="quiet">
         Drag the deck to your hand area to draw, or a hand card to the public table to attempt play.
         Click/keyboard controls remain available. A temporary seat/table drop strip also appears

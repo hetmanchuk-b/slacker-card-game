@@ -1,25 +1,23 @@
 # Penky — current checkpoint
 
-**Purpose:** replaceable session state, not an implementation journal. Requirements and evidence belong to the linked owners below.
+**Purpose:** replaceable session state. Requirements/evidence belong to linked owners, not an accumulating journal.
 
 ## Status and baseline
 
-Stages1–10 are complete within their approved functional/acceptance scope; Stage10.9 shipped in `d795539`. The 11.1 approval-recording task began at `a2984d8` with a clean working tree. Use `git log -1` and `git status --short` for current publication/worktree state. `.pi/` and global agent configuration are outside scope and must not be inspected or changed.
+Stages1–10 remain complete within their approved acceptance scope. This increment began at `1eab70d` with a clean working tree. Use `git log -1` / `git status --short` for publication and current work; `.pi/` and global agent configuration remain out of scope.
 
-**Stage11.1 is complete:** the user approved the presentation specification and decisions P1–P6 with the recorded adjustments. Stage11 production implementation, Stage11a and Stage12 have not started. Current repetition results remain revision1.3; revision1.4 result/minigame requirements are not incidental presentation work.
+**Stage11.1 and the bounded 11.2 static slice are complete.** The continuation request authorized implementation of the next dependency-ready slice and the already-approved direct Three.js dependency. Stage11 as a whole is not complete; Stage11a/12 have not started. Current executable repetition results remain revision1.3.
 
-## Active objective and next action
+## Delivered boundary and next step
 
-The authorized task is to record 11.1 approval and publish documentation, then stop. Dependency installation, final assets and 11.2 implementation are not authorized.
+[Table presentation](docs/table-presentation.md) owns approved P1–P6 and cosmetic tuning latitude. `TablePresentation.tsx` / `table-scene.ts` add a read-only, viewport-lazy current-state overview and private decorative HTML hand tray. Existing HTML controls, commands, receipts, disclosures and multiplayer behavior remain unchanged. No raycast input, pointer-following drag preview, movement animation or final artwork is shipped.
 
-[Table presentation](docs/table-presentation.md) is the authoritative approved presentation owner. §1 defines cosmetic tuning latitude; §10 records P1–P6 approval. Preserve warm oak/navy/classic-card styling and the fixed orthographic camera (18° starting tilt, approximately 15–30° tuning range). Prefer an adaptive overlapping fan with a non-overlapping scroll fallback. The cosmetic pointer-following drag preview may lift/track/highlight/return or disappear, but must cancel immediately at existing publication/reset boundaries and preserve CardDrag semantics, ownership/privacy and exact command counts. Numerical visual parameters are starting points, not frozen contracts; reasonable cosmetic tuning needs no separate approval.
+[11.2 acceptance](docs/stage-11-2-acceptance.md) owns executed checks, failed-run qualifications, review fixes and limits. No runtime/transport/persistence/rules contract changed. Provisional procedural/system-font graphics are not final licensed artwork or finished interactive-table usability.
 
-Next: obtain separate authorization for the next small implementation increment; do not reopen settled visual decisions or interpret design approval as permission to start 11.2. [The roadmap](IMPLEMENTATION_PLAN.md), [Stage11 requirements](docs/stages/stage-11.md) and [documentation index](docs/INDEX.md) route the active contracts. Preserve existing browser command, disclosure, reset, privacy and multiplayer behavior.
+**Next dependency-ready increment: 11.3 raycast click equivalence through existing `GameConnection` methods. Stop here; obtain authorization for that next bounded slice.** Do not combine drag previews, movement animation, final assets or Stage11a into it. Preserve intended illegal attempts, D002 transient privacy, exact command counts and reset behavior. Approved cosmetic tuning needs no repeated design decision.
 
 ## Verification and remaining gates
 
-This increment changes documentation only. No production code, tests, dependencies or final assets were changed; no browser/database/test process was started. Documentation link/diff/scope checks do not establish runtime or visual acceptance. The final task report owns executed documentation checks and commit/push outcome.
+Normal `npm run check`, the complete101-test Chromium browser gate and dedicated PostgreSQL gate passed; skips and the earlier interrupted/failed runs are recorded in the acceptance report. Independent review's label-clipping and partial-initialization cleanup findings were reproduced/fixed; final bounded review found no issues. No transport deadlines, assertions or quotas were loosened.
 
-There is no known unresolved Stage10 acceptance blocker; [Stage10 acceptance](docs/stage-10-acceptance.md) owns its evidence and qualifications. Stage11 still needs implementation authorization and full implementation/acceptance; only its presentation agreement gate is complete. Stage11a retains its unresolved rules/lifecycle/input/rollback gates; Stage12 retains release/recovery/manual obligations. [Shared completion gates](docs/stages/completion-gates.md) remain applicable; 11.1 does not complete Stage11 or milestone D.
-
-Future real-DB verification requires a confirmed disposable database and serial independent mutating runners. Chromium automation is not native-device, assistive-technology, other-engine or human multiplayer certification. Preserve newly observed unrelated work rather than assuming this checkpoint overrides Git.
+The task-created isolated tmpfs test DB was used serially; no inherited valuable database was touched. Future DB runners still require confirmed disposability. Build reports a large client-chunk warning, not a failure. Human visual/native touch/assistive-technology/other-engine acceptance is unverified. [Stage11 requirements](docs/stages/stage-11.md) and [shared completion gates](docs/stages/completion-gates.md) remain applicable; static-slice success does not complete Stage11 or milestone D. The final task report records commit/push outcome and environment cleanup.

@@ -1,6 +1,6 @@
 # Table presentation — Stage 11
 
-**Owner:** Stage11 visual and interaction specification. **Status:** increment 11.1 complete; the user approved this specification and P1–P6 with the adjustments recorded below. No presentation code or final assets exist. Design approval is not authorization to start 11.2.
+**Owner:** Stage11 visual and interaction specification. **Status:** increment 11.1 complete; the user approved this specification and P1–P6 with the adjustments recorded below. Increment 11.2 now implements the read-only static slice; [its acceptance report](stage-11-2-acceptance.md) owns shipped scope and evidence. Final assets and the remaining interactive/animated presentation are not implemented.
 
 [Stage11](stages/stage-11.md) owns stage scope and exit criteria; [completion gates](stages/completion-gates.md) own cross-stage obligations. [Browser client](browser-client.md) owns existing input, disclosure and reset behavior; [D002](open-decisions.md#d002--transient-disclosure-presentation) owns transient disclosure policy. Those contracts retain their gameplay, privacy, input and reset guarantees; this document does not redefine rules, protocol or architecture. The approved cosmetic drag preview in §5 replaces the stationary drag presentation, not the existing gesture/command semantics. The browser contract describes the currently shipped client; this specification describes its approved future presentation.
 
@@ -8,7 +8,7 @@
 
 The user approved an atmospheric wooden tabletop: warm natural wood, cozy restrained lighting, classic highly readable playing cards, subtle depth and soft shadows, minimal clutter, a fixed shallow-overhead camera and a polished tabletop-game atmosphere. Readability and interaction quality take precedence over effects. Prioritize a playable, attractive MVP over perfect visual realism; avoid unnecessary optimization.
 
-Direct Three.js is approved as the **future** rendering dependency, not installed by 11.1. No physics, orbit camera, elaborate environment, custom rendering framework, complex animation engine or speculative abstraction is authorized. This increment produces documentation only; 11.2 requires separate authorization.
+Direct Three.js was approved by 11.1 and installed for the separately authorized 11.2 static slice. No physics, orbit camera, elaborate environment, custom rendering framework, complex animation engine or speculative abstraction is authorized. The approved design below remains the target; implemented scope is tracked separately from approval.
 
 Exact colors, proportions, lighting intensity, card spacing, breakpoints and animation durations below are **initial design parameters**, not immutable contracts. Reasonable cosmetic tuning during implementation and browser inspection needs no separate approval while preserving the approved direction, readability, safe interaction and all existing guarantees. The fixed orthographic camera starts at 18° from the tabletop normal and may be visually tuned within approximately 15–30°. This latitude does not authorize gameplay, privacy, authorization, replay, accessibility, reset or command-interface changes.
 
@@ -166,9 +166,9 @@ If WebGL initialization fails, context is lost or rendering is unavailable, canc
 - No additional socket, protocol/schema change, hidden-card knowledge cache, new request queue or command retries. Cosmetic callback completion cannot publish game state, reveal a face or send a command. Receipt handling remains independent of React/GPU work.
 - Dispose textures/materials/geometries, cancel rendering work and release listeners/capture on teardown. Render on demand for state/input/resize and only while a bounded animation runs; no idle scene loop, rotating lights or breathing indicators. Resource/pixel-density tuning must follow measured evidence, not a new optimization framework.
 
-## 9. Presentation acceptance evidence (not yet executed)
+## 9. Presentation acceptance criteria
 
-This adds presentation-specific checks to, rather than repeats, [Stage11 exit criteria](stages/stage-11.md) and [shared gates](stages/completion-gates.md):
+The [11.2 acceptance report](stage-11-2-acceptance.md) records executed static-slice checks and remaining limits; it is not full Stage11 acceptance. The following adds presentation-specific checks to, rather than repeats, [Stage11 exit criteria](stages/stage-11.md) and [shared gates](stages/completion-gates.md):
 
 - Review seat geometry for every count 2–8; inspect 2/4/8 at desktop and 360px portrait. Verify stable local orientation, readable counts/indices, bottom/top order and collision-free actual input targets, including a 36-card own hand.
 - Inspect rendered surfaces as well as wire data: no private face on an opponent/back/discard surface; no hover peek, reveal overrun, permanent trump or dealing-turn hint. Test actor-only peeks and donor/recipient-only transfers before/after reset.
@@ -191,4 +191,4 @@ The user approved P1–P6 and this specification with the adjustments incorporat
 | P5 | Motion and drag preview | Short post-commit movement; cosmetic lifted pointer-following preview with destination highlight, cancel/invalid-drop return or removal, immediate stale-preview cancellation. Existing CardDrag semantics and exact command counts remain unchanged; no replay queue or invented hidden transfer. Durations tunable; reduced motion preserved |
 | P6 | Assets and fallback | Original/procedural wood/back, licensed classic faces with manifest; full HTML fallback and explicit renderer-only recovery |
 
-Any tuning must preserve §1 and the linked guarantees; a rule/API/privacy change requires its own decision, not a cosmetic adjustment. **Increment 11.1 is complete. Stop before dependency installation, final assets or 11.2 implementation until separately authorized.**
+Any tuning must preserve §1 and the linked guarantees; a rule/API/privacy change requires its own decision, not a cosmetic adjustment. **Increments 11.1 and the separately authorized 11.2 static slice are complete. Remaining interactive presentation and final assets require their own bounded increments; do not start them automatically.**

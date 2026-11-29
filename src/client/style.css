@@ -91,6 +91,7 @@ button:disabled {
   background: #50636b;
 }
 .place {
+  min-inline-size: 0;
   background: #fff;
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: 1rem;
@@ -368,4 +369,95 @@ dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
   background: #0008;
+}
+.table-presentation {
+  min-inline-size: 0;
+  margin-block: 1.5rem;
+}
+.table-field {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  background: #29221d;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.table-field canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+.table-seat-labels {
+  pointer-events: none;
+}
+.table-seat {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  inline-size: min(20%, 5rem);
+  text-align: center;
+  background: #29221d;
+  color: #fffcf3;
+  border: 1px solid #b79162;
+  border-radius: 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  padding: 0.2rem;
+}
+.table-seat span {
+  display: block;
+}
+.table-seat[data-indicator] {
+  outline: 2px solid #e9be70;
+}
+.table-zone {
+  position: absolute;
+  top: 56%;
+  transform: translateX(-50%);
+  color: #fffcf3;
+  background: #29221d;
+  padding: 0.1rem 0.25rem;
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+.table-zone-deck {
+  left: 34%;
+}
+.table-zone-stack {
+  left: 50%;
+  top: 64%;
+}
+.table-zone-discard {
+  left: 66%;
+}
+.table-private-hand {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  padding: 1rem 0.3rem;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+.table-hand-card {
+  flex: 0 0 4.5rem;
+  min-block-size: 6.3rem;
+  padding: 0.5rem;
+  background: #fffcf3;
+  color: #191919;
+  border: 1px solid #766044;
+  border-radius: 0.35rem;
+  box-shadow: 0 2px 4px #29221d33;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+@media (min-width: 600px) {
+  .table-private-hand[data-fan='true'] .table-hand-card + .table-hand-card {
+    margin-inline-start: -1rem;
+  }
+}
+@media (max-width: 599px) {
+  .table-seat {
+    font-size: 0.65rem;
+  }
 }

@@ -1,0 +1,305 @@
+import * as THREE from 'three';
+import type { Card, GameSnapshot } from './game-stream.ts';
+
+export type TableSeat = Readonly<{
+  number: number;
+  position: number;
+  own: boolean;
+  x: number;
+  y: number;
+  status: string;
+  presence: string;
+  indicator: string;
+}>;
+
+/** Read-only, authorized current-state presentation. No commands or observation history. */
+export function createTableScene(canvas: HTMLCanvasElement) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  const textures = new Set<THREE.Texture>();
+  const materials = new Set<THREE.Material>();
+  const geometries = new Set<THREE.BufferGeometry>();
+  const release = () => {
+    for (const value of textures) value.dispose();
+    for (const value of materials) value.dispose();
+    for (const value of geometries) value.dispose();
+    textures.clear();
+    materials.clear();
+    geometries.clear();
+    renderer.dispose();
+  };
+  try {
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#29221d');
+    const camera = new THREE.OrthographicCamera(-12, 12, 12, -12, 0.1, 100);
+    camera.position.set(0, -30 * Math.sin(Math.PI / 10), 30 * Math.cos(Math.PI / 10));
+    camera.up.set(0, 1, 0);
+    camera.lookAt(0, -1, 0);
+    const material = <T extends THREE.Material>(value: T): T => {
+      materials.add(value);
+      return value;
+    };
+    const geometry = <T extends THREE.BufferGeometry>(value: T): T => {
+      geometries.add(value);
+      return value;
+    };
+    function texture(paint: (context: CanvasRenderingContext2D) => void) {
+      const image = document.createElement('canvas');
+      image.width = 256;
+      image.height = 356;
+      const context = image.getContext('2d');
+      if (!context) throw new Error('Card drawing unavailable');
+      paint(context);
+      const result = new THREE.CanvasTexture(image);
+      result.colorSpace = THREE.SRGBColorSpace;
+      textures.add(result);
+      return result;
+    }
+    const wood = texture((c) => {
+      c.fillStyle = '#96623d';
+      c.fillRect(0, 0, 256, 356);
+      for (let i = 0; i < 160; i++) {
+        c.strokeStyle = i % 3 ? '#98663f' : '#895734';
+        c.beginPath();
+        for (let x = 0; x <= 256; x += 4) c.lineTo(x, i * 2.5 + Math.sin(x / 60 + i) * 3);
+        c.stroke();
+      }
+    });
+    const rim = new THREE.Mesh(
+      geometry(new THREE.CylinderGeometry(9.4, 9.4, 0.35, 96)),
+      material(new THREE.MeshBasicMaterial({ color: '#583a29' })),
+    );
+    rim.rotation.x = Math.PI / 2;
+    rim.position.z = -0.2;
+    scene.add(rim);
+    scene.add(
+      new THREE.Mesh(
+        geometry(new THREE.CircleGeometry(9, 96)),
+        material(new THREE.MeshBasicMaterial({ map: wood })),
+      ),
+    );
+    const cardShape = new THREE.Shape();
+    cardShape.moveTo(-0.44, -0.7);
+    cardShape.lineTo(0.44, -0.7);
+    cardShape.quadraticCurveTo(0.5, -0.7, 0.5, -0.64);
+    cardShape.lineTo(0.5, 0.64);
+    cardShape.quadraticCurveTo(0.5, 0.7, 0.44, 0.7);
+    cardShape.lineTo(-0.44, 0.7);
+    cardShape.quadraticCurveTo(-0.5, 0.7, -0.5, 0.64);
+    cardShape.lineTo(-0.5, -0.64);
+    cardShape.quadraticCurveTo(-0.5, -0.7, -0.44, -0.7);
+    const cardGeometry = geometry(new THREE.ShapeGeometry(cardShape));
+    const uv = cardGeometry.getAttribute('uv');
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + 0.5, uv.getY(i) / 1.4 + 0.5);
+    const back = material(
+      new THREE.MeshBasicMaterial({
+        map: texture((c) => {
+          c.fillStyle = '#fffcf3';
+          c.fillRect(0, 0, 256, 356);
+          c.fillStyle = '#243b53';
+          c.fillRect(10, 10, 236, 336);
+          c.strokeStyle = '#a9b9c9';
+          c.lineWidth = 2;
+          c.strokeRect(20, 20, 216, 316);
+          for (let y = 38; y < 330; y += 28)
+            for (let x = 34; x < 230; x += 28) {
+              c.beginPath();
+              c.moveTo(x, y - 8);
+              c.lineTo(x + 8, y);
+              c.lineTo(x, y + 8);
+              c.lineTo(x - 8, y);
+              c.closePath();
+              c.stroke();
+            }
+        }),
+      }),
+    );
+    const shadow = material(
+      new THREE.MeshBasicMaterial({ color: '#20160f', transparent: true, opacity: 0.22 }),
+    );
+    const faces = new Map<string, THREE.MeshBasicMaterial>();
+    let cards = new THREE.Group();
+    scene.add(cards);
+    let snapshot: GameSnapshot | null = null;
+    let seatId = '';
+    let width = 1;
+    let height = 1;
+    let disposed = false;
+    let geometryKey = '';
+    function face(card: Card) {
+      const key = `${card.face.rank}:${card.face.suit}`;
+      let result = faces.get(key);
+      if (!result) {
+        const { rank, suit } = card.face;
+        const name =
+          ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' } as Record<number, string>)[rank] ?? String(rank);
+        const symbol =
+          ({ hearts: '♥', diamonds: '♦', clubs: '♣', spades: '♠' } as Record<string, string>)[
+            suit
+          ] ?? '?';
+        result = material(
+          new THREE.MeshBasicMaterial({
+            map: texture((c) => {
+              c.fillStyle = '#fffcf3';
+              c.fillRect(0, 0, 256, 356);
+              c.fillStyle = suit === 'hearts' || suit === 'diamonds' ? '#a12832' : '#191919';
+              c.font = 'bold 42px Georgia, serif';
+              c.fillText(name, 16, 48);
+              c.font = '40px Georgia, serif';
+              c.fillText(symbol, 16, 90);
+              c.save();
+              c.translate(256, 356);
+              c.rotate(Math.PI);
+              c.font = 'bold 42px Georgia, serif';
+              c.fillText(name, 16, 48);
+              c.font = '40px Georgia, serif';
+              c.fillText(symbol, 16, 90);
+              c.restore();
+              c.textAlign = 'center';
+              c.font = '100px Georgia, serif';
+              c.fillText(symbol, 128, 210);
+            }),
+          }),
+        );
+        faces.set(key, result);
+      }
+      return result;
+    }
+    function cardAt(x: number, y: number, z: number, rotation = 0, visible?: Card) {
+      const shade = new THREE.Mesh(cardGeometry, shadow);
+      shade.position.set(x + 0.05, y - 0.07, z - 0.005);
+      shade.rotation.z = rotation;
+      shade.scale.set(1.06, 1.04, 1);
+      cards.add(shade);
+      const mesh = new THREE.Mesh(cardGeometry, visible ? face(visible) : back);
+      mesh.position.set(x, y, z);
+      mesh.rotation.z = rotation;
+      cards.add(mesh);
+    }
+    function seats(): TableSeat[] {
+      const state = snapshot?.state;
+      if (!state) return [];
+      const local = state.players.findIndex((p) => p.id === seatId);
+      if (local < 0) return [];
+      return state.players.map((p, index) => {
+        const position = (index - local + state.players.length) % state.players.length;
+        const angle = (position * Math.PI * 2) / state.players.length;
+        const point = new THREE.Vector3(-9 * Math.sin(angle), -9 * Math.cos(angle), 0).project(
+          camera,
+        );
+        const presence = snapshot?.connections.find((c) => c.seatId === p.id);
+        const indicator =
+          snapshot?.paused || snapshot?.hasProcedure
+            ? ''
+            : state.phase === 'round' && state.round?.turnSeatId === p.id
+              ? 'Turn'
+              : state.phase === 'between-rounds' && state.leaderId === p.id
+                ? 'Next lead'
+                : '';
+        return {
+          number: index + 1,
+          position,
+          own: p.id === seatId,
+          x: (point.x + 1) * 50,
+          y: (1 - point.y) * 50,
+          status: p.status,
+          presence: presence
+            ? `${presence.connected ? 'connected' : 'absent'} / ${presence.controller}`
+            : '',
+          indicator,
+        };
+      });
+    }
+    function render() {
+      if (!disposed && !document.hidden) renderer.render(scene, camera);
+      return seats();
+    }
+    return {
+      update(view: GameSnapshot, localSeatId: string) {
+        snapshot = view;
+        seatId = localSeatId;
+        const nextKey = JSON.stringify([
+          localSeatId,
+          view.state?.players.map((p) => [p.id, p.handCount, p.stumpCount]),
+          view.state?.table,
+          view.state?.deckCount,
+          view.state?.discardCount,
+        ]);
+        // Presence/procedure publications update HTML labels but do not redraw unchanged cards.
+        if (geometryKey === nextKey) return seats();
+        geometryKey = nextKey;
+        scene.remove(cards);
+        cards = new THREE.Group();
+        scene.add(cards);
+        const state = view.state;
+        const used = new Set<string>();
+        for (const c of [...(state?.own.hand ?? []), ...(state?.table ?? [])])
+          used.add(`${c.face.rank}:${c.face.suit}`);
+        for (const [key, value] of faces)
+          if (!used.has(key)) {
+            value.map?.dispose();
+            if (value.map) textures.delete(value.map);
+            value.dispose();
+            materials.delete(value);
+            faces.delete(key);
+          }
+        if (state) {
+          const local = state.players.findIndex((p) => p.id === seatId);
+          if (local < 0) return render();
+          state.players.forEach((p, i) => {
+            const angle =
+              (((i - local + state.players.length) % state.players.length) * Math.PI * 2) /
+              state.players.length;
+            const x = -Math.sin(angle),
+              y = -Math.cos(angle);
+            if (i !== local)
+              for (let n = 0; n < Math.min(p.handCount, 3); n++)
+                cardAt(x * 7.4 + (n - 1) * 0.3, y * 7.4, 0.05 + n * 0.01, -angle);
+            for (let n = 0; n < p.stumpCount; n++)
+              cardAt(
+                x * 5.6 + (n - (p.stumpCount - 1) / 2) * Math.cos(angle) * 1.15,
+                y * 5.6 - (n - (p.stumpCount - 1) / 2) * Math.sin(angle) * 1.15,
+                0.05,
+                -angle,
+              );
+          });
+          if (state.deckCount) cardAt(-3.8, 0, 0.06);
+          if (state.discardCount) cardAt(3.8, 0, 0.06);
+          state.table.forEach((c, i) =>
+            cardAt((i - (state.table.length - 1) / 2) * 0.32, 0, 0.08 + i * 0.02, 0, c),
+          );
+        }
+        return render();
+      },
+      resize(nextWidth: number, nextHeight: number) {
+        const nextW = Math.max(1, nextWidth);
+        const nextH = Math.max(1, nextHeight);
+        if (width === nextW && height === nextH) return seats();
+        width = nextW;
+        height = nextH;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(width, height, false);
+        const halfHeight = Math.max(12, (12 * height) / width);
+        camera.left = (-halfHeight * width) / height;
+        camera.right = (halfHeight * width) / height;
+        camera.top = halfHeight;
+        camera.bottom = -halfHeight;
+        camera.updateProjectionMatrix();
+        return snapshot ? render() : seats();
+      },
+      render,
+      dispose() {
+        if (disposed) return;
+        disposed = true;
+        snapshot = null;
+        faces.clear();
+        scene.clear();
+        // StrictMode may recreate a renderer on the same canvas: release resources
+        // without forceContextLoss(), which would break that immediate reuse.
+        release();
+      },
+    };
+  } catch {
+    release();
+    throw new Error('Table drawing unavailable');
+  }
+}

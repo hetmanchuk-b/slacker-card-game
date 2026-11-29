@@ -18,7 +18,7 @@ Stages1–10 compose a functional multiplayer game: deterministic rules → seri
 
 Engine entry points are `decide`, `applyAction` and `validateState`; raw state/events/history remain server-private. UI may attempt specified violations. Bots never inspect authority/history to fill unknown knowledge. Dispatch acknowledgment is not scheduled-capture delivery; replay/rollback, privacy, authentication and no-human suspension remain mandatory.
 
-**Current vs planned:** coupled capture defaults are adopted in the ADR; there is no compression/delta/persistent-map redesign. Polished Three.js, revision1.4 result/minigame changes and release hardening are [planned stages](../IMPLEMENTATION_PLAN.md), not present architecture. Approved future parameters do not resolve open rule questions. No production game-server CLI, hard heap/fleet guarantee or manual/native certification is implied.
+**Current vs planned:** Stage11.2 adds a read-only Three.js current-state overview alongside existing HTML controls; [the browser contract](browser-client.md#static-table-overview--112) owns this presentation-only boundary. Coupled capture defaults are adopted in the ADR; there is no compression/delta/persistent-map redesign. Polished Three.js, revision1.4 result/minigame changes and release hardening are [planned stages](../IMPLEMENTATION_PLAN.md), not present architecture. Approved future parameters do not resolve open rule questions. No production game-server CLI, hard heap/fleet guarantee or manual/native certification is implied.
 
 ## Bot observation adapter (10.1)
 
@@ -212,7 +212,7 @@ These are best-effort streams, not a reliable outbox. A fresh resync stream inva
 
 ## Current implementation scope
 
-Stages1–10 are implemented within the scoped [Stage10 acceptance](stage-10-acceptance.md). The current module map above and contracts below describe the composed system; the superseded global progress paragraph is preserved in [migration evidence](archive/architecture-and-transport-history.md#superseded-global-implementation-scope). Stage11/11a/12 are planned, not implemented.
+Stages1–10 are implemented within the scoped [Stage10 acceptance](stage-10-acceptance.md). The current module map above and contracts below describe the composed system; the superseded global progress paragraph is preserved in [migration evidence](archive/architecture-and-transport-history.md#superseded-global-implementation-scope). Stage11 has its bounded static11.2 slice only; final interactive presentation, Stage11a and Stage12 remain incomplete.
 
 ## Authenticated lobby admission — Stage 8.15
 

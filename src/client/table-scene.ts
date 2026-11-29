@@ -424,6 +424,18 @@ export function createTableScene(canvas: HTMLCanvasElement) {
           seat: hand.seat,
         };
       },
+      transferPath(fromSeatId: string, toSeatId: string) {
+        const from = this.dealingPath(fromSeatId, 'hand');
+        const to = this.dealingPath(toSeatId, 'hand');
+        if (!from || !to) return null;
+        return {
+          from: from.to,
+          to: to.to,
+          width: from.width / 1.3,
+          height: from.height / 1.3,
+          seat: to.seat,
+        };
+      },
       deckTarget(): TableHit | null {
         const mesh = surfaces.find((surface) => targets.get(surface)?.type === 'draw-card');
         return mesh ? bounds(mesh) : null;

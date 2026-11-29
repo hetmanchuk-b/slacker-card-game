@@ -50,7 +50,12 @@ export type ReplacementVote = Readonly<{
   ownVote: Vote | null;
   timer: DisplayTimer;
 }>;
-export type Transfer = Readonly<{ fromSeatId: string; toSeatId: string; card: Card }>;
+export type Transfer = Readonly<{
+  head: GameSnapshot['head'];
+  fromSeatId: string;
+  toSeatId: string;
+  card: Card;
+}>;
 export type PlayObservation =
   | Readonly<{ type: 'card-played'; head: GameSnapshot['head']; seatId: string; card: Card }>
   | Readonly<{
@@ -768,7 +773,12 @@ export class GameStream {
               transfers.length >= 7
             )
               return 'invalid';
-            transfers.push({ fromSeatId: o.fromSeatId, toSeatId: o.toSeatId, card: card(o.card)! });
+            transfers.push({
+              head: { ...v.head },
+              fromSeatId: o.fromSeatId,
+              toSeatId: o.toSeatId,
+              card: card(o.card)!,
+            });
             continue;
           }
           if (o.type !== 'card-drawn' && o.type !== 'draw-rejected') continue;

@@ -1192,6 +1192,216 @@ test('opponent opening uses no private face or guessed slot and fails closed on 
   }
 });
 
+test('penalty reservations stay put; a fresh completed transfer waits for the exact commit and never delays receipts or replays', () => {
+  const { client, sockets } = fixture();
+  const motion = new TableMotion();
+  const visible = () => motion.current;
+  client.subscribe((next) => motion.receive(next));
+  client.connect();
+  const socket = sockets[0]!;
+  socket.deliver(penaltyBaseline());
+  client.selectPenaltyCard('donation');
+  client.respondToPenalty('donation');
+  const request = socket.sent.at(-1) as { requestId: string };
+  socket.deliver({
+    protocolVersion: 1,
+    type: 'command-ack',
+    requestId: request.requestId,
+    result: {
+      type: 'accepted',
+      outcome: 'played',
+      duplicate: false,
+      head: client.current.view!.head,
+    },
+  });
+  assert.equal(client.current.penaltyStatus, 'accepted');
+  const reserved = penaltyBaseline(2);
+  reserved.view.procedure.ownResponse = { type: 'card', card: donationCard };
+  socket.deliver(reserved);
+  assert.equal(motion.current, null, 'acknowledgment and reservation never move a card');
+  assert.equal(client.current.view?.state?.own.hand.length, 2);
+  socket.deliver({
+    protocolVersion: 1,
+    type: 'action',
+    delivery: { epoch: 'opaque', sequence: 3 },
+    view: {
+      head: { gameId: 'assigned-game', branchId: 'branch', version: 2 },
+      commandId: 'complete',
+      observations: [
+        { type: 'penalty-transfer', fromSeatId: 'own', toSeatId: 'other', card: donationCard },
+      ],
+    },
+  });
+  assert.equal(motion.current, null, 'the observation alone is not the committed destination');
+  const after = playing(4);
+  after.view.head.version = 2;
+  after.view.state.own.hand = [after.view.state.own.hand[1]!];
+  after.view.state.players[0]!.handCount = 1;
+  socket.deliver(after);
+  assert.deepEqual(visible(), {
+    type: 'transfer',
+    key: 'complete',
+    head: after.view.head,
+    seatId: 'other',
+    fromSeatId: 'own',
+    card: donationCard,
+  });
+  const original = visible();
+  const same = playing(5);
+  same.view.head.version = 2;
+  socket.deliver(same);
+  assert.equal(motion.current, original, 'same-head publication cannot restart motion');
+  motion.consume('complete');
+  const again = playing(6);
+  again.view.head.version = 2;
+  socket.deliver(again);
+  assert.equal(motion.current, null);
+  client.close();
+});
+
+test('recipient transfer motion groups all authorized completed donations from one exact action', () => {
+  const { client, sockets } = fixture();
+  const motion = new TableMotion();
+  const visible = () => motion.current;
+  client.subscribe((next) => motion.receive(next));
+  client.connect();
+  const socket = sockets[0]!;
+  const before = penaltyBaseline();
+  before.view.procedure.recipientId = 'own';
+  before.view.procedure.eligibleSeatIds = ['other', 'third'];
+  socket.deliver(before);
+  const gifts = [
+    { fromSeatId: 'other', toSeatId: 'own', card: { ...donationCard, id: 'gift-1' } },
+    {
+      fromSeatId: 'third',
+      toSeatId: 'own',
+      card: { id: 'gift-2', face: { suit: 'spades', rank: 6 } },
+    },
+  ];
+  socket.deliver({
+    protocolVersion: 1,
+    type: 'action',
+    delivery: { epoch: 'opaque', sequence: 2 },
+    view: {
+      head: { gameId: 'assigned-game', branchId: 'branch', version: 2 },
+      commandId: 'complete',
+      observations: gifts.map((gift) => ({ type: 'penalty-transfer', ...gift })),
+    },
+  });
+  const after = playing(3);
+  after.view.head.version = 2;
+  after.view.state.own.hand.push(...gifts.map((gift) => gift.card));
+  after.view.state.players[0]!.handCount = 4;
+  socket.deliver(after);
+  assert.equal(visible()?.type, 'transfer');
+  assert.deepEqual(visible()?.transfers, [{ head: after.view.head, ...gifts[1] }]);
+  socket.disconnect();
+  assert.equal(motion.current, null, 'all private faces cancel together');
+  client.close();
+});
+
+test('transfer motion rejects mismatched heads, missing/paused sources and blocked destinations, then cancels on every reset boundary', () => {
+  for (const boundary of [
+    'wrong-head',
+    'no-source',
+    'paused-source',
+    'next-procedure',
+    'count-only',
+    'epoch',
+    'pause',
+    'rollback',
+    'uncertain',
+    'unavailable',
+  ] as const) {
+    const { client, sockets, timeout } = fixture();
+    const motion = new TableMotion();
+    const visible = () => motion.current;
+    client.subscribe((next) => motion.receive(next));
+    client.connect();
+    const socket = sockets[0]!;
+    const source = boundary === 'no-source' ? playing() : penaltyBaseline();
+    if (boundary === 'paused-source') {
+      source.view.control.paused = true;
+      source.view.procedure.timer.paused = true;
+    }
+    socket.deliver(source);
+    assert.equal(client.current.status, 'observing', 'source must be a valid authorized baseline');
+    if (boundary === 'unavailable') motion.setAvailable(client.current.view!, false);
+    if (boundary !== 'count-only')
+      socket.deliver({
+        protocolVersion: 1,
+        type: 'action',
+        delivery: { epoch: 'opaque', sequence: 2 },
+        view: {
+          head: {
+            gameId: 'assigned-game',
+            branchId: 'branch',
+            version: boundary === 'wrong-head' ? 99 : 2,
+          },
+          commandId: 'complete',
+          observations: [
+            { type: 'penalty-transfer', fromSeatId: 'own', toSeatId: 'other', card: donationCard },
+          ],
+        },
+      });
+    const after =
+      boundary === 'next-procedure'
+        ? penaltyBaseline(3, 'queued')
+        : playing(boundary === 'count-only' ? 2 : 3);
+    after.view.head.version = 2;
+    socket.deliver(after);
+    if (
+      [
+        'wrong-head',
+        'no-source',
+        'paused-source',
+        'next-procedure',
+        'count-only',
+        'unavailable',
+      ].includes(boundary)
+    ) {
+      assert.equal(motion.current, null, boundary);
+      if (boundary === 'unavailable') motion.setAvailable(client.current.view!, true);
+      const refreshed = playing(boundary === 'count-only' ? 3 : 4);
+      refreshed.view.head.version = 2;
+      socket.deliver(refreshed);
+      assert.equal(motion.current, null, 'skipped feedback cannot replay');
+      client.close();
+      continue;
+    }
+    assert.equal(visible()?.type, 'transfer');
+    if (boundary === 'uncertain') {
+      client.takeBottom();
+      timeout();
+    } else if (boundary === 'rollback')
+      socket.deliver({
+        protocolVersion: 1,
+        type: 'rollback-notice',
+        delivery: { epoch: 'rollback', sequence: 1 },
+        notice: {
+          actorId: 'own',
+          target: {
+            expected: { gameId: 'assigned-game', branch: 1, version: 2 },
+            beforeActionVersion: 1,
+          },
+          head: { gameId: 'assigned-game', branch: 2, version: 0 },
+        },
+      });
+    else {
+      const message = playing(4);
+      message.view.head.version = 2;
+      if (boundary === 'epoch') {
+        message.delivery.epoch = 'replacement';
+        message.delivery.sequence = 1;
+      }
+      if (boundary === 'pause') message.view.control.paused = true;
+      socket.deliver(message);
+    }
+    assert.equal(motion.current, null, boundary);
+    client.close();
+  }
+});
+
 test('uncertain moves clear face feedback and are not replayed; reset invalidates late acknowledgments', () => {
   const { client, sockets, timeout } = fixture();
   client.connect();

@@ -99,14 +99,23 @@ export function TablePresentation({
             ? current?.pickupPath(move.seatId, move.tableSize)
             : move.type === 'open'
               ? current?.openingPath(move.seatId, move.stumpCount, move.index)
-              : current?.playPath(move.seatId, move.card.id);
+              : move.type === 'transfer'
+                ? current?.transferPath(move.fromSeatId, move.seatId)
+                : current?.playPath(move.seatId, move.card.id);
       if (!layer || !path) return;
+      if (
+        move.type === 'transfer' &&
+        move.seatId !== latest.current.seatId &&
+        move.fromSeatId !== latest.current.seatId
+      )
+        return;
       const field = container.getBoundingClientRect();
       const box = layer.getBoundingClientRect();
       const from = { ...path.from };
       const to = { ...path.to };
       if (
-        move.seatId === latest.current.seatId &&
+        (move.seatId === latest.current.seatId ||
+          (move.type === 'transfer' && move.fromSeatId === latest.current.seatId)) &&
         (move.type !== 'draw' || move.destination === 'hand')
       ) {
         const tray = layer.parentElement
@@ -114,7 +123,12 @@ export function TablePresentation({
           ?.getBoundingClientRect();
         if (!tray) return;
         const point =
-          move.type === 'draw' || move.type === 'pickup' || move.type === 'open' ? to : from;
+          move.type === 'draw' ||
+          move.type === 'pickup' ||
+          move.type === 'open' ||
+          (move.type === 'transfer' && move.seatId === latest.current.seatId)
+            ? to
+            : from;
         point.x = tray.left + tray.width / 2 - field.left;
         point.y = tray.top + Math.min(tray.height / 2, 50) - field.top;
       }
@@ -196,6 +210,15 @@ export function TablePresentation({
       if (!motionPreference.matches) {
         animateEffect(move);
         for (const pickup of move.pickups ?? []) animateEffect(pickup);
+        for (const transfer of move.transfers ?? [])
+          animateEffect({
+            type: 'transfer',
+            key: move.key,
+            head: transfer.head,
+            seatId: transfer.toSeatId,
+            fromSeatId: transfer.fromSeatId,
+            card: transfer.card,
+          });
       }
       if (animations.length === 0) stopMotion();
     };

@@ -136,7 +136,14 @@ test('fresh completed transfers are donor/recipient-only and never baseline or d
     card: ownCard,
   };
   assert.equal(stream.receive(transfer(2, [observation])), 'meta');
-  assert.deepEqual(stream.transfers, [{ fromSeatId: 'own', toSeatId: 'recipient', card: ownCard }]);
+  assert.deepEqual(stream.transfers, [
+    {
+      head: { gameId: 'game', branchId: 'branch', version: 2 },
+      fromSeatId: 'own',
+      toSeatId: 'recipient',
+      card: ownCard,
+    },
+  ]);
   assert.equal(stream.receive(wire(3)), 'state');
   assert.equal(stream.transfers.length, 1);
   assert.equal(stream.receive(transfer(2, [])), 'ignored');

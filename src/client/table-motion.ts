@@ -1,10 +1,11 @@
 import type { ConnectionState, PlayAttempt } from './game-connection.ts';
-import type { Card, Draw, GameSnapshot } from './game-stream.ts';
+import type { Card, Draw, GameSnapshot, Transfer } from './game-stream.ts';
 
 type Baseline = Readonly<{
   head: GameSnapshot['head'];
   dealing: boolean;
   playing: boolean;
+  penaltyRecipient: string | null;
   tableSize: number;
   ownStumps: readonly string[];
   stumps: readonly Readonly<{ id: string; stumpCount: number }>[];
@@ -20,6 +21,7 @@ type MoveIdentity = Readonly<{
   key: string;
   seatId: string;
   pickups?: readonly PickupMove[];
+  transfers?: readonly Transfer[];
 }>;
 export type TableMove = MoveIdentity &
   (
@@ -27,6 +29,7 @@ export type TableMove = MoveIdentity &
     | Readonly<{ type: 'play'; card: Card }>
     | Readonly<{ type: 'pickup'; card: Card; tableSize: number }>
     | Readonly<{ type: 'open'; card: Card | null; index: number | null; stumpCount: number }>
+    | Readonly<{ type: 'transfer'; fromSeatId: string; card: Card }>
     | Readonly<{ type: 'return'; card: Card; index: number }>
   );
 type Pending = MoveIdentity &
@@ -36,6 +39,7 @@ type Pending = MoveIdentity &
     | Readonly<{ type: 'play'; card: Card }>
     | Readonly<{ type: 'pickup'; card: Card; tableSize: number }>
     | Readonly<{ type: 'open'; card: Card | null; index: number | null; stumpCount: number }>
+    | Readonly<{ type: 'transfer'; fromSeatId: string; card: Card }>
     | Readonly<{ type: 'return'; attempt: PlayAttempt }>
   );
 const sameRoute = (a: GameSnapshot['head'], b: GameSnapshot['head']) =>
@@ -91,14 +95,21 @@ export class TableMotion {
     const blocked =
       next.status !== 'observing' ||
       (view !== null && (!view.state || view.paused || view.hasProcedure));
-    if (
-      reset ||
-      blocked ||
-      (view && this.#baseline && !sameRoute(view.head, this.#baseline.head))
-    ) {
+    const penaltySource =
+      next.status === 'observing' &&
+      view?.state &&
+      view.penalty &&
+      !view.paused &&
+      !view.penalty.timer.paused;
+    const routeChanged = view && this.#baseline && !sameRoute(view.head, this.#baseline.head);
+    if (reset || blocked || routeChanged) {
       this.cancel();
-      this.#baseline = null;
-      this.#available = null;
+      // A running penalty is a source baseline only, never permission to animate
+      // reservations or travel while a procedure is active. Preserve availability.
+      if (reset || routeChanged || !penaltySource) {
+        this.#baseline = null;
+        this.#available = null;
+      }
     }
     if (this.current?.type === 'return') {
       const move = this.current;
@@ -136,6 +147,28 @@ export class TableMotion {
           before: this.#baseline,
         };
       }
+      const transfer = next.transfers[0];
+      if (
+        !reset &&
+        !blocked &&
+        action &&
+        this.#available !== false &&
+        transfer &&
+        this.#baseline?.penaltyRecipient === transfer.toSeatId &&
+        next.transfers.every(
+          (item) => item.toSeatId === transfer.toSeatId && sameHead(item.head, transfer.head),
+        )
+      )
+        this.#pending = {
+          type: 'transfer',
+          key: action,
+          head: transfer.head,
+          seatId: transfer.toSeatId,
+          fromSeatId: transfer.fromSeatId,
+          card: transfer.card,
+          before: this.#baseline,
+          ...(next.transfers.length > 1 ? { transfers: next.transfers.slice(1) } : {}),
+        };
       const plays = next.playObservations.filter((o) => o.type === 'card-played');
       if (!reset && !blocked && action && this.#available !== false && this.#baseline?.playing) {
         // Only explicit ordered observations establish transfers. Counts locate their
@@ -237,6 +270,16 @@ export class TableMotion {
               seatId: pending.seatId,
               destination: pending.destination,
             };
+          else if (pending.type === 'transfer')
+            this.current = {
+              type: 'transfer',
+              key: pending.key,
+              head: view.head,
+              seatId: pending.seatId,
+              fromSeatId: pending.fromSeatId,
+              card: pending.card,
+              ...(pending.transfers ? { transfers: pending.transfers } : {}),
+            };
           else if (pending.type === 'open') {
             // Confirm the observed opening against the authorized committed zones;
             // never manufacture a transfer from a count difference alone.
@@ -276,16 +319,20 @@ export class TableMotion {
         }
         this.#pending = null;
       }
-      this.#baseline = blocked
-        ? null
-        : {
-            head: view.head,
-            tableSize: view.state?.table.length ?? 0,
-            ownStumps: view.state?.own.stumps ?? [],
-            stumps: view.state?.players.map(({ id, stumpCount }) => ({ id, stumpCount })) ?? [],
-            dealing: view.state?.phase === 'dealing',
-            playing: view.state?.phase === 'round' || view.state?.phase === 'between-rounds',
-          };
+      this.#baseline =
+        blocked && !penaltySource
+          ? null
+          : {
+              head: view.head,
+              tableSize: view.state?.table.length ?? 0,
+              ownStumps: view.state?.own.stumps ?? [],
+              stumps: view.state?.players.map(({ id, stumpCount }) => ({ id, stumpCount })) ?? [],
+              penaltyRecipient: penaltySource ? view.penalty!.recipientId : null,
+              dealing: !blocked && view.state?.phase === 'dealing',
+              playing:
+                !blocked &&
+                (view.state?.phase === 'round' || view.state?.phase === 'between-rounds'),
+            };
     }
     const attempt = next.playAttempt;
     if (next.moveStatus === 'rejected' && attempt !== this.#rejected) {

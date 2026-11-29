@@ -12,7 +12,11 @@ import { projectAction } from '../../src/projections/actions.ts';
  * Real lobby bootstrap supplies identities; only the game-message lane is replaced.
  * Engine transitions and authorized projectors remain real. No raw state is sent.
  */
-export async function installScenario(pages: Page[], initial: GameState) {
+export async function installScenario(
+  pages: Page[],
+  initial: GameState,
+  options: Readonly<{ rejectPlays?: boolean }> = {},
+) {
   const seats = await Promise.all(pages.map((p) => p.getByTestId('seat-id').innerText()));
   const replacements = new Map<string, string>(
     initial.players.map((p, index) => [p.id, seats[index]!]),
@@ -108,6 +112,16 @@ export async function installScenario(pages: Page[], initial: GameState) {
             cardId: intent.cardId === null ? null : id('card', intent.cardId!),
           };
         else throw Error('Unscoped fixture command');
+        if (options.rejectPlays && intent.type === 'play-card') {
+          // Explicit technical-refusal fixture, not an engine/gameplay outcome.
+          send(index, {
+            protocolVersion: 1,
+            type: 'command-ack',
+            requestId: message.requestId,
+            result: { type: 'rejected', code: 'wrong-phase', head },
+          });
+          return;
+        }
         const before = { head, state };
         const decision = decide(state, command, { nowMs: 1000, randomInt: (upper) => upper - 1 });
         if (decision.type === 'rejected') {

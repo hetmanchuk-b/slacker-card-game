@@ -52,10 +52,10 @@ export type ReplacementVote = Readonly<{
 }>;
 export type Transfer = Readonly<{ fromSeatId: string; toSeatId: string; card: Card }>;
 export type PlayObservation =
-  | Readonly<{ type: 'card-played'; seatId: string; card: Card }>
+  | Readonly<{ type: 'card-played'; head: GameSnapshot['head']; seatId: string; card: Card }>
   | Readonly<{ type: 'bottom-taken'; seatId: string; card: Card; automatic: boolean }>
   | Readonly<{ type: 'stump-opened'; seatId: string; card: Card | null }>
-  | Readonly<{ type: 'violation'; seatId: string; reason: string }>;
+  | Readonly<{ type: 'violation'; head: GameSnapshot['head']; seatId: string; reason: string }>;
 export type Peek = Readonly<{ card: Card; penaltyId: string }>;
 const violationReasons = [
   'draw-out-of-turn',
@@ -699,7 +699,12 @@ export class GameStream {
                 !violationReasons.includes(o.reason)
               )
                 return 'invalid';
-              plays.push({ type: 'violation', seatId: o.seatId, reason: o.reason });
+              plays.push({
+                type: 'violation',
+                head: { ...v.head },
+                seatId: o.seatId,
+                reason: o.reason,
+              });
             } else if (o.type === 'bottom-taken') {
               if (
                 !exact(o, ['type', 'seatId', 'card', 'automatic']) ||
@@ -726,7 +731,12 @@ export class GameStream {
               });
             } else {
               if (!exact(o, ['type', 'seatId', 'card']) || !card(o.card)) return 'invalid';
-              plays.push({ type: 'card-played', seatId: o.seatId, card: card(o.card)! });
+              plays.push({
+                type: 'card-played',
+                head: { ...v.head },
+                seatId: o.seatId,
+                card: card(o.card)!,
+              });
             }
             continue;
           }

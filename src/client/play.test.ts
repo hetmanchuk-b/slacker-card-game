@@ -97,7 +97,15 @@ test('current-action play and automatic bottom pickup survive empty final table 
   const final = wire(3);
   final.view.state.table = [];
   stream.receive(final);
-  assert.deepEqual(stream.playObservations, observations);
+  assert.deepEqual(stream.playObservations, [
+    {
+      type: 'card-played',
+      head: { gameId: 'game', branchId: 'branch', version: 2 },
+      seatId: 'other',
+      card: face('played', 10),
+    },
+    { type: 'bottom-taken', seatId: 'own', card: face('bottom', 7), automatic: true },
+  ]);
   stream.receive(action(2, []));
   assert.equal(stream.playObservations.length, 2);
   stream.receive(action(4, []));

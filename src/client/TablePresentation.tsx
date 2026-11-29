@@ -7,13 +7,13 @@ import { createTableScene } from './table-scene.ts';
 import type { TableSeat } from './table-scene.ts';
 import { cardLabel } from './DealingView.tsx';
 import type { CardDragUI } from './use-card-drag.ts';
-import type { DealingMotion } from './dealing-motion.ts';
+import type { TableMotion } from './table-motion.ts';
 
 /** Authorized current-state view; mesh input reuses existing client commands. */
 export function TablePresentation({
   view,
   seatId,
-  dealingMotion,
+  motion,
   drawEnabled,
   moveEnabled,
   onDraw,
@@ -24,7 +24,7 @@ export function TablePresentation({
 }: Readonly<{
   view: GameSnapshot;
   seatId: string;
-  dealingMotion: DealingMotion;
+  motion: TableMotion;
   drawEnabled: boolean;
   moveEnabled: boolean;
   onDraw: () => void;
@@ -72,14 +72,14 @@ export function TablePresentation({
         animation.cancel();
         animation = null;
       }
-      if (motionKey !== null) dealingMotion.consume(motionKey);
+      if (motionKey !== null) motion.consume(motionKey);
       motionKey = null;
       effects.current?.replaceChildren();
     };
     const cancelMotion = () => {
       // A retiring table can become nonvisible during an action/state gap.
       // Consume its current overlay, not the next baseline's pending draw.
-      const move = dealingMotion.current;
+      const move = motion.current;
       const head = latest.current.view.head;
       if (
         move &&
@@ -87,57 +87,104 @@ export function TablePresentation({
         move.head.branchId === head.branchId &&
         move.head.version === head.version
       )
-        dealingMotion.consume(move.key);
+        motion.consume(move.key);
       stopMotion();
     };
-    const animateDraw = () => {
-      const move = dealingMotion.current;
+    const animateMove = () => {
+      const move = motion.current;
       if (!move || motionKey === move.key) return;
       stopMotion();
       const layer = effects.current;
-      const path = current?.dealingPath(move.seatId, move.destination);
+      const path =
+        move.type === 'draw'
+          ? current?.dealingPath(move.seatId, move.destination)
+          : current?.playPath(move.seatId, move.card.id);
       if (!layer || !path || motionPreference.matches) {
-        dealingMotion.consume(move.key);
+        motion.consume(move.key);
         return;
       }
       const field = container.getBoundingClientRect();
       const box = layer.getBoundingClientRect();
+      const from = { ...path.from };
       const to = { ...path.to };
-      if (move.seatId === latest.current.seatId && move.destination === 'hand') {
+      if (
+        move.seatId === latest.current.seatId &&
+        (move.type !== 'draw' || move.destination === 'hand')
+      ) {
         const tray = layer.parentElement
           ?.querySelector('.table-private-hand')
           ?.getBoundingClientRect();
         if (!tray) {
-          dealingMotion.consume(move.key);
+          motion.consume(move.key);
           return;
         }
-        to.x = tray.left + tray.width / 2 - field.left;
-        to.y = tray.top + Math.min(tray.height / 2, 50) - field.top;
+        const point = move.type === 'draw' ? to : from;
+        point.x = tray.left + tray.width / 2 - field.left;
+        point.y = tray.top + Math.min(tray.height / 2, 50) - field.top;
+      }
+      let width = path.width,
+        height = path.height;
+      if (move.type === 'return') {
+        const slot = layer.parentElement
+          ?.querySelectorAll('.table-hand-card')
+          .item(move.index)
+          ?.getBoundingClientRect();
+        if (
+          !slot ||
+          latest.current.view.state?.own.hand[move.index]?.id !== move.card.id ||
+          slot.right <= 0 ||
+          slot.left >= innerWidth ||
+          slot.bottom <= 0 ||
+          slot.top >= innerHeight
+        ) {
+          motion.consume(move.key);
+          return;
+        }
+        from.x = to.x = slot.left + slot.width / 2 - field.left;
+        from.y = to.y = slot.top + slot.height / 2 - field.top;
+        width = slot.width;
+        height = slot.height;
       }
       const card = document.createElement('div');
-      card.className = 'table-dealing-card';
-      card.dataset.testid = 'table-dealing-card';
-      card.dataset.destination = move.destination;
+      const kind = move.type === 'draw' ? 'dealing' : move.type;
+      card.className = `table-motion-card table-${kind}-card`;
+      card.dataset.testid = `table-${kind}-card`;
+      if (move.type === 'draw') card.dataset.destination = move.destination;
+      else {
+        card.textContent = cardLabel(move.card);
+        card.dataset.suit = move.card.face.suit;
+      }
       card.dataset.seat = String(path.seat);
       card.setAttribute('aria-hidden', 'true');
-      card.style.left = `${field.left - box.left + path.from.x}px`;
-      card.style.top = `${field.top - box.top + path.from.y}px`;
-      card.style.width = `${path.width}px`;
-      card.style.height = `${path.height}px`;
+      card.style.left = `${field.left - box.left + from.x}px`;
+      card.style.top = `${field.top - box.top + from.y}px`;
+      card.style.width = `${width}px`;
+      card.style.height = `${height}px`;
+      if (move.type !== 'draw') {
+        card.style.fontSize = `${width * 0.2}px`;
+        card.style.padding = `${width * 0.03}px`;
+        card.style.borderWidth = `${width * 0.03}px`;
+      }
       if (typeof card.animate !== 'function') {
-        dealingMotion.consume(move.key);
+        motion.consume(move.key);
         return;
       }
       layer.append(card);
       motionKey = move.key;
       animation = card.animate(
-        [
-          { transform: 'translate(-50%, -50%)' },
-          {
-            transform: `translate(calc(-50% + ${to.x - path.from.x}px), calc(-50% + ${to.y - path.from.y}px))`,
-          },
-        ],
-        { duration: 220, easing: 'ease-out', fill: 'both' },
+        move.type === 'return'
+          ? [
+              { transform: 'translate(-50%, -50%)' },
+              { transform: 'translate(-50%, calc(-50% - 6px))', offset: 0.35 },
+              { transform: 'translate(-50%, -50%)' },
+            ]
+          : [
+              { transform: 'translate(-50%, -50%)' },
+              {
+                transform: `translate(calc(-50% + ${to.x - from.x}px), calc(-50% + ${to.y - from.y}px))`,
+              },
+            ],
+        { duration: move.type === 'return' ? 120 : 220, easing: 'ease-out', fill: 'both' },
       );
       const running = animation;
       animation.onfinish = () => {
@@ -171,7 +218,7 @@ export function TablePresentation({
     const unavailable = () => {
       if (!active || failed) return;
       failed = true;
-      dealingMotion.setAvailable(latest.current.view, false);
+      motion.setAvailable(latest.current.view, false);
       cancelMotion();
       // Graphics failure removes the native tray as well as canvas sources.
       drag.cancel();
@@ -186,14 +233,14 @@ export function TablePresentation({
     const draw = () => {
       if (
         motionKey !== null &&
-        (dealingMotion.current?.key !== motionKey ||
+        (motion.current?.key !== motionKey ||
           latest.current.view.paused ||
           latest.current.view.hasProcedure)
       )
         stopMotion();
       if (!active) return;
       if (failed || document.hidden || (visibilityKnown && !visible)) {
-        dealingMotion.setAvailable(latest.current.view, false);
+        motion.setAvailable(latest.current.view, false);
         cancelMotion();
         return;
       }
@@ -215,8 +262,8 @@ export function TablePresentation({
           paintedWidth = box.width;
           paintedHeight = box.height;
           setStatus('Table ready');
-          dealingMotion.setAvailable(latest.current.view, true);
-          animateDraw();
+          motion.setAvailable(latest.current.view, true);
+          animateMove();
         } catch {
           unavailable();
         }
@@ -238,7 +285,7 @@ export function TablePresentation({
       if (visible) draw();
       else {
         input.cancel();
-        dealingMotion.setAvailable(latest.current.view, false);
+        motion.setAvailable(latest.current.view, false);
         cancelMotion();
         if (pending !== null) {
           clearTimeout(pending);
@@ -278,7 +325,7 @@ export function TablePresentation({
       current?.dispose();
       current = null;
     };
-  }, [generation, input.cancel, drag.cancel, dealingMotion]);
+  }, [generation, input.cancel, drag.cancel, motion]);
   useLayoutEffect(() => {
     latest.current = { view, seatId, drawEnabled, moveEnabled };
     refresh.current();
@@ -292,7 +339,7 @@ export function TablePresentation({
       data-testid="table-presentation"
       aria-label="Table overview"
     >
-      <div ref={effects} className="table-dealing-effects" aria-hidden="true" />
+      <div ref={effects} className="table-motion-effects" aria-hidden="true" />
       <h4>At the table</h4>
       <p data-testid="table-render-status">{status}</p>
       {unavailable ? (

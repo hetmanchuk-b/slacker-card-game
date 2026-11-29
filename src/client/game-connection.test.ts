@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameConnection } from './game-connection.ts';
-import { DealingMotion } from './dealing-motion.ts';
+import { TableMotion } from './table-motion.ts';
 import type { GameSocket } from './game-connection.ts';
 class FakeSocket implements GameSocket {
   connected = false;
@@ -276,7 +276,7 @@ test('draw sends only the confirmed route, permits out-of-turn attempts and neve
 });
 test('dealing presentation consumes fresh connection observations once after their baseline, never receipts, retained feedback or resets', () => {
   const { client, sockets } = fixture();
-  const motion = new DealingMotion();
+  const motion = new TableMotion();
   const currentMotion = () => motion.current;
   client.subscribe((next) => motion.receive(next));
   client.connect();
@@ -310,6 +310,7 @@ test('dealing presentation consumes fresh connection observations once after the
   assert.equal(motion.current, null, 'action/state gap cannot invent a committed destination');
   socket.deliver(state(3, 1));
   assert.deepEqual(motion.current, {
+    type: 'draw',
     head: { gameId: 'assigned-game', branchId: 'branch', version: 1 },
     key: 'draw-1',
     seatId: 'other',
@@ -352,7 +353,7 @@ test('dealing presentation consumes fresh connection observations once after the
 
 test('dealing motion rejects an observation whose validated action head does not match the following baseline', () => {
   const { client, sockets } = fixture();
-  const motion = new DealingMotion();
+  const motion = new TableMotion();
   client.subscribe((next) => motion.receive(next));
   client.connect();
   const socket = sockets[0]!;
@@ -702,6 +703,133 @@ test('play/take/stump clicks capture exact routes without turn, beat or opening-
   assert.equal(socket.sent.length, count, 'procedures block gameplay');
   client.close();
 });
+test('technical play settling is bound to one own attempt, never a pending, unrelated or uncertain command', () => {
+  const { client, sockets, timeout } = fixture();
+  const motion = new TableMotion();
+  const visible = () => motion.current;
+  client.subscribe((next) => motion.receive(next));
+  client.connect();
+  const socket = sockets[0]!;
+  socket.deliver(playing());
+  client.playCard('donation');
+  const request = socket.sent.at(-1) as { requestId: string };
+  assert.equal(motion.current, null, 'no optimistic return or success');
+  assert.deepEqual(client.current.playAttempt, {
+    requestId: request.requestId,
+    head: { gameId: 'assigned-game', branchId: 'branch', version: 1 },
+    seatId: 'own',
+    cardId: 'donation',
+    index: 0,
+  });
+  const reject = (requestId: string) => ({
+    protocolVersion: 1,
+    type: 'command-ack',
+    requestId,
+    result: {
+      type: 'rejected',
+      code: 'wrong-phase',
+      head: { gameId: 'assigned-game', branchId: 'branch', version: 1 },
+    },
+  });
+  socket.deliver(reject('unrelated'));
+  assert.equal(motion.current, null);
+  let receipt = false;
+  socket.listeners.get('server-message')!(reject(request.requestId), 'nonce', (nonce: string) => {
+    assert.equal(nonce, 'nonce');
+    assert.equal(motion.current, null, 'receipt precedes cosmetic publication');
+    receipt = true;
+  });
+  assert.equal(receipt, true);
+  const returned = visible();
+  assert.ok(returned?.type === 'return');
+  assert.equal(returned.card.id, 'donation');
+  assert.equal(client.current.view?.state?.own.hand.length, 2);
+  motion.consume(request.requestId);
+  socket.deliver(playing(2));
+  assert.equal(motion.current, null, 'same-head publication cannot restart settling');
+  client.takeBottom();
+  assert.equal(client.current.playAttempt, null);
+  socket.deliver(reject((socket.sent.at(-1) as { requestId: string }).requestId));
+  assert.equal(motion.current, null, 'non-play rejection never reuses an old card');
+  client.playCard('donation');
+  timeout();
+  assert.equal(client.current.playAttempt, null);
+  assert.equal(motion.current, null);
+  client.connect();
+  sockets[1]!.deliver(playing());
+  assert.equal(motion.current, null);
+  assert.equal(sockets[1]!.sent.length, 1, 'state-only resync, no retry or movement');
+  client.close();
+});
+
+test('play motion requires exact fresh commit metadata; accepted violations settle only a retained own slot without conflating technical rejection', () => {
+  const { client, sockets } = fixture();
+  const motion = new TableMotion();
+  const visible = () => motion.current;
+  client.subscribe((next) => motion.receive(next));
+  client.connect();
+  const socket = sockets[0]!;
+  socket.deliver(playing());
+  const state = (sequence: number, version: number, paused = false) => {
+    const message = playing(sequence);
+    message.view.head.version = version;
+    message.view.control.paused = paused;
+    return message;
+  };
+  const action = (
+    sequence: number,
+    version: number,
+    commandId: string,
+    observations: object[],
+  ) => ({
+    protocolVersion: 1,
+    type: 'action',
+    delivery: { epoch: 'opaque', sequence },
+    view: {
+      head: { gameId: 'assigned-game', branchId: 'branch', version },
+      commandId,
+      observations,
+    },
+  });
+  socket.deliver(
+    action(2, 99, 'bad-head', [{ type: 'card-played', seatId: 'other', card: donationCard }]),
+  );
+  socket.deliver(state(3, 2));
+  assert.equal(motion.current, null);
+  client.playCard('donation');
+  const request = socket.sent.at(-1) as { requestId: string };
+  socket.deliver(
+    action(4, 3, request.requestId, [{ type: 'violation', seatId: 'own', reason: 'invalid-beat' }]),
+  );
+  assert.equal(motion.current, null, 'ordinary action/state gap does not commit motion');
+  socket.deliver(state(5, 3));
+  assert.equal(visible()?.type, 'return');
+  const original = visible();
+  socket.deliver({
+    protocolVersion: 1,
+    type: 'command-ack',
+    requestId: request.requestId,
+    result: {
+      type: 'accepted',
+      outcome: 'violation',
+      duplicate: false,
+      head: { gameId: 'assigned-game', branchId: 'branch', version: 3 },
+    },
+  });
+  assert.equal(client.current.moveStatus, 'violation');
+  assert.equal(motion.current, original, 'ack does not restart a committed violation cue');
+  socket.deliver(
+    action(6, 4, 'fresh-play', [{ type: 'card-played', seatId: 'other', card: donationCard }]),
+  );
+  socket.deliver(state(7, 4));
+  assert.equal(visible()?.type, 'play');
+  socket.deliver(state(8, 4, true));
+  assert.equal(motion.current, null, 'same-head suspension clears even a still-public face');
+  socket.deliver(state(9, 4));
+  assert.equal(motion.current, null, 'resume cannot replay retained observations');
+  client.close();
+});
+
 test('uncertain moves clear face feedback and are not replayed; reset invalidates late acknowledgments', () => {
   const { client, sockets, timeout } = fixture();
   client.connect();

@@ -1,0 +1,210 @@
+import type { ConnectionState, PlayAttempt } from './game-connection.ts';
+import type { Card, Draw, GameSnapshot } from './game-stream.ts';
+
+type Baseline = Readonly<{ head: GameSnapshot['head']; dealing: boolean; playing: boolean }>;
+type MoveIdentity = Readonly<{ head: GameSnapshot['head']; key: string; seatId: string }>;
+export type TableMove = MoveIdentity &
+  (
+    | Readonly<{ type: 'draw'; destination: 'hand' | 'stump' }>
+    | Readonly<{ type: 'play'; card: Card }>
+    | Readonly<{ type: 'return'; card: Card; index: number }>
+  );
+type Pending = MoveIdentity &
+  Readonly<{ before: Baseline }> &
+  (
+    | Readonly<{ type: 'draw'; destination: 'hand' | 'stump' }>
+    | Readonly<{ type: 'play'; card: Card }>
+    | Readonly<{ type: 'return'; attempt: PlayAttempt }>
+  );
+const sameRoute = (a: GameSnapshot['head'], b: GameSnapshot['head']) =>
+  a.gameId === b.gameId && a.branchId === b.branchId;
+const sameHead = (a: GameSnapshot['head'], b: GameSnapshot['head']) =>
+  sameRoute(a, b) && a.version === b.version;
+function settle(attempt: PlayAttempt, view: GameSnapshot): TableMove | null {
+  const card = view.state?.own.hand[attempt.index];
+  // Never reconstruct a removed face or invent a moved/reordered original slot.
+  return card?.id === attempt.cardId
+    ? {
+        type: 'return',
+        head: view.head,
+        key: attempt.requestId,
+        seatId: attempt.seatId,
+        card,
+        index: attempt.index,
+      }
+    : null;
+}
+
+/** One bounded explanation, never an authority, request queue or history replay.
+ * Played faces require fresh public feedback; settling uses only the current own hand.
+ */
+export class TableMotion {
+  current: TableMove | null = null;
+  #baseline: Baseline | null = null;
+  #pending: Pending | null = null;
+  #draw: Draw | null = null;
+  #action: string | undefined;
+  #revision: number | undefined;
+  #available: boolean | null = null;
+  #rejected: PlayAttempt | null = null;
+  setAvailable(view: GameSnapshot, available: boolean) {
+    // Ignore callbacks from a retiring baseline during the next action/state gap.
+    if (this.#pending || !this.#baseline || !sameHead(view.head, this.#baseline.head)) return;
+    this.#available = available;
+    if (!available) this.cancel();
+  }
+  cancel = () => {
+    this.current = null;
+    this.#pending = null;
+  };
+  consume(key: string) {
+    if (this.current?.key === key) this.current = null;
+  }
+  receive(next: ConnectionState) {
+    const view = next.view;
+    const action = next.actionIds.at(-1);
+    const freshAction = action !== this.#action;
+    const freshDraw = next.draw !== this.#draw;
+    const reset = this.#revision !== next.interactionRevision;
+    const blocked =
+      next.status !== 'observing' ||
+      (view !== null && (!view.state || view.paused || view.hasProcedure));
+    if (
+      reset ||
+      blocked ||
+      (view && this.#baseline && !sameRoute(view.head, this.#baseline.head))
+    ) {
+      this.cancel();
+      this.#baseline = null;
+      this.#available = null;
+    }
+    if (this.current?.type === 'return') {
+      const move = this.current;
+      const own = view?.state?.own.hand[move.index];
+      if (
+        next.playAttempt?.requestId !== move.key ||
+        (view &&
+          (!own ||
+            own.id !== move.card.id ||
+            own.face.rank !== move.card.face.rank ||
+            own.face.suit !== move.card.face.suit))
+      )
+        this.current = null;
+    }
+    if (freshAction) {
+      this.cancel();
+      const draw = next.draw;
+      if (
+        !reset &&
+        !blocked &&
+        action &&
+        freshDraw &&
+        this.#available !== false &&
+        draw &&
+        !draw.rejected &&
+        draw.destination &&
+        this.#baseline?.dealing
+      ) {
+        this.#pending = {
+          type: 'draw',
+          key: action,
+          seatId: draw.seatId,
+          destination: draw.destination,
+          head: draw.head,
+          before: this.#baseline,
+        };
+      }
+      const plays = next.playObservations.filter((o) => o.type === 'card-played');
+      if (!reset && !blocked && action && this.#available !== false && this.#baseline?.playing) {
+        if (plays.length === 1) {
+          const play = plays[0]!;
+          this.#pending = {
+            type: 'play',
+            key: action,
+            head: play.head,
+            seatId: play.seatId,
+            card: play.card,
+            before: this.#baseline,
+          };
+        } else if (plays.length === 0) {
+          const attempt = next.playAttempt;
+          const violation = next.playObservations.find(
+            (o) =>
+              o.type === 'violation' &&
+              (o.reason === 'invalid-beat' || o.reason === 'play-out-of-turn') &&
+              o.seatId === attempt?.seatId,
+          );
+          if (
+            attempt?.requestId === action &&
+            violation?.type === 'violation' &&
+            sameHead(attempt.head, this.#baseline.head)
+          )
+            this.#pending = {
+              type: 'return',
+              key: action,
+              head: violation.head,
+              seatId: attempt.seatId,
+              attempt,
+              before: this.#baseline,
+            };
+        }
+      }
+    }
+    if (view) {
+      if (this.#baseline && view.head.version !== this.#baseline.head.version && !this.#pending)
+        this.current = null;
+      const pending = this.#pending;
+      if (pending) {
+        if (
+          !blocked &&
+          sameRoute(view.head, pending.before.head) &&
+          sameHead(view.head, pending.head) &&
+          view.head.version === pending.before.head.version + 1
+        ) {
+          if (pending.type === 'return') this.current = settle(pending.attempt, view);
+          else if (pending.type === 'draw')
+            this.current = {
+              type: 'draw',
+              head: view.head,
+              key: pending.key,
+              seatId: pending.seatId,
+              destination: pending.destination,
+            };
+          else
+            this.current = {
+              type: 'play',
+              head: view.head,
+              key: pending.key,
+              seatId: pending.seatId,
+              card: pending.card,
+            };
+        }
+        this.#pending = null;
+      }
+      this.#baseline = blocked
+        ? null
+        : {
+            head: view.head,
+            dealing: view.state?.phase === 'dealing',
+            playing: view.state?.phase === 'round' || view.state?.phase === 'between-rounds',
+          };
+    }
+    const attempt = next.playAttempt;
+    if (next.moveStatus === 'rejected' && attempt !== this.#rejected) {
+      this.#rejected = attempt; // Consume even if skipped while paused/offscreen; never replay on return.
+      if (
+        !reset &&
+        !blocked &&
+        this.#available !== false &&
+        attempt &&
+        view &&
+        this.#baseline?.playing &&
+        sameHead(view.head, attempt.head)
+      )
+        this.current = settle(attempt, view);
+    }
+    this.#draw = next.draw;
+    this.#action = action;
+    this.#revision = next.interactionRevision;
+  }
+}

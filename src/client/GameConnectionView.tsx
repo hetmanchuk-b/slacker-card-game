@@ -1,5 +1,5 @@
 import { TablePresentation } from './TablePresentation.tsx';
-import { DealingMotion } from './dealing-motion.ts';
+import { TableMotion } from './table-motion.ts';
 import { ResultsView } from './ResultsView.tsx';
 import { RollbackView } from './RollbackView.tsx';
 import { OwnerHistoryView } from './OwnerHistoryView.tsx';
@@ -77,7 +77,7 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
       }),
   );
   const [connection, setConnection] = useState(client.current);
-  const [dealingMotion] = useState(() => new DealingMotion());
+  const [motion] = useState(() => new TableMotion());
   const cancelTable = useRef<() => void>(() => {});
   const drag = useCardDrag((intent) => {
     if (intent.type === 'draw-card') client.drawCard();
@@ -90,8 +90,8 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
       // cancels an in-flight local gesture before React can display replacement state.
       drag.cancel();
       cancelTable.current();
-      dealingMotion.receive(next);
-      if (document.hidden) dealingMotion.cancel();
+      motion.receive(next);
+      if (document.hidden) motion.cancel();
       setConnection(next);
       if (next.view) {
         const current = JSON.stringify([next.view.head.gameId, next.view.head.branchId]);
@@ -105,19 +105,19 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
       unsubscribe();
       client.close();
     };
-  }, [client, drag.cancel, dealingMotion]);
+  }, [client, drag.cancel, motion]);
   useEffect(() => {
     const hidden = () => {
-      if (document.hidden) dealingMotion.cancel();
+      if (document.hidden) motion.cancel();
     };
-    window.addEventListener('resize', dealingMotion.cancel);
+    window.addEventListener('resize', motion.cancel);
     document.addEventListener('visibilitychange', hidden);
     return () => {
-      window.removeEventListener('resize', dealingMotion.cancel);
+      window.removeEventListener('resize', motion.cancel);
       document.removeEventListener('visibilitychange', hidden);
-      dealingMotion.cancel();
+      motion.cancel();
     };
-  }, [dealingMotion]);
+  }, [motion]);
   const attached = connection.status === 'attached' || connection.status === 'observing';
   const view = connection.view;
   const intent = drag.dragging;
@@ -225,7 +225,7 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
           key={JSON.stringify([view.head.gameId, view.head.branchId])}
           view={view}
           seatId={membership.seatId}
-          dealingMotion={dealingMotion}
+          motion={motion}
           drawEnabled={
             !busy &&
             connection.status === 'observing' &&

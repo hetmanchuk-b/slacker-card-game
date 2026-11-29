@@ -364,6 +364,25 @@ export function createTableScene(canvas: HTMLCanvasElement) {
           seat: actor + 1,
         };
       },
+      playPath(actorId: string, cardId: string) {
+        const hand = this.dealingPath(actorId, 'hand');
+        const table = snapshot?.state?.table;
+        if (!hand || !table) return null;
+        const index = table.findIndex((card) => card.id === cardId);
+        // A fresh public played face may already have left in the atomic action.
+        const point = new THREE.Vector3(
+          index < 0 ? 0 : (index - (table.length - 1) / 2) * 0.32,
+          0,
+          index < 0 ? 0.08 : 0.08 + index * 0.02,
+        ).project(camera);
+        return {
+          from: hand.to,
+          to: { x: ((point.x + 1) * width) / 2, y: ((1 - point.y) * height) / 2 },
+          width: hand.width / 1.3,
+          height: hand.height / 1.3,
+          seat: hand.seat,
+        };
+      },
       deckTarget(): TableHit | null {
         const mesh = surfaces.find((surface) => targets.get(surface)?.type === 'draw-card');
         return mesh ? bounds(mesh) : null;

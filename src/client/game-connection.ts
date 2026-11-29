@@ -29,6 +29,13 @@ type Start = Readonly<{
   requestId: string;
   intent: Readonly<{ type: 'start-match'; lobbyId: string; expected: null }>;
 }>;
+export type PlayAttempt = Readonly<{
+  requestId: string;
+  head: GameSnapshot['head'];
+  seatId: string;
+  cardId: string;
+  index: number;
+}>;
 export type ConnectionState = Readonly<{
   status:
     | 'disconnected'
@@ -57,6 +64,7 @@ export type ConnectionState = Readonly<{
   penaltyStatus: 'none' | 'pending' | 'accepted' | 'rejected' | 'uncertain';
   moveStatus: 'none' | 'pending' | 'played' | 'violation' | 'rejected' | 'uncertain';
   playObservations: readonly PlayObservation[];
+  playAttempt: PlayAttempt | null;
   peek: Peek | null;
   selectedCardId: string | null;
   transfers: readonly Transfer[];
@@ -144,6 +152,7 @@ export class GameConnection {
     penaltyStatus: 'none',
     moveStatus: 'none',
     playObservations: [],
+    playAttempt: null,
     peek: null,
     selectedCardId: null,
     transfers: [],
@@ -196,6 +205,16 @@ export class GameConnection {
       peek: this.#stream.peek,
     };
     const view = this.current.view;
+    const attempt = this.current.playAttempt;
+    if (
+      attempt &&
+      (this.current.status !== 'observing' ||
+        view?.state === null ||
+        (view &&
+          (view.head.gameId !== attempt.head.gameId ||
+            view.head.branchId !== attempt.head.branchId)))
+    )
+      this.current = { ...this.current, playAttempt: null };
     if (
       this.current.selectedCardId !== null &&
       (this.#selectionScope !== penaltyScope(view) ||
@@ -754,7 +773,19 @@ export class GameConnection {
     this.#commandRequest = this.#deps.requestId();
     this.#pending = 'move';
     this.#deadline();
-    this.#publish({ moveStatus: 'pending' });
+    this.#publish({
+      moveStatus: 'pending',
+      playAttempt:
+        type === 'play-card'
+          ? {
+              requestId: this.#commandRequest,
+              head: { ...view.head },
+              seatId: this.#deps.seatId,
+              cardId: cardId!,
+              index: view.state.own.hand.findIndex((card) => card.id === cardId),
+            }
+          : null,
+    });
     this.#socket.send({
       protocolVersion: 1,
       requestId: this.#commandRequest,
@@ -1029,6 +1060,7 @@ export class GameConnection {
         drawStatus: 'none',
         draw: null,
         moveStatus: 'none',
+        playAttempt: null,
         penaltyStatus: 'none',
         selectedCardId: null,
         transfers: [],

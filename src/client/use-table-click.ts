@@ -3,17 +3,19 @@ import type { PointerEvent, RefObject } from 'react';
 import { TableClick } from './table-click.ts';
 import type { TableAction } from './table-click.ts';
 import type { TableHit } from './table-scene.ts';
+import type { CardDragUI } from './use-card-drag.ts';
 
 export function useTableClick(
   pick: (x: number, y: number, minimum: number) => TableHit | null,
   onAction: (action: TableAction) => void,
   cancelRef: RefObject<() => void>,
   enabled: boolean,
-  hold: (pointerId: number) => boolean,
+  drag: CardDragUI,
 ) {
   const [press] = useState(() => new TableClick());
   const [hover, setHover] = useState<TableHit | null>(null);
-  const capture = useRef<{ element: HTMLCanvasElement; pointerId: number } | null>(null);
+  const capture = useRef<{ element: HTMLElement; pointerId: number } | null>(null);
+  const deckPointer = useRef<number | null>(null);
   const release = useCallback(() => {
     const held = capture.current;
     capture.current = null;
@@ -22,9 +24,11 @@ export function useTableClick(
   }, []);
   const cancel = useCallback(() => {
     press.cancel();
+    if (deckPointer.current !== null) drag.cancel();
+    deckPointer.current = null;
     release();
     setHover(null);
-  }, [press, release]);
+  }, [press, release, drag.cancel]);
   useLayoutEffect(() => {
     cancelRef.current = cancel;
     return () => {
@@ -48,7 +52,7 @@ export function useTableClick(
       if (document.hidden) cancel();
     };
     const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && press.active) {
+      if (e.key === 'Escape' && (press.active || deckPointer.current !== null)) {
         e.preventDefault();
         cancel();
       }
@@ -72,27 +76,36 @@ export function useTableClick(
       press.reset();
     };
   }, [press, release, cancel]);
-  const point = (e: PointerEvent<HTMLCanvasElement>) => ({
+  const point = (e: PointerEvent<HTMLElement>) => ({
     pointerId: e.pointerId,
     x: e.clientX,
     y: e.clientY,
   });
-  const hit = (e: PointerEvent<HTMLCanvasElement>) =>
+  const hit = (e: PointerEvent<HTMLElement>) =>
     enabled && !press.blocked
       ? pick(e.clientX, e.clientY, e.pointerType === 'touch' ? 44 : 24)
       : null;
+  const deck = drag.source<HTMLElement>(
+    { type: 'draw-card' },
+    !enabled,
+    () => onAction({ type: 'draw-card' }),
+    (x, y) => pick(x, y, 24)?.action.type === 'draw-card',
+  );
   return {
     cancel,
     hover,
     handlers: {
-      onPointerDown: (e: PointerEvent<HTMLCanvasElement>) => {
+      onPointerDown: (e: PointerEvent<HTMLElement>) => {
         const target = hit(e);
-        if (
-          !target ||
-          !press.begin(target.action, { ...point(e), button: e.button, isPrimary: e.isPrimary })
-        )
+        if (!target) return;
+        if (target.action.type === 'draw-card') {
+          deckPointer.current = e.pointerId;
+          deck.onPointerDown?.(e);
           return;
-        if (!hold(e.pointerId)) {
+        }
+        if (!press.begin(target.action, { ...point(e), button: e.button, isPrimary: e.isPrimary }))
+          return;
+        if (!drag.hold(e.pointerId)) {
           cancel();
           return;
         }
@@ -103,12 +116,21 @@ export function useTableClick(
           cancel();
         }
       },
-      onPointerMove: (e: PointerEvent<HTMLCanvasElement>) => {
-        press.move(point(e));
-        if (!press.active) release();
+      onPointerMove: (e: PointerEvent<HTMLElement>) => {
+        if (deckPointer.current === e.pointerId) deck.onPointerMove?.(e);
+        else {
+          press.move(point(e));
+          if (!press.active) release();
+        }
         setHover(hit(e));
       },
-      onPointerUp: (e: PointerEvent<HTMLCanvasElement>) => {
+      onPointerUp: (e: PointerEvent<HTMLElement>) => {
+        if (deckPointer.current === e.pointerId) {
+          deckPointer.current = null;
+          deck.onPointerUp?.(e);
+          setHover(null);
+          return;
+        }
         const action = press.finish(point(e), hit(e)?.action ?? null);
         release();
         setHover(null);
@@ -117,7 +139,7 @@ export function useTableClick(
       onPointerCancel: cancel,
       onLostPointerCapture: cancel,
       onPointerLeave: () => setHover(null),
-      // No click listener: the native trailing pointer click can never dispatch twice.
+      // No click command listener: the native trailing click can never dispatch twice.
     },
   };
 }

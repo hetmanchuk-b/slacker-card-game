@@ -39,12 +39,13 @@ export function TablePresentation({
     (action) => (action.type === 'draw-card' ? onDraw() : onStump(action.cardId)),
     cancelRef,
     drawEnabled || moveEnabled,
-    drag.hold,
+    drag,
   );
   const refresh = useRef<() => void>(() => {});
   const [status, setStatus] = useState('Preparing table');
   const [seats, setSeats] = useState<readonly TableSeat[]>([]);
   const [paintedView, setPaintedView] = useState<GameSnapshot | null>(null);
+  const [deckTarget, setDeckTarget] = useState<TableHit | null>(null);
   const [generation, setGeneration] = useState(0);
   useEffect(() => {
     const element = canvas.current!;
@@ -84,6 +85,8 @@ export function TablePresentation({
     const unavailable = () => {
       if (!active || failed) return;
       failed = true;
+      // Graphics failure removes the native tray as well as canvas sources.
+      drag.cancel();
       input.cancel();
       pick.current = () => null;
       current?.dispose();
@@ -105,6 +108,7 @@ export function TablePresentation({
           const box = container.getBoundingClientRect();
           current.resize(box.width, box.height);
           setSeats(current.update(latest.current.view, latest.current.seatId));
+          setDeckTarget(current.deckTarget());
           painted = latest.current.view;
           setPaintedView(painted);
           paintedWidth = box.width;
@@ -156,7 +160,7 @@ export function TablePresentation({
       current?.dispose();
       current = null;
     };
-  }, [generation, input.cancel]);
+  }, [generation, input.cancel, drag.cancel]);
   useLayoutEffect(() => {
     latest.current = { view, seatId, drawEnabled, moveEnabled };
     refresh.current();
@@ -191,6 +195,25 @@ export function TablePresentation({
           {...input.handlers}
           style={{ cursor: input.hover ? 'pointer' : 'auto' }}
         />
+        {drawEnabled &&
+        paintedView === view &&
+        deckTarget &&
+        deckTarget.width >= 24 &&
+        deckTarget.height >= 24 ? (
+          <div
+            className="table-deck-source"
+            aria-hidden="true"
+            data-testid="table-deck-source"
+            data-touch-safe={deckTarget.width >= 44 && deckTarget.height >= 44}
+            {...input.handlers}
+            style={{
+              left: deckTarget.left,
+              top: deckTarget.top,
+              width: deckTarget.width,
+              height: deckTarget.height,
+            }}
+          />
+        ) : null}
         {input.hover ? (
           <div
             className="table-hover"

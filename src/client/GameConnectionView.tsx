@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 import type { LobbyMembership } from '../protocol/lobby.ts';
 import { GameConnection } from './game-connection.ts';
-import { DealingView } from './DealingView.tsx';
+import { DealingView, cardLabel } from './DealingView.tsx';
 import { PenaltyView } from './PenaltyView.tsx';
 import { PlayView } from './PlayView.tsx';
 import { LobbyChatView } from './LobbyChat.tsx';
@@ -104,6 +104,11 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
   }, [client, drag.cancel]);
   const attached = connection.status === 'attached' || connection.status === 'observing';
   const view = connection.view;
+  const intent = drag.dragging;
+  const previewCard =
+    intent?.type === 'play-card'
+      ? view?.state?.own.hand.find((card) => card.id === intent.cardId)
+      : null;
   return (
     <section className="game-connection" aria-labelledby="game-connection-title">
       <h3 id="game-connection-title">Game connection</h3>
@@ -238,6 +243,17 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
             : 'Playing gesture: release on the public table or table drop strip. Escape cancels.'
           : ''}
       </p>
+      {drag.dragging && drag.preview && (drag.dragging.type === 'draw-card' || previewCard) ? (
+        <div
+          className="card-drag-preview"
+          data-testid="card-drag-preview"
+          data-face={previewCard ? 'own' : 'back'}
+          aria-hidden="true"
+          style={{ left: drag.preview.x, top: drag.preview.y }}
+        >
+          {previewCard ? cardLabel(previewCard) : ''}
+        </div>
+      ) : null}
       {drag.dragging ? (
         <div
           ref={drag.shortcutTarget}

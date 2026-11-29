@@ -257,6 +257,38 @@ textarea:user-invalid {
 .card-drag-source:active {
   cursor: grabbing;
 }
+.table-deck-source {
+  position: absolute;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.table-deck-source[data-touch-safe='true'] {
+  touch-action: none;
+}
+.card-drag-preview {
+  position: fixed;
+  z-index: 6;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  inline-size: 72px;
+  block-size: 101px;
+  display: grid;
+  place-items: center;
+  padding: 0.4rem;
+  border: 3px solid #fffcf3;
+  border-radius: 6px;
+  outline: 1px solid #243b53;
+  background: #fffcf3;
+  color: #191919;
+  font:
+    bold 1rem Georgia,
+    serif;
+  text-align: center;
+}
+.card-drag-preview[data-face='back'] {
+  background: repeating-linear-gradient(45deg, #243b53 0 5px, #354f68 5px 7px);
+}
 .drag-area {
   min-block-size: 3rem;
 }

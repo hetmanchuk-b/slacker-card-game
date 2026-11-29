@@ -222,6 +222,28 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         };
       });
     }
+    function bounds(mesh: THREE.Object3D): TableHit | null {
+      const action = targets.get(mesh);
+      if (!action) return null;
+      scene.updateMatrixWorld(true);
+      const corners = [
+        [-0.5, -0.7],
+        [0.5, -0.7],
+        [-0.5, 0.7],
+        [0.5, 0.7],
+      ].map(([a, b]) =>
+        new THREE.Vector3(a!, b!, 0).applyMatrix4(mesh.matrixWorld).project(camera),
+      );
+      const left = Math.min(...corners.map((p) => ((p.x + 1) * width) / 2));
+      const top = Math.min(...corners.map((p) => ((1 - p.y) * height) / 2));
+      return {
+        action,
+        left,
+        top,
+        width: Math.max(...corners.map((p) => ((p.x + 1) * width) / 2)) - left,
+        height: Math.max(...corners.map((p) => ((1 - p.y) * height) / 2)) - top,
+      };
+    }
     function render() {
       if (!disposed && !document.hidden) renderer.render(scene, camera);
       return seats();
@@ -306,23 +328,12 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         // A noninteractive frontmost card occludes targets behind it.
         const mesh = raycaster.intersectObjects(surfaces, false)[0]?.object;
         if (!mesh) return null;
-        const action = targets.get(mesh);
-        if (!action) return null;
-        const corners = [
-          [-0.5, -0.7],
-          [0.5, -0.7],
-          [-0.5, 0.7],
-          [0.5, 0.7],
-        ].map(([a, b]) =>
-          new THREE.Vector3(a!, b!, 0).applyMatrix4(mesh.matrixWorld).project(camera),
-        );
-        const left = Math.min(...corners.map((p) => ((p.x + 1) * width) / 2));
-        const top = Math.min(...corners.map((p) => ((1 - p.y) * height) / 2));
-        const w = Math.max(...corners.map((p) => ((p.x + 1) * width) / 2)) - left;
-        const h = Math.max(...corners.map((p) => ((1 - p.y) * height) / 2)) - top;
-        return w >= minimumSize && h >= minimumSize
-          ? { action, left, top, width: w, height: h }
-          : null;
+        const hit = bounds(mesh);
+        return hit && hit.width >= minimumSize && hit.height >= minimumSize ? hit : null;
+      },
+      deckTarget(): TableHit | null {
+        const mesh = surfaces.find((surface) => targets.get(surface)?.type === 'draw-card');
+        return mesh ? bounds(mesh) : null;
       },
       resize(nextWidth: number, nextHeight: number) {
         const nextW = Math.max(1, nextWidth);

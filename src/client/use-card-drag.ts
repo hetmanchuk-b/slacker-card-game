@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ButtonHTMLAttributes, PointerEvent, RefObject } from 'react';
+import type { HTMLAttributes, PointerEvent, RefObject } from 'react';
 import { CardDrag } from './card-drag.ts';
 import type { DragIntent } from './card-drag.ts';
 
 export type CardDragUI = Readonly<{
-  source: (
+  source: <T extends HTMLElement = HTMLButtonElement>(
     intent: DragIntent,
     disabled: boolean,
     click: () => void,
-  ) => ButtonHTMLAttributes<HTMLButtonElement>;
+    tapTarget?: (x: number, y: number) => boolean,
+  ) => HTMLAttributes<T>;
+  preview: Readonly<{ x: number; y: number }> | null;
   handTarget: RefObject<HTMLUListElement | null>;
   tableTarget: RefObject<HTMLOListElement | null>;
   dragging: DragIntent | null;
@@ -19,10 +21,11 @@ export type CardDragUI = Readonly<{
 export function useCardDrag(onDrop: (intent: DragIntent) => void, busy: boolean): CardDragUI {
   const [gesture] = useState(() => new CardDrag());
   const [dragging, setDragging] = useState<DragIntent | null>(null);
+  const [preview, setPreview] = useState<Readonly<{ x: number; y: number }> | null>(null);
   const handTarget = useRef<HTMLUListElement>(null);
   const tableTarget = useRef<HTMLOListElement>(null);
   const shortcutTarget = useRef<HTMLDivElement>(null);
-  const capture = useRef<{ element: HTMLButtonElement; pointerId: number } | null>(null);
+  const capture = useRef<{ element: HTMLElement; pointerId: number } | null>(null);
   const release = useCallback(() => {
     const held = capture.current;
     capture.current = null;
@@ -33,6 +36,7 @@ export function useCardDrag(onDrop: (intent: DragIntent) => void, busy: boolean)
     gesture.cancel();
     release();
     setDragging(null);
+    setPreview(null);
   }, [gesture, release]);
   useEffect(() => {
     cancel();
@@ -52,6 +56,7 @@ export function useCardDrag(onDrop: (intent: DragIntent) => void, busy: boolean)
       if (gesture.compete(event.pointerId)) {
         release();
         setDragging(null);
+        setPreview(null);
       }
     };
     const end = (event: globalThis.PointerEvent) => {
@@ -60,6 +65,7 @@ export function useCardDrag(onDrop: (intent: DragIntent) => void, busy: boolean)
       gesture.end(event.pointerId);
     };
     window.addEventListener('blur', cancel);
+    window.addEventListener('resize', cancel);
     document.addEventListener('visibilitychange', hidden);
     document.addEventListener('keydown', key);
     document.addEventListener('pointerdown', competing, true);
@@ -67,6 +73,7 @@ export function useCardDrag(onDrop: (intent: DragIntent) => void, busy: boolean)
     document.addEventListener('pointercancel', end, true);
     return () => {
       window.removeEventListener('blur', cancel);
+      window.removeEventListener('resize', cancel);
       document.removeEventListener('visibilitychange', hidden);
       document.removeEventListener('keydown', key);
       document.removeEventListener('pointerdown', competing, true);
@@ -75,7 +82,7 @@ export function useCardDrag(onDrop: (intent: DragIntent) => void, busy: boolean)
       cancel();
     };
   }, [cancel, gesture, release]);
-  const point = (event: PointerEvent<HTMLButtonElement>) => ({
+  const point = (event: PointerEvent<HTMLElement>) => ({
     pointerId: event.pointerId,
     x: event.clientX,
     y: event.clientY,
@@ -104,9 +111,10 @@ export function useCardDrag(onDrop: (intent: DragIntent) => void, busy: boolean)
     tableTarget,
     shortcutTarget,
     dragging,
+    preview,
     cancel,
     hold: (pointerId) => gesture.hold(pointerId),
-    source: (intent, disabled, click) => ({
+    source: (intent, disabled, click, tapTarget) => ({
       className: 'card-drag-source',
       draggable: false,
       onDragStart: (event) => event.preventDefault(),
@@ -130,18 +138,27 @@ export function useCardDrag(onDrop: (intent: DragIntent) => void, busy: boolean)
         }
       },
       onPointerMove: (event) => {
-        if (gesture.move(point(event))) setDragging(gesture.active!.intent);
+        gesture.move(point(event));
+        const active = gesture.active;
+        if (active?.start.pointerId === event.pointerId && active.dragging) {
+          setDragging(active.intent);
+          setPreview({ x: event.clientX, y: event.clientY });
+        }
       },
       onPointerUp: (event) => {
         const active = gesture.active;
         if (!active || active.start.pointerId !== event.pointerId) return;
+        gesture.move(point(event));
+        const tap = !gesture.active!.dragging;
         const command = gesture.finish(
           point(event),
           !disabled && onTarget(active.intent, event.clientX, event.clientY),
         );
         release();
         setDragging(null);
+        setPreview(null);
         if (command) onDrop(command);
+        else if (tap && !disabled && tapTarget?.(event.clientX, event.clientY)) click();
       },
       onPointerCancel: (event) => {
         if (gesture.active?.start.pointerId === event.pointerId) cancel();

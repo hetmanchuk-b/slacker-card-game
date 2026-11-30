@@ -191,4 +191,6 @@ The user approved P1–P6 and this specification with the adjustments incorporat
 | P5 | Motion and drag preview | Short post-commit movement; cosmetic lifted pointer-following preview with destination highlight, cancel/invalid-drop return or removal, immediate stale-preview cancellation. Existing CardDrag semantics and exact command counts remain unchanged; no replay queue or invented hidden transfer. Durations tunable; reduced motion preserved |
 | P6 | Assets and fallback | Original/procedural wood/back, licensed classic faces with manifest; full HTML fallback and explicit renderer-only recovery |
 
+A separately authorized documentation-only [final-asset proposal](design/final-assets-proposal.md) presents original wood/back/face options and a visual contact sheet. Its options, proposed asset license and human acceptance checkpoints await selection/approval; it does not change P1–P6 or authorize production/integration.
+
 Any tuning must preserve §1 and the linked guarantees; a rule/API/privacy change requires its own decision, not a cosmetic adjustment. **Increments 11.1–11.10 are complete within their separately authorized scope. Final assets and stage-exit acceptance remain pending; obtain bounded final-asset scope/source selection and acceptance approval before implementation. Do not start them automatically.**

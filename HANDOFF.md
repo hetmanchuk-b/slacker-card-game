@@ -2,31 +2,33 @@
 
 ## Objective and Git state
 
-Prepare the next bounded Stage11 slice: **final assets**, after separate scope/source-selection and visual-acceptance approval. This handoff task authorizes documentation only, not asset implementation.
+**Stop for final-asset option selection/approval.** The user authorized preparing a bounded proposal, not installing, integrating or replacing assets. [Proposal](docs/design/final-assets-proposal.md) and [standalone visual contact sheet](docs/design/final-assets-options.svg) are documentation-only deliverables. Stage11a/12 remain outside scope.
 
-At preparation, `main` was clean at **`cd725de`** (Stage11.10 discard motion), pushed to `origin/main`, with zero ahead/behind against the tracking ref. No inherited uncommitted work needed preservation. Use `git log -1` and `git status -sb` for this checkpoint's documentation commit/live state; preserve any newly observed unrelated work. `.pi/` and global agent configuration remain out of scope.
+At preparation, `main` was clean at **`b992fe3`**, tracking `origin/main`. No inherited uncommitted work needed preservation. Use `git log -1` and `git status -sb` for this increment's publication/live state; preserve unrelated work. `.pi/` and global configuration remain out of scope.
 
-## Verified progress and implementation boundary
+## Current proposal and approval boundary
 
-Stages1–10 and bounded increments **11.1–11.10** are complete within their acceptance scope, **not Stage11 or milestone D**. Listed motion types are implemented; final artwork/polish and manual stage-exit acceptance remain pending. Stage11a/12 have not started; executable repetition results still follow revision1.3.
+Recommend **W-A + B-A + F-A**: honey oak, navy symmetric diamond backs and original classic readable faces with conventional pips and restrained two-ended courts. Option B offers quieter oak, lattice backs and suit-color court accents. Mix-and-match selection is possible; no multi-theme feature is proposed. The SVG contains six schematic card samples per treatment, not a complete/accepted deck or gameplay capture.
 
-The table supports raycast/native input, cosmetic pointer previews, committed dealing/play/pickup/legal-stump-opening/penalty-transfer/discard motion and actor-only rejection settling. Own hand-tray sources remain HTML. Reuse `TableMotion`; do not add another coordinator or replay queue.
+All proposed sources are original/procedural, with **CC0-1.0 proposed but not yet owner-confirmed**. No external art/font/package was downloaded or installed. Before producing final assets, confirm the asset grant and record source/authorship, license and attribution in the required manifest/license files; keep actual paths/modifications current during production. Do not redistribute system fonts or treat the contact sheet as verified final art.
 
-Discard requires fresh unambiguous public play plus the exact contiguous committed completion of the prior projected fixed target. It is a back-only whole-stack cue, not a new discard event/projection or face cache. Pickup-empty and state-only/count-only changes cannot invent it. Preserve viewer-specific faces, source-only penalty baselines, stationary reservations/illegal peeks, D002 lifetimes, immediate ownership/input/receipts and shared reset cancellation. No gameplay, wire, persistence or dependency contract changed.
+User must select options and approve the sourcing/license and human visual checkpoints. Then obtain explicit approval for the bounded asset-production increment: a complete 36-face/back/wood proof requires human review before runtime replacement. Integration and real-layout visual acceptance remain separate checkpoints. Preserve all P1–P6 guarantees and existing seams; no renderer redesign is proposed.
 
-## Owning contracts and verification evidence
+## Shipped state and owning contracts
 
-- [Roadmap](IMPLEMENTATION_PLAN.md), [Stage11 requirements](docs/stages/stage-11.md), [completion gates](docs/stages/completion-gates.md): current status and remaining exit obligations. Only design approval and listed motion delivery are checked; other gates remain.
-- [Table presentation](docs/table-presentation.md) §§5–8 and approved **P1–P6** in §10: interaction, motion/privacy/reset, sourcing, resource and fallback guarantees. Cosmetic tuning latitude remains approved; do not reopen settled choices without concrete contradiction.
-- [Browser discard contract](docs/browser-client.md#committed-public-stack-discard-cue--1110), adjacent motion sections and [D002](docs/open-decisions.md#d002--transient-disclosure-presentation): shipped lifecycle and disclosure boundaries.
-- [11.10 acceptance](docs/stage-11-10-acceptance.md): TDD, independent review, real-versus-fixture limits, executed gates and earlier evidence links. Use [docs/INDEX.md](docs/INDEX.md) only for additional owners when necessary.
+Stages1–10 and bounded increments **11.1–11.10** remain complete within their acceptance scope, **not Stage11 or milestone D**. No runtime code or asset changed in this proposal. Listed motion types are implemented; final artwork/polish and manual stage exit remain pending. Executable repetition results still follow revision1.3.
 
-For `cd725de`, `npm run check` passed (**572 Node tests, 9 DB skips**, format/lint/types/both builds); new discard browser **6/6**; focused presentation **60/60**; full Chromium HTTPS/PostgreSQL **145/145**; dedicated PostgreSQL **219 passed, 2 optional capacity skips**. Independent review found no issues. These are prior executed checks, not rerun for this documentation task. Real UI gameplay and explicit engine/projector fixtures retain distinct evidence boundaries; screenshots/full matches are not human/native/all-raycast certification.
+- [Roadmap](IMPLEMENTATION_PLAN.md), [Stage11](docs/stages/stage-11.md), [completion gates](docs/stages/completion-gates.md): unchanged stage/exit obligations.
+- [Table presentation](docs/table-presentation.md) §§5–10: approved interaction, privacy/reset, sourcing, resources, fallback and P1–P6.
+- [Browser client](docs/browser-client.md) and [D002](docs/open-decisions.md#d002--transient-disclosure-presentation): shipped input, motion and disclosure boundaries.
+- [11.10 acceptance](docs/stage-11-10-acceptance.md): runtime TDD, independent review, gates and real-versus-fixture limits. Use [INDEX](docs/INDEX.md) only for additional owners when needed.
 
-The task-created disposable PostgreSQL container was removed after verification. Do not assume a DB/server is running. Use confirmed disposable databases and serial mutating runners. Preserve typing corrections and earlier intermittent-failure qualifications in linked reports; do not repeat completed investigations without new regression evidence.
+Own-hand sources remain HTML. Reuse `TableMotion`; preserve viewer-specific faces, identical opaque backs, source-only penalty baselines, stationary reservations/illegal peeks, D002 lifetimes, immediate input/ownership/receipts and reset cancellation. No gameplay, wire, persistence or dependency change is authorized by the proposal.
 
-## Blockers, remaining requirements and exact next step
+## Verification and remaining limits
 
-No unresolved11.10 implementation/review defect is recorded. Final-asset selection is **not yet authorized**: approved sourcing policy does not select actual illustrations/textures. Artwork remains provisional; the approximately945KB chunk warning remains. Human visual/keyboard/assistive-technology/native-touch/other-engine acceptance is unverified. Revision1.4 minigame decisions remain Stage11a.
+Executed: SVG XML/unique-ID/internal-reference checks, affected Markdown link-target checks, `git diff --check` and agent inspection of a Chromium-rendered contact sheet. The initial direct-file SVG screenshot timed out; its browser was closed, and the inline-SVG retry succeeded. Independent read-only review found one manifest/license gate-timing issue, corrected to precede final-asset production in the proposal and checkpoint. No runtime TDD, `npm run check`, browser/game/DB acceptance or human final-art acceptance is claimed. Prior runtime gates remain in the 11.10 acceptance report and are not rerun by this documentation increment. Do not assume a DB/server is running; the previous disposable PostgreSQL container was removed.
 
-**Next:** request bounded final-asset scope/source-selection and visual-acceptance approval. Once approved, inspect existing procedural wood/back/face rendering and asset-manifest/license requirements. Preserve readable faces, identical opaque hidden backs, local assets without third-party runtime requests, disposal/fallback, safe targets, HTML alternatives and privacy/reset/input guarantees. Do not begin final assets, Stage11a or Stage12 automatically, or claim Stage11 exit without its manual obligations.
+Remaining: option/license approval, complete original-art proof, separately authorized integration, human visual/keyboard/assistive-technology/native-touch/other-engine acceptance, Stage11 exit. The approximately945KB chunk warning remains. No final-asset source is selected by this proposal and no Stage11 exit checkbox is newly completed.
+
+**Exact next step:** ask the user to choose **A**, **B**, or **W-/B-/F- IDs**, confirm the original-art grant, and approve the proposed proof/integrated visual checkpoints. Do not begin final assets, Stage11a or Stage12 automatically.

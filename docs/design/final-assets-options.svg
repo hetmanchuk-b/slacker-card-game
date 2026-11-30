@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1080" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Penky final-asset proposal: two original visual options</title>
+  <desc id="desc">Documentation-only concept sheet, not a game screenshot or final deck. A combines honey oak, a double-border navy diamond back and restrained red and navy courts. B combines quieter oak, a single-border navy lattice back and monochrome engraved-style courts. Both use ivory stock, conventional pips and opposing indices.</desc>
+  <defs>
+    <pattern id="oakA" width="300" height="105" patternUnits="userSpaceOnUse">
+      <rect width="300" height="105" fill="#96623d"/>
+      <g fill="none" stroke="#67442e" stroke-opacity=".22">
+        <path d="M-10 14 Q70 0 145 17 T310 13 M-10 19 Q70 5 145 22 T310 18 M-10 45 Q90 33 180 47 T310 43 M-10 70 Q80 83 155 65 T310 72 M-10 76 Q80 89 155 71 T310 78 M-10 99 Q120 84 310 100"/>
+      </g>
+      <path d="M0 30 Q120 15 300 31 M0 87 Q160 75 300 91" fill="none" stroke="#c69761" stroke-opacity=".18"/>
+    </pattern>
+    <pattern id="oakB" width="300" height="100" patternUnits="userSpaceOnUse">
+      <rect width="300" height="100" fill="#906441"/>
+      <path d="M0 18 Q90 8 170 18 T300 18 M0 42 Q100 35 180 44 T300 43 M0 70 Q100 78 200 69 T300 70 M0 92 Q140 83 300 93" fill="none" stroke="#674830" stroke-opacity=".16"/>
+    </pattern>
+    <radialGradient id="warm" cx="25%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#f2c782" stop-opacity=".14"/>
+      <stop offset=".6" stop-color="#f2c782" stop-opacity="0"/>
+      <stop offset="1" stop-color="#241810" stop-opacity=".12"/>
+    </radialGradient>
+    <pattern id="diamonds" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M10 4 L16 10 L10 16 L4 10 Z" fill="none" stroke="#d1d8db" stroke-width=".8"/>
+    </pattern>
+    <pattern id="lattice" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="translate(2 -2)">
+      <path d="M0 0 L24 24 M24 0 L0 24" fill="none" stroke="#b6c3ce" stroke-width=".65"/>
+    </pattern>
+    <path id="heart" d="M0 8 C-3 4 -10 0 -10 -5 C-10 -12 -2 -13 0 -7 C2 -13 10 -12 10 -5 C10 0 3 4 0 8Z"/>
+    <path id="diamond" d="M0 -12 L8 0 L0 12 L-8 0Z"/>
+    <path id="spade" d="M0 -12 C-3 -7 -11 -2 -10 3 C-9 9 -3 9 -1 5 L-3 12 H3 L1 5 C3 9 9 9 10 3 C11 -2 3 -7 0 -12Z"/>
+    <path id="club" d="M-2 4 C-14 12 -14 -7 -5 -4 C-12 -17 12 -17 5 -4 C14 -7 14 12 2 4 L4 12 H-4Z"/>
+    <g id="stock"><rect width="100" height="140" rx="6" fill="#fffcf3" stroke="#c5bbad"/></g>
+    <g id="six">
+      <use href="#stock"/>
+      <g fill="#a12832"><text x="7" y="18" font-size="17" font-weight="bold">6</text><use href="#heart" transform="translate(12 29) scale(.45)"/>
+        <g transform="translate(100 140) rotate(180)"><text x="7" y="18" font-size="17" font-weight="bold">6</text><use href="#heart" transform="translate(12 29) scale(.45)"/></g>
+        <use href="#heart" transform="translate(34 37) scale(.65)"/><use href="#heart" transform="translate(66 37) scale(.65)"/>
+        <use href="#heart" transform="translate(34 70) scale(.65)"/><use href="#heart" transform="translate(66 70) scale(.65)"/>
+        <use href="#heart" transform="translate(34 103) rotate(180) scale(.65)"/><use href="#heart" transform="translate(66 103) rotate(180) scale(.65)"/>
+      </g>
+    </g>
+    <g id="ten">
+      <use href="#stock"/>
+      <g fill="#191919"><text x="5" y="18" font-size="16" font-weight="bold">10</text><use href="#spade" transform="translate(13 29) scale(.45)"/>
+        <g transform="translate(100 140) rotate(180)"><text x="5" y="18" font-size="16" font-weight="bold">10</text><use href="#spade" transform="translate(13 29) scale(.45)"/></g>
+        <g id="tenPips"><use href="#spade" transform="translate(34 32) scale(.5)"/><use href="#spade" transform="translate(66 32) scale(.5)"/><use href="#spade" transform="translate(34 57) scale(.5)"/><use href="#spade" transform="translate(66 57) scale(.5)"/><use href="#spade" transform="translate(50 44) scale(.5)"/></g>
+        <use href="#tenPips" transform="translate(100 140) rotate(180)"/>
+      </g>
+    </g>
+    <g id="ace"><use href="#stock"/><g fill="#191919"><text x="7" y="18" font-size="17" font-weight="bold">A</text><use href="#club" transform="translate(12 29) scale(.45)"/><g transform="translate(100 140) rotate(180)"><text x="7" y="18" font-size="17" font-weight="bold">A</text><use href="#club" transform="translate(12 29) scale(.45)"/></g><use href="#club" transform="translate(50 70) scale(1.7)"/></g></g>
+    <g id="bust" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+      <path d="M29 68 L32 55 L43 50 H57 L68 55 L71 68" fill="currentColor" fill-opacity=".12"/>
+      <path d="M42 39 Q42 29 50 29 Q59 29 58 39 L57 48 Q50 55 43 48Z" fill="#fffcf3"/>
+      <path d="M44 39 H47 M53 39 H56 M49 41 L48 45 H51 M47 48 H53" fill="none"/>
+      <path d="M41 53 L50 63 L59 53 M50 63 V70 M32 59 L43 69 M68 59 L57 69" fill="none"/>
+    </g>
+    <g id="jackHat" fill="currentColor"><path d="M39 32 L41 25 L58 23 L61 31Z"/><path d="M54 24 Q61 13 65 17 Q66 22 56 26Z"/></g>
+    <g id="queenCrown" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M40 31 L39 23 L45 27 L50 20 L55 27 L61 23 L60 31Z"/></g>
+    <g id="kingCrown" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M40 31 L38 22 L45 25 L50 18 L55 25 L62 22 L60 31Z M50 12 V20 M47 15 H53"/></g>
+    <g id="courtFrame"><path d="M25 19 H75 V121 H25Z" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M26 70 H74" stroke="currentColor" stroke-width=".7"/></g>
+    <g id="jack"><use href="#stock"/><g fill="#191919"><text x="7" y="18" font-size="17" font-weight="bold">J</text><use href="#spade" transform="translate(12 29) scale(.45)"/><g transform="translate(100 140) rotate(180)"><text x="7" y="18" font-size="17" font-weight="bold">J</text><use href="#spade" transform="translate(12 29) scale(.45)"/></g></g><use href="#courtFrame"/><use href="#bust"/><use href="#jackHat"/><g transform="translate(100 140) rotate(180)"><use href="#bust"/><use href="#jackHat"/></g></g>
+    <g id="queen"><use href="#stock"/><g fill="#a12832"><text x="7" y="18" font-size="17" font-weight="bold">Q</text><use href="#heart" transform="translate(12 29) scale(.45)"/><g transform="translate(100 140) rotate(180)"><text x="7" y="18" font-size="17" font-weight="bold">Q</text><use href="#heart" transform="translate(12 29) scale(.45)"/></g></g><use href="#courtFrame"/><use href="#bust"/><use href="#queenCrown"/><g transform="translate(100 140) rotate(180)"><use href="#bust"/><use href="#queenCrown"/></g></g>
+    <g id="king"><use href="#stock"/><g fill="#a12832"><text x="7" y="18" font-size="17" font-weight="bold">K</text><use href="#diamond" transform="translate(12 29) scale(.45)"/><g transform="translate(100 140) rotate(180)"><text x="7" y="18" font-size="17" font-weight="bold">K</text><use href="#diamond" transform="translate(12 29) scale(.45)"/></g></g><use href="#courtFrame"/><use href="#bust"/><use href="#kingCrown"/><g transform="translate(100 140) rotate(180)"><use href="#bust"/><use href="#kingCrown"/></g></g>
+  </defs>
+  <rect width="1200" height="1080" fill="#29221d"/>
+  <g font-family="Arial, sans-serif" fill="#fffcf3">
+    <text x="32" y="40" font-size="25">Penky · final-asset options</text>
+    <text x="32" y="68" font-size="15">Original vector concepts only · not integrated · not final artwork or a rendered-game acceptance image</text>
+    <text x="32" y="112" font-size="23">A — Warm oak / classic miniature courts (recommended)</text>
+    <text x="32" y="140" font-size="15">Honey oak · navy diamond back · subdued red/navy court accents · neutral ivory faces</text>
+  </g>
+  <ellipse cx="165" cy="273" rx="133" ry="101" fill="#583a29"/>
+  <ellipse cx="165" cy="267" rx="125" ry="94" fill="url(#oakA)"/>
+  <ellipse cx="165" cy="267" rx="125" ry="94" fill="url(#warm)"/>
+  <g transform="translate(330 195)"><use href="#stock"/><rect x="5" y="5" width="90" height="130" rx="3" fill="#243b53"/><rect x="12" y="12" width="76" height="116" fill="url(#diamonds)"/><rect x="10" y="10" width="80" height="120" rx="1" fill="none" stroke="#fffcf3" stroke-width="1.2"/><rect x="15" y="15" width="70" height="110" fill="none" stroke="#fffcf3" stroke-width=".6"/></g>
+  <g font-family="Georgia, serif"><use href="#six" x="450" y="195"/><use href="#ten" x="570" y="195"/><use href="#jack" x="690" y="195" color="#243b53"/><use href="#queen" x="810" y="195" color="#a12832"/><use href="#king" x="930" y="195" color="#243b53"/><use href="#ace" x="1050" y="195"/></g>
+  <g fill="#fffcf3" font-family="Arial, sans-serif" font-size="15"><text x="65" y="400">Low-contrast grain</text><text x="330" y="400">Shared back</text><text x="450" y="400">6♥ / 10♠ / J♠ / Q♥ / K♦ / A♣ — sample treatments, not the complete 36-face deck</text></g>
+  <path d="M32 453 H1168" stroke="#665343"/>
+  <g font-family="Arial, sans-serif" fill="#fffcf3"><text x="32" y="507" font-size="23">B — Quiet oak / fine-line courts</text><text x="32" y="535" font-size="15">Muted warm oak · navy lattice back · suit-color line courts · same stock, indices and pips</text></g>
+  <ellipse cx="165" cy="668" rx="133" ry="101" fill="#583a29"/>
+  <ellipse cx="165" cy="662" rx="125" ry="94" fill="url(#oakB)"/>
+  <ellipse cx="165" cy="662" rx="125" ry="94" fill="url(#warm)"/>
+  <g transform="translate(330 590)"><use href="#stock"/><rect x="5" y="5" width="90" height="130" rx="3" fill="#243b53"/><rect x="15" y="15" width="70" height="110" fill="url(#lattice)"/><rect x="10" y="10" width="80" height="120" rx="1" fill="none" stroke="#fffcf3" stroke-width="1.2"/></g>
+  <g font-family="Georgia, serif"><use href="#six" x="450" y="590"/><use href="#ten" x="570" y="590"/><use href="#jack" x="690" y="590" color="#191919"/><use href="#queen" x="810" y="590" color="#a12832"/><use href="#king" x="930" y="590" color="#a12832"/><use href="#ace" x="1050" y="590"/></g>
+  <g fill="#fffcf3" font-family="Arial, sans-serif" font-size="15"><text x="65" y="795">Quieter grain</text><text x="330" y="795">Shared back</text><text x="450" y="795">Same rank/suit system; less decorative contrast in the court artwork</text></g>
+  <path d="M32 848 H1168" stroke="#665343"/>
+  <g fill="#fffcf3" font-family="Arial, sans-serif"><text x="32" y="892" font-size="20">Shared requirements</text><text x="32" y="923" font-size="16">All hidden zones use ONE identical opaque, 180°-symmetric back. No markings, suit tint or face-specific edges.</text><text x="32" y="953" font-size="16">Warmth stays on the table; faces stay neutral. No room, HDRI, bloom, glossy varnish or animated lighting.</text><text x="32" y="983" font-size="16">Final review: complete 36 faces, real 72×101px cards, 2/4/8-seat layouts, 360px portrait and HTML alternatives.</text><text x="32" y="1026" font-size="14">Preview lettering uses local fonts only. Shipping artwork/license and integration require separate approval; see final-assets-proposal.md.</text></g>
+</svg>

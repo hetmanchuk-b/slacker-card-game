@@ -1,0 +1,43 @@
+{
+  "type": "static-design-mockups-not-runtime-acceptance",
+  "deviceScaleFactor": 1,
+  "externalRequests": "blocked",
+  "cases": [
+    {
+      "name": "desktop-four",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "desktop-eight",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 360,
+      "height": 800
+    },
+    {
+      "name": "desktop-chat",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "desktop-procedure",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "desktop-large-hand",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "desktop-dealing",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "renderer": "existing Playwright Chromium; SVG drawing source; no game/Three.js integration"
+}

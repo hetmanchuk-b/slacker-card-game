@@ -1,6 +1,6 @@
 # Stage11 — scene-first active-match shell proposal
 
-**Status: proposed layout, awaiting approval; no implementation authorized.** The user rejected the document-style active-match presentation and required a game-dominant Three.js surface. This is a deliberate change to the previous layout approach, not a claim that compliant functionality makes the current UI visually acceptable. The wooden tabletop, classic faces, navy backs, restrained lighting and P1–P6 safety/interaction guarantees remain. Stage11a/12, rules, protocol, transport and persistence are outside scope.
+**Status: scene-first direction and shell-before-art ordering approved, with adjustments; concrete mockups/scope await approval and no implementation is authorized.** The user requires a physical scene-presented primary hand, minimal HUD, secondary native HTML alternatives without duplicate visible gameplay UI, and stable camera composition. The [visual mockups and revised minimal scope](game-shell-mockups/README.md) supersede this document's separate native-hand dock and panel-triggered resize recommendations (§§2–3,5–6); those earlier layout examples are not the implementation target. The capability inventory, lifecycle/privacy/accessibility obligations and shell-before-art order remain. Wooden tabletop, classic faces, navy backs and warm restrained lighting are unchanged. Stage11a/12, rules, protocol, transport and persistence are outside scope.
 
 ## 1. Product decision and boundaries
 

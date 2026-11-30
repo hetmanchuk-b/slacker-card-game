@@ -1,0 +1,8 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/game-shell.spec.ts -g physical card edge --workers=1
+
+Running 1 test using 1 worker
+
+  ok 1 tests\browser\game-shell.spec.ts:147:1 › physical card edge cannot cover the opaque navy deck surface (3.0s)
+
+  1 passed (4.0s)

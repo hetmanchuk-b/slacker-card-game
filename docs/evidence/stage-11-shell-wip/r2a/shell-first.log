@@ -1,0 +1,42 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/game-shell.spec.ts -g active match|physical hand pointer|large scene hand|physical card edge --workers=1
+
+Running 4 tests using 1 worker
+
+  ok 1 tests\browser\game-shell.spec.ts:8:1 › active match is a viewport game with stable composition and on-demand native panels (8.0s)
+  ok 2 tests\browser\game-shell.spec.ts:59:1 › physical hand pointer play dispatches once and narrow panels preserve D002 and modal focus (4.5s)
+  ok 3 tests\browser\game-shell.spec.ts:101:1 › large scene hand scrolls without commands; keyboard reveals offscreen sources; graphics loss exposes HTML controls (4.8s)
+17:50:32 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+17:50:32 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  x  4 tests\browser\game-shell.spec.ts:147:1 › physical card edge cannot cover the opaque navy deck surface (2.9s)
+
+
+  1) tests\browser\game-shell.spec.ts:147:1 › physical card edge cannot cover the opaque navy deck surface 
+
+    Error: locator.screenshot: Element is not attached to the DOM
+    Call log:
+      - taking element screenshot
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+
+
+      156 |     const source = page.getByTestId('table-deck-source');
+      157 |     await expect(source).toBeVisible();
+    > 158 |     const png = await source.screenshot();
+          |                              ^
+      159 |     const ratio = await page.evaluate(async (base64) => {
+      160 |       const image = new Image();
+      161 |       image.src = 'data:image/png;base64,' + base64;
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:158:30
+
+    Error Context: test-results\game-shell-physical-card-e-93006-he-opaque-navy-deck-surface\error-context.md
+
+  1 failed
+    tests\browser\game-shell.spec.ts:147:1 › physical card edge cannot cover the opaque navy deck surface 
+  3 passed (21.2s)

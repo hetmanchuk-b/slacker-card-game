@@ -1,0 +1,115 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/play.spec.ts tests/browser/table-resources.spec.ts tests/browser/game-shell.spec.ts --workers=1 --max-failures=4
+
+Running 14 tests using 1 worker
+
+  ok  1 tests\browser\game-shell.spec.ts:8:1 › active match is a viewport game with stable composition and on-demand native panels (8.8s)
+  x   2 tests\browser\game-shell.spec.ts:59:1 › physical hand pointer play dispatches once and narrow panels preserve D002 and modal focus (3.5s)
+  ok  3 tests\browser\game-shell.spec.ts:101:1 › large scene hand scrolls without commands; keyboard reveals offscreen sources; graphics loss exposes HTML controls (5.0s)
+  ok  4 tests\browser\game-shell.spec.ts:147:1 › physical card edge cannot cover the opaque navy deck surface (2.6s)
+  ok  5 tests\browser\game-shell.spec.ts:186:3 › real 4-seat dealing to graphical shell, stable panels and browser visual evidence (34.2s)
+  ok  6 tests\browser\game-shell.spec.ts:186:3 › real 8-seat dealing to graphical shell, stable panels and browser visual evidence (1.0m)
+  ok  7 tests\browser\play.spec.ts:48:1 › real two-seat browser lead, bottom pickup and wrong-turn attempt use committed state (29.3s)
+  x   8 tests\browser\play.spec.ts:91:1 › real four-seat own-stump peek is actor-only, dismissible, penalty-bound and never replayed (46.1s)
+  ok  9 tests\browser\play.spec.ts:152:1 › explicit engine/projector wire scenarios 2–3: discard, temporary empty hand and final bottom pickup (6.5s)
+  ok 10 tests\browser\play.spec.ts:192:1 › explicit engine/projector wire scenarios 4 and 10: ordered multi-card bottom, six over ace and invalid beat (12.3s)
+  x  11 tests\browser\play.spec.ts:257:1 › explicit engine/projector wire scenarios 5 and 8: empty active hand peeks without movement and automatically takes bottom (8.5s)
+  x  12 tests\browser\play.spec.ts:295:1 › explicit engine/projector wire scenarios 7 and 9: off-turn legal opening and penalty-updated mandatory opening (9.3s)
+Testing stopped early after 4 maximum allowed failures.
+
+
+  1) tests\browser\game-shell.spec.ts:59:1 › physical hand pointer play dispatches once and narrow panels preserve D002 and modal focus 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Use closed stump 1', exact: true }) resolved to 2 elements:
+        1) <button disabled type="button" class="table-stump-source" aria-label="Use closed stump 1" data-testid="table-stump-source">Use closed stump 1</button> aka getByTestId('table-stump-source')
+        2) <button type="button">Use closed stump 1</button> aka getByTestId('own-stumps').getByRole('button', { name: 'Use closed stump' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Use closed stump 1', exact: true })
+
+
+      76 |     await page.setViewportSize({ width: 360, height: 800 });
+      77 |     await page.getByRole('button', { name: 'Controls', exact: true }).click();
+    > 78 |     await page.getByRole('button', { name: 'Use closed stump 1', exact: true }).click();
+         |                                                                                 ^
+      79 |     await expect(page.getByTestId('fresh-peek')).toContainText('8 of spades');
+      80 |     await page.getByRole('button', { name: 'Close panel', exact: true }).click();
+      81 |     await page.getByRole('button', { name: 'Chat', exact: true }).click();
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:78:81
+
+    Error Context: test-results\game-shell-physical-hand-p-c0b48-eserve-D002-and-modal-focus\error-context.md
+
+  2) tests\browser\play.spec.ts:91:1 › real four-seat own-stump peek is actor-only, dismissible, penalty-bound and never replayed 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Use closed stump 1', exact: true }) resolved to 2 elements:
+        1) <button disabled type="button" class="table-stump-source" aria-label="Use closed stump 1" data-testid="table-stump-source">Use closed stump 1</button> aka getByTestId('table-presentation').getByRole('button', { name: 'Use closed stump 1' })
+        2) <button type="button">Use closed stump 1</button> aka getByTestId('own-stumps').getByRole('button', { name: 'Use closed stump 1' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Use closed stump 1', exact: true })
+
+
+      12 |   page.getByRole('button', { name: 'Take bottom card', exact: true }).click();
+      13 | const stump = (page: Page) =>
+    > 14 |   page.getByRole('button', { name: 'Use closed stump 1', exact: true }).click();
+         |                                                                         ^
+      15 | async function refuse(pages: Page[], recipient: number) {
+      16 |   for (const [index, page] of pages.entries())
+      17 |     if (index !== recipient) {
+        at stump (C:\home\code\vibe\razgildiaj\tests\browser\play.spec.ts:14:73)
+        at C:\home\code\vibe\razgildiaj\tests\browser\play.spec.ts:110:11
+
+    Error Context: test-results\play-real-four-seat-own-st-c44f5-ty-bound-and-never-replayed\error-context.md
+
+  3) tests\browser\play.spec.ts:257:1 › explicit engine/projector wire scenarios 5 and 8: empty active hand peeks without movement and automatically takes bottom 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Use closed stump 1', exact: true }) resolved to 2 elements:
+        1) <button disabled type="button" class="table-stump-source" aria-label="Use closed stump 1" data-testid="table-stump-source">Use closed stump 1</button> aka getByTestId('table-stump-source')
+        2) <button type="button">Use closed stump 1</button> aka getByTestId('own-stumps').getByRole('button', { name: 'Use closed stump' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Use closed stump 1', exact: true })
+
+
+      12 |   page.getByRole('button', { name: 'Take bottom card', exact: true }).click();
+      13 | const stump = (page: Page) =>
+    > 14 |   page.getByRole('button', { name: 'Use closed stump 1', exact: true }).click();
+         |                                                                         ^
+      15 | async function refuse(pages: Page[], recipient: number) {
+      16 |   for (const [index, page] of pages.entries())
+      17 |     if (index !== recipient) {
+        at stump (C:\home\code\vibe\razgildiaj\tests\browser\play.spec.ts:14:73)
+        at C:\home\code\vibe\razgildiaj\tests\browser\play.spec.ts:272:11
+
+    Error Context: test-results\play-explicit-engine-proje-95f03--automatically-takes-bottom\error-context.md
+
+  4) tests\browser\play.spec.ts:295:1 › explicit engine/projector wire scenarios 7 and 9: off-turn legal opening and penalty-updated mandatory opening 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Use closed stump 1', exact: true }) resolved to 2 elements:
+        1) <button disabled type="button" class="table-stump-source" aria-label="Use closed stump 1" data-testid="table-stump-source">Use closed stump 1</button> aka getByTestId('table-stump-source')
+        2) <button type="button">Use closed stump 1</button> aka getByTestId('own-stumps').getByRole('button', { name: 'Use closed stump' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Use closed stump 1', exact: true })
+
+
+      12 |   page.getByRole('button', { name: 'Take bottom card', exact: true }).click();
+      13 | const stump = (page: Page) =>
+    > 14 |   page.getByRole('button', { name: 'Use closed stump 1', exact: true }).click();
+         |                                                                         ^
+      15 | async function refuse(pages: Page[], recipient: number) {
+      16 |   for (const [index, page] of pages.entries())
+      17 |     if (index !== recipient) {
+        at stump (C:\home\code\vibe\razgildiaj\tests\browser\play.spec.ts:14:73)
+        at C:\home\code\vibe\razgildiaj\tests\browser\play.spec.ts:312:11
+
+    Error Context: test-results\play-explicit-engine-proje-76a7e-y-updated-mandatory-opening\error-context.md
+
+  4 failed
+    tests\browser\game-shell.spec.ts:59:1 › physical hand pointer play dispatches once and narrow panels preserve D002 and modal focus 
+    tests\browser\play.spec.ts:91:1 › real four-seat own-stump peek is actor-only, dismissible, penalty-bound and never replayed 
+    tests\browser\play.spec.ts:257:1 › explicit engine/projector wire scenarios 5 and 8: empty active hand peeks without movement and automatically takes bottom 
+    tests\browser\play.spec.ts:295:1 › explicit engine/projector wire scenarios 7 and 9: off-turn legal opening and penalty-updated mandatory opening 
+  2 did not run
+  8 passed (3.9m)
+  1 error was not a part of any test, see above for details

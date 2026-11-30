@@ -1,0 +1,218 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/play.spec.ts tests/browser/rollback.spec.ts tests/browser/chat.spec.ts tests/browser/game-shell.spec.ts --grep physical hand pointer|owner rollback modal keeps|real |explicit  --workers=1 --max-failures=3
+
+Running 21 tests using 1 worker
+
+  ok  1 tests\browser\chat.spec.ts:23:1 › real no-game chat preserves plain text and pages byte-bounded prefixes without treating short pages as complete (2.7s)
+  ok  2 tests\browser\chat.spec.ts:56:1 › explicit game-denial reply fixture leaves real membership chat usable without a game baseline (896ms)
+  ok  3 tests\browser\chat.spec.ts:86:1 › real committed lost chat reply retries the original message ID/text after reconnect without duplicate insertion (3.0s)
+  ok  4 tests\browser\chat.spec.ts:131:1 › real retained chat keeps its original game context after owner rollback to null and state-only reconnect (8.1s)
+  ok  5 tests\browser\game-shell.spec.ts:59:1 › physical hand pointer play dispatches once and narrow panels preserve D002 and modal focus (4.2s)
+  ok  6 tests\browser\game-shell.spec.ts:186:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (native) (28.6s)
+  ok  7 tests\browser\game-shell.spec.ts:186:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (wide) (29.1s)
+  ok  8 tests\browser\game-shell.spec.ts:186:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (narrow) (31.3s)
+  ok  9 tests\browser\game-shell.spec.ts:270:3 › real 4-seat dealing to graphical shell, stable panels and browser visual evidence (36.6s)
+  ok 10 tests\browser\game-shell.spec.ts:270:3 › real 8-seat dealing to graphical shell, stable panels and browser visual evidence (1.1m)
+  ok 11 tests\browser\play.spec.ts:48:1 › real two-seat browser lead, bottom pickup and wrong-turn attempt use committed state (33.9s)
+  ok 12 tests\browser\play.spec.ts:91:1 › real four-seat own-stump peek is actor-only, dismissible, penalty-bound and never replayed (57.1s)
+  ok 13 tests\browser\play.spec.ts:152:1 › explicit engine/projector wire scenarios 2–3: discard, temporary empty hand and final bottom pickup (5.5s)
+  ok 14 tests\browser\play.spec.ts:192:1 › explicit engine/projector wire scenarios 4 and 10: ordered multi-card bottom, six over ace and invalid beat (12.5s)
+  ok 15 tests\browser\play.spec.ts:257:1 › explicit engine/projector wire scenarios 5 and 8: empty active hand peeks without movement and automatically takes bottom (9.2s)
+  ok 16 tests\browser\play.spec.ts:295:1 › explicit engine/projector wire scenarios 7 and 9: off-turn legal opening and penalty-updated mandatory opening (11.9s)
+  ok 17 tests\browser\play.spec.ts:352:1 › explicit engine/projector wire scenario 6: eight-seat frozen target and simultaneous boundary exits (22.2s)
+  ok 18 tests\browser\rollback.spec.ts:6:1 › real UI rollback: native cancel/focus, lost acknowledgment exact retry, null state, retained chat/fork and participant notice (5.0s)
+  ok 19 tests\browser\rollback.spec.ts:87:1 › real UI rollback confirmation rejects stale snapshot without automatic retarget and clears uncontrolled evidence (3.3s)
+  x  20 tests\browser\rollback.spec.ts:137:1 › explicit engine/projector wire fixture scenario 17: rollback restores table order, private hands, N and turn (30.1s)
+  x  21 tests\browser\rollback.spec.ts:203:1 › explicit runtime/projector wire fixture scenario 18: finished restore six-second ballot with current absent participant stays paused (30.0s)
+
+
+  1) tests\browser\rollback.spec.ts:137:1 › explicit engine/projector wire fixture scenario 17: rollback restores table order, private hands, N and turn 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: browserContext.close: Test ended.
+    Browser logs:
+
+    [pid=22820][err] [1130/170807.604:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.605:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:64322/@vite/client (934)
+    [pid=22820][err] [1130/170807.611:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.614:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.616:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.618:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.622:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.624:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.624:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.634:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.637:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.637:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.640:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.642:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.643:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.661:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170807.663:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:64322/@vite/client (1043)
+    [pid=22820][err] [1130/170807.683:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:64322/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170807.884:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170810.645:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170810.667:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170810.701:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170810.702:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170810.702:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170810.703:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170810.765:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:59831/@vite/client (934)
+    [pid=22820][err] [1130/170810.783:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170810.852:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:59831/@vite/client (1043)
+    [pid=22820][err] [1130/170810.930:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:59831/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170811.173:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170811.192:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170811.200:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170811.203:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170811.203:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170811.219:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170811.220:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170811.234:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:59831/@vite/client (934)
+    [pid=22820][err] [1130/170811.238:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170811.271:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:59831/@vite/client (1043)
+    [pid=22820][err] [1130/170811.400:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:59831/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170811.768:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170812.058:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170812.230:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170812.590:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170813.617:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170815.644:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170815.666:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170815.685:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170815.698:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170815.699:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170815.699:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170815.771:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:62647/@vite/client (934)
+    [pid=22820][err] [1130/170815.778:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170815.806:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:62647/@vite/client (1043)
+    [pid=22820][err] [1130/170815.930:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:62647/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170816.133:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170816.147:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170816.151:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170816.152:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170816.153:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170816.164:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170816.167:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170816.176:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:62647/@vite/client (934)
+    [pid=22820][err] [1130/170816.179:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170816.195:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:62647/@vite/client (1043)
+    [pid=22820][err] [1130/170816.320:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:62647/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170816.740:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170816.976:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170817.124:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170817.506:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170818.986:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.006:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.029:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.030:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.030:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.046:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.102:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:62703/@vite/client (934)
+    [pid=22820][err] [1130/170819.108:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.135:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:62703/@vite/client (1043)
+    [pid=22820][err] [1130/170819.267:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:62703/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170819.492:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.506:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.511:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.512:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.512:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.527:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.529:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.542:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:62703/@vite/client (934)
+    [pid=22820][err] [1130/170819.546:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.564:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:62703/@vite/client (1043)
+    [pid=22820][err] [1130/170819.712:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:62703/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170819.960:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.974:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.980:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.981:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.982:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.995:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170819.996:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170820.005:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:62703/@vite/client (934)
+    [pid=22820][err] [1130/170820.009:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170820.027:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:62703/@vite/client (1043)
+    [pid=22820][err] [1130/170820.145:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:62703/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170820.439:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170820.453:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170820.458:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170820.481:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170820.482:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170820.483:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170820.483:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170820.512:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:62703/@vite/client (934)
+    [pid=22820][err] [1130/170820.515:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170820.533:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:62703/@vite/client (1043)
+    [pid=22820][err] [1130/170820.655:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:62703/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170821.056:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170821.278:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170821.508:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170821.741:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170821.895:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170822.225:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170822.657:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170823.257:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170824.654:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:62703/@vite/client (934)
+    [pid=22820][err] [1130/170824.670:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170824.693:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:62703/@vite/client (1043)
+    [pid=22820][err] [1130/170824.698:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:62703/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170825.049:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170825.343:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:62703/@vite/client (934)
+    [pid=22820][err] [1130/170825.354:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170825.382:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:62703/@vite/client (1043)
+    [pid=22820][err] [1130/170825.392:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:62703/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170825.601:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170825.926:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:62703/@vite/client (934)
+    [pid=22820][err] [1130/170825.934:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170825.954:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:62703/@vite/client (1043)
+    [pid=22820][err] [1130/170825.959:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:62703/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170826.114:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170826.434:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:62703/@vite/client (934)
+    [pid=22820][err] [1130/170826.442:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170826.457:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:62703/@vite/client (1043)
+    [pid=22820][err] [1130/170826.459:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:62703/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=22820][err] [1130/170826.630:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170848.902:INFO:CONSOLE:1078] "[vite] server connection lost. Polling for restart...", source: https://127.0.0.1:62703/@vite/client (1078)
+    [pid=22820][err] [1130/170848.902:INFO:CONSOLE:1078] "[vite] server connection lost. Polling for restart...", source: https://127.0.0.1:62703/@vite/client (1078)
+    [pid=22820][err] [1130/170848.903:INFO:CONSOLE:1078] "[vite] server connection lost. Polling for restart...", source: https://127.0.0.1:62703/@vite/client (1078)
+    [pid=22820][err] [1130/170848.903:INFO:CONSOLE:1078] "[vite] server connection lost. Polling for restart...", source: https://127.0.0.1:62703/@vite/client (1078)
+    [pid=22820][err] [1130/170848.913:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170848.930:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170848.931:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820][err] [1130/170848.932:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=22820] <gracefully close start>
+
+      198 |     expect(JSON.stringify(packets[0])).not.toContain('card-played');
+      199 |   } finally {
+    > 200 |     await Promise.all(contexts.map((c) => c.close()));
+          |     ^
+      201 |   }
+      202 | });
+      203 | test('explicit runtime/projector wire fixture scenario 18: finished restore six-second ballot with current absent participant stays paused', async ({
+        at C:\home\code\vibe\razgildiaj\tests\browser\rollback.spec.ts:200:5
+
+    Error Context: test-results\rollback-explicit-engine-p-d4eb9-er-private-hands-N-and-turn\error-context.md
+
+  2) tests\browser\rollback.spec.ts:203:1 › explicit runtime/projector wire fixture scenario 18: finished restore six-second ballot with current absent participant stays paused 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: browserContext.close: Target page, context or browser has been closed
+
+      267 |     }
+      268 |   } finally {
+    > 269 |     await Promise.all(contexts.map((c) => c.close()));
+          |     ^
+      270 |   }
+      271 | });
+      272 |
+        at C:\home\code\vibe\razgildiaj\tests\browser\rollback.spec.ts:269:5
+
+    Error Context: test-results\rollback-explicit-runtime--146e4-nt-participant-stays-paused\error-context.md
+
+  2 failed
+    tests\browser\rollback.spec.ts:137:1 › explicit engine/projector wire fixture scenario 17: rollback restores table order, private hands, N and turn 
+    tests\browser\rollback.spec.ts:203:1 › explicit runtime/projector wire fixture scenario 18: finished restore six-second ballot with current absent participant stays paused 
+  19 passed (7.2m)

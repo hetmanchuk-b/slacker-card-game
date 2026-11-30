@@ -1,0 +1,36 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/game-shell.spec.ts -g owner rollback modal keeps --workers=1
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\game-shell.spec.ts:185:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it (33.1s)
+
+
+  1) tests\browser\game-shell.spec.ts:185:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it › current notice is reachable inside the modal 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Confirm owner rollback', exact: true }).getByTestId('fresh-peek')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Confirm owner rollback', exact: true }).getByTestId('fresh-peek') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Confirm owner rollback', exact: true }).getByTestId('fresh-peek')
+
+
+      209 |     const modal = owner.getByRole('dialog', { name: 'Confirm owner rollback', exact: true });
+      210 |     await test.step('current notice is reachable inside the modal', async () => {
+    > 211 |       await expect(modal.getByTestId('fresh-peek')).toBeVisible();
+          |                                                     ^
+      212 |       await modal.getByRole('button', { name: 'Dismiss private peek', exact: true }).click();
+      213 |       await modal.getByRole('button', { name: 'Cancel rollback', exact: true }).click();
+      214 |       await expect(owner.getByTestId('fresh-peek')).toHaveCount(0);
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:211:53
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:210:5
+
+    Error Context: test-results\game-shell-owner-rollback--628eb-t-extending-or-replaying-it\error-context.md
+
+  1 failed
+    tests\browser\game-shell.spec.ts:185:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it 

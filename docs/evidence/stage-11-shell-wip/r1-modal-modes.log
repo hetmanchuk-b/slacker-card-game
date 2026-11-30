@@ -1,0 +1,10 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/game-shell.spec.ts -g owner rollback modal keeps --workers=1
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\browser\game-shell.spec.ts:186:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it (native) (30.8s)
+  ok 2 tests\browser\game-shell.spec.ts:186:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it (wide) (30.7s)
+  ok 3 tests\browser\game-shell.spec.ts:186:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it (narrow) (30.9s)
+
+  3 passed (1.6m)

@@ -1,14 +1,19 @@
 import { useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import type { GameConnection, ConnectionState } from './game-connection.ts';
 import type { RollbackCapture } from './owner-history.ts';
 export function RollbackView({
   client,
   connection,
   busy,
+  onModalChange,
+  feedback,
 }: {
   client: GameConnection;
   connection: ConnectionState;
   busy: boolean;
+  onModalChange: (dialog: HTMLDialogElement | null) => void;
+  feedback: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [capture, setCapture] = useState<RollbackCapture | null>(null);
@@ -25,6 +30,7 @@ export function RollbackView({
           if (!selected) return;
           setCapture(selected);
           dialog.current!.showModal();
+          onModalChange(dialog.current);
         }}
       >
         Review selected rollback
@@ -50,13 +56,16 @@ export function RollbackView({
       </p>
       <dialog
         ref={dialog}
+        className="rollback-confirmation"
         aria-labelledby="rollback-confirm-title"
         aria-describedby="rollback-warning"
         onClose={() => {
           dialog.current!.returnValue = '';
           setCapture(null);
+          onModalChange(null);
         }}
       >
+        {feedback}
         <h4 id="rollback-confirm-title">Confirm owner rollback</h4>
         <p id="rollback-warning">
           Rollback cannot erase human memory. Players cannot forget cards or trump already seen.

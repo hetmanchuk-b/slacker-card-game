@@ -1,0 +1,9 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/rollback.spec.ts -g explicit --workers=1
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\browser\rollback.spec.ts:137:1 › explicit engine/projector wire fixture scenario 17: rollback restores table order, private hands, N and turn (9.2s)
+  ok 2 tests\browser\rollback.spec.ts:203:1 › explicit runtime/projector wire fixture scenario 18: finished restore six-second ballot with current absent participant stays paused (4.7s)
+
+  2 passed (15.0s)

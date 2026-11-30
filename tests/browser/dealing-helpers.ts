@@ -8,6 +8,7 @@ export async function setup(
   count: number,
   prepare?: (page: Page) => Promise<void>,
   prepareEach = false,
+  presentation: 'native' | 'graphical' = 'native',
 ) {
   const contexts: BrowserContext[] = [];
   const pages: Page[] = [];
@@ -53,11 +54,40 @@ export async function setup(
     }
     for (const page of pages) await expect(page.getByTestId('game-paused')).toHaveText('Running');
     await initialRecipient(pages);
+    // Existing functional suites exercise the explicit native alternative, not
+    // an assumed document-style default. Graphical suites opt in below.
+    if (presentation === 'native') for (const page of pages) await nativeControls(page);
     return { contexts, pages };
   } catch (error) {
     await Promise.all(contexts.map((context) => context.close()));
     throw error;
   }
+}
+export async function nativeControls(page: Page) {
+  if ((await page.getByTestId('game-shell').getAttribute('data-native')) !== 'true')
+    await page.getByRole('button', { name: 'Controls', exact: true }).click();
+}
+export async function roomAction(page: Page, name: 'Resync game' | 'Disconnect game') {
+  await page.getByRole('button', { name: 'Room', exact: true }).click();
+  await page.getByRole('button', { name, exact: true }).click();
+  if (name === 'Resync game') {
+    await expect(page.getByTestId('connection-status')).toHaveText('observing');
+    await page.getByRole('button', { name: 'Close panel', exact: true }).click();
+  }
+}
+export async function graphicalControls(page: Page) {
+  if ((await page.getByTestId('game-shell').getAttribute('data-native')) === 'true')
+    await page.getByRole('button', { name: 'Close panel', exact: true }).click();
+}
+export async function setupGraphical(
+  browser: Browser,
+  origin: string,
+  wall: { now: number },
+  count: number,
+  prepare?: (page: Page) => Promise<void>,
+  prepareEach = false,
+) {
+  return setup(browser, origin, wall, count, prepare, prepareEach, 'graphical');
 }
 export async function initialRecipient(pages: Page[]) {
   let first = -1;

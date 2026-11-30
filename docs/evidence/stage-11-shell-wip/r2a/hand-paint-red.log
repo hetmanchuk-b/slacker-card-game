@@ -1,0 +1,37 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-hand.spec.ts --workers=1
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-hand.spec.ts:7:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates (9.3s)
+
+
+  1) tests\browser\table-hand.spec.ts:7:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('button', { name: 'Play 6 of hearts from table hand', exact: true })
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('button', { name: 'Play 6 of hearts from table hand', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Play 6 of hearts from table hand', exact: true })
+        14 × locator resolved to <button type="button" draggable="false" class="card-drag-source" aria-label="Play 6 of hearts from table hand">Play 6 of hearts</button>
+           - unexpected value "enabled"
+
+
+      19 |     fixture.refresh();
+      20 |     await expect(field).toHaveAttribute('aria-busy', 'true');
+    > 21 |     await expect(card).toBeDisabled();
+         |                        ^
+      22 |     await card.press('Space');
+      23 |     expect(fixture.commands).toEqual([]);
+      24 |     await page.clock.runFor(16);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-hand.spec.ts:21:24
+
+    Error Context: test-results\table-hand-projected-hand--d1c41-including-same-head-updates\error-context.md
+
+  1 failed
+    tests\browser\table-hand.spec.ts:7:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates 

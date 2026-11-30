@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
+import { nativeControls } from './dealing-helpers.ts';
 import { projectLiveGame } from '../../src/projections/live.ts';
 import type { RuntimeSnapshot } from '../../src/runtime/runtime.ts';
 
@@ -136,6 +137,7 @@ export async function installRollbackFixture(
     await page.getByRole('button', { name: 'Restore my seat', exact: true }).click();
     await page.getByRole('button', { name: 'Connect game', exact: true }).click();
     await expect(page.getByTestId('connection-status')).toHaveText('observing');
+    await nativeControls(page);
   }
   return packets;
 }

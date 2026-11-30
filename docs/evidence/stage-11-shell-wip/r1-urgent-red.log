@@ -1,0 +1,52 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/game-shell.spec.ts -g replaying it \(native\) --workers=1
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\game-shell.spec.ts:186:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it (native) (38.1s)
+
+
+  1) tests\browser\game-shell.spec.ts:186:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it (native) › current notice is reachable inside the modal 
+
+    TimeoutError: locator.click: Timeout 8000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog', { name: 'Confirm owner rollback', exact: true }).getByRole('button', { name: 'Respond to procedure', exact: true })
+        - locator resolved to <button type="button">Respond to procedure</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <li>Seat 1 violation: peek.</li> from <div class="game-feedback" aria-label="Current game feedback">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <li>Seat 1 violation: peek.</li> from <div class="game-feedback" aria-label="Current game feedback">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        15 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <li>Seat 1 violation: peek.</li> from <div class="game-feedback" aria-label="Current game feedback">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+
+
+      232 |       await owner.getByRole('button', { name: 'Review selected rollback', exact: true }).click();
+      233 |       await expect(owner.getByTestId('fresh-peek')).toHaveCount(0);
+    > 234 |       await modal.getByRole('button', { name: 'Respond to procedure', exact: true }).click();
+          |                                                                                      ^
+      235 |       await expect(modal).not.toBeVisible();
+      236 |       await expect(owner.getByRole('heading', { name: 'Penalty contribution', exact: true })).toBeVisible();
+      237 |       await expect(owner.getByTestId('rollback-status')).toHaveText('Rollback: none.');
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:234:86
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:217:5
+
+    Error Context: test-results\game-shell-owner-rollback--fbb66-ing-or-replaying-it-native-\error-context.md
+
+  1 failed
+    tests\browser\game-shell.spec.ts:186:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it (native) 

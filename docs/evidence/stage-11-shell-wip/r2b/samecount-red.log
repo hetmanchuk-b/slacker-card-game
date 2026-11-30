@@ -1,0 +1,28 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-hand.spec.ts -g same-count state-only --workers=1
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-hand.spec.ts:124:1 › same-count state-only hand replacement and reorder repaint current faces, cancel held input and release obsolete textures without idle redraws (4.1s)
+
+
+  1) tests\browser\table-hand.spec.ts:124:1 › same-count state-only hand replacement and reorder repaint current faces, cancel held input and release obsolete textures without idle redraws 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      161 |       if (index === 0) await page.mouse.up();
+      162 |       const nextImage = await canvas.screenshot();
+    > 163 |       expect(nextImage.equals(image)).toBe(false);
+          |                                       ^
+      164 |       image = nextImage;
+      165 |       const current = await counts();
+      166 |       expect(current.created - current.deleted).toBe(before.created - before.deleted);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-hand.spec.ts:163:39
+
+    Error Context: test-results\table-hand-same-count-stat-de66c-xtures-without-idle-redraws\error-context.md
+
+  1 failed
+    tests\browser\table-hand.spec.ts:124:1 › same-count state-only hand replacement and reorder repaint current faces, cancel held input and release obsolete textures without idle redraws 

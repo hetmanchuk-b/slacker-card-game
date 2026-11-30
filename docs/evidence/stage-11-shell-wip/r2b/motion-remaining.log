@@ -1,0 +1,169 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-play.spec.ts tests/browser/table-pickup.spec.ts tests/browser/table-stump.spec.ts tests/browser/table-transfer.spec.ts --workers=1 --max-failures=4
+
+Running 23 tests using 1 worker
+
+  ok  1 tests\browser\table-pickup.spec.ts:33:1 › projected manual bottom pickup commits ownership before motion, with only the recipient face and no replay (4.5s)
+  ok  2 tests\browser\table-pickup.spec.ts:83:1 › projected play and two automatic pickups share one atomic lifetime across the empty-table round boundary (9.6s)
+  ok  3 tests\browser\table-pickup.spec.ts:118:1 › new pickup supersedes the old group; reduced motion cancels and never replays skipped travel (9.0s)
+  ok  4 tests\browser\table-pickup.spec.ts:165:3 › projected 4-seat pickup uses the old bottom position and scales its face at 1280px (9.0s)
+  ok  5 tests\browser\table-pickup.spec.ts:165:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px (17.8s)
+  ok  6 tests\browser\table-pickup.spec.ts:229:1 › real HTTPS/PostgreSQL bottom pickup uses one native command, immediate receipts and state-only resync without replay (34.0s)
+  ok  7 tests\browser\table-play.spec.ts:56:1 › projected legal play explains the fresh public face once without moving ownership optimistically or delaying receipts (5.1s)
+  ok  8 tests\browser\table-play.spec.ts:102:1 › explicit technical-refusal fixture settles only the attempted own slot, never a public or opponent face (4.2s)
+  ok  9 tests\browser\table-play.spec.ts:150:1 › local rejection faces cancel on preference, resize, graphics failure and epoch reset, without replaying skipped attempts (4.8s)
+  ok 10 tests\browser\table-play.spec.ts:213:1 › projected play faces survive an atomic discard only as fresh feedback, then cancel on epoch reset and procedure suspension (5.3s)
+  ok 11 tests\browser\table-play.spec.ts:274:3 › projected 4-seat play face stays within its scaled card at 1280px (10.5s)
+  ok 12 tests\browser\table-play.spec.ts:274:3 › projected 8-seat play face stays within its scaled card at 360px (18.9s)
+  ok 13 tests\browser\table-play.spec.ts:325:1 › real HTTPS/PostgreSQL play animates its authorized public face once, with native input and receipt independent of motion (32.0s)
+  ok 14 tests\browser\table-stump.spec.ts:29:1 › projected off-turn legal opening uses the chosen old own slot, only owner face and immediate committed hand without replay (4.0s)
+  ok 15 tests\browser\table-stump.spec.ts:89:1 › opening travel cancels on newer actions, resize, epoch, reduced motion and graphics failure without recovery replay (9.7s)
+  ok 16 tests\browser\table-stump.spec.ts:145:3 › projected 4-seat opening retains the old slot and readable owner face at 1280px (8.1s)
+18:25:17 [vite] ws proxy error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+18:25:17 [vite] ws proxy socket error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+  x  17 tests\browser\table-stump.spec.ts:145:3 › projected 8-seat opening retains the old slot and readable owner face at 360px (16.6s)
+18:25:54 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+18:25:54 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  x  18 tests\browser\table-stump.spec.ts:207:1 › real HTTPS/PostgreSQL illegal stump peek remains a dismissible private notice, never opening motion or replay (36.5s)
+  x  19 tests\browser\table-transfer.spec.ts:56:1 › projected completed donations animate only to donor and recipient after reservations commit, with immediate ownership and no replay (14.9s)
+  x  20 tests\browser\table-transfer.spec.ts:101:1 › reduced motion and already-unavailable graphics skip completed transfers without revealing them on recovery (15.3s)
+Testing stopped early after 4 maximum allowed failures.
+
+
+  1) tests\browser\table-stump.spec.ts:145:3 › projected 8-seat opening retains the old slot and readable owner face at 360px 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 0.6153846153846154
+    Received: 0.6086956521739131
+
+    Expected precision:    2
+    Expected difference: < 0.005
+    Received difference:   0.006688963210702337
+
+      178 |       const field = (await page.locator('.table-field').boundingBox())!;
+      179 |       const source = (await overlay.boundingBox())!;
+    > 180 |       expect((source.x + source.width / 2 - field.x - field.width / 2) / source.width).toBeCloseTo(
+          |                                                                                        ^
+      181 |         0.8 / 1.3,
+      182 |         2,
+      183 |       );
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-stump.spec.ts:180:88
+
+    Error Context: test-results\table-stump-projected-8-se-5a0b1-eadable-owner-face-at-360px\error-context.md
+
+  2) tests\browser\table-stump.spec.ts:207:1 › real HTTPS/PostgreSQL illegal stump peek remains a dismissible private notice, never opening motion or replay 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('own-stumps').getByRole('listitem')
+    Expected: 2
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('own-stumps').getByRole('listitem') with timeout 5000ms
+      - waiting for getByTestId('own-stumps').getByRole('listitem')
+        13 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      237 |     await expect(pages[0]!.getByTestId('fresh-peek')).toBeVisible();
+      238 |     await expect(pages[0]!.getByTestId('move-result')).toContainText('violation');
+    > 239 |     await expect(pages[0]!.getByTestId('own-stumps').getByRole('listitem')).toHaveCount(2);
+          |                                                                             ^
+      240 |     for (const page of pages) await expect(page.getByTestId('table-open-card')).toHaveCount(0);
+      241 |     await expect(pages[1]!.getByTestId('fresh-peek')).toHaveCount(0);
+      242 |     await pages[0]!.getByRole('button', { name: 'Dismiss private peek', exact: true }).click();
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-stump.spec.ts:239:77
+
+    Error Context: test-results\table-stump-real-HTTPS-Pos-ea006-er-opening-motion-or-replay\error-context.md
+
+  3) tests\browser\table-transfer.spec.ts:56:1 › projected completed donations animate only to donor and recipient after reservations commit, with immediate ownership and no replay 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('penalty-result')
+    Expected substring: "accepted"
+    Received string:    ""
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('penalty-result') with timeout 5000ms
+      - waiting for getByTestId('penalty-result')
+        13 × locator resolved to <p role="status" data-testid="penalty-result"></p>
+           - unexpected value ""
+
+
+      50 |   await page.getByRole('button', { name: 'Procedures', exact: true }).click();
+      51 |   await page.getByRole('button', { name: 'Refuse contribution', exact: true }).click();
+    > 52 |   await expect(page.getByTestId('penalty-result')).toContainText('accepted');
+         |                                                    ^
+      53 |   await page.getByRole('button', { name: 'Close panel', exact: true }).click();
+      54 | }
+      55 |
+        at refuse (C:\home\code\vibe\razgildiaj\tests\browser\table-transfer.spec.ts:52:52)
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-transfer.spec.ts:70:5
+
+    Error Context: test-results\table-transfer-projected-c-6bebe-ate-ownership-and-no-replay\error-context.md
+
+  4) tests\browser\table-transfer.spec.ts:101:1 › reduced motion and already-unavailable graphics skip completed transfers without revealing them on recovery 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('penalty-result')
+    Expected substring: "accepted"
+    Received string:    ""
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('penalty-result') with timeout 5000ms
+      - waiting for getByTestId('penalty-result')
+        13 × locator resolved to <p role="status" data-testid="penalty-result"></p>
+           - unexpected value ""
+
+
+      50 |   await page.getByRole('button', { name: 'Procedures', exact: true }).click();
+      51 |   await page.getByRole('button', { name: 'Refuse contribution', exact: true }).click();
+    > 52 |   await expect(page.getByTestId('penalty-result')).toContainText('accepted');
+         |                                                    ^
+      53 |   await page.getByRole('button', { name: 'Close panel', exact: true }).click();
+      54 | }
+      55 |
+        at refuse (C:\home\code\vibe\razgildiaj\tests\browser\table-transfer.spec.ts:52:52)
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-transfer.spec.ts:122:5
+
+    Error Context: test-results\table-transfer-reduced-mot-82fe6--revealing-them-on-recovery\error-context.md
+
+  4 failed
+    tests\browser\table-stump.spec.ts:145:3 › projected 8-seat opening retains the old slot and readable owner face at 360px 
+    tests\browser\table-stump.spec.ts:207:1 › real HTTPS/PostgreSQL illegal stump peek remains a dismissible private notice, never opening motion or replay 
+    tests\browser\table-transfer.spec.ts:56:1 › projected completed donations animate only to donor and recipient after reservations commit, with immediate ownership and no replay 
+    tests\browser\table-transfer.spec.ts:101:1 › reduced motion and already-unavailable graphics skip completed transfers without revealing them on recovery 
+  3 did not run
+  16 passed (4.6m)
+  1 error was not a part of any test, see above for details

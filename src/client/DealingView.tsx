@@ -6,15 +6,6 @@ export function cardLabel(card: Card) {
   const rank = card.face.rank;
   return `${rank === 11 ? 'Jack' : rank === 12 ? 'Queen' : rank === 13 ? 'King' : rank === 14 ? 'Ace' : rank} of ${card.face.suit}`;
 }
-const results = {
-  none: '',
-  pending: 'Draw awaiting confirmation.',
-  played: 'Draw accepted.',
-  violation: 'Draw accepted as an in-game violation; punishment is queued.',
-  rejected: 'Draw technically rejected; no accepted action was confirmed.',
-  uncertain:
-    'Draw outcome uncertain. Reconnect to inspect current state before a deliberate new attempt. No draw is automatically retried.',
-} as const;
 export function DealingView({
   drag,
   connection,
@@ -23,6 +14,7 @@ export function DealingView({
   onPlay,
   onStump,
   seatId,
+  dropTargets = true,
 }: Readonly<{
   drag: CardDragUI;
   connection: ConnectionState;
@@ -31,11 +23,10 @@ export function DealingView({
   onPlay: (cardId: string) => void;
   onStump: (cardId: string) => void;
   seatId: string;
+  dropTargets?: boolean;
 }>) {
   const view = connection.view;
   const state = view?.state;
-  const draw = connection.draw;
-  const actor = state?.players.findIndex((player) => player.id === draw?.seatId) ?? -1;
   const blocked =
     busy ||
     connection.status !== 'observing' ||
@@ -47,21 +38,8 @@ export function DealingView({
   return (
     <section className="dealing">
       <h4>Cards and dealing</h4>
-      <p role="status" data-testid="draw-result">
-        {results[connection.drawStatus]}
-      </p>
-      <p role="status" data-testid="draw-actor">
-        {draw && actor >= 0
-          ? `Seat ${actor + 1} ${draw.rejected ? 'attempted an out-of-turn draw; no card kept.' : `drew a ${draw.destination === 'stump' ? 'closed stump' : 'hand card'}.`}`
-          : ''}
-      </p>
       {state && view ? (
         <>
-          {view.initialRecipientNotice ? (
-            <p className="notice" data-testid="initial-recipient">
-              You are the initial recipient. Take the first card.
-            </p>
-          ) : null}
           <p>
             Deck cards remaining: <span data-testid="deck-count">{state.deckCount}</span>
           </p>
@@ -86,15 +64,9 @@ export function DealingView({
               </p>
             </>
           ) : null}
-          {view.reveal ? (
-            <p className="notice" data-testid="final-reveal">
-              Final card: {cardLabel(view.reveal.card)}. Remember it; this public display is
-              temporary.
-            </p>
-          ) : null}
           <h5>Your hand</h5>
           <ul
-            ref={drag.handTarget}
+            ref={dropTargets ? drag.handTarget : undefined}
             className="cards drag-area"
             data-drop-active={drag.dragging?.type === 'draw-card'}
             data-testid="own-hand"

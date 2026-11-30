@@ -1,0 +1,36 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/game-shell.spec.ts -g owner rollback modal keeps --workers=1
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\game-shell.spec.ts:185:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it (36.0s)
+
+
+  1) tests\browser\game-shell.spec.ts:185:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it › obtain a complete owner history snapshot 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('History: complete.')
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('History: complete.') with timeout 8000ms
+      - waiting for getByText('History: complete.')
+
+
+      198 |     await test.step('obtain a complete owner history snapshot', async () => {
+      199 |       await owner.getByRole('button', { name: 'Refresh owner history', exact: true }).click({ timeout: 8000 });
+    > 200 |       await expect(owner.getByText('History: complete.', { exact: false })).toBeVisible({ timeout: 8000 });
+          |                                                                             ^
+      201 |     });
+      202 |     await test.step('select and open native rollback confirmation', async () => {
+      203 |       await owner.getByLabel('Select branch 1 action 1', { exact: true }).check({ timeout: 5000 });
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:200:77
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:198:5
+
+    Error Context: test-results\game-shell-owner-rollback--628eb-t-extending-or-replaying-it\error-context.md
+
+  1 failed
+    tests\browser\game-shell.spec.ts:185:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it 

@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setup } from './dealing-helpers.ts';
+import { setupGraphical as setup } from './dealing-helpers.ts';
 
 test('partial graphics initialization releases renderer listeners and leaves HTML usable', async ({
   browser,

@@ -1,0 +1,12 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-transfer.spec.ts --workers=1 --max-failures=2
+
+Running 5 tests using 1 worker
+
+  ok 1 tests\browser\table-transfer.spec.ts:57:1 › projected completed donations animate only to donor and recipient after reservations commit, with immediate ownership and no replay (11.0s)
+  ok 2 tests\browser\table-transfer.spec.ts:102:1 › reduced motion and already-unavailable graphics skip completed transfers without revealing them on recovery (10.0s)
+  ok 3 tests\browser\table-transfer.spec.ts:144:3 › projected 4-seat transfer scales the authorized face at 1280px and cancels on resize (9.7s)
+  ok 4 tests\browser\table-transfer.spec.ts:144:3 › projected 8-seat transfer scales the authorized face at 360px and cancels on resize (21.3s)
+  ok 5 tests\browser\table-transfer.spec.ts:198:1 › real HTTPS/PostgreSQL reservations stay private and still until grouped completion, then disconnect/resync removes faces without replay (58.1s)
+
+  5 passed (1.9m)

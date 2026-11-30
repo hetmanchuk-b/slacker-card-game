@@ -1,7 +1,8 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setup, deal } from './dealing-helpers.ts';
+import { expectPhysicalHandEndpoint } from './table-motion-helpers.ts';
+import { setupGraphical as setup, deal, roomAction } from './dealing-helpers.ts';
 import { installScenario } from './play-fixture.ts';
 import { scenario, step, cardId, seat, heart, club } from '../../src/game/testing/scenarios.ts';
 import { id } from '../../src/game/ids.ts';
@@ -36,19 +37,23 @@ function penalty(count = 4) {
   });
 }
 async function reserve(page: Page) {
+  await page.getByRole('button', { name: 'Procedures', exact: true }).click();
   const select = page.getByLabel('Card to reserve (required)');
   const label = await select.locator('option').nth(1).innerText();
   await select.selectOption({ label });
-  await page
-    .getByRole('button', { name: 'Reserve selected card', exact: true })
-    .evaluate((el: HTMLButtonElement) => el.click());
+  await page.getByRole('button', { name: 'Reserve selected card', exact: true }).click();
   await expect(page.getByTestId('own-reservation')).toContainText(label);
+  await page.getByRole('button', { name: 'Close panel', exact: true }).click();
   return label;
 }
 async function refuse(page: Page) {
-  await page
-    .getByRole('button', { name: 'Refuse contribution', exact: true })
-    .evaluate((el: HTMLButtonElement) => el.click());
+  await page.getByRole('button', { name: 'Procedures', exact: true }).click();
+  await page.getByRole('button', { name: 'Refuse contribution', exact: true }).click();
+  // Either this own response is confirmed or it completes the procedure.
+  await expect(page.getByRole('button', { name: 'Refuse contribution', exact: true })).toHaveCount(
+    0,
+  );
+  await page.getByRole('button', { name: 'Close panel', exact: true }).click();
 }
 
 test('projected completed donations animate only to donor and recipient after reservations commit, with immediate ownership and no replay', async ({
@@ -77,6 +82,7 @@ test('projected completed donations animate only to donor and recipient after re
     await expect(pages[0]!.getByRole('button', { name: /from table hand$/ }).first()).toBeEnabled();
     for (const page of pages.slice(0, 3)) {
       for (const overlay of await page.getByTestId('table-transfer-card').all()) {
+        await expectPhysicalHandEndpoint(page, overlay, page === pages[0]);
         await expect(overlay).toHaveCSS('pointer-events', 'none');
         await expect(overlay).toHaveAttribute('aria-hidden', 'true');
         expect(
@@ -220,10 +226,12 @@ test('real HTTPS/PostgreSQL reservations stay private and still until grouped co
     for (const page of pages)
       await expect(page.getByTestId('game-phase')).toHaveText('between-rounds', { timeout: 15000 });
     for (const page of pages) await ready(page);
-    await pages[0]!
-      .getByRole('button', { name: 'Use closed stump 1', exact: true })
-      .evaluate((el: HTMLButtonElement) => el.click());
-    for (const page of pages) await expect(page.getByTestId('penalty-procedure')).toBeVisible();
+    await pages[0]!.getByRole('button', { name: 'Use closed stump 1', exact: true }).press('Enter');
+    for (const page of pages) {
+      await page.getByRole('button', { name: 'Procedures', exact: true }).click();
+      await expect(page.getByTestId('penalty-procedure')).toBeVisible();
+      await page.getByRole('button', { name: 'Close panel', exact: true }).click();
+    }
     const first = await reserve(pages[1]!);
     const second = await reserve(pages[2]!);
     for (const page of pages) await expect(page.getByTestId('table-transfer-card')).toHaveCount(0);
@@ -239,13 +247,9 @@ test('real HTTPS/PostgreSQL reservations stay private and still until grouped co
     await expect(pages[0]!.getByTestId('table-private-hand')).toContainText(first);
     await expect(pages[0]!.getByRole('button', { name: /from table hand$/ }).first()).toBeEnabled();
     expect(sent.filter((type) => type === 'penalty-response')).toHaveLength(3);
-    await pages[0]!
-      .getByRole('button', { name: 'Disconnect game', exact: true })
-      .evaluate((el: HTMLButtonElement) => el.click());
+    await roomAction(pages[0]!, 'Disconnect game');
     for (const page of pages) await expect(page.getByTestId('table-transfer-card')).toHaveCount(0);
-    await pages[0]!
-      .getByRole('button', { name: 'Connect game', exact: true })
-      .evaluate((el: HTMLButtonElement) => el.click());
+    await pages[0]!.getByRole('button', { name: 'Connect game', exact: true }).click();
     await expect(pages[0]!.getByTestId('connection-status')).toHaveText('observing');
     for (const page of pages) await expect(page.getByTestId('table-transfer-card')).toHaveCount(0);
     expect(sent.filter((type) => type === 'penalty-response')).toHaveLength(3);

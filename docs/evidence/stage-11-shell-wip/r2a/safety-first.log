@@ -1,0 +1,112 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-hand.spec.ts tests/browser/table-click.spec.ts tests/browser/table-drag.spec.ts tests/browser/table-resources.spec.ts tests/browser/table-presentation.spec.ts --workers=1 --max-failures=3
+
+Running 22 tests using 1 worker
+
+  ok  1 tests\browser\table-click.spec.ts:29:1 › real raycast deck clicks send one existing draw, including a deliberate wrong-turn attempt (3.9s)
+  ok  2 tests\browser\table-click.spec.ts:69:1 › real own-stump ray click is one deliberate punishable private peek, not a confirmation (51.5s)
+  ok  3 tests\browser\table-click.spec.ts:109:1 › projected legal stump opening and native table-hand Space reuse open/play commands once (5.2s)
+  ok  4 tests\browser\table-click.spec.ts:142:1 › held mesh presses cancel on movement, Escape, competing contacts, publications, resize and graphics loss (5.8s)
+17:33:32 [vite] ws proxy error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+17:33:32 [vite] ws proxy socket error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+  ok  5 tests\browser\table-click.spec.ts:235:1 › real touch deck taps send once at wide and narrow safe targets; native alternatives remain available (4.2s)
+  ok  6 tests\browser\table-click.spec.ts:293:1 › mixed canvas and native-hand primary contacts cancel the whole cohort before fresh input (4.7s)
+  ok  7 tests\browser\table-click.spec.ts:346:1 › table-hand clicks permit punishable out-of-turn play without optimistic movement (3.8s)
+  x   8 tests\browser\table-drag.spec.ts:22:1 › real mesh deck drag previews only a back, leaves ownership unchanged and draws once on release (7.9s)
+  ok  9 tests\browser\table-drag.spec.ts:133:1 › table hand preview uses only the authorized face and disappears on every publication, Escape and invalid drop (5.2s)
+  ok 10 tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle (3.7s)
+  ok 11 tests\browser\table-hand.spec.ts:66:1 › all 36 full-size hand sources remain reachable on narrow touch layout without scroll or focus commands (4.7s)
+  ok 12 tests\browser\table-hand.spec.ts:124:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates (4.0s)
+  x  13 tests\browser\table-presentation.spec.ts:8:1 › real two-seat table is idle, locally oriented and clears on disconnect (30.1s)
+  x  14 tests\browser\table-presentation.spec.ts:70:3 › 3-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (2.0m)
+Testing stopped early after 3 maximum allowed failures.
+
+
+  1) tests\browser\table-drag.spec.ts:22:1 › real mesh deck drag previews only a back, leaves ownership unchanged and draws once on release 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  getByTestId('card-drag-preview')
+    Expected: "403.37600000000003px"
+    Received: "403.376px"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCSS" getByTestId('card-drag-preview') with timeout 5000ms
+      - waiting for getByTestId('card-drag-preview')
+        14 × locator resolved to <div data-face="back" aria-hidden="true" class="card-drag-preview" data-testid="card-drag-preview"></div>
+           - unexpected value "403.376px"
+
+
+      61 |     expect(commands[first]!.filter((t) => t === 'draw-card')).toHaveLength(0);
+      62 |     await page.mouse.move(start.x + 70, start.y + 40);
+    > 63 |     await expect(preview).toHaveCSS('left', `${start.x + 70}px`);
+         |                           ^
+      64 |     await expect(preview).toHaveCSS('pointer-events', 'none');
+      65 |     await releaseOnStrip(page);
+      66 |     await expect(preview).toHaveCount(0);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-drag.spec.ts:63:27
+
+    Error Context: test-results\table-drag-real-mesh-deck--6e0cf-d-and-draws-once-on-release\error-context.md
+
+  2) tests\browser\table-presentation.spec.ts:8:1 › real two-seat table is idle, locally oriented and clears on disconnect 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: browserContext.close: Target page, context or browser has been closed
+
+      63 |       .toBeGreaterThan(before.texturesDeleted);
+      64 |   } finally {
+    > 65 |     await Promise.all(contexts.map((context) => context.close()));
+         |     ^
+      66 |   }
+      67 | });
+      68 |
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-presentation.spec.ts:65:5
+
+    Error Context: test-results\table-presentation-real-tw-d6d40-ed-and-clears-on-disconnect\error-context.md
+
+  3) tests\browser\table-presentation.spec.ts:70:3 › 3-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: browserContext.close: Target page, context or browser has been closed
+
+      165 |       expect(fixture.commands).toEqual([{ type: 'play-card', actor: 0 }]);
+      166 |     } finally {
+    > 167 |       await Promise.all(contexts.map((context) => context.close()));
+          |       ^
+      168 |     }
+      169 |   });
+      170 | }
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-presentation.spec.ts:167:7
+
+    Error Context: test-results\table-presentation-3-seat--b5cb3-resize-and-context-recovery\error-context.md
+
+  3 failed
+    tests\browser\table-drag.spec.ts:22:1 › real mesh deck drag previews only a back, leaves ownership unchanged and draws once on release 
+    tests\browser\table-presentation.spec.ts:8:1 › real two-seat table is idle, locally oriented and clears on disconnect 
+    tests\browser\table-presentation.spec.ts:70:3 › 3-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery 
+  8 did not run
+  11 passed (4.3m)
+  1 error was not a part of any test, see above for details

@@ -561,3 +561,392 @@ dialog::backdrop {
     font-size: 0.65rem;
   }
 }
+
+/* Scene-first match presentation; room management keeps normal document flow. */
+[hidden] {
+  display: none !important;
+}
+.game-panels[open] {
+  position: static;
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+}
+.at-table main {
+  display: block;
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+}
+.at-table .lobby-place {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+.game-shell[data-active='true'] {
+  position: fixed;
+  inset: 0;
+  block-size: 100dvh;
+  color: #fffcf3;
+  background: #201a15;
+  isolation: isolate;
+}
+.game-shell[data-active='true'] button {
+  min-block-size: 44px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #89704e;
+  border-radius: 0.7rem;
+  background: linear-gradient(#453528, #30271f);
+  color: #fffcf3;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.game-shell[data-active='true'] button:hover:not(:disabled) {
+  background: #604b32;
+}
+.game-shell[data-active='true'] button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.game-shell[data-active='true'] :focus-visible {
+  outline: 3px solid #e9be70;
+  outline-offset: 3px;
+}
+.game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+.game-shell[data-active='true'] .game-hud {
+  position: relative;
+  z-index: 5;
+  padding: 0.6rem 1rem;
+  min-block-size: 64px;
+  max-block-size: 150px;
+  overflow: auto;
+}
+.game-brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.game-hud nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-inline-start: auto;
+}
+.game-shell[data-active='true'] .table-presentation {
+  position: absolute;
+  inset: 80px 336px 64px 16px;
+  margin: 0;
+}
+.game-shell[data-active='true'] .table-field {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.game-shell[data-active='true'] .table-seat {
+  border-radius: 2rem;
+  border-color: #a58254;
+  background: #29221df2;
+  box-shadow: 0 3px 9px #0005;
+  padding: 0.25rem 0.45rem;
+}
+.game-shell[data-active='true'] .table-seat[data-position='0'] {
+  inline-size: 140px;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+}
+.game-shell[data-active='true'] .table-stump-source {
+  position: absolute;
+  padding: 0.2rem;
+  opacity: 0;
+  min-block-size: 0;
+  border: 0;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  line-height: 1.2;
+  z-index: 1;
+}
+.game-shell[data-active='true'] .table-stump-source:focus-visible {
+  opacity: 1;
+  outline-offset: -3px;
+  background: #29221d;
+}
+.game-shell[data-active='true'] .table-presentation > h4,
+.game-shell[data-active='true'] .table-presentation > p,
+.screen-reader-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.game-shell[data-active='true'] .table-presentation > button {
+  display: none;
+}
+.game-shell .table-private-hand {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  pointer-events: none;
+  list-style: none;
+}
+.game-shell .table-hand-card {
+  position: absolute;
+  min-block-size: 0;
+  padding: 0;
+  margin: 0 !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  pointer-events: none;
+}
+.game-shell .table-hand-card button {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 0;
+  opacity: 0;
+  pointer-events: auto;
+  font-size: 0.85rem;
+  background: #29221d;
+  color: #fffcf3;
+}
+.game-shell .table-hand-card button:focus-visible {
+  opacity: 1;
+  outline-offset: -5px;
+  background: #29221deb;
+}
+.game-shell .table-private-hand::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 44px;
+  block-size: 160px;
+}
+.game-shell .table-private-hand[data-drop-active='true']::before {
+  pointer-events: auto;
+  border: 2px dashed #e9be70;
+}
+.scene-table-drop {
+  position: absolute;
+  inline-size: 200px;
+  block-size: 160px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+.scene-table-drop[data-drop-active='true'] {
+  pointer-events: auto;
+  border: 2px dashed #e9be70;
+  border-radius: 1rem;
+  background: #e9be7018;
+}
+.scene-hand-scroll {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.scene-hand-scroll button {
+  pointer-events: auto;
+}
+.game-shell[data-active='true'] .game-panels[open] {
+  position: fixed;
+  inset: 80px 16px auto auto;
+  display: block;
+  inline-size: 304px;
+  max-inline-size: calc(100vw - 24px);
+  max-block-size: calc(100dvh - 320px);
+  overflow: auto;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #89704e;
+  border-radius: 1rem;
+  background: #29221d;
+  color: #fffcf3;
+  box-shadow: 0 10px 40px #0008;
+}
+.game-shell[data-active='true'][data-native='true'] .game-panels[open] {
+  max-block-size: calc(100dvh - 96px);
+}
+.game-panels .panel-heading {
+  display: flex;
+  justify-content: flex-end;
+  position: sticky;
+  top: -0.5rem;
+  z-index: 1;
+  background: #29221d;
+}
+.game-panels h3 {
+  font-size: 1.05rem;
+}
+.game-shell[data-active='true'] .game-panels .quiet,
+.game-shell[data-active='true'] .game-panels dt {
+  color: #d6c9b8;
+}
+.game-shell[data-active='true'] .game-panels a {
+  color: #e9be70;
+}
+.game-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.game-shell[data-active='true'] .game-actions {
+  position: absolute;
+  inset-inline: 16px 336px;
+  inset-block-end: 10px;
+}
+.game-shell[data-active='true'] .game-feedback,
+.game-shell[data-active='true'] > .procedure-attention {
+  position: absolute;
+  right: 16px;
+  bottom: 64px;
+  inline-size: 304px;
+  max-block-size: 220px;
+  overflow: auto;
+  font-size: 0.85rem;
+  background: #29221deb;
+  border-radius: 0.75rem;
+}
+.game-feedback > p {
+  margin: 0.2rem 0.6rem;
+}
+.game-feedback p:empty,
+.game-feedback > div:empty {
+  display: none;
+}
+.game-feedback ul {
+  padding-inline-start: 1.5rem;
+  margin-block: 0.25rem;
+}
+.game-feedback .notice {
+  padding: 0.5rem;
+  margin-block: 0.4rem;
+}
+.game-shell[data-active='true'] > .procedure-attention {
+  bottom: 6px;
+  max-block-size: 60px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.game-shell[data-active='true'] .game-panels .game-feedback {
+  position: sticky;
+  top: 44px;
+  z-index: 3;
+  inline-size: auto;
+  max-block-size: 200px;
+  background: #29221d;
+}
+.game-shell[data-active='true'] .game-panels .procedure-attention {
+  position: static;
+}
+.shell-error,
+.shell-recovery {
+  position: relative;
+  z-index: 4;
+  margin: 1rem;
+  padding: 0.75rem;
+  background: #29221d;
+  border: 1px solid #e9be70;
+}
+.shell-recovery {
+  max-inline-size: 32rem;
+}
+.game-shell[data-active='true'] .drag-feedback {
+  position: absolute;
+  left: 1rem;
+  bottom: 64px;
+  max-inline-size: 20rem;
+  pointer-events: none;
+}
+@media (max-width: 1099px) {
+  .game-shell[data-active='true'] .table-presentation {
+    inset: 152px 8px 60px;
+  }
+  .game-shell[data-active='true'] .game-hud {
+    font-size: 0.75rem;
+    gap: 0.25rem 0.75rem;
+    padding: 0.5rem;
+  }
+  .game-shell[data-active='true'] .game-hud nav {
+    margin-inline-start: 0;
+  }
+  .game-shell[data-active='true'] .game-hud button {
+    padding: 0.25rem 0.6rem;
+  }
+  .game-shell[data-active='true'] .game-actions {
+    inset-inline: 8px;
+  }
+  .game-shell[data-active='true'] .game-panels[open] {
+    inset: 12px;
+    inline-size: calc(100vw - 24px);
+    max-block-size: calc(100dvh - 24px);
+    margin: auto;
+  }
+  .game-shell[data-active='true'][data-native='true'] .game-panels[open] {
+    inset: 152px 8px 8px;
+    inline-size: calc(100vw - 16px);
+    max-block-size: calc(100dvh - 160px);
+    margin: 0;
+  }
+  .game-shell[data-active='true'] .game-feedback {
+    top: 152px;
+    bottom: auto;
+    left: 8px;
+    inline-size: calc(100vw - 16px);
+    max-block-size: 145px;
+  }
+  .game-shell[data-active='true'] > .procedure-attention {
+    top: auto;
+    bottom: 4px;
+    left: 8px;
+    inline-size: calc(100vw - 16px);
+    max-block-size: 60px;
+  }
+  .game-shell[data-active='true'] .game-panels .game-feedback {
+    inline-size: auto;
+  }
+  .game-shell[data-active='true'] .table-seat {
+    inline-size: 66px;
+    font-size: 0.65rem;
+    line-height: 1.3;
+  }
+}
+.game-shell[data-active='true'] .rollback-confirmation .game-feedback {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  inline-size: auto;
+}
+@media (forced-colors: active) {
+  .game-shell .table-hand-card button:focus-visible {
+    opacity: 1;
+    background: Canvas;
+    color: CanvasText;
+  }
+}

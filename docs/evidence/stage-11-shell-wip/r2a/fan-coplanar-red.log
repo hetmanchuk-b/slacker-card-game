@@ -1,0 +1,31 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-hand.spec.ts -g overlapping fan --workers=1
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle (9.4s)
+
+
+  1) tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      38 |     for (const [count, point] of overlaps.entries()) {
+      39 |       await page.mouse.click(point.x, point.y);
+    > 40 |       await expect.poll(() => fixture.intents.length).toBe(count + 1);
+         |                                                       ^
+      41 |       expect(fixture.intents[count]).toEqual({ type: 'play-card', gameId: baseline.view.head.gameId, branchId: baseline.view.head.branchId, cardId: baseline.view.state!.own!.hand[point.index]!.id });
+      42 |       await expect(page.getByTestId('move-result')).toContainText('technically rejected');
+      43 |     }
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-hand.spec.ts:40:55
+
+    Error Context: test-results\table-hand-overlapping-fan-21a1f-end-its-exact-opaque-handle\error-context.md
+
+  1 failed
+    tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle 

@@ -1,7 +1,8 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setup, initialRecipient } from './dealing-helpers.ts';
+import { expectPhysicalHandEndpoint } from './table-motion-helpers.ts';
+import { setupGraphical as setup, initialRecipient, roomAction } from './dealing-helpers.ts';
 
 async function ready(page: Page) {
   await page.getByTestId('table-presentation').scrollIntoViewIfNeeded();
@@ -9,9 +10,8 @@ async function ready(page: Page) {
   await expect(page.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
 }
 async function activate(page: Page, name: string) {
-  await page
-    .getByRole('button', { name, exact: true })
-    .evaluate((el: HTMLButtonElement) => el.click());
+  if (name === 'Resync game' || name === 'Disconnect game') await roomAction(page, name);
+  else await page.getByRole('button', { name, exact: true }).click();
 }
 async function freezeDealing(page: Page) {
   await page.setViewportSize({ width: 1280, height: 1200 });
@@ -175,8 +175,16 @@ test('real dealing overlays snap on resize, graphics loss, hidden state and redu
         await expect(card).toHaveCount(0);
       }
       if (draw === 3) {
-        await observer.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+        // Fullscreen tables cannot leave the viewport by document scrolling.
+        // Explicit layout fixture exercises the actual IntersectionObserver boundary.
+        await observer.locator('.table-field').evaluate((el) => {
+          (el as HTMLElement).style.transform = 'translateY(200vh)';
+        });
+        await expect(observer.locator('.table-field')).not.toBeInViewport();
         await expect(card).toHaveCount(0);
+        await observer.locator('.table-field').evaluate((el) => {
+          (el as HTMLElement).style.removeProperty('transform');
+        });
         await ready(observer);
         await expect(card).toHaveCount(0);
       }
@@ -211,10 +219,15 @@ test('draws received while already offscreen or graphics-unavailable are not rep
     for (const page of pages) await ready(page);
     const first = await initialRecipient(pages);
     const observer = pages[(first + 1) % 2]!;
-    await observer.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await observer.locator('.table-field').evaluate((el) => {
+      (el as HTMLElement).style.transform = 'translateY(200vh)';
+    });
     await expect(observer.locator('.table-field')).not.toBeInViewport();
     await activate(pages[first]!, 'Draw card');
     await expect(observer.getByTestId('deck-count')).toHaveText('35');
+    await observer.locator('.table-field').evaluate((el) => {
+      (el as HTMLElement).style.removeProperty('transform');
+    });
     await ready(observer);
     await expect(observer.getByTestId('table-dealing-card')).toHaveCount(0);
     await observer
@@ -316,6 +329,7 @@ test('real final deal still explains the last committed hand draw when the deck 
       await expect(card).toHaveAttribute('data-seat', String(actor + 1));
       await expect(card).toHaveAttribute('data-destination', 'hand');
       await expect(card).toHaveText('');
+      if (page === pages[actor]) await expectPhysicalHandEndpoint(page, card, true);
       await expect(page.getByTestId('table-deck-source')).toHaveCount(0);
       await card.evaluate((el) => {
         const animation = el.getAnimations()[0]!;

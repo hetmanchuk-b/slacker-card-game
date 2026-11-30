@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setup } from './dealing-helpers.ts';
+import { setupGraphical as setup } from './dealing-helpers.ts';
 import { installScenario } from './play-fixture.ts';
 import { scenario, heart, club, spade } from '../../src/game/testing/scenarios.ts';
 import { createDeck } from '../../src/game/cards.ts';
@@ -56,6 +56,7 @@ test('real two-seat table is idle, locally oriented and clears on disconnect', a
     expect(before.draws).toBeGreaterThan(0);
     await page.waitForTimeout(250); // Observe actual idle GPU calls, not a gameplay clock.
     expect((await counters()).draws).toBe(before.draws);
+    await page.getByRole('button', { name: 'Room', exact: true }).click();
     await page.getByRole('button', { name: 'Disconnect game', exact: true }).click();
     await expect(page.getByTestId('table-presentation')).toHaveCount(0);
     await expect
@@ -153,13 +154,14 @@ for (const count of [3, 4, 5, 6, 7, 8]) {
       await expect(
         page.getByRole('button', { name: 'Play 6 of hearts', exact: true }),
       ).toBeEnabled();
-      await table.getByRole('button', { name: 'Restore table graphics', exact: true }).click();
+      await page.getByRole('button', { name: 'Restore table graphics', exact: true }).click();
       await expect(table.getByTestId('table-render-status')).toHaveText('Table ready');
       await expect(table.getByTestId('table-private-hand').locator('[title]')).toHaveAttribute(
         'title',
         '6 of hearts',
       );
       expect(fixture.commands).toHaveLength(0);
+      await page.getByRole('button', { name: 'Controls', exact: true }).click();
       await page.getByRole('button', { name: 'Play 6 of hearts', exact: true }).click();
       await expect(page.getByTestId('move-result')).toContainText('violation');
       expect(fixture.commands).toEqual([{ type: 'play-card', actor: 0 }]);
@@ -188,13 +190,14 @@ test('large private hands remain reachable and state-only resets rebuild without
     const tray = pages[0]!.getByTestId('table-private-hand');
     await expect(tray.locator('[title]')).toHaveCount(35);
     await expect(tray).toHaveAttribute('data-fan', 'false');
-    await tray.locator('[title]').last().scrollIntoViewIfNeeded();
+    await tray.getByRole('button').last().focus();
     await expect(tray.locator('[title]').last()).toBeInViewport();
     await expect(pages[1]!.getByTestId('table-private-hand').locator('[title]')).toHaveCount(1);
     const before = await tray.locator('[title]').allTextContents();
     fixture.refresh(true);
     await expect(tray.locator('[title]')).toHaveText(before);
     expect(fixture.commands).toHaveLength(0);
+    await pages[0]!.getByRole('button', { name: 'Room', exact: true }).click();
     await pages[0]!.getByRole('button', { name: 'Disconnect game', exact: true }).click();
     await expect(tray).toHaveCount(0);
   } finally {

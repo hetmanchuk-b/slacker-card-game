@@ -75,6 +75,7 @@ export function App() {
   });
   const [busy, setBusy] = useState(false);
   const [agreementGeneration, setAgreementGeneration] = useState(0);
+  const [atTable, setAtTable] = useState(false);
   const [result, setResult] = useState<CreationResult | MembershipResult | null>(null);
   const secure = window.isSecureContext && window.location.protocol === 'https:';
   async function create(event: FormEvent<HTMLFormElement>) {
@@ -123,13 +124,13 @@ export function App() {
   }
   const membership = result && result.type !== 'error' ? result.membership : null;
   return (
-    <>
-      <header className="masthead">
+    <div className={atTable ? 'app at-table' : 'app'}>
+      <header className="masthead" hidden={atTable}>
         <span className="brand">Penky</span>
         <span>A place for your next game</span>
       </header>
       <main>
-        <section className="welcome" aria-labelledby="welcome-title">
+        <section className="welcome" aria-labelledby="welcome-title" hidden={atTable}>
           <h1 id="welcome-title">Create a lobby</h1>
           <p className="intro">
             Start with a place at the table. Your browser keeps your guest session; no account is
@@ -234,57 +235,62 @@ export function App() {
           className={membership ? 'place lobby-place' : 'place'}
           aria-labelledby="place-title"
         >
-          <h2 id="place-title">{membership ? 'Your lobby' : 'Your place'}</h2>
+          <h2 id="place-title" hidden={atTable}>
+            {membership ? 'Your lobby' : 'Your place'}
+          </h2>
           {membership ? (
-            <>
-              <div className="seat" aria-hidden="true">
-                {membership.position + 1}
-              </div>
-              <p role="status">
-                {membership.isOwner
-                  ? 'Lobby confirmed. You are its owner.'
-                  : 'Lobby confirmed. You are a member.'}
-              </p>
-              <a href={lobbyFragment(membership.lobbyId)} target="_blank" rel="noopener">
-                Open lobby in another tab
-              </a>
-              <dl>
-                <dt>Lobby reference</dt>
-                <dd data-testid="lobby-id" className="reference">
-                  {membership.lobbyId}
-                </dd>
-                <dt>Your seat</dt>
-                <dd data-testid="seat-number">{membership.position + 1}</dd>
-                <dt>Seat reference</dt>
-                <dd data-testid="seat-id" className="reference">
-                  {membership.seatId}
-                </dd>
-                <dt>Role</dt>
-                <dd data-testid="seat-role">{membership.isOwner ? 'Owner' : 'Member'}</dd>
-              </dl>
-              <p className="quiet">
-                Seat numbers identify places in the lobby, not whose turn it is.
-              </p>
-              <GameConnectionView
-                key={`game:${membership.lobbyId}:${membership.seatId}`}
-                onRouteChange={() => setAgreementGeneration((value) => value + 1)}
-                membership={membership}
-                busy={busy}
-                onBusy={(value) => {
-                  inFlight.current = value;
-                  setBusy(value);
-                }}
-              />
-              <LobbyAgreements
-                key={`${membership.lobbyId}:${membership.seatId}:ui:${agreementGeneration}`}
-                membership={membership}
-                busy={busy}
-                onBusy={(value) => {
-                  inFlight.current = value;
-                  setBusy(value);
-                }}
-              />
-            </>
+            <GameConnectionView
+              key={`game:${membership.lobbyId}:${membership.seatId}`}
+              onRouteChange={() => setAgreementGeneration((value) => value + 1)}
+              onMatchChange={setAtTable}
+              membership={membership}
+              busy={busy}
+              onBusy={(value) => {
+                inFlight.current = value;
+                setBusy(value);
+              }}
+              room={
+                <>
+                  <div className="seat" aria-hidden="true">
+                    {membership.position + 1}
+                  </div>
+                  <p role="status">
+                    {membership.isOwner
+                      ? 'Lobby confirmed. You are its owner.'
+                      : 'Lobby confirmed. You are a member.'}
+                  </p>
+                  <a href={lobbyFragment(membership.lobbyId)} target="_blank" rel="noopener">
+                    Open lobby in another tab
+                  </a>
+                  <dl>
+                    <dt>Lobby reference</dt>
+                    <dd data-testid="lobby-id" className="reference">
+                      {membership.lobbyId}
+                    </dd>
+                    <dt>Your seat</dt>
+                    <dd data-testid="seat-number">{membership.position + 1}</dd>
+                    <dt>Seat reference</dt>
+                    <dd data-testid="seat-id" className="reference">
+                      {membership.seatId}
+                    </dd>
+                    <dt>Role</dt>
+                    <dd data-testid="seat-role">{membership.isOwner ? 'Owner' : 'Member'}</dd>
+                  </dl>
+                  <p className="quiet">
+                    Seat numbers identify places in the lobby, not whose turn it is.
+                  </p>
+                  <LobbyAgreements
+                    key={`${membership.lobbyId}:${membership.seatId}:ui:${agreementGeneration}`}
+                    membership={membership}
+                    busy={busy}
+                    onBusy={(value) => {
+                      inFlight.current = value;
+                      setBusy(value);
+                    }}
+                  />
+                </>
+              }
+            />
           ) : (
             <p className="quiet">
               Your lobby reference and server-assigned seat will appear here after confirmation.
@@ -292,10 +298,7 @@ export function App() {
           )}
         </section>
       </main>
-      <footer>
-        Functional click/keyboard, drag play and retained chat. Claims and later controls are still
-        planned.
-      </footer>
-    </>
+      <footer hidden={atTable}>Penky — multiplayer tabletop.</footer>
+    </div>
   );
 }

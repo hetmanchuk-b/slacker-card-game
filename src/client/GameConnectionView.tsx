@@ -6,6 +6,7 @@ import { OwnerHistoryView } from './OwnerHistoryView.tsx';
 import { PresenceView } from './PresenceView.tsx';
 import { ClaimsView } from './ClaimsView.tsx';
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { io } from 'socket.io-client';
 import type { LobbyMembership } from '../protocol/lobby.ts';
 import { GameConnection } from './game-connection.ts';
@@ -14,6 +15,9 @@ import { PenaltyView } from './PenaltyView.tsx';
 import { PlayView } from './PlayView.tsx';
 import { LobbyChatView } from './LobbyChat.tsx';
 import { useCardDrag } from './use-card-drag.ts';
+import { GameFeedback } from './GameFeedback.tsx';
+import { GamePanels } from './GamePanels.tsx';
+import { RemainingTime, useRemainingTime } from './RemainingTime.tsx';
 
 const notes = {
   none: '',
@@ -27,13 +31,23 @@ const notes = {
   'start-rejected':
     'The server rejected this start attempt. Refresh agreements and inspect the current game before deliberately retrying the original intent.',
 } as const;
+type Panel = 'room' | 'controls' | 'chat' | 'procedures' | 'history' | 'results';
 type Props = Readonly<{
   membership: LobbyMembership;
   busy: boolean;
   onBusy: (busy: boolean) => void;
   onRouteChange: () => void;
+  onMatchChange: (active: boolean) => void;
+  room: ReactNode;
 }>;
-export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: Props) {
+export function GameConnectionView({
+  membership,
+  busy,
+  onBusy,
+  onRouteChange,
+  onMatchChange,
+  room,
+}: Props) {
   const routeChanged = useRef(onRouteChange);
   const [client] = useState(
     () =>
@@ -79,6 +93,11 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
   const [connection, setConnection] = useState(client.current);
   const [motion] = useState(() => new TableMotion());
   const cancelTable = useRef<() => void>(() => {});
+  const recovery = useRef<() => void>(() => {});
+  const [graphicsFailed, setGraphicsFailed] = useState(false);
+  const [selected, setSelected] = useState<Panel | null>(null);
+  const [rollbackDialog, setRollbackDialog] = useState<HTMLDialogElement | null>(null);
+  const [wide, setWide] = useState(() => matchMedia('(min-width: 1100px)').matches);
   const drag = useCardDrag((intent) => {
     if (intent.type === 'draw-card') client.drawCard();
     else client.playCard(intent.cardId);
@@ -86,13 +105,12 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
   useEffect(() => {
     let route: string | null = null;
     const unsubscribe = client.subscribe((next) => {
-      // Conservative fence: every publication, including same-head control/epoch updates,
-      // cancels an in-flight local gesture before React can display replacement state.
       drag.cancel();
       cancelTable.current();
       motion.receive(next);
       if (document.hidden) motion.cancel();
       setConnection(next);
+      onMatchChange(next.assigned);
       if (next.view) {
         const current = JSON.stringify([next.view.head.gameId, next.view.head.branchId]);
         if (current !== route) {
@@ -104,156 +122,219 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
     return () => {
       unsubscribe();
       client.close();
+      onMatchChange(false);
     };
-  }, [client, drag.cancel, motion]);
+  }, [client, drag.cancel, motion, onMatchChange]);
   useEffect(() => {
+    const media = matchMedia('(min-width: 1100px)');
+    const resize = () => {
+      drag.cancel();
+      cancelTable.current();
+      motion.cancel();
+      setWide(media.matches);
+    };
     const hidden = () => {
       if (document.hidden) motion.cancel();
     };
+    media.addEventListener('change', resize);
     window.addEventListener('resize', motion.cancel);
     document.addEventListener('visibilitychange', hidden);
     return () => {
+      media.removeEventListener('change', resize);
       window.removeEventListener('resize', motion.cancel);
       document.removeEventListener('visibilitychange', hidden);
       motion.cancel();
     };
-  }, [motion]);
+  }, [drag.cancel, motion]);
+  const active = connection.assigned;
+  const native = selected === 'controls';
+  const modal = active && selected !== null && !wide && !native;
+  const open = (panel: Panel | null) => {
+    // Leaving confirmation is cancellation, never consent to rollback.
+    rollbackDialog?.close();
+    drag.cancel();
+    cancelTable.current();
+    if ((!wide && panel !== null) || panel === 'controls') motion.cancel();
+    setSelected(panel);
+  };
   const attached = connection.status === 'attached' || connection.status === 'observing';
   const view = connection.view;
+  const state = view?.state;
+  const ordinary = state?.phase === 'round' || state?.phase === 'between-rounds';
+  const moveEnabled =
+    !busy &&
+    connection.status === 'observing' &&
+    !!view &&
+    !view.paused &&
+    !view.hasProcedure &&
+    ordinary &&
+    !!state?.players.some((p) => p.id === membership.seatId && p.status === 'active');
+  const drawEnabled =
+    !busy &&
+    connection.status === 'observing' &&
+    !!view &&
+    !view.paused &&
+    !view.hasProcedure &&
+    state?.phase === 'dealing';
+  const timer =
+    view?.withdrawal?.timer ??
+    view?.penalty?.timer ??
+    view?.ballot?.timer ??
+    view?.replacementVote?.timer ??
+    null;
+  const remaining = useRemainingTime(timer);
   const intent = drag.dragging;
   const previewCard =
-    intent?.type === 'play-card'
-      ? view?.state?.own.hand.find((card) => card.id === intent.cardId)
-      : null;
-  return (
-    <section className="game-connection" aria-labelledby="game-connection-title">
-      <h3 id="game-connection-title">Game connection</h3>
-      <p className="quiet">
-        Manual dealing and current observations. Refresh agreements and obtain every durable
-        member's acceptance before attempting a first start. Only the server decides admission. A
-        confirmed game or branch change clears the old agreement snapshot and unsaved draft; refresh
-        agreements again.
-      </p>
-      <p role="status">
-        Connection: <span data-testid="connection-status">{connection.status}</span>
-      </p>
-      {connection.note !== 'none' ? <p className="notice">{notes[connection.note]}</p> : null}
-      <div className="connection-actions">
-        <button type="button" disabled={busy} onClick={() => client.connect()}>
-          {attached ? 'Resync game' : 'Connect game'}
-        </button>
-        <button
-          type="button"
-          disabled={busy || connection.status === 'disconnected'}
-          onClick={() => client.close()}
-        >
-          Disconnect game
-        </button>
-        {membership.isOwner ? (
-          <button
-            type="button"
-            disabled={
-              busy ||
-              !attached ||
-              (connection.assigned && !connection.retry) ||
-              connection.note === 'storage-unavailable'
-            }
-            onClick={() => client.startFirst()}
-          >
-            {connection.retry ? 'Retry original first start' : 'Attempt first start'}
+    intent?.type === 'play-card' ? state?.own.hand.find((card) => card.id === intent.cardId) : null;
+  const feedback = (
+    <>
+      <GameFeedback connection={connection} dismissPeek={() => client.dismissPeek()} />
+      {timer ? (
+        <div className="procedure-attention" role="status">
+          <button type="button" onClick={() => open('procedures')}>
+            Respond to procedure
           </button>
+          <RemainingTime remainingMs={remaining} paused={timer.paused} />
+        </div>
+      ) : null}
+    </>
+  );
+  const show = (panel: Panel) => !active || native || selected === panel;
+  const feedbackInPanel = modal || native;
+  return (
+    <section
+      className="game-shell"
+      data-testid="game-shell"
+      data-active={active}
+      data-native={native}
+    >
+      <header className="game-hud">
+        <span className="game-brand">Penky</span>
+        <span role="status">
+          <span data-testid="connection-status" hidden>
+            {connection.status}
+          </span>
+          {connection.status === 'observing'
+            ? 'Connected'
+            : connection.status === 'attached'
+              ? 'Room connected'
+              : connection.status}
+        </span>
+        {view ? (
+          <span>
+            <span data-testid="game-phase" hidden>
+              {state?.phase ?? 'No current state'}
+            </span>
+            <span data-testid="game-paused" hidden>
+              {view.paused ? 'Paused' : 'Running'}
+            </span>
+            {view.paused ? 'Paused · ' : view.hasProcedure ? 'Procedure active · ' : ''}
+            {state?.round
+              ? `Round ${state.round.number} · Target ${state.round.targetSize}${!view.paused && !view.hasProcedure ? ` · Seat ${state.players.findIndex((p) => p.id === state.round!.turnSeatId) + 1} turn` : ''}`
+              : state?.phase === 'between-rounds' && state.leaderId
+                ? `Next lead: Seat ${state.players.findIndex((p) => p.id === state.leaderId) + 1}`
+                : state?.phase === 'dealing'
+                  ? 'Dealing'
+                  : state?.phase === 'trump-reveal'
+                    ? 'Card reveal'
+                    : state?.phase === 'finished'
+                      ? 'Match finished'
+                      : 'Current game'}
+          </span>
         ) : null}
-      </div>
-      <p className="quiet">
-        Resync uses a fresh connection to fence old packets. No offline commands or missed
-        observations are replayed. First-start retries keep the original ID and null expected head;
-        this is a proposal, not a claim that the lobby is unassigned.
-      </p>
-      {connection.rollbackNotice && (
-        <p role="status" data-testid="rollback-notice">
-          Owner rollback by {connection.rollbackNotice.actorId}: before branch{' '}
-          {connection.rollbackNotice.target.expected.branch}, action{' '}
-          {connection.rollbackNotice.target.beforeActionVersion}; restored branch{' '}
-          {connection.rollbackNotice.head.branch}, action {connection.rollbackNotice.head.version}.
-          Human knowledge is not erased.
+        {active ? (
+          <nav aria-label="Game panels">
+            <button type="button" onClick={() => open('room')}>
+              Room
+            </button>
+            <button type="button" onClick={() => open('chat')}>
+              Chat
+            </button>
+            <button type="button" onClick={() => open('procedures')}>
+              Procedures
+            </button>
+            <button type="button" onClick={() => open('controls')}>
+              Controls
+            </button>
+            {membership.isOwner ? (
+              <button type="button" onClick={() => open('history')}>
+                History
+              </button>
+            ) : null}
+            {state?.result || connection.successorRetry ? (
+              <button type="button" onClick={() => open('results')}>
+                Results
+              </button>
+            ) : null}
+          </nav>
+        ) : null}
+      </header>
+      {connection.note !== 'none' ? (
+        <p className="shell-error" role="status">
+          {notes[connection.note]}
         </p>
-      )}
-      {view ? (
-        <section aria-labelledby="game-baseline-title">
-          <h4 id="game-baseline-title">Confirmed game baseline</h4>
-          <dl>
-            <dt>Game reference</dt>
-            <dd className="reference" data-testid="game-id">
-              {view.head.gameId}
-            </dd>
-            <dt>Action version</dt>
-            <dd data-testid="game-version">{view.head.version}</dd>
-            <dt>Suspension</dt>
-            <dd data-testid="game-paused">{view.paused ? 'Paused' : 'Running'}</dd>
-          </dl>
-          {view.state ? (
-            <>
-              <p>
-                Phase: <span data-testid="game-phase">{view.state.phase}</span>
-              </p>
-              <p>
-                Deck: {view.state.deckCount}; table: {view.state.tableCount}; discard:{' '}
-                {view.state.discardCount}.
-              </p>
-              <ol aria-label="Game seat counts">
-                {view.state.players.map((player, index) => (
-                  <li key={player.id}>
-                    Seat {index + 1}
-                    {player.id === membership.seatId ? ' (you)' : ''}: {player.handCount} hand
-                    cards, {player.stumpCount} closed stumps; {player.status}.
-                  </li>
-                ))}
-              </ol>
-            </>
-          ) : (
-            <p data-testid="game-null-state">
-              An assigned match has no current game state, for example after rollback before
-              creation. This is not an unassigned lobby.
-            </p>
-          )}
-        </section>
-      ) : (
-        <p>No current game baseline is displayed. Reconnect/resync to confirm it.</p>
-      )}
-      {view?.state ? (
+      ) : null}
+      {active && !view ? (
+        <div className="shell-recovery">
+          <h2>Current game unavailable</h2>
+          <p>Reconnect for an authorized baseline. No action is replayed.</p>
+          {!native && selected !== 'room' ? (
+            <button type="button" disabled={busy} onClick={() => client.connect()}>
+              Connect game
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {view && !state ? (
+        <p className="shell-recovery" data-testid="game-null-state">
+          An assigned match has no current game state, for example after rollback before creation.
+          This is not an unassigned lobby.
+        </p>
+      ) : null}
+      {state && view ? (
         <TablePresentation
           key={JSON.stringify([view.head.gameId, view.head.branchId])}
           view={view}
           seatId={membership.seatId}
           motion={motion}
-          drawEnabled={
-            !busy &&
-            connection.status === 'observing' &&
-            !view.paused &&
-            !view.hasProcedure &&
-            view.state.phase === 'dealing'
-          }
-          moveEnabled={
-            !busy &&
-            connection.status === 'observing' &&
-            !view.paused &&
-            !view.hasProcedure &&
-            (view.state.phase === 'round' || view.state.phase === 'between-rounds') &&
-            view.state.players.some((p) => p.id === membership.seatId && p.status === 'active')
-          }
+          drawEnabled={drawEnabled && !native && !modal}
+          moveEnabled={moveEnabled && !native && !modal}
           onDraw={() => client.drawCard()}
           onStump={(id) => client.openStump(id)}
           onPlay={(id) => client.playCard(id)}
           drag={drag}
           cancelRef={cancelTable}
+          blocked={native || modal}
+          recoveryRef={recovery}
+          onUnavailable={() => {
+            setGraphicsFailed(true);
+            open('controls');
+          }}
         />
       ) : null}
-      <p className="quiet">
-        Drag the deck to your hand area to draw, or a hand card to the public table to attempt play.
-        Click/keyboard controls remain available. A temporary seat/table drop strip also appears
-        during a drag; scroll outside the source buttons.
-      </p>
-      <p role="status" data-testid="drag-status">
+      {active && state && !native && !modal ? (
+        <div className="game-actions">
+          {state.phase === 'dealing' ? (
+            <button
+              type="button"
+              disabled={!drawEnabled}
+              {...drag.source({ type: 'draw-card' }, !drawEnabled, () => client.drawCard())}
+            >
+              Draw card
+            </button>
+          ) : null}
+          {ordinary ? (
+            <button type="button" disabled={!moveEnabled} onClick={() => client.takeBottom()}>
+              Take bottom card
+            </button>
+          ) : null}
+          <button type="button" onClick={() => open('controls')}>
+            Table details
+          </button>
+        </div>
+      ) : null}
+      {!rollbackDialog && !feedbackInPanel ? feedback : null}
+      <p className="drag-feedback" role="status" data-testid="drag-status">
         {drag.dragging
           ? drag.dragging.type === 'draw-card'
             ? 'Drawing gesture: release in your hand area or seat drop strip. Escape cancels.'
@@ -282,64 +363,158 @@ export function GameConnectionView({ membership, busy, onBusy, onRouteChange }: 
             : 'Public table — release to attempt play.'}
         </div>
       ) : null}
-      <ResultsView
-        client={client}
-        connection={connection}
-        isOwner={membership.isOwner}
-        busy={busy}
-      />
-      <PresenceView
-        client={client}
-        connection={connection}
-        busy={busy}
-        seatId={membership.seatId}
-      />
-      <DealingView
-        drag={drag}
-        connection={connection}
-        busy={busy}
-        seatId={membership.seatId}
-        onDraw={() => client.drawCard()}
-        onPlay={(id) => client.playCard(id)}
-        onStump={(id) => client.openStump(id)}
-      />
-      <PlayView
-        drag={drag}
-        connection={connection}
-        busy={busy}
-        seatId={membership.seatId}
-        onTake={() => client.takeBottom()}
-        onDismissPeek={() => client.dismissPeek()}
-      />
-      {membership.isOwner && (
-        <OwnerHistoryView
-          history={connection.history}
-          busy={busy}
-          available={attached && view !== null}
-          read={(first) => client.readHistory(first)}
-          select={(branch, version) => client.selectHistory(branch, version)}
-        />
-      )}
-      {membership.isOwner && <RollbackView client={client} connection={connection} busy={busy} />}
-      <LobbyChatView client={client} connection={connection} busy={busy} />
-      <ClaimsView
-        key={connection.interactionRevision}
-        client={client}
-        connection={connection}
-        busy={busy}
-        seatId={membership.seatId}
-      />
-      <PenaltyView
-        connection={connection}
-        seatId={membership.seatId}
-        busy={busy}
-        onSelect={(id) => client.selectPenaltyCard(id)}
-        onRespond={(id) => client.respondToPenalty(id)}
-      />
-      <p className="quiet">
-        History and rollback never replay private observations. No permanent trump or next-recipient
-        indicator is shown.
-      </p>
+      <GamePanels
+        active={active}
+        open={selected !== null}
+        modal={modal}
+        onClose={() => open(null)}
+        feedback={!rollbackDialog && feedbackInPanel ? feedback : null}
+      >
+        <section hidden={!show('room')}>
+          {room}
+          <h3>Game connection</h3>
+          <div className="connection-actions">
+            <button type="button" disabled={busy} onClick={() => client.connect()}>
+              {attached ? 'Resync game' : 'Connect game'}
+            </button>
+            <button
+              type="button"
+              disabled={busy || connection.status === 'disconnected'}
+              onClick={() => client.close()}
+            >
+              Disconnect game
+            </button>
+            {membership.isOwner ? (
+              <button
+                type="button"
+                disabled={
+                  busy ||
+                  !attached ||
+                  (connection.assigned && !connection.retry) ||
+                  connection.note === 'storage-unavailable'
+                }
+                onClick={() => client.startFirst()}
+              >
+                {connection.retry ? 'Retry original first start' : 'Attempt first start'}
+              </button>
+            ) : null}
+          </div>
+          <p className="quiet">
+            Resync uses a fresh connection to fence old packets. No offline commands or missed
+            observations are replayed. First-start retries keep the original ID and null expected
+            head. Refresh agreements before a new start.
+          </p>
+        </section>
+        <section hidden={!show('controls')}>
+          <h3>HTML table controls</h3>
+          {graphicsFailed ? (
+            <button
+              type="button"
+              onClick={() => {
+                recovery.current();
+                setGraphicsFailed(false);
+                open(null);
+              }}
+            >
+              Restore table graphics
+            </button>
+          ) : null}
+          {view ? (
+            <>
+              <dl>
+                <dt>Game reference</dt>
+                <dd data-testid="game-id" className="reference">
+                  {view.head.gameId}
+                </dd>
+                <dt>Action version</dt>
+                <dd data-testid="game-version">{view.head.version}</dd>
+              </dl>
+              <ol aria-label="Game seat counts">
+                {state?.players.map((p, index) => (
+                  <li key={p.id}>
+                    Seat {index + 1}
+                    {p.id === membership.seatId ? ' (you)' : ''}: {p.handCount} hand cards,{' '}
+                    {p.stumpCount} closed stumps; {p.status}.
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            <p>No current game baseline is displayed. Reconnect/resync to confirm it.</p>
+          )}
+          <DealingView
+            drag={drag}
+            dropTargets={native || !active}
+            connection={connection}
+            busy={busy}
+            seatId={membership.seatId}
+            onDraw={() => client.drawCard()}
+            onPlay={(id) => client.playCard(id)}
+            onStump={(id) => client.openStump(id)}
+          />
+          <PlayView
+            drag={drag}
+            dropTargets={native || !active}
+            connection={connection}
+            busy={busy}
+            seatId={membership.seatId}
+            onTake={() => client.takeBottom()}
+          />
+        </section>
+        <section hidden={!show('procedures')}>
+          <PresenceView
+            client={client}
+            connection={connection}
+            busy={busy}
+            seatId={membership.seatId}
+          />
+          <ClaimsView
+            key={connection.interactionRevision}
+            client={client}
+            connection={connection}
+            busy={busy}
+            seatId={membership.seatId}
+          />
+          <PenaltyView
+            connection={connection}
+            seatId={membership.seatId}
+            busy={busy}
+            onSelect={(id) => client.selectPenaltyCard(id)}
+            onRespond={(id) => client.respondToPenalty(id)}
+          />
+        </section>
+        <section hidden={!show('chat')}>
+          <LobbyChatView client={client} connection={connection} busy={busy} />
+        </section>
+        <section hidden={!show('history')}>
+          {membership.isOwner ? (
+            <>
+              <OwnerHistoryView
+                history={connection.history}
+                busy={busy}
+                available={attached && view !== null}
+                read={(first) => client.readHistory(first)}
+                select={(branch, version) => client.selectHistory(branch, version)}
+              />
+              <RollbackView
+                client={client}
+                connection={connection}
+                busy={busy}
+                onModalChange={setRollbackDialog}
+                feedback={rollbackDialog ? feedback : null}
+              />
+            </>
+          ) : null}
+        </section>
+        <section hidden={!show('results')}>
+          <ResultsView
+            client={client}
+            connection={connection}
+            isOwner={membership.isOwner}
+            busy={busy}
+          />
+        </section>
+      </GamePanels>
     </section>
   );
 }

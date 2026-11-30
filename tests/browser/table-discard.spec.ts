@@ -1,7 +1,13 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setup, deal } from './dealing-helpers.ts';
+import {
+  setupGraphical as setup,
+  deal,
+  nativeControls,
+  graphicalControls,
+  roomAction,
+} from './dealing-helpers.ts';
 import { installScenario } from './play-fixture.ts';
 import { scenario, heart, club } from '../../src/game/testing/scenarios.ts';
 
@@ -38,7 +44,7 @@ function face(label: string) {
 async function play(page: Page, label: string) {
   await page
     .getByRole('button', { name: `Play ${label} from table hand`, exact: true })
-    .evaluate((el: HTMLButtonElement) => el.click());
+    .press('Enter');
 }
 
 test('projected discard is one back-only committed stack cue alongside the fresh played face, never delaying input or replaying', async ({
@@ -229,12 +235,15 @@ test('real HTTPS/PostgreSQL native play reaches a committed discard with immedia
     // Decisions use only the acting seat's own DOM, public top/turn and remembered
     // authorized reveal. No engine, authority fixture or cross-seat hand solver.
     for (let step = 0; step < 40; step++) {
+      await nativeControls(pages[0]!);
       const phase = await pages[0]!.getByTestId('game-phase').innerText();
       const context = await pages[0]!
         .getByTestId(phase === 'round' ? 'round-context' : 'round-leader')
         .innerText();
       const index = Number(/(?:turn:|Next lead:) Seat (\d+)/.exec(context)?.[1]) - 1;
+      await graphicalControls(pages[0]!);
       const actor = pages[index]!;
+      await nativeControls(actor);
       const labels = await actor.getByTestId('own-hand').getByRole('button').allTextContents();
       const table = await actor.getByTestId('public-table').getByRole('listitem').allTextContents();
       const top = table.length ? face(table.at(-1)!) : null;
@@ -246,13 +255,17 @@ test('real HTTPS/PostgreSQL native play reaches a committed discard with immedia
               : top.suit !== 'spades' && card.suit === trump;
           })
         : [...labels].sort((a, b) => face(a).rank - face(b).rank)[0];
-      const name = choice ?? (labels.length ? 'Take bottom card' : 'Use closed stump 1');
+      const name = choice
+        ? `${choice} from table hand`
+        : labels.length
+          ? 'Take bottom card'
+          : 'Use closed stump 1';
       expected.push(choice ? 'play-card' : labels.length ? 'take-bottom' : 'open-stump');
       const version = Number(await actor.getByTestId('game-version').innerText());
       wall.now += 1001; // Existing rate-policy clock, never gameplay deadlines.
-      await actor
-        .getByRole('button', { name, exact: true })
-        .evaluate((el: HTMLButtonElement) => el.click());
+      await graphicalControls(actor);
+      await ready(actor);
+      await actor.getByRole('button', { name, exact: true }).click();
       await expect
         .poll(async () => Number(await actor.getByTestId('game-version').innerText()))
         .toBeGreaterThan(version);
@@ -276,9 +289,7 @@ test('real HTTPS/PostgreSQL native play reaches a committed discard with immedia
     expect(
       sent.filter((type) => ['play-card', 'take-bottom', 'open-stump'].includes(type)),
     ).toEqual(expected);
-    await pages[0]!
-      .getByRole('button', { name: 'Resync game', exact: true })
-      .evaluate((el: HTMLButtonElement) => el.click());
+    await roomAction(pages[0]!, 'Resync game');
     await expect(pages[0]!.getByTestId('table-discard-card')).toHaveCount(0);
     await expect(pages[0]!.getByTestId('game-phase')).toHaveText('between-rounds');
     expect(

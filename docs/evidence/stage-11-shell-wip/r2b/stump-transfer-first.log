@@ -1,0 +1,107 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-stump.spec.ts tests/browser/table-transfer.spec.ts --workers=1 --max-failures=3
+
+Running 10 tests using 1 worker
+
+  ok  1 tests\browser\table-stump.spec.ts:29:1 › projected off-turn legal opening uses the chosen old own slot, only owner face and immediate committed hand without replay (4.3s)
+  ok  2 tests\browser\table-stump.spec.ts:88:1 › opening travel cancels on newer actions, resize, epoch, reduced motion and graphics failure without recovery replay (10.5s)
+  ok  3 tests\browser\table-stump.spec.ts:144:3 › projected 4-seat opening retains the old slot and readable owner face at 1280px (9.1s)
+  ok  4 tests\browser\table-stump.spec.ts:144:3 › projected 8-seat opening retains the old slot and readable owner face at 360px (17.3s)
+  ok  5 tests\browser\table-stump.spec.ts:205:1 › real HTTPS/PostgreSQL illegal stump peek remains a dismissible private notice, never opening motion or replay (31.6s)
+  ok  6 tests\browser\table-transfer.spec.ts:56:1 › projected completed donations animate only to donor and recipient after reservations commit, with immediate ownership and no replay (8.4s)
+  ok  7 tests\browser\table-transfer.spec.ts:101:1 › reduced motion and already-unavailable graphics skip completed transfers without revealing them on recovery (9.1s)
+  x   8 tests\browser\table-transfer.spec.ts:143:3 › projected 4-seat transfer scales the authorized face at 1280px and cancels on resize (13.4s)
+  x   9 tests\browser\table-transfer.spec.ts:143:3 › projected 8-seat transfer scales the authorized face at 360px and cancels on resize (17.4s)
+  x  10 tests\browser\table-transfer.spec.ts:197:1 › real HTTPS/PostgreSQL reservations stay private and still until grouped completion, then disconnect/resync removes faces without replay (54.9s)
+Testing stopped early after 3 maximum allowed failures.
+
+
+  1) tests\browser\table-transfer.spec.ts:143:3 › projected 4-seat transfer scales the authorized face at 1280px and cancels on resize 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('penalty-procedure')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('penalty-procedure') with timeout 5000ms
+      - waiting for getByTestId('penalty-procedure')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      50 |   await page.getByRole('button', { name: 'Procedures', exact: true }).click();
+      51 |   await page.getByRole('button', { name: 'Refuse contribution', exact: true }).click();
+    > 52 |   await expect(page.getByTestId('penalty-procedure')).toHaveCount(0);
+         |                                                       ^
+      53 |   await page.getByRole('button', { name: 'Close panel', exact: true }).click();
+      54 | }
+      55 |
+        at refuse (C:\home\code\vibe\razgildiaj\tests\browser\table-transfer.spec.ts:52:55)
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-transfer.spec.ts:164:42
+
+    Error Context: test-results\table-transfer-projected-4-a9d8e-280px-and-cancels-on-resize\error-context.md
+
+  2) tests\browser\table-transfer.spec.ts:143:3 › projected 8-seat transfer scales the authorized face at 360px and cancels on resize 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('game-paused')
+    Expected: "Running"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByTestId('game-paused') with timeout 5000ms
+      - waiting for getByTestId('game-paused')
+
+
+       at dealing-helpers.ts:55
+
+      53 |       await expect(page.getByTestId('game-phase')).toHaveText('dealing');
+      54 |     }
+    > 55 |     for (const page of pages) await expect(page.getByTestId('game-paused')).toHaveText('Running');
+         |                                                                             ^
+      56 |     await initialRecipient(pages);
+      57 |     // Existing functional suites exercise the explicit native alternative, not
+      58 |     // an assumed document-style default. Graphical suites opt in below.
+        at setup (C:\home\code\vibe\razgildiaj\tests\browser\dealing-helpers.ts:55:77)
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-transfer.spec.ts:149:33
+
+    Error Context: test-results\table-transfer-projected-8-0b9a6-360px-and-cancels-on-resize\error-context.md
+
+  3) tests\browser\table-transfer.spec.ts:197:1 › real HTTPS/PostgreSQL reservations stay private and still until grouped completion, then disconnect/resync removes faces without replay 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('penalty-procedure')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('penalty-procedure') with timeout 5000ms
+      - waiting for getByTestId('penalty-procedure')
+        10 × locator resolved to <div data-testid="penalty-procedure">…</div>
+           - unexpected value "hidden"
+
+
+      225 |     for (const page of pages) await ready(page);
+      226 |     await pages[0]!.getByRole('button', { name: 'Use closed stump 1', exact: true }).press('Enter');
+    > 227 |     for (const page of pages) await expect(page.getByTestId('penalty-procedure')).toBeVisible();
+          |                                                                                   ^
+      228 |     const first = await reserve(pages[1]!);
+      229 |     const second = await reserve(pages[2]!);
+      230 |     for (const page of pages) await expect(page.getByTestId('table-transfer-card')).toHaveCount(0);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-transfer.spec.ts:227:83
+
+    Error Context: test-results\table-transfer-real-HTTPS--0fd49-emoves-faces-without-replay\error-context.md
+
+  3 failed
+    tests\browser\table-transfer.spec.ts:143:3 › projected 4-seat transfer scales the authorized face at 1280px and cancels on resize 
+    tests\browser\table-transfer.spec.ts:143:3 › projected 8-seat transfer scales the authorized face at 360px and cancels on resize 
+    tests\browser\table-transfer.spec.ts:197:1 › real HTTPS/PostgreSQL reservations stay private and still until grouped completion, then disconnect/resync removes faces without replay 
+  7 passed (3.0m)
+  1 error was not a part of any test, see above for details

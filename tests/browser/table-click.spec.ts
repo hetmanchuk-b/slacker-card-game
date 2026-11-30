@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setup, initialRecipient, deal } from './dealing-helpers.ts';
+import { setupGraphical as setup, initialRecipient, deal } from './dealing-helpers.ts';
 import { installScenario } from './play-fixture.ts';
 import { scenario, heart, spade } from '../../src/game/testing/scenarios.ts';
 
@@ -94,7 +94,7 @@ test('real own-stump ray click is one deliberate punishable private peek, not a 
     const stump = await point(actor, 0.467, 0.68);
     await actor.mouse.click(stump.x, stump.y);
     await expect(actor.getByTestId('fresh-peek')).toBeVisible();
-    await expect(actor.getByTestId('own-stumps').getByRole('listitem')).toHaveCount(2);
+    await expect(actor.getByTestId('table-stump-source')).toHaveCount(2);
     expect(requests[0]!.filter((t) => t === 'open-stump')).toHaveLength(1);
     for (const page of pages.slice(1)) await expect(page.getByTestId('fresh-peek')).toHaveCount(0);
     await actor.getByRole('button', { name: 'Dismiss private peek', exact: true }).click();
@@ -232,7 +232,7 @@ test('held mesh presses cancel on movement, Escape, competing contacts, publicat
   }
 });
 
-test('real touch deck tap sends once; narrow overview falls back without a tiny mesh target', async ({
+test('real touch deck taps send once at wide and narrow safe targets; native alternatives remain available', async ({
   browser,
   origin,
   wall,
@@ -270,11 +270,17 @@ test('real touch deck tap sends once; narrow overview falls back without a tiny 
     expect(requests[first]!.filter((t) => t === 'draw-card')).toHaveLength(1);
     await actor.setViewportSize({ width: 360, height: 800 });
     const narrow = await point(actor, 0.342, 0.46);
+    const target = (await actor.getByTestId('table-deck-source').boundingBox())!;
+    expect(target.width).toBeGreaterThanOrEqual(44);
+    expect(target.height).toBeGreaterThanOrEqual(44);
     await tap(narrow.x, narrow.y);
-    expect(requests[first]!.filter((t) => t === 'draw-card')).toHaveLength(1);
+    await expect(actor.getByTestId('draw-result')).toContainText('violation');
+    expect(requests[first]!.filter((t) => t === 'draw-card')).toHaveLength(2);
     await expect(actor.getByTestId('deck-count')).toHaveText('35');
     await pages[1 - first]!.getByRole('button', { name: 'Draw card', exact: true }).press('Enter');
     await expect(actor.getByTestId('deck-count')).toHaveText('34');
+    await actor.getByRole('button', { name: 'Controls', exact: true }).click();
+    await expect(actor.getByRole('button', { name: 'Draw card', exact: true })).toBeEnabled();
     expect(await actor.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -304,7 +310,9 @@ test('mixed canvas and native-hand primary contacts cancel the whole cohort befo
       exact: true,
     });
     await hand.scrollIntoViewIfNeeded();
-    const canvas = await point(page, 0.5, 0.68);
+    await point(page, 0.5, 0.68);
+    const stump = (await page.getByTestId('table-stump-source').boundingBox())!;
+    const canvas = { x: stump.x + stump.width / 2, y: stump.y + stump.height / 2 };
     await expect(hand).toBeInViewport();
     const box = (await hand.boundingBox())!;
     const card = { x: box.x + box.width / 2, y: box.y + box.height / 2 };

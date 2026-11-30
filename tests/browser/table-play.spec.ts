@@ -1,7 +1,8 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setup, deal } from './dealing-helpers.ts';
+import { expectPhysicalHandEndpoint } from './table-motion-helpers.ts';
+import { setupGraphical as setup, deal, roomAction } from './dealing-helpers.ts';
 import { installScenario } from './play-fixture.ts';
 import { scenario, heart, club } from '../../src/game/testing/scenarios.ts';
 
@@ -49,7 +50,7 @@ async function preference(page: Page, reducedMotion: 'reduce' | 'no-preference')
 async function play(page: Page, label: string) {
   await page
     .getByRole('button', { name: `Play ${label} from table hand`, exact: true })
-    .evaluate((el: HTMLButtonElement) => el.click());
+    .press('Enter');
 }
 
 test('projected legal play explains the fresh public face once without moving ownership optimistically or delaying receipts', async ({
@@ -70,6 +71,7 @@ test('projected legal play explains the fresh public face once without moving ow
     );
     for (const page of pages) await ready(page);
     await play(pages[0]!, '6 of hearts');
+    await expectPhysicalHandEndpoint(pages[0]!, pages[0]!.getByTestId('table-play-card'), false);
     for (const page of pages) {
       const overlay = page.getByTestId('table-play-card');
       await expect(page.getByTestId('public-table')).toContainText('6 of hearts');
@@ -137,9 +139,7 @@ test('explicit technical-refusal fixture settles only the attempted own slot, ne
     await overlay.evaluate((el) => el.getAnimations()[0]!.finish());
     fixture.refresh();
     await expect(overlay).toHaveCount(0);
-    await pages[0]!
-      .getByRole('button', { name: 'Take bottom card', exact: true })
-      .evaluate((el: HTMLButtonElement) => el.click());
+    await pages[0]!.getByRole('button', { name: 'Take bottom card', exact: true }).press('Enter');
     await expect(overlay).toHaveCount(0);
     expect(fixture.commands.map((c) => c.type)).toEqual(['play-card', 'take-bottom']);
   } finally {
@@ -191,9 +191,7 @@ test('local rejection faces cancel on preference, resize, graphics failure and e
           .loseContext(),
       );
     await expect(page.getByTestId('table-render-status')).toContainText('Table unavailable');
-    await page
-      .getByRole('button', { name: 'Play 9 of hearts', exact: true })
-      .evaluate((el: HTMLButtonElement) => el.click());
+    await page.getByRole('button', { name: 'Play 9 of hearts', exact: true }).press('Enter');
     await expect(page.getByTestId('move-result')).toContainText('rejected');
     await page.getByRole('button', { name: 'Restore table graphics', exact: true }).click();
     await ready(page);
@@ -356,7 +354,7 @@ test('real HTTPS/PostgreSQL play animates its authorized public face once, with 
     const actor = pages[leader]!;
     const source = actor.getByRole('button', { name: /from table hand$/ }).first();
     const label = (await source.innerText()).replace(/^Play /, '');
-    await source.evaluate((el: HTMLButtonElement) => el.click());
+    await source.press('Enter');
     for (const page of pages) {
       await expect(page.getByTestId('public-table')).toContainText(label);
       await expect(page.getByTestId('table-play-card')).toHaveText(label);
@@ -364,9 +362,7 @@ test('real HTTPS/PostgreSQL play animates its authorized public face once, with 
     await expect(actor.getByTestId('move-result')).toContainText('accepted');
     await expect(actor.getByRole('button', { name: /from table hand$/ }).first()).toBeEnabled();
     expect(sent.filter((type) => type === 'play-card')).toHaveLength(1);
-    await actor
-      .getByRole('button', { name: 'Resync game', exact: true })
-      .evaluate((el: HTMLButtonElement) => el.click());
+    await roomAction(actor, 'Resync game');
     await expect(actor.getByTestId('table-play-card')).toHaveCount(0);
     await expect(actor.getByTestId('game-phase')).toHaveText('round');
     await expect(actor.getByTestId('public-table')).toContainText(label);

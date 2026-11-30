@@ -1,0 +1,12 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-drag.spec.ts tests/browser/table-hand.spec.ts --workers=1
+
+Running 5 tests using 1 worker
+
+  ok 1 tests\browser\table-drag.spec.ts:22:1 › real mesh deck drag previews only a back, leaves ownership unchanged and draws once on release (7.3s)
+  ok 2 tests\browser\table-drag.spec.ts:139:1 › table hand preview uses only the authorized face and disappears on every publication, Escape and invalid drop (4.9s)
+  ok 3 tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle (3.8s)
+  ok 4 tests\browser\table-hand.spec.ts:66:1 › all 36 full-size hand sources remain reachable on narrow touch layout without scroll or focus commands (4.5s)
+  ok 5 tests\browser\table-hand.spec.ts:124:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates (4.0s)
+
+  5 passed (25.7s)

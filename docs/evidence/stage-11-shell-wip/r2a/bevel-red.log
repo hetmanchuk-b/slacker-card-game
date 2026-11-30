@@ -1,0 +1,32 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/game-shell.spec.ts -g physical card edge --workers=1
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\game-shell.spec.ts:147:1 › physical card edge cannot cover the opaque navy deck surface (2.8s)
+
+
+  1) tests\browser\game-shell.spec.ts:147:1 › physical card edge cannot cover the opaque navy deck surface 
+
+    Error: locator.screenshot: Element is not attached to the DOM
+    Call log:
+      - taking element screenshot
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+
+
+      156 |     const source = page.getByTestId('table-deck-source');
+      157 |     await expect(source).toBeVisible();
+    > 158 |     const png = await source.screenshot();
+          |                              ^
+      159 |     const ratio = await page.evaluate(async (base64) => {
+      160 |       const image = new Image();
+      161 |       image.src = 'data:image/png;base64,' + base64;
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:158:30
+
+    Error Context: test-results\game-shell-physical-card-e-93006-he-opaque-navy-deck-surface\error-context.md
+
+  1 failed
+    tests\browser\game-shell.spec.ts:147:1 › physical card edge cannot cover the opaque navy deck surface 

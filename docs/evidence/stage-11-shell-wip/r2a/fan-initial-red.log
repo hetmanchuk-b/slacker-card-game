@@ -1,0 +1,37 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-hand.spec.ts -g overlapping fan --workers=1
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle (9.9s)
+
+
+  1) tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByTestId('table-private-hand').getByRole('button').first()
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeInViewport" getByTestId('table-private-hand').getByRole('button').first() with timeout 5000ms
+      - waiting for getByTestId('table-private-hand').getByRole('button').first()
+        14 × locator resolved to <button type="button" draggable="false" class="card-drag-source" aria-label="Play 6 of clubs from table hand">Play 6 of clubs</button>
+           - unexpected value "viewport ratio 0"
+
+
+      25 |     await expect(page.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
+      26 |     await expect(hand).toHaveAttribute('data-fan', 'true');
+    > 27 |     await expect(hand.getByRole('button').first()).toBeInViewport();
+         |                                                    ^
+      28 |     await expect(hand.getByRole('button').last()).toBeInViewport();
+      29 |     const baseline = fixture.packets[0]!.find(m => (m as StateMessage).type === 'state') as StateMessage;
+      30 |     const overlaps = await hand.evaluate(el => {
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-hand.spec.ts:27:52
+
+    Error Context: test-results\table-hand-overlapping-fan-21a1f-end-its-exact-opaque-handle\error-context.md
+
+  1 failed
+    tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle 

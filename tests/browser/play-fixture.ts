@@ -17,17 +17,27 @@ export async function installScenario(
   initial: GameState,
   options: Readonly<{ rejectPlays?: boolean }> = {},
 ) {
+  const nativeViews = await Promise.all(
+    pages.map((p) =>
+      p
+        .getByTestId('game-shell')
+        .getAttribute('data-native')
+        .then((v) => v === 'true'),
+    ),
+  );
   const seats = await Promise.all(pages.map((p) => p.getByTestId('seat-id').innerText()));
   const replacements = new Map<string, string>(
     initial.players.map((p, index) => [p.id, seats[index]!]),
   );
   for (const card of initial.cards) replacements.set(card.id, randomUUID());
   replacements.set(initial.gameId, randomUUID());
-  let state = JSON.parse(
-    JSON.stringify(initial, (_key, value: unknown) =>
-      typeof value === 'string' ? (replacements.get(value) ?? value) : value,
-    ),
-  ) as GameState;
+  const convert = (input: GameState): GameState =>
+    JSON.parse(
+      JSON.stringify(input, (_key, value: unknown) =>
+        typeof value === 'string' ? (replacements.get(value) ?? value) : value,
+      ),
+    ) as GameState;
+  let state = convert(initial);
   expect(validateState(state)).toEqual([]);
   let head: BranchHead = { gameId: state.gameId, branchId: id('branch', randomUUID()), version: 1 };
   let epoch = randomUUID();
@@ -35,6 +45,7 @@ export async function installScenario(
   const channels = new Map<number, { route: WebSocketRoute; sequence: number }>();
   const packets = pages.map(() => [] as object[]);
   const commands: { type: string; actor: number }[] = [];
+  const intents: object[] = [];
   function send(index: number, message: object) {
     const channel = channels.get(index);
     if (!channel) return;
@@ -97,6 +108,7 @@ export async function installScenario(
           return;
         }
         commands.push({ type: intent.type, actor: index });
+        intents.push(structuredClone(intent));
         if (intent.gameId !== head.gameId || intent.branchId !== head.branchId)
           throw Error('Wrong fixture route');
         const common = { id: id('command', message.requestId), actorId: state.players[index]!.id };
@@ -163,16 +175,29 @@ export async function installScenario(
     });
   }
   // Register routes before navigation (routing an existing WebSocket is unsupported).
-  for (const page of pages) {
+  for (const [index, page] of pages.entries()) {
     await page.reload();
     await page.getByRole('button', { name: 'Restore my seat', exact: true }).click();
     await expect(page.getByTestId('seat-id')).toBeVisible();
     await page.getByRole('button', { name: 'Connect game', exact: true }).click();
     await expect(page.getByTestId('game-phase')).toHaveText(initial.phase.type);
+    if (nativeViews[index])
+      await page.getByRole('button', { name: 'Controls', exact: true }).click();
   }
   return {
     packets,
     commands,
+    intents,
+    // Explicit state-only checkpoint lane; never invent fresh observations.
+    replaceState: (next: GameState) => {
+      const replacement = convert(next);
+      expect(validateState(replacement)).toEqual([]);
+      expect(replacement.gameId).toBe(state.gameId);
+      expect(replacement.players.map((p) => p.id)).toEqual(state.players.map((p) => p.id));
+      state = replacement;
+      head = { ...head, version: head.version + 1 };
+      for (const index of channels.keys()) baseline(index);
+    },
     refresh: (rotateEpoch = false) => {
       if (rotateEpoch) {
         epoch = randomUUID();

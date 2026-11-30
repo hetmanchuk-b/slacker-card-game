@@ -1,0 +1,37 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-hand.spec.ts -g keyboard input --workers=1
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-hand.spec.ts:124:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates (9.5s)
+
+
+  1) tests\browser\table-hand.spec.ts:124:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('button', { name: 'Play 6 of hearts from table hand', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('button', { name: 'Play 6 of hearts from table hand', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Play 6 of hearts from table hand', exact: true })
+        14 × locator resolved to <button disabled type="button" draggable="false" class="card-drag-source" aria-label="Play 6 of hearts from table hand">Play 6 of hearts</button>
+           - unexpected value "inactive"
+
+
+      144 |     fixture.refresh();
+      145 |     await expect(field).toHaveAttribute('aria-busy', 'true');
+    > 146 |     await expect(card).toBeFocused();
+          |                        ^
+      147 |     await page.keyboard.press('Space');
+      148 |     expect(fixture.commands).toEqual([]);
+      149 |     await page.clock.runFor(16);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-hand.spec.ts:146:24
+
+    Error Context: test-results\table-hand-projected-hand--d1c41-including-same-head-updates\error-context.md
+
+  1 failed
+    tests\browser\table-hand.spec.ts:124:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates 

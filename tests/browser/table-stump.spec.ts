@@ -1,7 +1,8 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setup, deal } from './dealing-helpers.ts';
+import { expectPhysicalHandEndpoint } from './table-motion-helpers.ts';
+import { setupGraphical as setup, deal, roomAction } from './dealing-helpers.ts';
 import { installScenario } from './play-fixture.ts';
 import { scenario, heart, club } from '../../src/game/testing/scenarios.ts';
 
@@ -22,9 +23,7 @@ async function ready(page: Page) {
   await expect(page.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
 }
 async function open(page: Page, index = 1) {
-  await page
-    .getByRole('button', { name: `Use closed stump ${index}`, exact: true })
-    .evaluate((el: HTMLButtonElement) => el.click());
+  await page.getByRole('button', { name: `Use closed stump ${index}`, exact: true }).press('Enter');
 }
 
 test('projected off-turn legal opening uses the chosen old own slot, only owner face and immediate committed hand without replay', async ({
@@ -44,29 +43,29 @@ test('projected off-turn legal opening uses the chosen old own slot, only owner 
       }),
     );
     for (const page of pages) await ready(page);
+    const oldSlot = (await pages[0]!.getByTestId('table-stump-source').nth(1).boundingBox())!;
     await open(pages[0]!, 2);
     const own = pages[0]!.getByTestId('table-open-card');
     const other = pages[1]!.getByTestId('table-open-card');
+    await expectPhysicalHandEndpoint(pages[0]!, own, true);
     await expect(own).toHaveText('7 of clubs');
     await expect(other).toBeEmpty();
     await expect(other).toHaveAttribute('data-face', 'back');
     await expect(other).not.toHaveAttribute('data-suit');
     await expect(pages[0]!.getByTestId('table-private-hand')).toContainText('7 of clubs');
-    await expect(pages[0]!.getByTestId('own-stumps').getByRole('listitem')).toHaveCount(1);
+    await expect(pages[0]!.getByTestId('table-stump-source')).toHaveCount(1);
     await expect(pages[0]!.getByTestId('move-result')).toContainText('accepted');
     await expect(
       pages[0]!.getByRole('button', { name: 'Play 7 of clubs from table hand', exact: true }),
     ).toBeEnabled();
     await expect(pages[1]!.getByTestId('table-presentation')).not.toContainText('7 of clubs');
     expect(JSON.stringify(fixture.packets[1])).not.toContain('"rank":7');
-    const field = (await pages[0]!.locator('.table-field').boundingBox())!;
     const source = (await own.boundingBox())!;
-    // Selected second source is 0.8 world units right, with a 1.3-unit own stump.
-    // A path reconstructed from the final single stump would incorrectly be centered.
-    expect((source.x + source.width / 2 - field.x - field.width / 2) / source.width).toBeCloseTo(
-      0.8 / 1.3,
-      2,
-    );
+    // Preserve the actual chosen old slot, including narrow-layout safe scaling.
+    // Reconstructing from the final single stump would incorrectly be centered.
+    expect(Math.abs(source.x + source.width / 2 - oldSlot.x - oldSlot.width / 2)).toBeLessThan(1);
+    expect(Math.abs(source.y + source.height / 2 - oldSlot.y - oldSlot.height / 2)).toBeLessThan(1);
+    expect(Math.abs(source.width - oldSlot.width)).toBeLessThan(1);
     for (const page of pages) {
       const overlay = page.getByTestId('table-open-card');
       await expect(overlay).toHaveCSS('pointer-events', 'none');
@@ -172,15 +171,16 @@ for (const [count, width, height] of [
       );
       const page = pages[0]!;
       await ready(page);
+      const oldSlot = (await page.getByTestId('table-stump-source').nth(1).boundingBox())!;
       await open(page, 2);
       const overlay = page.getByTestId('table-open-card');
       await expect(overlay).toHaveText('7 of clubs');
-      const field = (await page.locator('.table-field').boundingBox())!;
       const source = (await overlay.boundingBox())!;
-      expect((source.x + source.width / 2 - field.x - field.width / 2) / source.width).toBeCloseTo(
-        0.8 / 1.3,
-        2,
+      expect(Math.abs(source.x + source.width / 2 - oldSlot.x - oldSlot.width / 2)).toBeLessThan(1);
+      expect(Math.abs(source.y + source.height / 2 - oldSlot.y - oldSlot.height / 2)).toBeLessThan(
+        1,
       );
+      expect(Math.abs(source.width - oldSlot.width)).toBeLessThan(1);
       expect(
         await overlay.evaluate(
           (el) => el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth,
@@ -194,9 +194,7 @@ for (const [count, width, height] of [
         .getByTestId('table-presentation')
         .screenshot({ path: test.info().outputPath(`stump-${count}-${width}.png`) });
       await expect(overlay).toBeVisible();
-      await page
-        .getByRole('button', { name: 'Resync game', exact: true })
-        .evaluate((el: HTMLButtonElement) => el.click());
+      await roomAction(page, 'Resync game');
       await expect(overlay).toHaveCount(0);
       await ready(page);
       await expect(overlay).toHaveCount(0);
@@ -238,14 +236,12 @@ test('real HTTPS/PostgreSQL illegal stump peek remains a dismissible private not
     await open(pages[0]!);
     await expect(pages[0]!.getByTestId('fresh-peek')).toBeVisible();
     await expect(pages[0]!.getByTestId('move-result')).toContainText('violation');
-    await expect(pages[0]!.getByTestId('own-stumps').getByRole('listitem')).toHaveCount(2);
+    await expect(pages[0]!.getByTestId('table-stump-source')).toHaveCount(2);
     for (const page of pages) await expect(page.getByTestId('table-open-card')).toHaveCount(0);
     await expect(pages[1]!.getByTestId('fresh-peek')).toHaveCount(0);
     await pages[0]!.getByRole('button', { name: 'Dismiss private peek', exact: true }).click();
     await expect(pages[0]!.getByTestId('fresh-peek')).toHaveCount(0);
-    await pages[0]!
-      .getByRole('button', { name: 'Resync game', exact: true })
-      .evaluate((el: HTMLButtonElement) => el.click());
+    await roomAction(pages[0]!, 'Resync game');
     await expect(pages[0]!.getByTestId('game-phase')).toHaveText('between-rounds');
     await expect(pages[0]!.getByTestId('fresh-peek')).toHaveCount(0);
     await expect(pages[0]!.getByTestId('table-open-card')).toHaveCount(0);

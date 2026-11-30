@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { useTableClick } from './use-table-click.ts';
-import type { TableHit } from './table-scene.ts';
+import type { TableHit, HandTarget } from './table-scene.ts';
 import type { GameSnapshot } from './game-stream.ts';
 import { createTableScene } from './table-scene.ts';
 import type { TableSeat } from './table-scene.ts';
@@ -21,6 +21,9 @@ export function TablePresentation({
   onPlay,
   drag,
   cancelRef,
+  blocked,
+  recoveryRef,
+  onUnavailable,
 }: Readonly<{
   view: GameSnapshot;
   seatId: string;
@@ -32,11 +35,19 @@ export function TablePresentation({
   onPlay: (id: string) => void;
   drag: CardDragUI;
   cancelRef: RefObject<() => void>;
+  blocked: boolean;
+  recoveryRef: RefObject<() => void>;
+  onUnavailable: () => void;
 }>) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const effects = useRef<HTMLDivElement>(null);
-  const latest = useRef({ view, seatId, drawEnabled, moveEnabled });
+  const latest = useRef({ view, seatId, drawEnabled, moveEnabled, onUnavailable });
+  const [handTargets, setHandTargets] = useState<readonly HandTarget[]>([]);
+  const [scrollable, setScrollable] = useState(false);
+  const [tablePoint, setTablePoint] = useState({ x: 0, y: 0 });
+  const handPick = useRef<(id: string, x: number, y: number) => boolean>(() => false);
+  const scrollHand = useRef<(delta: number, index?: number) => void>(() => {});
   const pick = useRef<(x: number, y: number, minimum: number) => TableHit | null>(() => null);
   const input = useTableClick(
     (x, y, minimum) => pick.current(x, y, minimum),
@@ -50,6 +61,7 @@ export function TablePresentation({
   const [seats, setSeats] = useState<readonly TableSeat[]>([]);
   const [paintedView, setPaintedView] = useState<GameSnapshot | null>(null);
   const [deckTarget, setDeckTarget] = useState<TableHit | null>(null);
+  const [stumpTargets, setStumpTargets] = useState<readonly TableHit[]>([]);
   const [generation, setGeneration] = useState(0);
   useEffect(() => {
     const element = canvas.current!;
@@ -121,10 +133,8 @@ export function TablePresentation({
           (move.type === 'transfer' && move.fromSeatId === latest.current.seatId)) &&
         (move.type !== 'draw' || move.destination === 'hand')
       ) {
-        const tray = layer.parentElement
-          ?.querySelector('.table-private-hand')
-          ?.getBoundingClientRect();
-        if (!tray) return;
+        const anchor = current?.handAnchor();
+        if (!anchor) return;
         const point =
           move.type === 'draw' ||
           move.type === 'pickup' ||
@@ -132,28 +142,18 @@ export function TablePresentation({
           (move.type === 'transfer' && move.seatId === latest.current.seatId)
             ? to
             : from;
-        point.x = tray.left + tray.width / 2 - field.left;
-        point.y = tray.top + Math.min(tray.height / 2, 50) - field.top;
+        point.x = anchor.x;
+        point.y = anchor.y;
       }
       let width = path.width,
         height = path.height;
       if (move.type === 'return') {
-        const slot = layer.parentElement
-          ?.querySelectorAll('.table-hand-card')
-          .item(move.index)
-          ?.getBoundingClientRect();
-        if (
-          !slot ||
-          latest.current.view.state?.own.hand[move.index]?.id !== move.card.id ||
-          slot.right <= 0 ||
-          slot.left >= innerWidth ||
-          slot.bottom <= 0 ||
-          slot.top >= innerHeight
-        ) {
+        const slot = current?.handTarget(move.card.id);
+        if (!slot?.safe || latest.current.view.state?.own.hand[move.index]?.id !== move.card.id) {
           return;
         }
-        from.x = to.x = slot.left + slot.width / 2 - field.left;
-        from.y = to.y = slot.top + slot.height / 2 - field.top;
+        from.x = to.x = slot.left + slot.width / 2;
+        from.y = to.y = slot.top + slot.height / 2;
         width = slot.width;
         height = slot.height;
       }
@@ -275,7 +275,9 @@ export function TablePresentation({
       current?.dispose();
       current = null;
       setSeats([]);
-      setStatus('Table unavailable — use the HTML card controls below.');
+      setHandTargets([]);
+      setStatus('Table unavailable — use the HTML controls.');
+      latest.current.onUnavailable();
       observer.disconnect();
     };
     const draw = () => {
@@ -305,6 +307,10 @@ export function TablePresentation({
           current.resize(box.width, box.height);
           setSeats(current.update(latest.current.view, latest.current.seatId));
           setDeckTarget(current.deckTarget());
+          setStumpTargets(current.stumpTargets());
+          setHandTargets(current.handTargets());
+          setScrollable(current.handScrollable());
+          setTablePoint(current.tableAnchor());
           painted = latest.current.view;
           setPaintedView(painted);
           paintedWidth = box.width;
@@ -317,11 +323,42 @@ export function TablePresentation({
         }
       }, 0);
     };
+    handPick.current = (id, x, y) => {
+      if (
+        !active ||
+        failed ||
+        !visible ||
+        document.hidden ||
+        painted !== latest.current.view ||
+        !current ||
+        !latest.current.moveEnabled
+      )
+        return false;
+      const box = element.getBoundingClientRect();
+      if (box.width !== paintedWidth || box.height !== paintedHeight) return false;
+      return current.handAtPoint(id, x - box.left, y - box.top);
+    };
+    scrollHand.current = (delta, index) => {
+      if (!current || failed || !visible) return;
+      const id = index === undefined ? null : latest.current.view.state?.own.hand[index]?.id;
+      if (id && current.handTarget(id)?.safe) return;
+      drag.cancel();
+      input.cancel();
+      cancelMotion();
+      current.scrollHand(delta, index);
+      setHandTargets(current.handTargets());
+      setSeats(current.render());
+    };
+    recoveryRef.current = () => {
+      setStatus('Preparing table');
+      setGeneration((n) => n + 1);
+    };
     const observer = new ResizeObserver(() => {
       if (!active) return;
       input.cancel();
       if (paintedWidth > 0) cancelMotion();
       painted = null;
+      setPaintedView(null);
       draw();
     });
     // Lazy initialization follows exact viewport visibility; HTML gameplay and
@@ -360,6 +397,9 @@ export function TablePresentation({
     return () => {
       active = false;
       pick.current = () => null;
+      handPick.current = () => false;
+      scrollHand.current = () => {};
+      recoveryRef.current = () => {};
       input.cancel();
       stopMotion();
       refresh.current = () => {};
@@ -373,11 +413,20 @@ export function TablePresentation({
       current?.dispose();
       current = null;
     };
-  }, [generation, input.cancel, drag.cancel, motion]);
+  }, [generation, input.cancel, drag.cancel, motion, recoveryRef]);
   useLayoutEffect(() => {
-    latest.current = { view, seatId, drawEnabled, moveEnabled };
+    latest.current = {
+      view,
+      seatId,
+      drawEnabled,
+      moveEnabled,
+      onUnavailable: latest.current.onUnavailable,
+    };
     refresh.current();
   }, [view, seatId, drawEnabled, moveEnabled, generation]);
+  useLayoutEffect(() => {
+    latest.current.onUnavailable = onUnavailable;
+  }, [onUnavailable]);
   const state = view.state;
   const ordinary = state?.phase === 'round' || state?.phase === 'between-rounds';
   const unavailable = status.startsWith('Table unavailable');
@@ -386,6 +435,7 @@ export function TablePresentation({
       className="table-presentation"
       data-testid="table-presentation"
       aria-label="Table overview"
+      inert={blocked}
     >
       <div ref={effects} className="table-motion-effects" aria-hidden="true" />
       <h4>At the table</h4>
@@ -428,6 +478,36 @@ export function TablePresentation({
             }}
           />
         ) : null}
+        {!blocked && paintedView === view
+          ? stumpTargets.map((target, index) =>
+              target.action.type === 'open-stump' ? (
+                <button
+                  key={target.action.cardId}
+                  type="button"
+                  className="table-stump-source"
+                  data-testid="table-stump-source"
+                  aria-label={`Use closed stump ${index + 1}`}
+                  disabled={!moveEnabled}
+                  {...input.handlers}
+                  onClick={(event) => {
+                    if (event.detail === 0 && moveEnabled && target.action.type === 'open-stump') {
+                      input.cancel();
+                      drag.cancel();
+                      onStump(target.action.cardId);
+                    }
+                  }}
+                  style={{
+                    left: target.left,
+                    top: target.top,
+                    width: target.width,
+                    height: target.height,
+                  }}
+                >
+                  Use closed stump {index + 1}
+                </button>
+              ) : null,
+            )
+          : null}
         {input.hover ? (
           <div
             className="table-hover"
@@ -455,7 +535,14 @@ export function TablePresentation({
                 Seat {seat.number}
                 {seat.own ? ' (you)' : ''}
               </strong>
-              <span>{seat.indicator || seat.status}</span>
+              <span>
+                {seat.indicator
+                  ? `${seat.indicator} · `
+                  : seat.status !== 'active'
+                    ? `${seat.status} · `
+                    : ''}
+                {seat.handCount} cards
+              </span>
             </div>
           ))}
           <span className="table-zone table-zone-deck">Deck</span>
@@ -469,32 +556,89 @@ export function TablePresentation({
         use the HTML card controls below.
       </p>
       {!unavailable && state ? (
-        <div
-          className="table-private-hand"
-          data-testid="table-private-hand"
-          data-fan={state.own.hand.length <= 8}
-          role="group"
-          aria-label="Your table hand"
-        >
-          {state.own.hand.map((card) => (
-            <div className="table-hand-card" key={card.id} title={cardLabel(card)}>
-              {ordinary ? (
-                <button
-                  type="button"
-                  aria-label={`Play ${cardLabel(card)} from table hand`}
-                  disabled={!moveEnabled}
-                  {...drag.source({ type: 'play-card', cardId: card.id }, !moveEnabled, () =>
-                    onPlay(card.id),
-                  )}
+        <>
+          <ol
+            ref={!blocked ? drag.tableTarget : undefined}
+            aria-hidden="true"
+            className="scene-table-drop"
+            data-drop-active={drag.dragging?.type === 'play-card'}
+            style={{ left: tablePoint.x - 100, top: tablePoint.y - 80 }}
+          />
+          <ul
+            ref={!blocked ? drag.handTarget : undefined}
+            className="table-private-hand"
+            hidden={blocked}
+            data-testid="table-private-hand"
+            data-fan={!scrollable}
+            data-drop-active={drag.dragging?.type === 'draw-card'}
+            aria-label="Your table hand"
+          >
+            {state.own.hand.map((card, index) => {
+              const target = handTargets.find((t) => t.id === card.id);
+              const disabled = !moveEnabled || paintedView !== view || !target;
+              const source = drag.source({ type: 'play-card', cardId: card.id }, disabled, () =>
+                onPlay(card.id),
+              );
+              return (
+                <li
+                  className="table-hand-card"
+                  key={card.id}
+                  title={cardLabel(card)}
+                  style={{
+                    left: target?.left ?? -500,
+                    top: target?.top ?? -500,
+                    width: target?.width ?? 72,
+                    height: target?.height ?? 101,
+                    zIndex: index + 1,
+                  }}
                 >
-                  Play {cardLabel(card)}
-                </button>
-              ) : (
-                <span aria-hidden="true">{cardLabel(card)}</span>
-              )}
+                  {ordinary ? (
+                    <button
+                      {...source}
+                      type="button"
+                      aria-label={`Play ${cardLabel(card)} from table hand`}
+                      // A paint-only fence must not evict native keyboard focus.
+                      // CardDrag still rejects all dispatch while aria-disabled.
+                      disabled={!moveEnabled || !target}
+                      aria-disabled={disabled || undefined}
+                      style={{ clipPath: target?.clip }}
+                      onFocus={() => scrollHand.current(0, index)}
+                      onPointerDown={(event) => {
+                        if (handPick.current(card.id, event.clientX, event.clientY))
+                          source.onPointerDown?.(event);
+                      }}
+                      onClick={(event) => {
+                        if (
+                          event.detail !== 0 &&
+                          !handPick.current(card.id, event.clientX, event.clientY)
+                        ) {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          return;
+                        }
+                        source.onClick?.(event);
+                      }}
+                    >
+                      Play {cardLabel(card)}
+                    </button>
+                  ) : (
+                    <span className="screen-reader-only">{cardLabel(card)}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {scrollable ? (
+            <div className="scene-hand-scroll">
+              <button type="button" onClick={() => scrollHand.current(-192)}>
+                Earlier cards
+              </button>
+              <button type="button" onClick={() => scrollHand.current(192)}>
+                Later cards
+              </button>
             </div>
-          ))}
-        </div>
+          ) : null}
+        </>
       ) : null}
     </section>
   );

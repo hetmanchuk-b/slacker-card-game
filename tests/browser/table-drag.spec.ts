@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setup, initialRecipient } from './dealing-helpers.ts';
+import { setupGraphical as setup, initialRecipient } from './dealing-helpers.ts';
 import { installScenario } from './play-fixture.ts';
 import { scenario, heart, club } from '../../src/game/testing/scenarios.ts';
 
@@ -47,6 +47,7 @@ test('real mesh deck drag previews only a back, leaves ownership unchanged and d
   try {
     const first = await initialRecipient(pages);
     const page = pages[first]!;
+    page.setDefaultTimeout(8000);
     const start = await deckPoint(page);
     await page.mouse.move(start.x, start.y);
     await page.mouse.down();
@@ -60,13 +61,16 @@ test('real mesh deck drag previews only a back, leaves ownership unchanged and d
     await expect(page.getByTestId('deck-count')).toHaveText('36');
     expect(commands[first]!.filter((t) => t === 'draw-card')).toHaveLength(0);
     await page.mouse.move(start.x + 70, start.y + 40);
-    await expect(preview).toHaveCSS('left', `${start.x + 70}px`);
+    expect(parseFloat(await preview.evaluate((el) => getComputedStyle(el).left))).toBeCloseTo(
+      start.x + 70,
+      3,
+    );
     await expect(preview).toHaveCSS('pointer-events', 'none');
     await releaseOnStrip(page);
     await expect(preview).toHaveCount(0);
     await expect(page.getByTestId('draw-result')).toHaveText('Draw accepted.');
     await expect(page.getByTestId('deck-count')).toHaveText('35');
-    await expect(page.getByTestId('own-stumps').getByRole('listitem')).toHaveCount(1);
+    await expect(page.getByTestId('table-stump-source')).toHaveCount(1);
     expect(commands[first]!.filter((t) => t === 'draw-card')).toHaveLength(1);
     // A fresh deliberate tap still follows the existing punishable command path.
     const again = await deckPoint(page);
@@ -88,10 +92,12 @@ test('real mesh deck drag previews only a back, leaves ownership unchanged and d
       if (cancel === 'Escape') await page.keyboard.press('Escape');
       if (cancel === 'outside') await page.mouse.move(2, 2);
       if (cancel === 'resize') await page.setViewportSize({ width: 1300, height: 1000 });
-      if (cancel === 'resync')
-        await page
-          .getByRole('button', { name: 'Resync game', exact: true })
-          .evaluate((el: HTMLButtonElement) => el.click());
+      if (cancel === 'resync') {
+        await page.getByRole('button', { name: 'Room', exact: true }).press('Enter');
+        await page.getByRole('button', { name: 'Resync game', exact: true }).press('Enter');
+        await expect(page.getByTestId('connection-status')).toHaveText('observing');
+        await page.getByRole('button', { name: 'Close panel', exact: true }).press('Enter');
+      }
       if (cancel !== 'outside') await expect(preview).toHaveCount(0);
       await page.mouse.up();
       await expect(preview).toHaveCount(0);

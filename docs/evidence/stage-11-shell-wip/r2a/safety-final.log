@@ -1,0 +1,66 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-hand.spec.ts tests/browser/table-click.spec.ts tests/browser/table-drag.spec.ts tests/browser/table-resources.spec.ts tests/browser/table-presentation.spec.ts --workers=1 --max-failures=3
+
+Running 22 tests using 1 worker
+
+  ok  1 tests\browser\table-click.spec.ts:29:1 › real raycast deck clicks send one existing draw, including a deliberate wrong-turn attempt (4.5s)
+  ok  2 tests\browser\table-click.spec.ts:69:1 › real own-stump ray click is one deliberate punishable private peek, not a confirmation (50.6s)
+  ok  3 tests\browser\table-click.spec.ts:109:1 › projected legal stump opening and native table-hand Space reuse open/play commands once (3.8s)
+  ok  4 tests\browser\table-click.spec.ts:142:1 › held mesh presses cancel on movement, Escape, competing contacts, publications, resize and graphics loss (5.3s)
+  ok  5 tests\browser\table-click.spec.ts:235:1 › real touch deck taps send once at wide and narrow safe targets; native alternatives remain available (4.2s)
+  ok  6 tests\browser\table-click.spec.ts:293:1 › mixed canvas and native-hand primary contacts cancel the whole cohort before fresh input (3.9s)
+  ok  7 tests\browser\table-click.spec.ts:346:1 › table-hand clicks permit punishable out-of-turn play without optimistic movement (3.6s)
+  ok  8 tests\browser\table-drag.spec.ts:22:1 › real mesh deck drag previews only a back, leaves ownership unchanged and draws once on release (5.4s)
+  ok  9 tests\browser\table-drag.spec.ts:139:1 › table hand preview uses only the authorized face and disappears on every publication, Escape and invalid drop (4.4s)
+  ok 10 tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle (3.6s)
+  ok 11 tests\browser\table-hand.spec.ts:66:1 › all 36 full-size hand sources remain reachable on narrow touch layout without scroll or focus commands (4.4s)
+  ok 12 tests\browser\table-hand.spec.ts:124:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates (3.7s)
+  ok 13 tests\browser\table-presentation.spec.ts:8:1 › real two-seat table is idle, locally oriented and clears on disconnect (3.0s)
+  ok 14 tests\browser\table-presentation.spec.ts:71:3 › 3-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (6.7s)
+  ok 15 tests\browser\table-presentation.spec.ts:71:3 › 4-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (9.5s)
+  ok 16 tests\browser\table-presentation.spec.ts:71:3 › 5-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (12.3s)
+  ok 17 tests\browser\table-presentation.spec.ts:71:3 › 6-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (14.2s)
+  ok 18 tests\browser\table-presentation.spec.ts:71:3 › 7-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (18.4s)
+  x  19 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (16.6s)
+  ok 20 tests\browser\table-presentation.spec.ts:174:1 › large private hands remain reachable and state-only resets rebuild without commands (4.5s)
+17:49:09 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+17:49:09 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+17:49:09 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+17:49:10 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+  ok 21 tests\browser\table-presentation.spec.ts:208:1 › WebGL initialization failure leaves real HTML drawing operational (2.9s)
+  ok 22 tests\browser\table-resources.spec.ts:5:1 › partial graphics initialization releases renderer listeners and leaves HTML usable (2.4s)
+
+
+  1) tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('game-paused')
+    Expected: "Running"
+    Received: "Paused"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('game-paused') with timeout 5000ms
+      - waiting for getByTestId('game-paused')
+        13 × locator resolved to <span hidden="" data-testid="game-paused">Paused</span>
+           - unexpected value "Paused"
+
+
+       at dealing-helpers.ts:55
+
+      53 |       await expect(page.getByTestId('game-phase')).toHaveText('dealing');
+      54 |     }
+    > 55 |     for (const page of pages) await expect(page.getByTestId('game-paused')).toHaveText('Running');
+         |                                                                             ^
+      56 |     await initialRecipient(pages);
+      57 |     // Existing functional suites exercise the explicit native alternative, not
+      58 |     // an assumed document-style default. Graphical suites opt in below.
+        at setup (C:\home\code\vibe\razgildiaj\tests\browser\dealing-helpers.ts:55:77)
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-presentation.spec.ts:77:33
+
+    Error Context: test-results\table-presentation-8-seat--c361c-resize-and-context-recovery\error-context.md
+
+  1 failed
+    tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery 
+  21 passed (3.2m)

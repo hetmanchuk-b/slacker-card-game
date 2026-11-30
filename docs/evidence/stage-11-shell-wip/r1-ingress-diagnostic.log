@@ -1,0 +1,164 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/game-shell.spec.ts -g owner rollback modal keeps --workers=1
+
+Running 1 test using 1 worker
+
+R1 wire framesent client-message {"type":"resync","requestId":"83076154-9cd8-4048-ad54-86c1542ecf2a"}
+R1 wire framereceived server-message {"type":"error"}
+R1 wire framesent client-message {"type":"start-match","requestId":"ffb44174-b0e3-491a-a28d-3b44ad27525b"}
+R1 wire framereceived server-message {"type":"match-start-ack","requestId":"ffb44174-b0e3-491a-a28d-3b44ad27525b"}
+R1 socket closed
+R1 wire framesent client-message {"type":"resync","requestId":"34f711e7-0efd-460a-9ab4-a0e98c1bd4e1"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":1}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":2}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":3}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":4}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":5}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"d95bb217-b307-47d0-9931-72fba5620f3b"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":6}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"d95bb217-b307-47d0-9931-72fba5620f3b"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":7}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":8}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":9}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"9f6d263a-efa5-4d84-bc9e-d27121cfdf1e"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":10}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"9f6d263a-efa5-4d84-bc9e-d27121cfdf1e"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":11}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":12}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":13}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"05ff02e8-1735-48fd-b0e2-abfd59b019ed"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":14}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"05ff02e8-1735-48fd-b0e2-abfd59b019ed"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":15}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":16}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":17}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"c080f65d-764f-4adb-a388-4b0a84ab32b0"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":18}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"c080f65d-764f-4adb-a388-4b0a84ab32b0"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":19}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":20}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":21}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"cd2bccd5-89f2-4ba4-968c-b3c95ad7ee3a"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":22}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"cd2bccd5-89f2-4ba4-968c-b3c95ad7ee3a"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":23}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":24}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":25}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"94b72687-eff7-430d-9e1e-c0c6c41aeeb9"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":26}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"94b72687-eff7-430d-9e1e-c0c6c41aeeb9"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":27}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":28}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":29}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"bb229e9d-6154-438c-b347-2bc0543ace26"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":30}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"bb229e9d-6154-438c-b347-2bc0543ace26"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":31}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":32}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":33}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"c5a3ebff-53f4-4e1a-a5f5-466c684eae12"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":34}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"c5a3ebff-53f4-4e1a-a5f5-466c684eae12"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":35}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":36}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":37}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"a07ef617-4307-4b78-af57-a22a07f31b70"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":38}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"a07ef617-4307-4b78-af57-a22a07f31b70"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":39}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":40}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":41}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"3a0aae3c-2246-4190-b655-1c6ecab69071"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":42}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"3a0aae3c-2246-4190-b655-1c6ecab69071"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":43}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":44}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":45}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"19e7db3b-bfdb-4443-96be-47aecf543272"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":46}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"19e7db3b-bfdb-4443-96be-47aecf543272"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":47}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":48}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":49}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"1b16efdd-767c-496b-9b64-40e53c6a18c5"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":50}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"1b16efdd-767c-496b-9b64-40e53c6a18c5"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":51}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":52}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":53}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"5294c4dc-25e4-498d-aa23-e1aa5fed4447"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":54}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"5294c4dc-25e4-498d-aa23-e1aa5fed4447"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":55}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":56}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":57}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"64e2e6c5-2fe9-4ed7-aae1-b64339276a5c"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":58}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"64e2e6c5-2fe9-4ed7-aae1-b64339276a5c"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":59}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":60}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":61}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"20bbfee0-148e-405e-a035-8fb56472bf12"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":62}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"20bbfee0-148e-405e-a035-8fb56472bf12"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":63}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":64}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":65}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"0bdda62d-4dff-4533-9d00-4971763a8e8d"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":66}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"0bdda62d-4dff-4533-9d00-4971763a8e8d"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":67}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":68}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":69}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"0d979850-4406-439e-91c7-aa8861ef01da"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":70}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"0d979850-4406-439e-91c7-aa8861ef01da"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":71}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":72}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":73}}
+R1 wire framesent client-message {"type":"draw-card","requestId":"f368ba01-ae43-487f-bbbb-e91fd7e560a9"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":74}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"f368ba01-ae43-487f-bbbb-e91fd7e560a9"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":75}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":76}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":77}}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":78}}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":79}}
+R1 wire framesent client-message {"type":"open-stump","requestId":"56aabb86-e8c7-45f6-9769-54dcb187d824"}
+R1 wire framereceived server-message {"type":"action","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":80}}
+R1 wire framereceived server-message {"type":"command-ack","requestId":"56aabb86-e8c7-45f6-9769-54dcb187d824"}
+R1 wire framereceived server-message {"type":"state","delivery":{"epoch":"b47f205d-ee50-4e52-a756-137339629f9f:06e941ae-1935-429e-962f-6ff168720a94","sequence":81}}
+R1 ingress limit 0 1796050156241
+R1 wire framesent client-message {"type":"owner-history-page","requestId":"52cc9044-4c67-42f7-8467-4482847aed87"}
+R1 socket closed
+  x  1 tests\browser\game-shell.spec.ts:185:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it (35.7s)
+
+
+  1) tests\browser\game-shell.spec.ts:185:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it › obtain a complete owner history snapshot 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('History: complete.')
+    Expected: visible
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('History: complete.') with timeout 8000ms
+      - waiting for getByText('History: complete.')
+
+
+      208 |     await test.step('obtain a complete owner history snapshot', async () => {
+      209 |       await owner.getByRole('button', { name: 'Refresh owner history', exact: true }).click({ timeout: 8000 });
+    > 210 |       await expect(owner.getByText('History: complete.', { exact: false })).toBeVisible({ timeout: 8000 });
+          |                                                                             ^
+      211 |     });
+      212 |     await test.step('select and open native rollback confirmation', async () => {
+      213 |       await owner.getByLabel('Select branch 1 action 1', { exact: true }).check({ timeout: 5000 });
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:210:77
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:208:5
+
+    Error Context: test-results\game-shell-owner-rollback--628eb-t-extending-or-replaying-it\error-context.md
+
+  1 failed
+    tests\browser\game-shell.spec.ts:185:1 › owner rollback modal keeps the current private notice reachable without extending or replaying it 

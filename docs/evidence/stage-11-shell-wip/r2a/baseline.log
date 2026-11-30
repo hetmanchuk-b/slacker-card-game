@@ -1,0 +1,86 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-click.spec.ts tests/browser/table-drag.spec.ts tests/browser/table-resources.spec.ts --workers=1 --max-failures=3
+
+Running 10 tests using 1 worker
+
+  ok  1 tests\browser\table-click.spec.ts:29:1 › real raycast deck clicks send one existing draw, including a deliberate wrong-turn attempt (4.1s)
+  x   2 tests\browser\table-click.spec.ts:69:1 › real own-stump ray click is one deliberate punishable private peek, not a confirmation (48.8s)
+  ok  3 tests\browser\table-click.spec.ts:109:1 › projected legal stump opening and native table-hand Space reuse open/play commands once (5.5s)
+  ok  4 tests\browser\table-click.spec.ts:142:1 › held mesh presses cancel on movement, Escape, competing contacts, publications, resize and graphics loss (5.4s)
+  x   5 tests\browser\table-click.spec.ts:235:1 › real touch deck tap sends once; narrow overview falls back without a tiny mesh target (3.3s)
+  x   6 tests\browser\table-click.spec.ts:287:1 › mixed canvas and native-hand primary contacts cancel the whole cohort before fresh input (4.4s)
+Testing stopped early after 3 maximum allowed failures.
+
+
+  1) tests\browser\table-click.spec.ts:69:1 › real own-stump ray click is one deliberate punishable private peek, not a confirmation 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('own-stumps').getByRole('listitem')
+    Expected: 2
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('own-stumps').getByRole('listitem') with timeout 5000ms
+      - waiting for getByTestId('own-stumps').getByRole('listitem')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       95 |     await actor.mouse.click(stump.x, stump.y);
+       96 |     await expect(actor.getByTestId('fresh-peek')).toBeVisible();
+    >  97 |     await expect(actor.getByTestId('own-stumps').getByRole('listitem')).toHaveCount(2);
+          |                                                                         ^
+       98 |     expect(requests[0]!.filter((t) => t === 'open-stump')).toHaveLength(1);
+       99 |     for (const page of pages.slice(1)) await expect(page.getByTestId('fresh-peek')).toHaveCount(0);
+      100 |     await actor.getByRole('button', { name: 'Dismiss private peek', exact: true }).click();
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-click.spec.ts:97:73
+
+    Error Context: test-results\table-click-real-own-stump-428d9-ate-peek-not-a-confirmation\error-context.md
+
+  2) tests\browser\table-click.spec.ts:235:1 › real touch deck tap sends once; narrow overview falls back without a tiny mesh target 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  ["draw-card", "draw-card"]
+
+      272 |     const narrow = await point(actor, 0.342, 0.46);
+      273 |     await tap(narrow.x, narrow.y);
+    > 274 |     expect(requests[first]!.filter((t) => t === 'draw-card')).toHaveLength(1);
+          |                                                               ^
+      275 |     await expect(actor.getByTestId('deck-count')).toHaveText('35');
+      276 |     await pages[1 - first]!.getByRole('button', { name: 'Draw card', exact: true }).press('Enter');
+      277 |     await expect(actor.getByTestId('deck-count')).toHaveText('34');
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-click.spec.ts:274:63
+
+    Error Context: test-results\table-click-real-touch-dec-ed870--without-a-tiny-mesh-target\error-context.md
+
+  3) tests\browser\table-click.spec.ts:287:1 › mixed canvas and native-hand primary contacts cancel the whole cohort before fresh input 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"actor": 0, "type": "play-card"}]
+
+      320 |     await touch(card);
+      321 |     await page.mouse.up();
+    > 322 |     expect(fixture.commands).toHaveLength(0);
+          |                              ^
+      323 |     await page.mouse.move(card.x, card.y);
+      324 |     await page.mouse.down();
+      325 |     await touch(canvas);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-click.spec.ts:322:30
+
+    Error Context: test-results\table-click-mixed-canvas-a-637f2-e-cohort-before-fresh-input\error-context.md
+
+  3 failed
+    tests\browser\table-click.spec.ts:69:1 › real own-stump ray click is one deliberate punishable private peek, not a confirmation 
+    tests\browser\table-click.spec.ts:235:1 › real touch deck tap sends once; narrow overview falls back without a tiny mesh target 
+    tests\browser\table-click.spec.ts:287:1 › mixed canvas and native-hand primary contacts cancel the whole cohort before fresh input 
+  4 did not run
+  3 passed (1.2m)
+  1 error was not a part of any test, see above for details

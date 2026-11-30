@@ -1,0 +1,8 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-presentation.spec.ts -g 8-seat real bootstrap --workers=1
+
+Running 1 test using 1 worker
+
+  ok 1 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (19.2s)
+
+  1 passed (20.2s)

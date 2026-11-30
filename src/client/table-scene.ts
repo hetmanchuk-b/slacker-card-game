@@ -9,6 +9,15 @@ export type TableHit = Readonly<{
   height: number;
 }>;
 
+export type HandTarget = Readonly<{
+  id: string;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  clip: string;
+  safe: boolean;
+}>;
 export type TableSeat = Readonly<{
   number: number;
   position: number;
@@ -18,6 +27,7 @@ export type TableSeat = Readonly<{
   status: string;
   presence: string;
   indicator: string;
+  handCount: number;
 }>;
 
 /** Read-only, authorized current-state presentation. No commands or observation history. */
@@ -39,9 +49,18 @@ export function createTableScene(canvas: HTMLCanvasElement) {
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#29221d');
     const camera = new THREE.OrthographicCamera(-12, 12, 12, -12, 0.1, 100);
-    camera.position.set(0, -30 * Math.sin(Math.PI / 10), 30 * Math.cos(Math.PI / 10));
+    // Fixed 35° from the tabletop normal: stronger depth, never panel/turn driven.
+    const tilt = (35 * Math.PI) / 180;
+    camera.position.set(0, -30 * Math.sin(tilt), 30 * Math.cos(tilt));
     camera.up.set(0, 1, 0);
-    camera.lookAt(0, -1, 0);
+    camera.lookAt(0, -0.7, 0);
+    // Hand layout unprojects before the first render; it needs the final pose,
+    // not the matrix lookAt updated before changing the camera quaternion.
+    camera.updateMatrixWorld(true);
+    scene.add(new THREE.AmbientLight('#ffffff', 1.1));
+    const keyLight = new THREE.DirectionalLight('#ffe3b4', 2.1);
+    keyLight.position.set(-8, 6, 15);
+    scene.add(keyLight);
     const material = <T extends THREE.Material>(value: T): T => {
       materials.add(value);
       return value;
@@ -50,10 +69,10 @@ export function createTableScene(canvas: HTMLCanvasElement) {
       geometries.add(value);
       return value;
     };
-    function texture(paint: (context: CanvasRenderingContext2D) => void) {
+    function texture(paint: (context: CanvasRenderingContext2D) => void, size = false) {
       const image = document.createElement('canvas');
-      image.width = 256;
-      image.height = 356;
+      image.width = size ? 512 : 256;
+      image.height = size ? 512 : 356;
       const context = image.getContext('2d');
       if (!context) throw new Error('Card drawing unavailable');
       paint(context);
@@ -62,19 +81,26 @@ export function createTableScene(canvas: HTMLCanvasElement) {
       textures.add(result);
       return result;
     }
+    // Provisional, original deterministic grain. No final artwork or remote texture.
     const wood = texture((c) => {
-      c.fillStyle = '#96623d';
-      c.fillRect(0, 0, 256, 356);
-      for (let i = 0; i < 160; i++) {
-        c.strokeStyle = i % 3 ? '#98663f' : '#895734';
-        c.beginPath();
-        for (let x = 0; x <= 256; x += 4) c.lineTo(x, i * 2.5 + Math.sin(x / 60 + i) * 3);
-        c.stroke();
-      }
-    });
+      const image = c.createImageData(512, 512);
+      for (let y = 0; y < 512; y++)
+        for (let x = 0; x < 512; x++) {
+          const warp = x + 18 * Math.sin(y / 110) + 5 * Math.sin(y / 31 + x / 170);
+          const vein = Math.sin(warp / 3.2 + 2 * Math.sin(warp / 19));
+          const fiber = Math.sin(warp * 2.1 + Math.sin(y / 17)) * 0.025;
+          const tone = 0.9 + vein * 0.045 + Math.sin(warp / 40) * 0.065 + fiber;
+          const i = (y * 512 + x) * 4;
+          image.data[i] = 150 * tone;
+          image.data[i + 1] = 98 * tone;
+          image.data[i + 2] = 61 * tone;
+          image.data[i + 3] = 255;
+        }
+      c.putImageData(image, 0, 0);
+    }, true);
     const rim = new THREE.Mesh(
       geometry(new THREE.CylinderGeometry(9.4, 9.4, 0.35, 96)),
-      material(new THREE.MeshBasicMaterial({ color: '#583a29' })),
+      material(new THREE.MeshStandardMaterial({ color: '#493021', roughness: 0.82 })),
     );
     rim.rotation.x = Math.PI / 2;
     rim.position.z = -0.2;
@@ -82,9 +108,15 @@ export function createTableScene(canvas: HTMLCanvasElement) {
     scene.add(
       new THREE.Mesh(
         geometry(new THREE.CircleGeometry(9, 96)),
-        material(new THREE.MeshBasicMaterial({ map: wood })),
+        material(new THREE.MeshStandardMaterial({ map: wood, roughness: 0.9 })),
       ),
     );
+    const lip = new THREE.Mesh(
+      geometry(new THREE.TorusGeometry(9.08, 0.17, 12, 96)),
+      material(new THREE.MeshStandardMaterial({ color: '#69462f', roughness: 0.72 })),
+    );
+    lip.position.z = -0.04;
+    scene.add(lip);
     const cardShape = new THREE.Shape();
     cardShape.moveTo(-0.44, -0.7);
     cardShape.lineTo(0.44, -0.7);
@@ -121,8 +153,33 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         }),
       }),
     );
+    const edgeGeometry = geometry(
+      new THREE.ExtrudeGeometry(cardShape, {
+        depth: 0.035,
+        bevelEnabled: true,
+        bevelSize: 0.006,
+        bevelThickness: 0.005,
+        bevelSegments: 1,
+        steps: 1,
+      }),
+    );
+    // Bevel cap must stay strictly behind the face plane (no coplanar z-fighting).
+    edgeGeometry.translate(0, 0, -0.06);
+    const edge = material(new THREE.MeshStandardMaterial({ color: '#d3c9b5', roughness: 1 }));
     const shadow = material(
-      new THREE.MeshBasicMaterial({ color: '#20160f', transparent: true, opacity: 0.22 }),
+      new THREE.MeshBasicMaterial({
+        map: texture((c) => {
+          c.clearRect(0, 0, 256, 356);
+          c.shadowColor = '#1b120bc0';
+          c.shadowBlur = 20;
+          c.fillStyle = '#1b120b38';
+          c.beginPath();
+          c.roundRect(20, 28, 216, 300, 16);
+          c.fill();
+        }),
+        transparent: true,
+        depthWrite: false,
+      }),
     );
     const faces = new Map<string, THREE.MeshBasicMaterial>();
     let cards = new THREE.Group();
@@ -133,6 +190,9 @@ export function createTableScene(canvas: HTMLCanvasElement) {
     let height = 1;
     let disposed = false;
     let geometryKey = '';
+    let handOffset = 0;
+    const handMeshes = new Map<string, THREE.Mesh>();
+    let handScroll = false;
     const raycaster = new THREE.Raycaster();
     let surfaces: THREE.Mesh[] = [];
     let targets = new WeakMap<THREE.Object3D, TableAction>();
@@ -176,17 +236,73 @@ export function createTableScene(canvas: HTMLCanvasElement) {
       return result;
     }
     function cardAt(x: number, y: number, z: number, rotation = 0, visible?: Card) {
-      const shade = new THREE.Mesh(cardGeometry, shadow);
-      shade.position.set(x + 0.05, y - 0.07, z - 0.005);
-      shade.rotation.z = rotation;
-      shade.scale.set(1.06, 1.04, 1);
-      cards.add(shade);
       const mesh = new THREE.Mesh(cardGeometry, visible ? face(visible) : back);
+      const shade = new THREE.Mesh(cardGeometry, shadow);
+      shade.position.set(0.055, -0.08, -0.045);
+      shade.scale.set(1.24, 1.18, 1);
+      mesh.add(shade, new THREE.Mesh(edgeGeometry, edge));
       mesh.position.set(x, y, z);
       mesh.rotation.z = rotation;
       cards.add(mesh);
       surfaces.push(mesh);
       return mesh;
+    }
+    function handBounds(id: string): HandTarget | null {
+      const mesh = handMeshes.get(id);
+      if (!mesh) return null;
+      scene.updateMatrixWorld(true);
+      const corners = [
+        [-0.5, -0.7],
+        [0.5, -0.7],
+        [0.5, 0.7],
+        [-0.5, 0.7],
+      ].map(([x, y]) => {
+        const p = new THREE.Vector3(x!, y!, 0).applyMatrix4(mesh.matrixWorld).project(camera);
+        return { x: ((p.x + 1) * width) / 2, y: ((1 - p.y) * height) / 2 };
+      });
+      const left = Math.min(...corners.map((p) => p.x)),
+        top = Math.min(...corners.map((p) => p.y));
+      const w = Math.max(...corners.map((p) => p.x)) - left,
+        h = Math.max(...corners.map((p) => p.y)) - top;
+      return {
+        id,
+        left,
+        top,
+        width: w,
+        height: h,
+        clip: `polygon(${corners.map((p) => `${((p.x - left) / w) * 100}% ${((p.y - top) / h) * 100}%`).join(',')})`,
+        safe: left >= 0 && left + w <= width && top >= 0 && top + h <= height && w >= 44,
+      };
+    }
+    function layoutHand() {
+      const hand = snapshot?.state?.own.hand ?? [];
+      const cardWidth = Math.min(84, Math.max(72, width / 5));
+      const fan = hand.length <= 8 && 84 + Math.max(0, hand.length - 1) * 60 < width - 80;
+      handScroll = !fan && hand.length > 0;
+      const step = fan ? 60 : cardWidth + 12;
+      const total = cardWidth + Math.max(0, hand.length - 1) * step;
+      handOffset = Math.max(0, Math.min(handOffset, Math.max(0, total - width + 48)));
+      hand.forEach((card, index) => {
+        const delta = index - (hand.length - 1) / 2;
+        const px = fan ? width / 2 + delta * step : 24 + cardWidth / 2 + index * step - handOffset;
+        const py = height - 112 + (fan ? delta * delta * 1.4 : 0);
+        // Screen-space hand belongs in front of the whole tabletop, not at
+        // tabletop depth where its lower screen edge can sink behind the rim.
+        const depth = new THREE.Vector3(0, 0, -15)
+          .applyMatrix4(camera.matrixWorld)
+          .project(camera).z;
+        const p = new THREE.Vector3((px / width) * 2 - 1, 1 - (py / height) * 2, depth).unproject(
+          camera,
+        );
+        const mesh = cardAt(p.x, p.y, p.z, 0, card);
+        mesh.quaternion.copy(camera.quaternion);
+        mesh.rotateZ(fan ? -delta * 0.065 : 0);
+        mesh.scale.setScalar((cardWidth * (camera.right - camera.left)) / width);
+        // Match native z-order with actual face depth, including card thickness.
+        // Coplanar faces otherwise make raycast tie order differ from the fan.
+        if (fan) mesh.translateZ(index * 0.07 * mesh.scale.x);
+        handMeshes.set(card.id, mesh);
+      });
     }
     function seats(): TableSeat[] {
       const state = snapshot?.state;
@@ -210,10 +326,11 @@ export function createTableScene(canvas: HTMLCanvasElement) {
                 : '';
         return {
           number: index + 1,
+          handCount: p.handCount,
           position,
           own: p.id === seatId,
-          x: (point.x + 1) * 50,
-          y: (1 - point.y) * 50,
+          x: Math.max(12, Math.min(88, (point.x + 1) * 50)),
+          y: position === 0 ? 96 : (1 - point.y) * 50,
           status: p.status,
           presence: presence
             ? `${presence.connected ? 'connected' : 'absent'} / ${presence.controller}`
@@ -254,6 +371,10 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         seatId = localSeatId;
         const nextKey = JSON.stringify([
           localSeatId,
+          width,
+          height,
+          handOffset,
+          view.state?.own.hand,
           view.state?.players.map((p) => [p.id, p.handCount, p.stumpCount]),
           view.state?.table,
           view.state?.own.stumps,
@@ -265,6 +386,7 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         geometryKey = nextKey;
         scene.remove(cards);
         surfaces = [];
+        handMeshes.clear();
         targets = new WeakMap();
         cards = new THREE.Group();
         scene.add(cards);
@@ -293,7 +415,8 @@ export function createTableScene(canvas: HTMLCanvasElement) {
               for (let n = 0; n < Math.min(p.handCount, 3); n++)
                 cardAt(x * 7.4 + (n - 1) * 0.3, y * 7.4, 0.05 + n * 0.01, -angle);
             for (let n = 0; n < p.stumpCount; n++) {
-              const spacing = i === local ? 1.6 : 1.15;
+              const spacing =
+                i === local ? Math.max(1.6, (56 * (camera.right - camera.left)) / width) : 1.15;
               const stump = cardAt(
                 x * 5.6 + (n - (p.stumpCount - 1) / 2) * Math.cos(angle) * spacing,
                 y * 5.6 - (n - (p.stumpCount - 1) / 2) * Math.sin(angle) * spacing,
@@ -301,20 +424,21 @@ export function createTableScene(canvas: HTMLCanvasElement) {
                 -angle,
               );
               if (i === local && state.own.stumps[n]) {
-                stump.scale.setScalar(1.3);
+                stump.scale.setScalar(Math.max(1.3, (46 * (camera.right - camera.left)) / width));
                 targets.set(stump, { type: 'open-stump', cardId: state.own.stumps[n]! });
               }
             }
           });
           if (state.deckCount) {
             const deck = cardAt(-3.8, 0, 0.06);
-            deck.scale.setScalar(1.3);
+            deck.scale.setScalar(Math.max(1.3, (46 * (camera.right - camera.left)) / width));
             targets.set(deck, { type: 'draw-card' });
           }
           if (state.discardCount) cardAt(3.8, 0, 0.06);
           state.table.forEach((c, i) =>
             cardAt((i - (state.table.length - 1) / 2) * 0.32, 0, 0.08 + i * 0.02, 0, c),
           );
+          layoutHand();
         }
         return render();
       },
@@ -348,7 +472,9 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         };
         const count = state.players[actor]!.stumpCount;
         if (destination === 'stump' && count === 0) return null;
-        const offset = ((count - 1) / 2) * (actor === local ? 1.6 : 1.15);
+        const offset =
+          ((count - 1) / 2) *
+          (actor === local ? Math.max(1.6, (56 * (camera.right - camera.left)) / width) : 1.15);
         return {
           from: project(-3.8, 0, 0.06),
           width: project(-3.15, 0, 0.06).x - project(-4.45, 0, 0.06).x,
@@ -409,13 +535,17 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         // Own observations identify the old slot. Other viewers have only a
         // public actor/zone, never an inferred hidden stump identity or side.
         const offset =
-          index === null ? 0 : (index - (stumpCount - 1) / 2) * (actor === local ? 1.6 : 1.15);
+          index === null
+            ? 0
+            : (index - (stumpCount - 1) / 2) *
+              (actor === local ? Math.max(1.6, (56 * (camera.right - camera.left)) / width) : 1.15);
         const point = new THREE.Vector3(
           -Math.sin(angle) * 5.6 + offset * Math.cos(angle),
           -Math.cos(angle) * 5.6 - offset * Math.sin(angle),
           0.05,
         ).project(camera);
-        const scale = actor === local ? 1.3 : 1;
+        const scale =
+          actor === local ? Math.max(1.3, (46 * (camera.right - camera.left)) / width) : 1;
         return {
           from: { x: ((point.x + 1) * width) / 2, y: ((1 - point.y) * height) / 2 },
           to: hand.to,
@@ -450,6 +580,48 @@ export function createTableScene(canvas: HTMLCanvasElement) {
           seat: null,
         };
       },
+      handTargets() {
+        return [...handMeshes.keys()].flatMap((id) => {
+          const b = handBounds(id);
+          return b ? [b] : [];
+        });
+      },
+      handTarget: handBounds,
+      handScrollable() {
+        return handScroll;
+      },
+      scrollHand(delta: number, index?: number) {
+        if (index !== undefined) {
+          const card = snapshot?.state?.own.hand[index];
+          if (card && handBounds(card.id)?.safe) return;
+          handOffset = index * (Math.min(84, Math.max(72, width / 5)) + 12);
+        } else handOffset += delta;
+        geometryKey = '';
+        if (snapshot) this.update(snapshot, seatId);
+      },
+      handAtPoint(id: string, x: number, y: number) {
+        if (!handBounds(id)?.safe) return false;
+        scene.updateMatrixWorld(true);
+        raycaster.setFromCamera(
+          new THREE.Vector2((x / width) * 2 - 1, 1 - (y / height) * 2),
+          camera,
+        );
+        return raycaster.intersectObjects(surfaces, false)[0]?.object === handMeshes.get(id);
+      },
+      handAnchor() {
+        return { x: width / 2, y: height - 112 };
+      },
+      tableAnchor() {
+        const p = new THREE.Vector3(0, 0, 0.1).project(camera);
+        return { x: ((p.x + 1) * width) / 2, y: ((1 - p.y) * height) / 2 };
+      },
+      stumpTargets(): TableHit[] {
+        return surfaces.flatMap((s) => {
+          const a = targets.get(s);
+          const b = a?.type === 'open-stump' ? bounds(s) : null;
+          return b ? [b] : [];
+        });
+      },
       deckTarget(): TableHit | null {
         const mesh = surfaces.find((surface) => targets.get(surface)?.type === 'draw-card');
         return mesh ? bounds(mesh) : null;
@@ -462,7 +634,8 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         height = nextH;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(width, height, false);
-        const halfHeight = Math.max(12, (12 * height) / width);
+        geometryKey = '';
+        const halfHeight = Math.max(10, (10.5 * height) / width);
         camera.left = (-halfHeight * width) / height;
         camera.right = (halfHeight * width) / height;
         camera.top = halfHeight;

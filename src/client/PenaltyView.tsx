@@ -112,18 +112,6 @@ export function PenaltyView({
           )}
         </div>
       ) : null}
-      <div data-testid="penalty-transfers" role="status">
-        {players && connection.transfers.length ? (
-          <ul>
-            {connection.transfers.map((transfer) => (
-              <li key={transfer.card.id}>
-                {seat(transfer.fromSeatId)} transferred {cardLabel(transfer.card)} to{' '}
-                {seat(transfer.toSeatId)}.
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
     </section>
   );
 }

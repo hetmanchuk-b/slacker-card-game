@@ -1,7 +1,8 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setup, deal } from './dealing-helpers.ts';
+import { expectPhysicalHandEndpoint } from './table-motion-helpers.ts';
+import { setupGraphical as setup, deal, roomAction } from './dealing-helpers.ts';
 import { installScenario } from './play-fixture.ts';
 import { scenario, heart, club } from '../../src/game/testing/scenarios.ts';
 
@@ -26,9 +27,7 @@ async function ready(page: Page) {
   await expect(page.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
 }
 async function take(page: Page) {
-  await page
-    .getByRole('button', { name: 'Take bottom card', exact: true })
-    .evaluate((el: HTMLButtonElement) => el.click());
+  await page.getByRole('button', { name: 'Take bottom card', exact: true }).press('Enter');
 }
 
 test('projected manual bottom pickup commits ownership before motion, with only the recipient face and no replay', async ({
@@ -64,6 +63,7 @@ test('projected manual bottom pickup commits ownership before motion, with only 
         el.getAnimations()[0]!.currentTime = 220;
       });
       if (page === pages[0]) {
+        await expectPhysicalHandEndpoint(page, overlay, true);
         const tray = (await page.getByTestId('table-private-hand').boundingBox())!;
         const box = (await overlay.boundingBox())!;
         expect(Math.abs(box.x + box.width / 2 - tray.x - tray.width / 2)).toBeLessThan(1);
@@ -94,7 +94,7 @@ test('projected play and two automatic pickups share one atomic lifetime across 
     for (const page of pages) await ready(page);
     await pages[3]!
       .getByRole('button', { name: 'Play 8 of hearts from table hand', exact: true })
-      .evaluate((el: HTMLButtonElement) => el.click());
+      .press('Enter');
     for (const [index, page] of pages.entries()) {
       await expect(page.getByTestId('table-play-card')).toHaveText('8 of hearts');
       const pickups = page.getByTestId('table-pickup-card');
@@ -258,7 +258,7 @@ test('real HTTPS/PostgreSQL bottom pickup uses one native command, immediate rec
     const actor = pages[leader]!;
     const source = actor.getByRole('button', { name: /from table hand$/ }).first();
     const label = (await source.innerText()).replace(/^Play /, '');
-    await source.evaluate((el: HTMLButtonElement) => el.click());
+    await source.press('Enter');
     for (const page of pages) await expect(page.getByTestId('public-table')).toContainText(label);
     const recipient = pages[1 - leader]!;
     await take(recipient);
@@ -271,9 +271,7 @@ test('real HTTPS/PostgreSQL bottom pickup uses one native command, immediate rec
       recipient.getByRole('button', { name: 'Take bottom card', exact: true }),
     ).toBeEnabled();
     expect(sent.filter((type) => type === 'take-bottom')).toHaveLength(1);
-    await recipient
-      .getByRole('button', { name: 'Resync game', exact: true })
-      .evaluate((el: HTMLButtonElement) => el.click());
+    await roomAction(recipient, 'Resync game');
     await expect(recipient.getByTestId('table-pickup-card')).toHaveCount(0);
     await expect(recipient.getByTestId('game-phase')).toHaveText('between-rounds');
     await expect(recipient.getByTestId('table-private-hand')).toContainText(label);

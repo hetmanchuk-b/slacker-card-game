@@ -1,0 +1,167 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/table-dealing.spec.ts tests/browser/table-play.spec.ts tests/browser/table-pickup.spec.ts tests/browser/table-stump.spec.ts tests/browser/table-transfer.spec.ts tests/browser/table-discard.spec.ts --workers=1 --max-failures=4
+
+Running 35 tests using 1 worker
+
+  x   1 tests\browser\table-dealing.spec.ts:28:1 › real committed dealing moves only a back to the observed actor, without locking input or replay on resync (30.1s)
+  x   2 tests\browser\table-dealing.spec.ts:100:1 › real dealing overlays snap on resize, graphics loss, hidden state and reduced motion; rejected draws never move a card (11.3s)
+  x   3 tests\browser\table-dealing.spec.ts:204:1 › draws received while already offscreen or graphics-unavailable are not replayed on return or recovery (9.0s)
+  ok  4 tests\browser\table-dealing.spec.ts:246:3 › real 4-seat dealing uses a scaled back at 1280px without changing the local orientation (6.7s)
+  ok  5 tests\browser\table-dealing.spec.ts:246:3 › real 8-seat dealing uses a scaled back at 360px without changing the local orientation (15.0s)
+  ok  6 tests\browser\table-dealing.spec.ts:296:1 › real final deal still explains the last committed hand draw when the deck mesh disappears (22.1s)
+  ok  7 tests\browser\table-discard.spec.ts:44:1 › projected discard is one back-only committed stack cue alongside the fresh played face, never delaying input or replaying (3.9s)
+  ok  8 tests\browser\table-discard.spec.ts:94:1 › projected pickup-empty boundary never becomes discard motion, including automatic pickup chains (9.1s)
+  ok  9 tests\browser\table-discard.spec.ts:124:3 › projected 4-seat discard retains fixed N through exits and a back-only path at 1280px (8.7s)
+  ok 10 tests\browser\table-discard.spec.ts:124:3 › projected 8-seat discard retains fixed N through exits and a back-only path at 360px (18.5s)
+  x  11 tests\browser\table-discard.spec.ts:196:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay (38.0s)
+Testing stopped early after 4 maximum allowed failures.
+
+
+  1) tests\browser\table-dealing.spec.ts:28:1 › real committed dealing moves only a back to the observed actor, without locking input or replay on resync 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: browserContext.close: Test ended.
+    Browser logs:
+
+    <launching> C:\Users\Павел\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\Павел\AppData\Local\Temp\playwright_chromiumdev_profile-VmiW7H --remote-debugging-pipe --no-startup-window
+    <launched> pid=29796
+    [pid=29796][err] [1130/175851.176:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.213:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.226:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.227:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.232:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.233:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.338:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:60671/@vite/client (934)
+    [pid=29796][err] [1130/175851.342:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.369:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:60671/@vite/client (1043)
+    [pid=29796][err] [1130/175851.611:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:60671/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=29796][err] [1130/175851.901:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.920:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.926:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.927:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.928:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.950:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.951:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.965:INFO:CONSOLE:934] "[vite] connecting...", source: https://127.0.0.1:60671/@vite/client (934)
+    [pid=29796][err] [1130/175851.970:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175851.991:INFO:CONSOLE:1043] "[vite] connected.", source: https://127.0.0.1:60671/@vite/client (1043)
+    [pid=29796][err] [1130/175852.133:INFO:CONSOLE:15994] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: https://127.0.0.1:60671/@fs/C:/home/code/vibe/razgildiaj/node_modules/.vite/deps/react-dom_client.js?v=629bfdc4 (15994)
+    [pid=29796][err] [1130/175852.672:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175852.954:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175853.150:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175853.386:ERROR:gpu\command_buffer\service\gl_utils.cc:431] [.WebGL-0x4ed40060ca00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+    [pid=29796][err] [1130/175853.569:INFO:CONSOLE:0] "[.WebGL-0x4ed40060ca00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: https://127.0.0.1:60671/#lobby=03ecb9d8-371f-4832-9850-ef3f2bdf9e28 (0)
+    [pid=29796][err] [1130/175853.586:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175853.744:ERROR:gpu\command_buffer\service\gl_utils.cc:431] [.WebGL-0x4ed40060f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+    [pid=29796][err] [1130/175853.953:INFO:CONSOLE:0] "[.WebGL-0x4ed40060f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: https://127.0.0.1:60671/#lobby=03ecb9d8-371f-4832-9850-ef3f2bdf9e28 (0)
+    [pid=29796][err] [1130/175854.002:ERROR:gpu\command_buffer\service\gl_utils.cc:431] [.WebGL-0x136c00625400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+    [pid=29796][err] [1130/175854.161:INFO:CONSOLE:0] "[.WebGL-0x136c00625400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: https://127.0.0.1:60671/#lobby=03ecb9d8-371f-4832-9850-ef3f2bdf9e28 (0)
+    [pid=29796][err] [1130/175854.197:ERROR:gpu\command_buffer\service\gl_utils.cc:431] [.WebGL-0x4ed40246d200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+    [pid=29796][err] [1130/175854.332:INFO:CONSOLE:0] "[.WebGL-0x4ed40246d200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)", source: https://127.0.0.1:60671/#lobby=03ecb9d8-371f-4832-9850-ef3f2bdf9e28 (0)
+    [pid=29796][err] [1130/175920.962:INFO:CONSOLE:1078] "[vite] server connection lost. Polling for restart...", source: https://127.0.0.1:60671/@vite/client (1078)
+    [pid=29796][err] [1130/175920.964:INFO:CONSOLE:1078] "[vite] server connection lost. Polling for restart...", source: https://127.0.0.1:60671/@vite/client (1078)
+    [pid=29796][err] [1130/175920.989:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796][err] [1130/175920.990:ERROR:net\socket\ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1, net_error -202
+    [pid=29796] <gracefully close start>
+
+      94 |     await expect(pages[1 - first]!.getByTestId('table-dealing-card')).toHaveCount(0);
+      95 |   } finally {
+    > 96 |     await Promise.all(contexts.map((context) => context.close()));
+         |     ^
+      97 |   }
+      98 | });
+      99 |
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-dealing.spec.ts:96:5
+
+    Error Context: test-results\table-dealing-real-committ-6537a-g-input-or-replay-on-resync\error-context.md
+
+  2) tests\browser\table-dealing.spec.ts:100:1 › real dealing overlays snap on resize, graphics loss, hidden state and reduced motion; rejected draws never move a card 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('table-dealing-card')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('table-dealing-card') with timeout 5000ms
+      - waiting for getByTestId('table-dealing-card')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      177 |       if (draw === 3) {
+      178 |         await observer.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    > 179 |         await expect(card).toHaveCount(0);
+          |                            ^
+      180 |         await ready(observer);
+      181 |         await expect(card).toHaveCount(0);
+      182 |       }
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-dealing.spec.ts:179:28
+
+    Error Context: test-results\table-dealing-real-dealing-e7f02-ted-draws-never-move-a-card\error-context.md
+
+  3) tests\browser\table-dealing.spec.ts:204:1 › draws received while already offscreen or graphics-unavailable are not replayed on return or recovery 
+
+    Error: expect(locator).not.toBeInViewport() failed
+
+    Locator:  locator('.table-field')
+    Expected: not in viewport
+    Received: in viewport
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "not toBeInViewport" locator('.table-field') with timeout 5000ms
+      - waiting for locator('.table-field')
+        14 × locator resolved to <div aria-busy="false" class="table-field">…</div>
+           - unexpected value "viewport ratio 1"
+
+
+      213 |     const observer = pages[(first + 1) % 2]!;
+      214 |     await observer.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    > 215 |     await expect(observer.locator('.table-field')).not.toBeInViewport();
+          |                                                        ^
+      216 |     await activate(pages[first]!, 'Draw card');
+      217 |     await expect(observer.getByTestId('deck-count')).toHaveText('35');
+      218 |     await ready(observer);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-dealing.spec.ts:215:56
+
+    Error Context: test-results\table-dealing-draws-receiv-6932c-layed-on-return-or-recovery\error-context.md
+
+  4) tests\browser\table-discard.spec.ts:196:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('move-result')
+    Expected: "Move accepted."
+    Received: "Move accepted as an in-game violation."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('move-result') with timeout 5000ms
+      - waiting for getByTestId('move-result')
+        14 × locator resolved to <p role="status" data-testid="move-result">Move accepted as an in-game violation.</p>
+           - unexpected value "Move accepted as an in-game violation."
+
+
+      259 |       const next = await actor.getByTestId('game-version').innerText();
+      260 |       for (const page of pages) await expect(page.getByTestId('game-version')).toHaveText(next);
+    > 261 |       await expect(actor.getByTestId('move-result')).toHaveText('Move accepted.');
+          |                                                      ^
+      262 |       if (choice && top) {
+      263 |         for (const page of pages) {
+      264 |           await expect(page.getByTestId('table-discard-card')).toHaveAttribute('data-count', '2');
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-discard.spec.ts:261:54
+
+    Error Context: test-results\table-discard-real-HTTPS-P-f4739--only-resync-without-replay\error-context.md
+
+  4 failed
+    tests\browser\table-dealing.spec.ts:28:1 › real committed dealing moves only a back to the observed actor, without locking input or replay on resync 
+    tests\browser\table-dealing.spec.ts:100:1 › real dealing overlays snap on resize, graphics loss, hidden state and reduced motion; rejected draws never move a card 
+    tests\browser\table-dealing.spec.ts:204:1 › draws received while already offscreen or graphics-unavailable are not replayed on return or recovery 
+    tests\browser\table-discard.spec.ts:196:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay 
+  24 did not run
+  7 passed (2.9m)
+  1 error was not a part of any test, see above for details

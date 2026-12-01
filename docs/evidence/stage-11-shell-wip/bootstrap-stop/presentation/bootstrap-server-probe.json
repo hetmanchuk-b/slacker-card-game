@@ -1,0 +1,69 @@
+[
+  {
+    "at": 1796115309338,
+    "type": "engine-close",
+    "seat": null,
+    "reason": "transport close"
+  },
+  {
+    "at": 1796115309664,
+    "type": "engine-close",
+    "seat": null,
+    "reason": "transport close"
+  },
+  {
+    "at": 1796115310101,
+    "type": "engine-close",
+    "seat": null,
+    "reason": "transport close"
+  },
+  {
+    "at": 1796115310693,
+    "type": "engine-close",
+    "seat": null,
+    "reason": "transport close"
+  },
+  {
+    "at": 1796115310855,
+    "type": "engine-close",
+    "seat": null,
+    "reason": "transport close"
+  },
+  {
+    "at": 1796115311945,
+    "type": "engine-close",
+    "seat": null,
+    "reason": "transport close"
+  },
+  {
+    "at": 1796115312113,
+    "type": "engine-close",
+    "seat": null,
+    "reason": "transport close"
+  },
+  {
+    "at": 1796115313323,
+    "type": "engine-close",
+    "seat": null,
+    "reason": "transport close"
+  },
+  {
+    "at": 1796115315443,
+    "type": "server-stop",
+    "seat": "1d6f6124-4053-4e3d-be8c-5622df2ceac1",
+    "site": "    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:700:83) |     at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1208:39) |     at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7) |     at listOnTimeout (node:internal/timers:685:17)",
+    "publications": 1
+  },
+  {
+    "at": 1796115315445,
+    "type": "engine-close",
+    "seat": "1d6f6124-4053-4e3d-be8c-5622df2ceac1",
+    "reason": "forced close"
+  },
+  {
+    "at": 1796115316338,
+    "type": "receipt-reject",
+    "seat": "1d6f6124-4053-4e3d-be8c-5622df2ceac1",
+    "reason": "timeout"
+  }
+]

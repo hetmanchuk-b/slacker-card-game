@@ -1,0 +1,140 @@
+
+Running 45 tests using 1 worker
+
+  ok  1 tests\browser\table-click.spec.ts:29:1 › real raycast deck clicks send one existing draw, including a deliberate wrong-turn attempt (4.4s)
+  ok  2 tests\browser\table-click.spec.ts:69:1 › real own-stump ray click is one deliberate punishable private peek, not a confirmation (47.9s)
+  ok  3 tests\browser\table-click.spec.ts:109:1 › projected legal stump opening and native table-hand Space reuse open/play commands once (3.9s)
+  ok  4 tests\browser\table-click.spec.ts:142:1 › held mesh presses cancel on movement, Escape, competing contacts, publications, resize and graphics loss (5.1s)
+  ok  5 tests\browser\table-click.spec.ts:235:1 › real touch deck taps send once at wide and narrow safe targets; native alternatives remain available (3.8s)
+  ok  6 tests\browser\table-click.spec.ts:293:1 › mixed canvas and native-hand primary contacts cancel the whole cohort before fresh input (3.7s)
+  ok  7 tests\browser\table-click.spec.ts:346:1 › table-hand clicks permit punishable out-of-turn play without optimistic movement (3.5s)
+  ok  8 tests\browser\table-dealing.spec.ts:28:1 › real committed dealing moves only a back to the observed actor, without locking input or replay on resync (3.9s)
+  ok  9 tests\browser\table-dealing.spec.ts:100:1 › real dealing overlays snap on resize, graphics loss, hidden state and reduced motion; rejected draws never move a card (6.2s)
+  ok 10 tests\browser\table-dealing.spec.ts:212:1 › draws received while already offscreen or graphics-unavailable are not replayed on return or recovery (3.8s)
+  ok 11 tests\browser\table-dealing.spec.ts:259:3 › real 4-seat dealing uses a scaled back at 1280px without changing the local orientation (6.7s)
+  ok 12 tests\browser\table-dealing.spec.ts:259:3 › real 8-seat dealing uses a scaled back at 360px without changing the local orientation (15.0s)
+  ok 13 tests\browser\table-dealing.spec.ts:309:1 › real final deal still explains the last committed hand draw when the deck mesh disappears (20.5s)
+  ok 14 tests\browser\table-discard.spec.ts:50:1 › projected discard is one back-only committed stack cue alongside the fresh played face, never delaying input or replaying (3.9s)
+  ok 15 tests\browser\table-discard.spec.ts:100:1 › projected pickup-empty boundary never becomes discard motion, including automatic pickup chains (8.1s)
+  ok 16 tests\browser\table-discard.spec.ts:130:3 › projected 4-seat discard retains fixed N through exits and a back-only path at 1280px (9.1s)
+  ok 17 tests\browser\table-discard.spec.ts:130:3 › projected 8-seat discard retains fixed N through exits and a back-only path at 360px (19.5s)
+  ok 18 tests\browser\table-discard.spec.ts:202:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay (33.7s)
+  ok 19 tests\browser\table-discard.spec.ts:303:1 › projected final discard survives match completion only as a fresh cue and clears on reduced motion and graphics recovery (4.4s)
+  ok 20 tests\browser\table-drag.spec.ts:22:1 › real mesh deck drag previews only a back, leaves ownership unchanged and draws once on release (5.5s)
+  ok 21 tests\browser\table-drag.spec.ts:139:1 › table hand preview uses only the authorized face and disappears on every publication, Escape and invalid drop (4.2s)
+  ok 22 tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle (3.7s)
+  ok 23 tests\browser\table-hand.spec.ts:66:1 › all 36 full-size hand sources remain reachable on narrow touch layout without scroll or focus commands (5.0s)
+  ok 24 tests\browser\table-hand.spec.ts:124:1 › same-count state-only hand replacement and reorder repaint current faces, cancel held input and release obsolete textures without idle redraws (4.2s)
+  ok 25 tests\browser\table-hand.spec.ts:217:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates (3.8s)
+  ok 26 tests\browser\table-pickup.spec.ts:33:1 › projected manual bottom pickup commits ownership before motion, with only the recipient face and no replay (3.8s)
+  ok 27 tests\browser\table-pickup.spec.ts:83:1 › projected play and two automatic pickups share one atomic lifetime across the empty-table round boundary (8.2s)
+  ok 28 tests\browser\table-pickup.spec.ts:118:1 › new pickup supersedes the old group; reduced motion cancels and never replays skipped travel (8.9s)
+  ok 29 tests\browser\table-pickup.spec.ts:165:3 › projected 4-seat pickup uses the old bottom position and scales its face at 1280px (8.3s)
+  x  30 tests\browser\table-pickup.spec.ts:165:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px (16.9s)
+  ok 31 tests\browser\table-pickup.spec.ts:229:1 › real HTTPS/PostgreSQL bottom pickup uses one native command, immediate receipts and state-only resync without replay (34.3s)
+  ok 32 tests\browser\table-play.spec.ts:56:1 › projected legal play explains the fresh public face once without moving ownership optimistically or delaying receipts (4.3s)
+  ok 33 tests\browser\table-play.spec.ts:102:1 › explicit technical-refusal fixture settles only the attempted own slot, never a public or opponent face (3.8s)
+  ok 34 tests\browser\table-play.spec.ts:150:1 › local rejection faces cancel on preference, resize, graphics failure and epoch reset, without replaying skipped attempts (4.8s)
+  ok 35 tests\browser\table-play.spec.ts:213:1 › projected play faces survive an atomic discard only as fresh feedback, then cancel on epoch reset and procedure suspension (5.1s)
+  ok 36 tests\browser\table-play.spec.ts:274:3 › projected 4-seat play face stays within its scaled card at 1280px (9.7s)
+  ok 37 tests\browser\table-play.spec.ts:274:3 › projected 8-seat play face stays within its scaled card at 360px (18.1s)
+  ok 38 tests\browser\table-play.spec.ts:325:1 › real HTTPS/PostgreSQL play animates its authorized public face once, with native input and receipt independent of motion (31.2s)
+  ok 39 tests\browser\table-presentation.spec.ts:8:1 › real two-seat table is idle, locally oriented and clears on disconnect (3.2s)
+  ok 40 tests\browser\table-presentation.spec.ts:71:3 › 3-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (6.4s)
+  ok 41 tests\browser\table-presentation.spec.ts:71:3 › 4-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (9.1s)
+  ok 42 tests\browser\table-presentation.spec.ts:71:3 › 5-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (10.7s)
+  ok 43 tests\browser\table-presentation.spec.ts:71:3 › 6-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (12.6s)
+  ok 44 tests\browser\table-presentation.spec.ts:71:3 › 7-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (15.5s)
+  x  45 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.2s)
+Testing stopped early after 2 maximum allowed failures.
+
+
+  1) tests\browser\table-pickup.spec.ts:165:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('game-paused')
+    Expected: "Running"
+    Received: "Paused"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('game-paused') with timeout 5000ms
+      - waiting for getByTestId('game-paused')
+        13 × locator resolved to <span hidden="" data-testid="game-paused">Paused</span>
+           - unexpected value "Paused"
+
+
+       at dealing-helpers.ts:59
+
+      57 |       await expect(page.getByTestId('game-phase')).toHaveText('dealing');
+      58 |     }
+    > 59 |     for (const page of pages) await expect(page.getByTestId('game-paused')).toHaveText('Running');
+         |                                                                             ^
+      60 |     await initialRecipient(pages);
+      61 |     // Existing functional suites exercise the explicit native alternative, not
+      62 |     // an assumed document-style default. Graphical suites opt in below.
+        at setup (C:\home\code\vibe\razgildiaj\tests\browser\dealing-helpers.ts:59:77)
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-pickup.spec.ts:171:33
+
+    attachment #1: bootstrap-metadata (application/json) ───────────────────────────────────────────
+    test-results\table-pickup-projected-8-s-5121f-nd-scales-its-face-at-360px\attachments\bootstrap-metadata-16ae90f67b0fbc6ee4df94ad60b5b976566cd7b9.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: bootstrap-server-probe (application/json) ───────────────────────────────────────
+    test-results\table-pickup-projected-8-s-5121f-nd-scales-its-face-at-360px\attachments\bootstrap-server-probe-7db16b27858a4e1b290cb7b1ea94ba3fe9ad1315.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: server-probe (application/json) ─────────────────────────────────────────────────
+    test-results\table-pickup-projected-8-s-5121f-nd-scales-its-face-at-360px\attachments\server-probe-63665b0b90492da93ea840e814c230efbff2335a.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\table-pickup-projected-8-s-5121f-nd-scales-its-face-at-360px\error-context.md
+
+  2) tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('game-paused')
+    Expected: "Running"
+    Received: "Paused"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('game-paused') with timeout 5000ms
+      - waiting for getByTestId('game-paused')
+        12 × locator resolved to <span hidden="" data-testid="game-paused">Paused</span>
+           - unexpected value "Paused"
+
+
+       at dealing-helpers.ts:59
+
+      57 |       await expect(page.getByTestId('game-phase')).toHaveText('dealing');
+      58 |     }
+    > 59 |     for (const page of pages) await expect(page.getByTestId('game-paused')).toHaveText('Running');
+         |                                                                             ^
+      60 |     await initialRecipient(pages);
+      61 |     // Existing functional suites exercise the explicit native alternative, not
+      62 |     // an assumed document-style default. Graphical suites opt in below.
+        at setup (C:\home\code\vibe\razgildiaj\tests\browser\dealing-helpers.ts:59:77)
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-presentation.spec.ts:77:33
+
+    attachment #1: bootstrap-metadata (application/json) ───────────────────────────────────────────
+    test-results\table-presentation-8-seat--c361c-resize-and-context-recovery\attachments\bootstrap-metadata-7b4cda4f3930748737a61383e4cc6716e10a359e.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: bootstrap-server-probe (application/json) ───────────────────────────────────────
+    test-results\table-presentation-8-seat--c361c-resize-and-context-recovery\attachments\bootstrap-server-probe-fa32e3a041118db4cb573b185204e8299f5896d5.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: server-probe (application/json) ─────────────────────────────────────────────────
+    test-results\table-presentation-8-seat--c361c-resize-and-context-recovery\attachments\server-probe-158e18011a8f59c43669e7a5be0ef8246c5a0719.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\table-presentation-8-seat--c361c-resize-and-context-recovery\error-context.md
+
+  2 failed
+    tests\browser\table-pickup.spec.ts:165:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px 
+    tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery 
+  43 passed (7.8m)
+  1 error was not a part of any test, see above for details

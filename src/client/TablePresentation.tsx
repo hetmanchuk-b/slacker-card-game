@@ -46,6 +46,7 @@ export function TablePresentation({
   const [handTargets, setHandTargets] = useState<readonly HandTarget[]>([]);
   const [scrollable, setScrollable] = useState(false);
   const [tablePoint, setTablePoint] = useState({ x: 0, y: 0 });
+  const [tableLabel, setTableLabel] = useState({ x: 0, y: 0 });
   const handPick = useRef<(id: string, x: number, y: number) => boolean>(() => false);
   const scrollHand = useRef<(delta: number, index?: number) => void>(() => {});
   const pick = useRef<(x: number, y: number, minimum: number) => TableHit | null>(() => null);
@@ -311,6 +312,7 @@ export function TablePresentation({
           setHandTargets(current.handTargets());
           setScrollable(current.handScrollable());
           setTablePoint(current.tableAnchor());
+          setTableLabel(current.tableLabel());
           painted = latest.current.view;
           setPaintedView(painted);
           paintedWidth = box.width;
@@ -546,7 +548,12 @@ export function TablePresentation({
             </div>
           ))}
           <span className="table-zone table-zone-deck">Deck</span>
-          <span className="table-zone table-zone-stack">Table · bottom → top</span>
+          <span
+            className="table-zone table-zone-stack"
+            style={{ left: tableLabel.x, top: tableLabel.y }}
+          >
+            Table · bottom→top
+          </span>
           <span className="table-zone table-zone-discard">Discard</span>
         </div>
       </div>

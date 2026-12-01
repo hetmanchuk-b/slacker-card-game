@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps (5.4s)
+  ok 2 tests\browser\table-public.spec.ts:10:3 › 4-seat public faces stay hand-readable and their label identifies the pile, not local stumps (10.8s)
+  ok 3 tests\browser\table-public.spec.ts:10:3 › 8-seat public faces stay hand-readable and their label identifies the pile, not local stumps (29.2s)
+
+  3 passed (46.5s)

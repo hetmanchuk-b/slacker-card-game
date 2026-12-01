@@ -509,8 +509,8 @@ dialog::backdrop {
   left: 34%;
 }
 .table-zone-stack {
-  left: 50%;
-  top: 64%;
+  transform: translate(-50%, -100%);
+  font-size: 0.75rem;
 }
 .table-zone-discard {
   left: 66%;

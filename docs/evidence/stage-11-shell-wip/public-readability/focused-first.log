@@ -1,0 +1,86 @@
+
+Running 7 tests using 1 worker
+
+  ok 1 tests\browser\table-discard.spec.ts:131:3 › projected 4-seat discard retains fixed N through exits and a back-only path at 1280px (10.9s)
+01:16:07 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+01:16:07 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 2 tests\browser\table-discard.spec.ts:131:3 › projected 8-seat discard retains fixed N through exits and a back-only path at 360px (23.5s)
+  ok 3 tests\browser\table-pickup.spec.ts:166:3 › projected 4-seat pickup uses the old bottom position and scales its face at 1280px (9.9s)
+01:16:37 [vite] ws proxy error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+01:16:37 [vite] ws proxy socket error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+  ok 4 tests\browser\table-pickup.spec.ts:166:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px (20.5s)
+  x  5 tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps (4.4s)
+  x  6 tests\browser\table-public.spec.ts:10:3 › 4-seat public faces stay hand-readable and their label identifies the pile, not local stumps (9.9s)
+Testing stopped early after 2 maximum allowed failures.
+
+
+  1) tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps 
+
+    Error: Public pile must not cover own stump targets
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      53 |               b.y + b.height <= face.y,
+      54 |             'Public pile must not cover own stump targets',
+    > 55 |           ).toBe(true);
+         |             ^
+      56 |         }
+      57 |         for (const seat of await page.getByTestId('table-seat').all()) {
+      58 |           const b = (await seat.boundingBox())!;
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-public.spec.ts:55:13
+
+    Error Context: test-results\table-public-2-seat-public-d24e1-s-the-pile-not-local-stumps\error-context.md
+
+  2) tests\browser\table-public.spec.ts:10:3 › 4-seat public faces stay hand-readable and their label identifies the pile, not local stumps 
+
+    Error: Public pile must not cover own stump targets
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      53 |               b.y + b.height <= face.y,
+      54 |             'Public pile must not cover own stump targets',
+    > 55 |           ).toBe(true);
+         |             ^
+      56 |         }
+      57 |         for (const seat of await page.getByTestId('table-seat').all()) {
+      58 |           const b = (await seat.boundingBox())!;
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-public.spec.ts:55:13
+
+    Error Context: test-results\table-public-4-seat-public-f9d2d-s-the-pile-not-local-stumps\error-context.md
+
+  2 failed
+    tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps 
+    tests\browser\table-public.spec.ts:10:3 › 4-seat public faces stay hand-readable and their label identifies the pile, not local stumps 
+  1 did not run
+  4 passed (1.4m)
+  1 error was not a part of any test, see above for details

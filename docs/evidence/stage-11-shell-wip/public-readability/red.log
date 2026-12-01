@@ -1,0 +1,108 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-public.spec.ts:9:1 › two-seat public face stays hand-readable and its label identifies the pile, not local stumps (5.3s)
+
+
+  1) tests\browser\table-public.spec.ts:9:1 › two-seat public face stays hand-readable and its label identifies the pile, not local stumps 
+
+    Error: Rendered public face width
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 70
+    Received:    42
+
+      36 |       await page.screenshot({ path: info.outputPath(`public-2-${viewport.width}.png`) });
+      37 |       // Same practical floor as full-size own-hand cards; tolerate rasterized edges.
+    > 38 |       expect.soft(face.width, 'Rendered public face width').toBeGreaterThanOrEqual(70);
+         |                                                             ^
+      39 |       expect.soft(face.height, 'Rendered public face height').toBeGreaterThanOrEqual(78);
+      40 |       expect
+      41 |         .soft(label.y + label.height, 'Stack label must sit above the actual public face')
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-public.spec.ts:38:61
+
+    Error: Rendered public face height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 78
+    Received:    49
+
+      37 |       // Same practical floor as full-size own-hand cards; tolerate rasterized edges.
+      38 |       expect.soft(face.width, 'Rendered public face width').toBeGreaterThanOrEqual(70);
+    > 39 |       expect.soft(face.height, 'Rendered public face height').toBeGreaterThanOrEqual(78);
+         |                                                               ^
+      40 |       expect
+      41 |         .soft(label.y + label.height, 'Stack label must sit above the actual public face')
+      42 |         .toBeLessThanOrEqual(face.y - 2);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-public.spec.ts:39:63
+
+    Error: Stack label must sit above the actual public face
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 455
+    Received:    647.65625
+
+      40 |       expect
+      41 |         .soft(label.y + label.height, 'Stack label must sit above the actual public face')
+    > 42 |         .toBeLessThanOrEqual(face.y - 2);
+         |          ^
+      43 |       expect
+      44 |         .soft(face.y - label.y - label.height, 'Stack label must remain adjacent')
+      45 |         .toBeLessThan(20);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-public.spec.ts:42:10
+
+    Error: Rendered public face width
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 70
+    Received:    16
+
+      36 |       await page.screenshot({ path: info.outputPath(`public-2-${viewport.width}.png`) });
+      37 |       // Same practical floor as full-size own-hand cards; tolerate rasterized edges.
+    > 38 |       expect.soft(face.width, 'Rendered public face width').toBeGreaterThanOrEqual(70);
+         |                                                             ^
+      39 |       expect.soft(face.height, 'Rendered public face height').toBeGreaterThanOrEqual(78);
+      40 |       expect
+      41 |         .soft(label.y + label.height, 'Stack label must sit above the actual public face')
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-public.spec.ts:38:61
+
+    Error: Rendered public face height
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 78
+    Received:    18
+
+      37 |       // Same practical floor as full-size own-hand cards; tolerate rasterized edges.
+      38 |       expect.soft(face.width, 'Rendered public face width').toBeGreaterThanOrEqual(70);
+    > 39 |       expect.soft(face.height, 'Rendered public face height').toBeGreaterThanOrEqual(78);
+         |                                                               ^
+      40 |       expect
+      41 |         .soft(label.y + label.height, 'Stack label must sit above the actual public face')
+      42 |         .toBeLessThanOrEqual(face.y - 2);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-public.spec.ts:39:63
+
+    Error: Stack label must sit above the actual public face
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 425
+    Received:    548.140625
+
+      40 |       expect
+      41 |         .soft(label.y + label.height, 'Stack label must sit above the actual public face')
+    > 42 |         .toBeLessThanOrEqual(face.y - 2);
+         |          ^
+      43 |       expect
+      44 |         .soft(face.y - label.y - label.height, 'Stack label must remain adjacent')
+      45 |         .toBeLessThan(20);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-public.spec.ts:42:10
+
+    Error Context: test-results\table-public-two-seat-publ-02310-s-the-pile-not-local-stumps\error-context.md
+
+  1 failed
+    tests\browser\table-public.spec.ts:9:1 › two-seat public face stays hand-readable and its label identifies the pile, not local stumps 

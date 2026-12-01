@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
 import { expectPhysicalHandEndpoint } from './table-motion-helpers.ts';
+import { publicFaceBounds } from './table-public-helpers.ts';
 import { setupGraphical as setup, deal, roomAction } from './dealing-helpers.ts';
 import { installScenario } from './play-fixture.ts';
 import { scenario, heart, club } from '../../src/game/testing/scenarios.ts';
@@ -191,17 +192,17 @@ for (const [count, width, height] of [
       );
       const page = pages[0]!;
       await ready(page);
+      const oldPile = await publicFaceBounds(page);
       await take(page);
       const overlay = page.getByTestId('table-pickup-card');
       await expect(overlay).toHaveText('6 of hearts');
-      // Three pre-action cards put the bottom 0.32 card-widths left of center.
-      // The final two-card table would incorrectly give only 0.16.
+      // The bottom card starts at the left edge of the actual pre-action pile,
+      // independent of viewport-dependent fan spacing or the new table size.
       const source = (await overlay.boundingBox())!;
-      const field = (await page.locator('.table-field').boundingBox())!;
-      expect((field.x + field.width / 2 - source.x - source.width / 2) / source.width).toBeCloseTo(
-        0.32,
-        2,
-      );
+      expect(Math.abs(source.x - oldPile.x)).toBeLessThan(2);
+      expect(Math.abs(source.y - oldPile.y)).toBeLessThan(2);
+      expect(Math.abs(source.height - oldPile.height)).toBeLessThan(2);
+      expect(source.width).toBeGreaterThanOrEqual(70);
       expect(
         await overlay.evaluate(
           (el) => el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth,

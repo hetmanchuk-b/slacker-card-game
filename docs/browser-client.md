@@ -22,6 +22,8 @@ Graphics initialize only on entering the viewport; deferred updates coalesce to 
 
 [11.2 acceptance](stage-11-2-acceptance.md) owns the executed gates, real-versus-fixture distinction, failed-run qualifications and limitations. [Table presentation](table-presentation.md) remains the approved target, not a claim that all artwork/layout/input/animation requirements have shipped.
 
+The bounded [VF07 public-card correction](evidence/stage-11-shell-wip/public-readability/README.md) now sizes current public meshes at72–84 CSSpx wide with a viewport-bounded bottom→top fan and a projected label immediately above it. The same placement/sizing feeds play/pickup/discard overlays and the existing table-drop anchor. Deck/stump sources, private-card projection, command semantics, immediate receipts, disclosure/reset fences, HTML ordered public list and renderer recovery remain unchanged. Retained pixel/browser evidence is not human visual acceptance or whole-shell release certification.
+
 ## Table click equivalence — 11.3
 
 Deck and own-stump raycasts use current authorized handles and invoke the existing `GameConnection` methods, without turn/beat/opening-right inference. Own hand-tray buttons reuse `CardDrag` native click/keyboard behavior and have distinct accessible names; original HTML controls stay available. Bottom pickup is still explicit, with no table-card selector. The confirmed lobby spans the existing main grid width for usable desktop targets; undersized mouse/pen (<24px) or touch (<44px) meshes and label-covered points remain noninteractive. Hover outlines indicate sources, never legality or hidden faces.

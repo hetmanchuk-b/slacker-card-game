@@ -78,6 +78,10 @@ The [current architecture](architecture.md) and linked module contracts own engi
 
 [Current triage evidence](evidence/stage-11-shell-wip/mvp-triage/README.md) reuses seven existing real/projected browser cases plus two temporary real guest room-entry probes. All nine passed, with durable2/4/8-seat, desktop/narrow, large-hand, open-panel and pending-play captures. No rules/runtime/test-suite behavior changed. Public-card readability is still a confirmed visual defect despite existing containment/DOM tests; natural-wood/coherence and human VF02 acceptance remain pending. These are not full-match/reconnect/successor/deployment or human acceptance results.
 
+### Stage11 VF07 public-card readability / stack identification
+
+`tests/browser/table-public.spec.ts` uses real guest bootstrap plus explicitly projected2/4/8-seat current public piles at1280×1000,360×800 and320×640. Browser pixels verify a full-size public-face floor (height prevents a tiny-card fan from passing on total width), adjacent above-pile label, no own-stump/seat-status collision, no overflow/panel-driven refit, zero incidental commands and other-viewer hand privacy. Pickup/discard tests now compare affected endpoints to actual pre-action public-pile/closed-discard pixels rather than old fixed world-card ratios. [VF07 evidence](evidence/stage-11-shell-wip/public-readability/README.md) owns red/green captures,71/72 broad result, test-only first-card readiness correction and5/5 final stump checks, plus fresh repository check with9 DB skips. No gameplay rule changed; human readability/whole-screen flicker acceptance remains pending, and no all-green broad rerun is claimed.
+
 ## Scenario coverage
 
 | Scenario in `game-scenarios.md` | Planned executable coverage | Stage |

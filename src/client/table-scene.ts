@@ -247,6 +247,31 @@ export function createTableScene(canvas: HTMLCanvasElement) {
       surfaces.push(mesh);
       return mesh;
     }
+    // Keep public indices comparable to the full-size local hand, without
+    // changing the camera, other piles or deck/stump sources. Bound the fan
+    // between the deck/discard zones; every card remains in the HTML list.
+    function tableCard(index: number, count: number) {
+      const scale = (Math.min(84, Math.max(72, width / 5)) * (camera.right - camera.left)) / width;
+      const step =
+        count > 1 ? Math.min(scale * 0.32, Math.max(0, 6.6 - scale - 0.4) / (count - 1)) : 0;
+      // A little space toward the far side keeps enlarged faces clear of the
+      // existing full-size local stump targets even at 320px width.
+      return { x: (index - (count - 1) / 2) * step, y: 0.6, z: 0.08 + index * 0.02, scale };
+    }
+    function tableProjection(index: number, count: number) {
+      const { x, y, z, scale } = tableCard(index, count);
+      const center = new THREE.Vector3(x, y, z).project(camera);
+      const top = new THREE.Vector3(x - scale / 2, y + scale * 0.7, z).project(camera);
+      const bottom = new THREE.Vector3(x + scale / 2, y - scale * 0.7, z).project(camera);
+      return {
+        x: ((center.x + 1) * width) / 2,
+        y: ((1 - center.y) * height) / 2,
+        left: ((top.x + 1) * width) / 2,
+        top: ((1 - top.y) * height) / 2,
+        width: ((bottom.x - top.x) * width) / 2,
+        height: ((top.y - bottom.y) * height) / 2,
+      };
+    }
     function handBounds(id: string): HandTarget | null {
       const mesh = handMeshes.get(id);
       if (!mesh) return null;
@@ -435,9 +460,10 @@ export function createTableScene(canvas: HTMLCanvasElement) {
             targets.set(deck, { type: 'draw-card' });
           }
           if (state.discardCount) cardAt(3.8, 0, 0.06);
-          state.table.forEach((c, i) =>
-            cardAt((i - (state.table.length - 1) / 2) * 0.32, 0, 0.08 + i * 0.02, 0, c),
-          );
+          state.table.forEach((c, i) => {
+            const { x, y, z, scale } = tableCard(i, state.table.length);
+            cardAt(x, y, z, 0, c).scale.setScalar(scale);
+          });
           layoutHand();
         }
         return render();
@@ -496,16 +522,12 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         if (!hand || !table) return null;
         const index = table.findIndex((card) => card.id === cardId);
         // A fresh public played face may already have left in the atomic action.
-        const point = new THREE.Vector3(
-          index < 0 ? 0 : (index - (table.length - 1) / 2) * 0.32,
-          0,
-          index < 0 ? 0.08 : 0.08 + index * 0.02,
-        ).project(camera);
+        const point = tableProjection(index < 0 ? 0 : index, index < 0 ? 1 : table.length);
         return {
           from: hand.to,
-          to: { x: ((point.x + 1) * width) / 2, y: ((1 - point.y) * height) / 2 },
-          width: hand.width / 1.3,
-          height: hand.height / 1.3,
+          to: { x: point.x, y: point.y },
+          width: point.width,
+          height: point.height,
           seat: hand.seat,
         };
       },
@@ -514,12 +536,12 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         if (!hand || tableSize < 1) return null;
         // Source is the bottom of the explicitly observed pre-pickup stack,
         // not the (possibly empty/new-round) final table.
-        const point = new THREE.Vector3(-((tableSize - 1) / 2) * 0.32, 0, 0.08).project(camera);
+        const point = tableProjection(0, tableSize);
         return {
-          from: { x: ((point.x + 1) * width) / 2, y: ((1 - point.y) * height) / 2 },
+          from: { x: point.x, y: point.y },
           to: hand.to,
-          width: hand.width / 1.3,
-          height: hand.height / 1.3,
+          width: point.width,
+          height: point.height,
           seat: hand.seat,
         };
       },
@@ -572,11 +594,12 @@ export function createTableScene(canvas: HTMLCanvasElement) {
           const point = new THREE.Vector3(x, y, z).project(camera);
           return { x: ((point.x + 1) * width) / 2, y: ((1 - point.y) * height) / 2 };
         };
+        const card = tableProjection(0, 1);
         return {
-          from: project(0, 0, 0.08),
+          from: { x: card.x, y: card.y },
           to: project(3.8, 0, 0.06),
-          width: project(0.5, 0, 0.08).x - project(-0.5, 0, 0.08).x,
-          height: project(0, -0.7, 0.08).y - project(0, 0.7, 0.08).y,
+          width: card.width,
+          height: card.height,
           seat: null,
         };
       },
@@ -611,9 +634,18 @@ export function createTableScene(canvas: HTMLCanvasElement) {
       handAnchor() {
         return { x: width / 2, y: height - 112 };
       },
+      tableLabel() {
+        const count = Math.max(1, snapshot?.state?.table.length ?? 0);
+        const first = tableProjection(0, count);
+        const last = tableProjection(count - 1, count);
+        return {
+          x: (first.left + last.left + last.width) / 2,
+          y: Math.min(first.top, last.top) - 6,
+        };
+      },
       tableAnchor() {
-        const p = new THREE.Vector3(0, 0, 0.1).project(camera);
-        return { x: ((p.x + 1) * width) / 2, y: ((1 - p.y) * height) / 2 };
+        const p = tableProjection(0, 1);
+        return { x: p.x, y: p.y };
       },
       stumpTargets(): TableHit[] {
         return surfaces.flatMap((s) => {

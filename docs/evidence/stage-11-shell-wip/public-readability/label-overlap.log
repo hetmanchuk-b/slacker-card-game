@@ -1,0 +1,41 @@
+
+Running 7 tests using 1 worker
+
+  ok 1 tests\browser\table-discard.spec.ts:131:3 › projected 4-seat discard retains fixed N through exits and a back-only path at 1280px (10.5s)
+  ok 2 tests\browser\table-discard.spec.ts:131:3 › projected 8-seat discard retains fixed N through exits and a back-only path at 360px (21.4s)
+  ok 3 tests\browser\table-pickup.spec.ts:166:3 › projected 4-seat pickup uses the old bottom position and scales its face at 1280px (9.8s)
+01:18:49 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+01:18:49 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 4 tests\browser\table-pickup.spec.ts:166:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px (23.5s)
+  ok 5 tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps (5.4s)
+  ok 6 tests\browser\table-public.spec.ts:10:3 › 4-seat public faces stay hand-readable and their label identifies the pile, not local stumps (10.6s)
+  x  7 tests\browser\table-public.spec.ts:10:3 › 8-seat public faces stay hand-readable and their label identifies the pile, not local stumps (24.7s)
+
+
+  1) tests\browser\table-public.spec.ts:10:3 › 8-seat public faces stay hand-readable and their label identifies the pile, not local stumps 
+
+    Error: Public label must not cover seat status
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      63 |               b.y + b.height <= label.y,
+      64 |             'Public label must not cover seat status',
+    > 65 |           ).toBe(true);
+         |             ^
+      66 |         }
+      67 |         await expect(page.getByTestId('public-table')).toContainText('6 of clubs');
+      68 |         await expect(pages[1]!.getByTestId('table-private-hand')).not.toContainText('6 of hearts');
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-public.spec.ts:65:13
+
+    Error Context: test-results\table-public-8-seat-public-fc173-s-the-pile-not-local-stumps\error-context.md
+
+  1 failed
+    tests\browser\table-public.spec.ts:10:3 › 8-seat public faces stay hand-readable and their label identifies the pile, not local stumps 
+  6 passed (1.8m)

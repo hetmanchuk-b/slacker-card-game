@@ -9,6 +9,7 @@ import {
   roomAction,
 } from './dealing-helpers.ts';
 import { installScenario } from './play-fixture.ts';
+import { discardPileBounds } from './table-public-helpers.ts';
 import { scenario, heart, club } from '../../src/game/testing/scenarios.ts';
 
 async function freeze(page: Page) {
@@ -174,12 +175,16 @@ for (const [count, width, height] of [
       const field = (await page.locator('.table-field').boundingBox())!;
       const from = (await overlay.boundingBox())!;
       expect(Math.abs(from.x + from.width / 2 - field.x - field.width / 2)).toBeLessThan(1);
+      expect(from.width).toBeGreaterThanOrEqual(70);
+      const discard = await discardPileBounds(page);
       await overlay.evaluate((el) => {
         el.getAnimations()[0]!.currentTime = 180;
       });
       const to = (await overlay.boundingBox())!;
-      // Approved discard pile is 3.8 standard-card widths to the right of center.
-      expect((to.x - from.x) / from.width).toBeCloseTo(3.8, 2);
+      // Destination is the actual closed pile, not a multiple of the now
+      // enlarged public-face width. Its own hidden backs stay standard-sized.
+      expect(Math.abs(to.x + to.width / 2 - discard.x - discard.width / 2)).toBeLessThan(2);
+      expect(Math.abs(to.y + to.height / 2 - discard.y - discard.height / 2)).toBeLessThan(2);
       await overlay.evaluate((el) => {
         el.getAnimations()[0]!.currentTime = 90;
       });

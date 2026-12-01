@@ -47,6 +47,11 @@ test('projected off-turn legal opening uses the chosen old own slot, only owner 
     await open(pages[0]!, 2);
     const own = pages[0]!.getByTestId('table-open-card');
     const other = pages[1]!.getByTestId('table-open-card');
+    // The hand starts empty. Observe the newly painted, enabled card before
+    // measuring its endpoint; dispatch completion alone is not painted delivery.
+    await expect(
+      pages[0]!.getByRole('button', { name: 'Play 7 of clubs from table hand', exact: true }),
+    ).toBeEnabled();
     await expectPhysicalHandEndpoint(pages[0]!, own, true);
     await expect(own).toHaveText('7 of clubs');
     await expect(other).toBeEmpty();
@@ -55,9 +60,6 @@ test('projected off-turn legal opening uses the chosen old own slot, only owner 
     await expect(pages[0]!.getByTestId('table-private-hand')).toContainText('7 of clubs');
     await expect(pages[0]!.getByTestId('table-stump-source')).toHaveCount(1);
     await expect(pages[0]!.getByTestId('move-result')).toContainText('accepted');
-    await expect(
-      pages[0]!.getByRole('button', { name: 'Play 7 of clubs from table hand', exact: true }),
-    ).toBeEnabled();
     await expect(pages[1]!.getByTestId('table-presentation')).not.toContainText('7 of clubs');
     expect(JSON.stringify(fixture.packets[1])).not.toContain('"rank":7');
     const source = (await own.boundingBox())!;

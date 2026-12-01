@@ -1,0 +1,16 @@
+
+Running 5 tests using 1 worker
+
+  ok 1 tests\browser\table-stump.spec.ts:29:1 › projected off-turn legal opening uses the chosen old own slot, only owner face and immediate committed hand without replay (5.2s)
+  ok 2 tests\browser\table-stump.spec.ts:90:1 › opening travel cancels on newer actions, resize, epoch, reduced motion and graphics failure without recovery replay (11.2s)
+  ok 3 tests\browser\table-stump.spec.ts:146:3 › projected 4-seat opening retains the old slot and readable owner face at 1280px (11.3s)
+01:38:24 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+01:38:24 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 4 tests\browser\table-stump.spec.ts:146:3 › projected 8-seat opening retains the old slot and readable owner face at 360px (25.4s)
+  ok 5 tests\browser\table-stump.spec.ts:209:1 › real HTTPS/PostgreSQL illegal stump peek remains a dismissible private notice, never opening motion or replay (36.0s)
+
+  5 passed (1.5m)

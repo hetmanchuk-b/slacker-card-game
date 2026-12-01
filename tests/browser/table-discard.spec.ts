@@ -267,6 +267,12 @@ test('real HTTPS/PostgreSQL native play reaches a committed discard with immedia
       await ready(actor);
       await actor.getByRole('button', { name, exact: true }).click();
       await expect
+        .poll(
+          () => sent.filter((type) => ['play-card', 'take-bottom', 'open-stump'].includes(type)),
+          'each deliberate move must reach the existing transport exactly once',
+        )
+        .toEqual(expected);
+      await expect
         .poll(async () => Number(await actor.getByTestId('game-version').innerText()))
         .toBeGreaterThan(version);
       const next = await actor.getByTestId('game-version').innerText();

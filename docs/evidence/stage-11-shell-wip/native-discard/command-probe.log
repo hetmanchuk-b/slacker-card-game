@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\browser\table-discard.spec.ts:202:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay (35.8s)
+  ok 2 tests\browser\table-discard.spec.ts:202:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay (34.5s)
+  ok 3 tests\browser\table-discard.spec.ts:202:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay (34.7s)
+
+  3 passed (1.8m)

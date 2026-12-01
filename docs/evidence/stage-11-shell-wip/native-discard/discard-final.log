@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker
+
+  ok 1 tests\browser\table-discard.spec.ts:50:1 › projected discard is one back-only committed stack cue alongside the fresh played face, never delaying input or replaying (4.3s)
+  ok 2 tests\browser\table-discard.spec.ts:100:1 › projected pickup-empty boundary never becomes discard motion, including automatic pickup chains (8.8s)
+  ok 3 tests\browser\table-discard.spec.ts:130:3 › projected 4-seat discard retains fixed N through exits and a back-only path at 1280px (8.6s)
+  ok 4 tests\browser\table-discard.spec.ts:130:3 › projected 8-seat discard retains fixed N through exits and a back-only path at 360px (18.1s)
+  ok 5 tests\browser\table-discard.spec.ts:202:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay (37.2s)
+  ok 6 tests\browser\table-discard.spec.ts:309:1 › projected final discard survives match completion only as a fresh cue and clears on reduced motion and graphics recovery (4.6s)
+
+  6 passed (1.4m)

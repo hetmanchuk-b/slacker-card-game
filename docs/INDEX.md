@@ -25,11 +25,11 @@
 
 | Document | Purpose / owner | When to read | Class |
 | --- | --- | --- | --- |
-| [Stage11](stages/stage-11.md) | Three.js/presentation requirements, approval gate and stage exit criteria | Stage11 planning or approved increment; not implicit implementation permission | Authoritative planned |
+| [Stage11](stages/stage-11.md) | Existing shell/presentation requirements, MVP priorities, retained visual backlog and approval/exit gates | Stage11 planning or approved increment; not implicit implementation permission | Authoritative planned |
 | [Table presentation](table-presentation.md) | Stage11 approved visual/interaction specification, P1–P6 decisions, cosmetic tuning latitude and drag-preview guarantees | An explicitly authorized Stage11 increment; design approval is not implementation permission | Authoritative approved presentation specification; 11.1 complete |
-| [Stage11a](stages/stage-11a.md) | Unchanged result/minigame requirements, approved parameters and unresolved gates | Only relevant post-game planning/decision work | Authoritative planned, partially decision-gated |
-| [Stage12](stages/stage-12.md) | Unchanged hardening/release/security/deployment/manual acceptance | Release planning after dependencies; existing checks do not waive these | Authoritative planned |
-| [Completion gates](stages/completion-gates.md) | Original milestones and global completion checklist | Scope/exit review for a remaining stage | Authoritative cross-stage |
+| [Stage11a](stages/stage-11a.md) | Preserved post-MVP result/minigame requirements, approved parameters and unresolved gates; not an MVP dependency | Only relevant post-game planning/decision work | Authoritative post-MVP, partially decision-gated |
+| [Stage12](stages/stage-12.md) | Mandatory MVP release/security/deployment/manual acceptance separated from post-MVP hardening | Release planning after dependencies; existing checks do not waive these | Authoritative planned |
+| [Completion gates](stages/completion-gates.md) | MVP milestones and concise release checklist; preserved post-MVP obligations | Scope/exit review for a remaining stage | Authoritative cross-stage |
 
 ## Gameplay and decisions
 
@@ -40,7 +40,7 @@
 | [Decision register](open-decisions.md) | D001–D013 approval scope/amendments; route open revision1.4 questions | Check a rule/design decision or contradiction; don't infer new approval | Authoritative decisions |
 | [Capture ADR](transport-capture-adr.md) | Approved immutable ownership, timing, accounting, lifetimes and adopted bounds | Capture/publication/resource change or relevant regression only | Authoritative approved architecture |
 
-Rules express approved product behavior, not automatic shipped status. Current executable repetition results remain revision1.3 until the gated Stage11a work. A historical decision's narrow original scope does not undo its recorded later amendments.
+Rules express approved product behavior, not automatic shipped status. The MVP explicitly retains executable revision1.3 results; gated Stage11a and associated revision1.4 changes are post-MVP, not release prerequisites. A historical decision's narrow original scope does not undo its recorded later amendments.
 
 ## Current architecture and contracts
 

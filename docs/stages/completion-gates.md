@@ -1,28 +1,35 @@
 # Shared milestones and completion gates
 
-**Class:** Active cross-stage acceptance requirements. Milestone definitions below are not completion claims. **Owner:** this file owns the stage requirements/dependencies/exit criteria below; the [roadmap](../../IMPLEMENTATION_PLAN.md) owns current status. Consult [shared completion gates](completion-gates.md) and the [documentation index](../INDEX.md) for applicable contracts.
+**Class:** Active cross-stage acceptance requirements. **Owner:** shared milestones and MVP checklist; the [roadmap](../../IMPLEMENTATION_PLAN.md) owns status/order. The playable-MVP product amendment supersedes the former mandatory11→11a→12 release chain. No checkbox below is a completion claim.
 
-The following body is extracted verbatim (apart from normalized line endings) from `IMPLEMENTATION_PLAN.md` at `9de7104`. Checkboxes record the original approval state, not newly completed implementation. Resolve open decisions through [the decision register](../open-decisions.md) and the referenced approved rules; never infer them from an archive.
+## Milestones
 
----
-
-## 3. Milestones
-
-| Milestone | Completed stages | Demonstrable result |
+| Milestone | Stages | Demonstrable result |
 | --- | --- | --- |
-| A — Rules engine | 1–5 | Deterministic game with all core rules and punishments |
-| B — Recoverable runtime | 6–7 | Correct timers, durable branches, restart, owner rollback |
-| C — Functional online game | 8–10 | Full multiplayer table, chat, history, reconnection, bots |
-| D — Three.js game and post-game minigame | 11, 11a | 3D multiplayer presentation and the agreed deck-strike minigame |
-| E — Release candidate | 12 | Tested, deployable, observable complete game |
+| A — Rules engine | 1–5 | Deterministic core rules and punishments |
+| B — Recoverable runtime | 6–7 | Correct timers, durable branches, restart and rollback |
+| C — Functional online game | 8–10 | Multiplayer, chat, history, reconnect and bots |
+| D — Playable coherent shell | 11 MVP scope | Readable, stable, fullscreen tabletop with practical controls |
+| E — MVP release | 12-MVP after D | Secure deployment and real multiplayer playtest; **no11a dependency** |
+| Post-MVP | 11a, deferred11/12 work | Revision1.4 minigame/results, final polish and expanded hardening |
 
-## 4. Completion checklist
+## MVP acceptance checklist
 
-- [ ] Every agreed rule has an executable test or a documented manual social-rule check.
-- [ ] Every documented scenario is represented in the test matrix.
-- [ ] Hidden information remains private in live play, reconnects, logs, and every history branch.
-- [ ] Intended illegal actions are possible and receive the agreed consequences.
-- [ ] Replay, rollback, random outcomes, timers, and repetition counts behave consistently.
-- [ ] Full matches work at every supported seat count, not only 2 and 4.
-- [ ] The post-game minigame follows the confirmed strike, dodge, card-count, and multiple-loser rules; revision 1.4 outcomes are covered by tests.
-- [ ] Documentation matches shipped behavior; no unapproved gameplay changes were introduced.
+- [ ] Real guests can create a room, share/join it, agree terms and start; current guest/session-to-seat authority remains secure.
+- [ ] A full match and successor match work through the current UI with revision1.3 results. Core rules and intended punishable actions remain available; procedures/results are understandable.
+- [ ] Current2/4/8-seat desktop/narrow checks demonstrate readable cards/state, stable presentation, reachable controls and large-hand access. Practical keyboard/HTML fallback and reduced motion remain usable; no disruptive known flicker. Human running-game review confirms a coherent wooden-table/fullscreen experience, not pixel-perfect art.
+- [ ] Hidden information remains private in live views, errors, reconnect, logs and history/rollback; no known critical security defect remains.
+- [ ] Existing deterministic replay, atomic persistence, receipts, branches, randomness, timers, rollback, reconnect and recovery guarantees remain intact; ordinary interruption/rejoin works without duplicate actions or stale UI.
+- [ ] Fresh repository checks and applicable critical multiplayer/browser/real-PostgreSQL gates pass on the release candidate. Retain all existing tests; reuse valid unchanged evidence and explicitly list skips/fixtures/unavailable checks. Any critical privacy/state/recovery regression blocks release.
+- [ ] Secure basic deployment verifies TLS, credential/origin controls, restricted/redacted data/logs, migrations, backups/restore, health and graceful restart/recovery; development/test fixtures are not exposed.
+- [ ] A real manual multiplayer playtest on the intended deployment completes a match, interruption/rejoin and another match; bounded checks cover house rules, deliberate violations, procedures, withdrawal, bots and rollback. Record findings and fix release-critical issues.
+- [ ] Documentation/coverage match shipped scope, deferred work is explicit, focused review findings are settled and release approval is recorded.
+
+Supported2–8-seat engine/match evidence remains valid within its recorded boundaries;2/4/8 presentation checks do not shrink supported player counts. The checklist requires critical integration evidence, not a new exhaustive certification campaign.
+
+## Preserved post-MVP obligations
+
+- Every approved future rule/scenario eventually receives executable coverage or a documented manual social-rule check. Existing core coverage remains mandatory; future revision1.4 rules are not MVP behavior.
+- Stage11a's confirmed strike/dodge/count/multiple-loser rules and revision1.4 outcomes remain specified and decision-gated, **not MVP exit checks**. Its future next-match gate does not apply to the current successor flow.
+- Physical-device testing/private-LAN HTTPS, comprehensive cross-browser and expanded accessibility certification, extra fleet-scale stress, speculative optimization and nonessential effects are deferred, not passed.
+- Proposed additional deferrals pending approval: mandatory final-art replacement/dimensional perfection and new exhaustive scenario/fuzz/capacity campaigns beyond existing evidence and critical regression gaps. Do not disable tests or waive concrete defects to fit the MVP.

@@ -1,5 +1,7 @@
 # Специфікація гри «Пеньки»
 
+**MVP implementation status:** keep the implemented revision1.3 results, including repetition draws. The entire §16 post-game minigame and associated revision1.4 result changes are explicitly deferred post-MVP, not release prerequisites. This preserves future approved rules/parameters without activating them or changing current gameplay. The future §16.7 next-match gate does not apply to the MVP. See [Stage11a](stages/stage-11a.md) and [MVP gates](stages/completion-gates.md).
+
 Редакція 1.4 — додано задум післяігрової мінігри та програш усіх учасників, що залишилися при нічиїй. Ці доповнення ще не реалізовані; механіка мінігри потребує уточнень у §16.5.
 
 При суперечності з попередніми формулюваннями застосовується цей документ. Невизначені випадки перелічені в кінці; вони не є прихованими новими правилами.

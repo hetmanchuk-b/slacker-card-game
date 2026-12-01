@@ -2,7 +2,15 @@
 
 **Owner:** D001–D013 approval text and scope/amendments, retained below without changing any decision. All listed D-decisions are approved; origin-slice exclusions (for example “not implemented” at the time of approval) are historical scope, not today's architecture or a fresh authorization. [The roadmap](../IMPLEMENTATION_PLAN.md) owns implemented status; the [capture ADR](transport-capture-adr.md) owns its separately approved design.
 
-Remaining revision1.4 mechanics are not silently resolved here: follow [rules§16.5](game-rules.md#165-питання-до-реалізації), the unchanged [Stage11a specification](stages/stage-11a.md) and the existing operator approval workflow. Preserve already approved parameters/decisions. New contradictions require a decision before affected implementation, not reinterpretation of an archived checkpoint.
+Remaining revision1.4 mechanics are not silently resolved here: follow [rules§16.5](game-rules.md#165-питання-до-реалізації), the preserved post-MVP [Stage11a specification](stages/stage-11a.md) and the existing operator approval workflow. Preserve already approved parameters/decisions. New contradictions require a decision before affected implementation, not reinterpretation of an archived checkpoint.
+
+## D014 — Playable-MVP product priority and release boundary
+
+**Approved by the user's product-priority instruction:** ship the existing coherent multiplayer shell; remove Stage11a from the MVP/release-critical path; defer the entire minigame and associated revision1.4 result changes while preserving its specification; retain revision1.3 results and guest authentication; defer username/PIN, physical-device/private-LAN HTTPS, comprehensive cross-browser/expanded accessibility certification, speculative optimization, additional fleet stress and nonessential effects. Preserve working functionality/tests, authoritative rules/intended violations, privacy, replay/state integrity, persistence/reconnect/recovery, essential security/regression gates, secure basic deployment and a real manual multiplayer playtest.
+
+The existing contrast/accessibility implementation slice is committed and verified; this instruction authorizes documentation/planning, **not new feature implementation**. [Roadmap](../IMPLEMENTATION_PLAN.md), [Stage11](stages/stage-11.md), [Stage12](stages/stage-12.md) and [shared gates](stages/completion-gates.md) own the revised scope.
+
+**Additional proposals awaiting approval:** allow coherent/readable provisional art accepted in the running game instead of requiring R5/final-R6 artwork replacement; defer new exhaustive scenario/fuzz/capacity campaigns and infrastructure beyond critical release needs. Existing tests and concrete correctness/security/recovery gaps are not deferred. The ordered remaining increments also await approval. No minigame mechanics, identity architecture or final-asset integration are newly approved.
 
 ## D013 — Exact play/pickup opening proof (prerequisite to10.9)
 

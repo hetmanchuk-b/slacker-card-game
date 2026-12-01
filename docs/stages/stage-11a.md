@@ -1,6 +1,6 @@
 # Stage 11a — detailed requirements
 
-**Class:** Active planned specification; implementation has not started. This migration grants no implementation or design approval. **Owner:** this file owns the stage requirements/dependencies/exit criteria below; the [roadmap](../../IMPLEMENTATION_PLAN.md) owns current status. Consult [shared completion gates](completion-gates.md) and the [documentation index](../INDEX.md) for applicable contracts.
+**Class:** Preserved post-MVP feature specification; implementation has not started. No implementation or design approval is granted by the MVP reprioritization. **Owner:** this file owns the stage requirements/dependencies/exit criteria below; the [roadmap](../../IMPLEMENTATION_PLAN.md) owns current status. Consult [shared completion gates](completion-gates.md) and the [documentation index](../INDEX.md) for applicable contracts.
 
 The following body is extracted verbatim (apart from normalized line endings) from `IMPLEMENTATION_PLAN.md` at `9de7104`. Checkboxes record the original approval state, not newly completed implementation. Resolve open decisions through [the decision register](../open-decisions.md) and the referenced approved rules; never infer them from an archive.
 
@@ -8,7 +8,7 @@ The following body is extracted verbatim (apart from normalized line endings) fr
 
 ## Stage 11a — Post-game deck-strike minigame
 
-**Status:** documented idea only; no implementation authorized by this update.
+**Status:** explicitly deferred in full, including associated revision1.4 repetition/result changes. **Not on the MVP or release-critical path and not a prerequisite for Stage12-MVP.** Keep the implemented revision1.3 results and current next-match flow. Do not delete this specification, approved parameters, working functionality or test coverage. The future minigame next-match gate below applies only when this feature is separately approved and implemented, not to the MVP.
 
 **Depends on:** the functional online game and Stage 11 for final 3D presentation. Resolve `docs/game-rules.md` §16.5 before implementing unresolved mechanics.
 

@@ -1,0 +1,46 @@
+
+Running 2 tests using 1 worker
+
+  x  1 tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (wide) (32.6s)
+  x  2 tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (narrow) (29.5s)
+
+
+  1) tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (wide)
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      88 |       expect(new Set(opacity)).toEqual(new Set(['0']));
+      89 |       // The pending phase has no committed changes or motion to explain different scene pixels.
+    > 90 |       expect(pending.equals(before)).toBe(true);
+         |                                      ^
+      91 |       gate.release!();
+      92 |       await expect(actor.getByTestId('move-result')).toHaveText('Move accepted.');
+      93 |       await expect(actor.getByTestId('public-table')).toContainText(label);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-feedback.spec.ts:90:38
+
+    Error Context: test-results\table-feedback-real-pendin-20296--masks-over-the-scene-wide-\error-context.md
+
+  2) tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (narrow)
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      88 |       expect(new Set(opacity)).toEqual(new Set(['0']));
+      89 |       // The pending phase has no committed changes or motion to explain different scene pixels.
+    > 90 |       expect(pending.equals(before)).toBe(true);
+         |                                      ^
+      91 |       gate.release!();
+      92 |       await expect(actor.getByTestId('move-result')).toHaveText('Move accepted.');
+      93 |       await expect(actor.getByTestId('public-table')).toContainText(label);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-feedback.spec.ts:90:38
+
+    Error Context: test-results\table-feedback-real-pendin-6cb68-asks-over-the-scene-narrow-\error-context.md
+
+  2 failed
+    tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (wide)
+    tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (narrow)

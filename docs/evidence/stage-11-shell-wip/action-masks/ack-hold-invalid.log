@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-feedback.spec.ts:6:1 › real pending play never paints unfocused native source masks over the scene (38.2s)
+
+
+  1) tests\browser\table-feedback.spec.ts:6:1 › real pending play never paints unfocused native source masks over the scene
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('public-table')
+    Expected substring: "6 of hearts"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByTestId('public-table') with timeout 5000ms
+      - waiting for getByTestId('public-table')
+
+
+      67 |     await source.click();
+      68 |     await expect.poll(() => gate.release !== null).toBe(true);
+    > 69 |     await expect(actor.getByTestId('public-table')).toContainText(label);
+         |                                                     ^
+      70 |     await expect(actor.getByTestId('move-result')).toHaveText('Move awaiting confirmation.');
+      71 |     await expect(actor.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
+      72 |     await expect(hand.first()).toBeDisabled();
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-feedback.spec.ts:69:53
+
+    Error Context: test-results\table-feedback-real-pendin-d7232-source-masks-over-the-scene\error-context.md
+
+  1 failed
+    tests\browser\table-feedback.spec.ts:6:1 › real pending play never paints unfocused native source masks over the scene

@@ -733,6 +733,11 @@ dialog::backdrop {
   background: #29221d;
   color: #fffcf3;
 }
+/* Disabled hit surfaces must not paint grey masks over the authoritative scene. */
+.game-shell[data-active='true'] .table-hand-card button:disabled:not(:focus-visible),
+.game-shell[data-active='true'] .table-stump-source:disabled:not(:focus-visible) {
+  opacity: 0;
+}
 .game-shell .table-hand-card button:focus-visible {
   opacity: 1;
   outline-offset: -5px;

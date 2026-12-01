@@ -1,0 +1,12 @@
+
+Running 1 test using 1 worker
+
+pending source opacity [
+  '0', '0', '0', '0', '0',
+  '0', '0', '0', '0', '0',
+  '0', '0', '0', '0', '0',
+  '0', '0', '0'
+]
+  ok 1 tests\browser\table-feedback.spec.ts:6:1 › real pending play never paints unfocused native source masks over the scene (33.6s)
+
+  1 passed (34.5s)

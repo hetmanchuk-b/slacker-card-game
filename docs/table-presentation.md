@@ -117,6 +117,8 @@ Preserve the existing 8 CSSpx drag threshold, post-drag pointer-click suppressio
 
 Target interactive areas of at least 44×44 CSSpx where practical; never rely on sub-24px exposed fan slivers. Use the non-overlapping hand row/HTML alternatives when the scene cannot provide safe targets. Scroll outside gesture sources normally. A narrowly scoped drag source may capture the gesture as today; do not disable touch scrolling/zoom for the whole page or table overview. Keep the existing temporary destination strip for narrow/long pages.
 
+Scene hand/stump HTML hit surfaces remain transparent when natively disabled unless `:focus-visible` requires the accessible keyboard surface. Generic disabled-button dimming must not paint grey masks/labels over authorized scene cards during pending actions. This is presentation only: native disablement, guarded paint fences, singleflight and visible HTML-control pending treatment remain unchanged. [VF02 evidence](evidence/stage-11-shell-wip/action-masks/README.md) records a reproduced mask cause and real UI-dealt visual regression; it does not certify every reported whole-screen flicker resolved.
+
 ## 6. Animation and interruption policy
 
 Game-movement animation explains **already committed** changes; it does not preview authoritative outcomes. The cosmetic pointer-following drag preview (§5) depicts only input intent, never an authoritative move. Use short, restrained ease-out movement, no bounce/physics, camera motion or input locks tied to animation completion. Starting durations: draw/play/pickup/transfer 180–240ms, discard 160–200ms, rejected-attempt settling 100–140ms. These are cosmetic, never gameplay deadlines.

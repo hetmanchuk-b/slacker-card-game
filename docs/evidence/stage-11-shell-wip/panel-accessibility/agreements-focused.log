@@ -1,0 +1,16 @@
+
+Running 11 tests using 1 worker
+
+  ok  1 tests\browser\lobby-agreements.spec.ts:39:1 › owner edits literal text, accepts agreements, preserves an identical save and resets on change (1.4s)
+  ok  2 tests\browser\lobby-agreements.spec.ts:65:1 › different members confirm one epoch concurrently, withdraw only their own consent and reset on a new member (3.0s)
+  ok  3 tests\browser\lobby-agreements.spec.ts:104:1 › stale edits and acceptance require explicit refresh without retargeting a draft or decision (1.5s)
+  ok  4 tests\browser\lobby-agreements.spec.ts:146:1 › lost committed edit and acceptance replies stay uncertain until an explicit fresh read (954ms)
+  ok  5 tests\browser\lobby-agreements.spec.ts:177:1 › UTF-8 validation permits empty text, refresh clears validation, and in-flight requests lock all lobby controls (994ms)
+  ok  6 tests\browser\lobby-agreements.spec.ts:219:1 › failed and successful trusted start preconditions preserve/reset UI consent and expose locked original match terms (1.9s)
+  ok  7 tests\browser\lobby-agreements.spec.ts:297:1 › refresh and an unedited save preserve existing CRLF text exactly (687ms)
+  ok  8 tests\browser\lobby-agreements.spec.ts:321:1 › original match text is a separate read-only panel even when current terms differ (708ms)
+  ok  9 tests\browser\lobby-agreements.spec.ts:356:1 › switching confirmed lobbies discards old drafts, snapshots and owner controls (1.2s)
+  ok 10 tests\browser\lobby-agreements.spec.ts:383:1 › a malformed committed mutation response keeps the local draft copyable but disables stale authority (818ms)
+  ok 11 tests\browser\lobby-agreements.spec.ts:413:1 › malformed/private workflow responses clear authority and never echo diagnostics or issue credentials (808ms)
+
+  11 passed (15.1s)

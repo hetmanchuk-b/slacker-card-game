@@ -66,6 +66,10 @@ The [current architecture](architecture.md) and linked module contracts own engi
 
 `tests/browser/table-feedback.spec.ts` uses two real UI-dealt HTTPS/PostgreSQL games (wide/default motion and narrow/reduced motion), no projected late-game scenario. A transparent proxy holds one actual outgoing play intent while receipts/publications remain live: unchanged hand/stump crops must retain their pixels and unfocused input-overlay opacity must remain0, with native disablement and ordinary HTML dimming intact. Releasing the original intent once verifies accepted public face/ownership and native keyboard focus. [Evidence](evidence/stage-11-shell-wip/action-masks/README.md) owns red/green captures, rejected diagnostic assumptions and41 passing affected browser cases. This verifies one VF02 visual cause, not full whole-screen/human/real-device acceptance or a new gameplay rule.
 
+### Stage11 panel contrast and enlarged-text access
+
+`tests/browser/shell-accessibility.spec.ts` uses real two-seat guest/start bootstrap with an explicit HTTP503 lobby-state read fixture, not an authoritative game-state substitute. It verifies normal error/quiet/link text contrast≥4.5:1 on the opaque game panel (guarded sRGB/transparent-ancestor assumptions), then 200% root-text native keyboard reachability, the initial recipient's scrollable feedback stop, focused control hit points, close/return and an unposted retained draft at1280px/360px. [Panel accessibility evidence](evidence/stage-11-shell-wip/panel-accessibility/README.md) preserves the2.21:1 red, corrected text, test-assumption failures and final30-case gate. This is not a complete contrast/zoom/AT/device audit or new gameplay coverage.
+
 ## Scenario coverage
 
 | Scenario in `game-scenarios.md` | Planned executable coverage | Stage |

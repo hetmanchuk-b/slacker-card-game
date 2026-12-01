@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 1280px (3.5s)
+  ok 2 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 360px (3.8s)
+
+  2 passed (8.5s)

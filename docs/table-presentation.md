@@ -166,6 +166,8 @@ Respect prefers-reduced-motion: no animated travel/lift/fan transitions; snap to
 
 If WebGL initialization fails, context is lost or rendering is unavailable, cancel canvas input/effects and retain a usable HTML game. Offer explicit renderer recovery without reconnecting sockets or replaying actions; recovery reconstructs only current authorized data. No new persisted preference or recovery service is authorized.
 
+Active-shell error text uses the existing warm off-white label color rather than the light page's dark red, preserving normal-text contrast on dark panels. The light pre-game error styling and explicit error text/emphasis remain unchanged. [Panel accessibility evidence](evidence/stage-11-shell-wip/panel-accessibility/README.md) checks opaque HTML error/quiet/link contrast and 200% root-text emulation with native keyboard scrolling, focus, close/return and retained drafts. It does not establish whole-screen geometry, native browser zoom, OS text scale, Forced Colors, AT or physical-device acceptance.
+
 ## 8. Assets and technical implementation limits
 
 - Prefer an original small wood texture and original/procedural shared back pattern. Reuse geometry/materials and a compact face atlas; do not load an elaborate room or asset pack. Card edges, indices and backs must remain crisp at supported display densities.

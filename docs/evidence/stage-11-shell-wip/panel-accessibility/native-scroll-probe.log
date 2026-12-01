@@ -1,0 +1,86 @@
+
+Running 3 tests using 1 worker
+
+temporary failed-focus probe {
+  activeTag: 'DIV',
+  activeName: null,
+  open: true,
+  modal: true,
+  focus: 'DIV',
+  hasFocus: true,
+  inputFocus: false,
+  activeConnected: true
+}
+  x  1 tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px (9.2s)
+  ok 2 tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px (3.4s)
+temporary failed-focus probe {
+  activeTag: 'DIV',
+  activeName: null,
+  open: true,
+  modal: true,
+  focus: 'DIV',
+  hasFocus: true,
+  inputFocus: false,
+  activeConnected: true
+}
+  x  3 tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px (8.4s)
+
+
+  1) tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('dialog', { name: 'Game panel', exact: true }).getByRole('textbox', { name: 'Chat message (required)', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('dialog', { name: 'Game panel', exact: true }).getByRole('textbox', { name: 'Chat message (required)', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Game panel', exact: true }).getByRole('textbox', { name: 'Chat message (required)', exact: true })
+        14 × locator resolved to <textarea id="_r_4_" required="" name="chatText" maxlength="4096"></textarea>
+           - unexpected value "inactive"
+
+
+      65 |       const input = panel.getByRole('textbox', { name: 'Chat message (required)', exact: true });
+      66 |       try {
+    > 67 |         await expect(input).toBeFocused();
+         |                             ^
+      68 |       } catch (error) {
+      69 |         console.log('temporary failed-focus probe', await page.evaluate(() => ({
+      70 |           activeTag: document.activeElement?.tagName,
+        at C:\home\code\vibe\razgildiaj\tests\browser\shell-accessibility.spec.ts:67:29
+
+    Error Context: test-results\shell-accessibility-active-34894-xt-keyboard-access-at-360px\error-context.md
+
+  2) tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('dialog', { name: 'Game panel', exact: true }).getByRole('textbox', { name: 'Chat message (required)', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('dialog', { name: 'Game panel', exact: true }).getByRole('textbox', { name: 'Chat message (required)', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Game panel', exact: true }).getByRole('textbox', { name: 'Chat message (required)', exact: true })
+        14 × locator resolved to <textarea id="_r_4_" required="" name="chatText" maxlength="4096"></textarea>
+           - unexpected value "inactive"
+
+
+      65 |       const input = panel.getByRole('textbox', { name: 'Chat message (required)', exact: true });
+      66 |       try {
+    > 67 |         await expect(input).toBeFocused();
+         |                             ^
+      68 |       } catch (error) {
+      69 |         console.log('temporary failed-focus probe', await page.evaluate(() => ({
+      70 |           activeTag: document.activeElement?.tagName,
+        at C:\home\code\vibe\razgildiaj\tests\browser\shell-accessibility.spec.ts:67:29
+
+    Error Context: test-results\shell-accessibility-active-34894-xt-keyboard-access-at-360px-repeat2\error-context.md
+
+  2 failed
+    tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px
+    tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px
+  1 passed (23.6s)

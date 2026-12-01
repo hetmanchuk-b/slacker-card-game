@@ -1,0 +1,37 @@
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 1280px (3.5s)
+  x  2 tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px (8.1s)
+
+
+  1) tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('dialog', { name: 'Game panel', exact: true }).getByRole('textbox', { name: 'Chat message (required)', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('dialog', { name: 'Game panel', exact: true }).getByRole('textbox', { name: 'Chat message (required)', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Game panel', exact: true }).getByRole('textbox', { name: 'Chat message (required)', exact: true })
+        14 × locator resolved to <textarea id="_r_4_" required="" name="chatText" maxlength="4096"></textarea>
+           - unexpected value "inactive"
+
+
+      63 |       await page.keyboard.press('Tab');
+      64 |       const input = panel.getByRole('textbox', { name: 'Chat message (required)', exact: true });
+    > 65 |       await expect(input).toBeFocused();
+         |                           ^
+      66 |       await expect(input).toBeInViewport({ ratio: 1 });
+      67 |       await page.keyboard.type('Enlarged text draft');
+      68 |       for (const name of ['Post chat message', 'Read chat from beginning', 'Read next chat page']) {
+        at C:\home\code\vibe\razgildiaj\tests\browser\shell-accessibility.spec.ts:65:27
+
+    Error Context: test-results\shell-accessibility-active-34894-xt-keyboard-access-at-360px\error-context.md
+
+  1 failed
+    tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px
+  1 passed (12.6s)

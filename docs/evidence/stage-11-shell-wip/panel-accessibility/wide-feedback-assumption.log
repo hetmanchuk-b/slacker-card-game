@@ -1,0 +1,27 @@
+
+Running 2 tests using 1 worker
+
+  x  1 tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 1280px (30.1s)
+  ok 2 tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px (3.5s)
+
+
+  1) tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 1280px
+
+    Test timeout of 30000ms exceeded.
+
+    Error: browserContext.close: Target page, context or browser has been closed
+
+      101 |       await expect(input).toHaveValue('Enlarged text draft');
+      102 |     } finally {
+    > 103 |       await Promise.all(contexts.map((context) => context.close()));
+          |       ^
+      104 |     }
+      105 |   });
+      106 | }
+        at C:\home\code\vibe\razgildiaj\tests\browser\shell-accessibility.spec.ts:103:7
+
+    Error Context: test-results\shell-accessibility-active-0fd47-t-keyboard-access-at-1280px\error-context.md
+
+  1 failed
+    tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 1280px
+  1 passed (35.3s)

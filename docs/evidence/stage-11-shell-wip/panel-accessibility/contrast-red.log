@@ -1,0 +1,46 @@
+
+Running 2 tests using 1 worker
+
+  x  1 tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 1280px (3.1s)
+  x  2 tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px (3.4s)
+
+
+  1) tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 1280px
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4.5
+    Received:    2.2098879853709215
+
+      47 |       await problem.scrollIntoViewIfNeeded();
+      48 |       await page.screenshot({ path: test.info().outputPath('error.png') });
+    > 49 |       expect(await textContrast(problem, panel)).toBeGreaterThanOrEqual(4.5);
+         |                                                  ^
+      50 |       expect(await textContrast(panel.locator('.quiet').first(), panel)).toBeGreaterThanOrEqual(4.5);
+      51 |       expect(await textContrast(panel.getByRole('link').first(), panel)).toBeGreaterThanOrEqual(4.5);
+      52 |       await panel.getByRole('button', { name: 'Close panel', exact: true }).click();
+        at C:\home\code\vibe\razgildiaj\tests\browser\shell-accessibility.spec.ts:49:50
+
+    Error Context: test-results\shell-accessibility-active-0fd47-t-keyboard-access-at-1280px\error-context.md
+
+  2) tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 4.5
+    Received:    2.2098879853709215
+
+      47 |       await problem.scrollIntoViewIfNeeded();
+      48 |       await page.screenshot({ path: test.info().outputPath('error.png') });
+    > 49 |       expect(await textContrast(problem, panel)).toBeGreaterThanOrEqual(4.5);
+         |                                                  ^
+      50 |       expect(await textContrast(panel.locator('.quiet').first(), panel)).toBeGreaterThanOrEqual(4.5);
+      51 |       expect(await textContrast(panel.getByRole('link').first(), panel)).toBeGreaterThanOrEqual(4.5);
+      52 |       await panel.getByRole('button', { name: 'Close panel', exact: true }).click();
+        at C:\home\code\vibe\razgildiaj\tests\browser\shell-accessibility.spec.ts:49:50
+
+    Error Context: test-results\shell-accessibility-active-34894-xt-keyboard-access-at-360px\error-context.md
+
+  2 failed
+    tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 1280px
+    tests\browser\shell-accessibility.spec.ts:29:3 › active panel error contrast and 200-percent text keyboard access at 360px

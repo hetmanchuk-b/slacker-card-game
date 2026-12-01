@@ -198,6 +198,8 @@ The Stage11 compact keyboard correction keeps the projected hand overlay non-scr
 
 The [VF02 source-mask correction](evidence/stage-11-shell-wip/action-masks/README.md) keeps disabled, unfocused scene hand/stump hit surfaces transparent rather than inheriting generic disabled-button opacity. Native disablement and visible HTML pending feedback are unchanged; keyboard `:focus-visible` still exposes the labelled surface. Real UI-dealt regression cases hold one actual outgoing intent (not authoritative publications/transport receipts), compare unchanged hand/stump pixels while pending, then release it once and verify committed ownership and focus. Broader whole-screen visual feedback remains open for user recheck.
 
+Active-shell `.error` text reuses warm off-white for readable contrast against dark game panels; light pre-game error styling is unchanged. [Panel accessibility evidence](evidence/stage-11-shell-wip/panel-accessibility/README.md) tests the actual error after a labelled HTTP503 read-failure fixture, contrast of selected opaque HTML text, and wide/narrow200% root-text keyboard/draft behavior. Chromium's native focusable overflowing feedback region is preserved, not bypassed by a custom tab engine. Text-size emulation is not native zoom/OS scaling or complete accessibility acceptance.
+
 ## Build, typing and linting
 
 `npm run build` preserves server JS/declarations in `dist/` and additionally builds browser assets in `dist/client/`. Development sources and client sources are excluded from server emission. Vite is not a production asset-hosting policy. No new server API, schema or persistence format is introduced.

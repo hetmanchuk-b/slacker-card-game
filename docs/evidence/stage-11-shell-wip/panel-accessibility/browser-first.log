@@ -1,0 +1,24 @@
+
+Running 19 tests using 1 worker
+
+  ok  1 tests\browser\chat.spec.ts:23:1 › real no-game chat preserves plain text and pages byte-bounded prefixes without treating short pages as complete (2.7s)
+  ok  2 tests\browser\chat.spec.ts:56:1 › explicit game-denial reply fixture leaves real membership chat usable without a game baseline (840ms)
+  ok  3 tests\browser\chat.spec.ts:86:1 › real committed lost chat reply retries the original message ID/text after reconnect without duplicate insertion (2.8s)
+  ok  4 tests\browser\chat.spec.ts:131:1 › real retained chat keeps its original game context after owner rollback to null and state-only reconnect (3.4s)
+  ok  5 tests\browser\game-shell.spec.ts:8:1 › active match is a viewport game with stable composition and on-demand native panels (10.6s)
+  ok  6 tests\browser\game-shell.spec.ts:59:1 › physical hand pointer play dispatches once and narrow panels preserve D002 and modal focus (4.8s)
+  ok  7 tests\browser\game-shell.spec.ts:101:1 › large scene hand scrolls without commands; keyboard reveals offscreen sources; graphics loss exposes HTML controls (4.7s)
+  ok  8 tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves (4.2s)
+  ok  9 tests\browser\game-shell.spec.ts:198:1 › physical card edge cannot cover the opaque navy deck surface (3.1s)
+  ok 10 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 1280px (3.8s)
+  ok 11 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 360px (4.2s)
+  ok 12 tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle (4.3s)
+  ok 13 tests\browser\table-hand.spec.ts:66:1 › all 36 full-size hand sources remain reachable on narrow touch layout without scroll or focus commands (5.4s)
+  ok 14 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 360x800 (7.7s)
+  ok 15 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 800x360 (6.5s)
+  ok 16 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 360x320 (7.1s)
+  ok 17 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 320x640 (6.1s)
+  ok 18 tests\browser\table-hand.spec.ts:213:1 › same-count state-only hand replacement and reorder repaint current faces, cancel held input and release obsolete textures without idle redraws (4.5s)
+  ok 19 tests\browser\table-hand.spec.ts:306:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates (3.7s)
+
+  19 passed (1.5m)

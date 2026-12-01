@@ -37,7 +37,7 @@
 | --- | --- | --- | --- |
 | [Game rules](game-rules.md) | Complete approved gameplay revision1.4, including explicit future questions/parameters | Rule-affecting task; full relevant context, not excerpts that hide exceptions | Authoritative; future portions gated |
 | [Scenarios](game-scenarios.md) | Complete worked scenarios and approved expected consequences | Gameplay/acceptance work; pair with rules | Authoritative examples |
-| [Decision register](open-decisions.md) | D001–D013 approval scope/amendments; route open revision1.4 questions | Check a rule/design decision or contradiction; don't infer new approval | Authoritative decisions |
+| [Decision register](open-decisions.md) | D001–D014 approval scope/amendments; route open revision1.4 questions | Check a rule/design decision or contradiction; don't infer new approval | Authoritative decisions |
 | [Capture ADR](transport-capture-adr.md) | Approved immutable ownership, timing, accounting, lifetimes and adopted bounds | Capture/publication/resource change or relevant regression only | Authoritative approved architecture |
 
 Rules express approved product behavior, not automatic shipped status. The MVP explicitly retains executable revision1.3 results; gated Stage11a and associated revision1.4 changes are post-MVP, not release prerequisites. A historical decision's narrow original scope does not undo its recorded later amendments.

@@ -1,0 +1,16 @@
+[
+  {
+    "role": "owner",
+    "width": 360,
+    "height": 800,
+    "scrollWidth": 360,
+    "scrollHeight": 5108
+  },
+  {
+    "role": "friend",
+    "width": 360,
+    "height": 800,
+    "scrollWidth": 360,
+    "scrollHeight": 4415
+  }
+]

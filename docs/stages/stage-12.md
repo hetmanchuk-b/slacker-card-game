@@ -33,7 +33,7 @@
 
 Approved deferrals: comprehensive cross-browser/expanded accessibility certification; physical-device/private-LAN HTTPS work; additional fleet-scale stress/capacity expansion; speculative optimization and nonessential effects. Basic public-deployment TLS above is **not** the deferred private-LAN development setup.
 
-Additional proposed deferrals, pending approval:
+Additional deferrals approved by the user, unless a concrete MVP blocker requires them:
 
 - New exhaustive automation of every documented scenario through every layer; existing engine/scenario coverage and critical browser paths remain release gates.
 - Expanded generated/adversarial fuzz campaigns beyond existing conservation, turn/N, replay, rollback and security suites, unless a concrete gap threatens correctness/security.

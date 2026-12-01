@@ -1,0 +1,12 @@
+
+Running 7 tests using 1 worker
+
+  ok 1 tests\browser\game-shell.spec.ts:101:1 › large scene hand scrolls without commands; keyboard reveals offscreen sources; graphics loss exposes HTML controls (5.2s)
+  ok 2 tests\browser\game-shell.spec.ts:335:3 › real 4-seat dealing to graphical shell, stable panels and browser visual evidence (36.6s)
+  ok 3 tests\browser\game-shell.spec.ts:335:3 › real 8-seat dealing to graphical shell, stable panels and browser visual evidence (1.2m)
+  ok 4 tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (wide) (32.5s)
+  ok 5 tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (narrow) (29.2s)
+  ok 6 tests\browser\table-presentation.spec.ts:71:3 › 4-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (10.2s)
+  ok 7 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (22.2s)
+
+  7 passed (3.5m)

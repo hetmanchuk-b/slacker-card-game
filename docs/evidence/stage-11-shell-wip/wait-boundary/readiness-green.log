@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 tests\browser\bootstrap-readiness.spec.ts:6:1 › eight-seat bootstrap lets existing viewers catch up between explicit resyncs under bounded receipt latency (28.6s)
+
+  1 passed (29.6s)

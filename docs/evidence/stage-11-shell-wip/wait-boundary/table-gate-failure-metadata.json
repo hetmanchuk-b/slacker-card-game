@@ -1,0 +1,427 @@
+[
+  {
+    "page": 0,
+    "status": [
+      "disconnected"
+    ],
+    "paused": [],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      },
+      {
+        "order": 3,
+        "socket": 2,
+        "type": "match-start-ack",
+        "result": "started"
+      },
+      {
+        "order": 4,
+        "socket": 2,
+        "type": "socket-close"
+      },
+      {
+        "order": 5,
+        "socket": 3,
+        "type": "resync-sent"
+      },
+      {
+        "order": 6,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "1107e84d-6cfe-421a-9386-c55c9014ef19:16e20b15-d15f-46e6-80ea-239e259a822c",
+          "sequence": 1
+        },
+        "head": {
+          "gameId": "5474b1cd-f5ad-4ba8-91f8-0eaeccfd2223",
+          "branchId": "bf6ec480-9650-458f-a5b5-af3aa07a8554",
+          "version": 5
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "f46c4053-6000-4bfa-b0c4-cf51bae81dc2",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "68c8d1c7-79c3-436a-a5c1-7bcc5ff266d0",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "a0a24eff-4b2d-4105-bede-6140669227d8",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "a855e735-90f9-4491-b80d-1d4ceefe806a",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "6195db83-bb37-4586-b375-8e1cb53476ff",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "98bedc96-a17d-4896-a520-231927f21614",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "015efcd3-6e36-46ba-90f9-12f5fa38c216",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5471d574-5a15-4a9c-9730-562e49547117",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 7,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "1107e84d-6cfe-421a-9386-c55c9014ef19:16e20b15-d15f-46e6-80ea-239e259a822c",
+          "sequence": 3
+        },
+        "head": {
+          "gameId": "5474b1cd-f5ad-4ba8-91f8-0eaeccfd2223",
+          "branchId": "bf6ec480-9650-458f-a5b5-af3aa07a8554",
+          "version": 6
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "f46c4053-6000-4bfa-b0c4-cf51bae81dc2",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "68c8d1c7-79c3-436a-a5c1-7bcc5ff266d0",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "a0a24eff-4b2d-4105-bede-6140669227d8",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "a855e735-90f9-4491-b80d-1d4ceefe806a",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "6195db83-bb37-4586-b375-8e1cb53476ff",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "98bedc96-a17d-4896-a520-231927f21614",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "015efcd3-6e36-46ba-90f9-12f5fa38c216",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5471d574-5a15-4a9c-9730-562e49547117",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 8,
+        "socket": 3,
+        "type": "socket-close"
+      }
+    ]
+  },
+  {
+    "page": 1,
+    "status": [
+      "observing"
+    ],
+    "paused": [
+      "Paused"
+    ],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      },
+      {
+        "order": 3,
+        "socket": 2,
+        "type": "socket-close"
+      },
+      {
+        "order": 4,
+        "socket": 3,
+        "type": "resync-sent"
+      },
+      {
+        "order": 5,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "1107e84d-6cfe-421a-9386-c55c9014ef19:6bb87697-3349-4729-8d1e-d64e1702d2af",
+          "sequence": 1
+        },
+        "head": {
+          "gameId": "5474b1cd-f5ad-4ba8-91f8-0eaeccfd2223",
+          "branchId": "bf6ec480-9650-458f-a5b5-af3aa07a8554",
+          "version": 7
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "f46c4053-6000-4bfa-b0c4-cf51bae81dc2",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "68c8d1c7-79c3-436a-a5c1-7bcc5ff266d0",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "a0a24eff-4b2d-4105-bede-6140669227d8",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "a855e735-90f9-4491-b80d-1d4ceefe806a",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "6195db83-bb37-4586-b375-8e1cb53476ff",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "98bedc96-a17d-4896-a520-231927f21614",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "015efcd3-6e36-46ba-90f9-12f5fa38c216",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5471d574-5a15-4a9c-9730-562e49547117",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "1107e84d-6cfe-421a-9386-c55c9014ef19:6bb87697-3349-4729-8d1e-d64e1702d2af",
+          "sequence": 3
+        },
+        "head": {
+          "gameId": "5474b1cd-f5ad-4ba8-91f8-0eaeccfd2223",
+          "branchId": "bf6ec480-9650-458f-a5b5-af3aa07a8554",
+          "version": 8
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "f46c4053-6000-4bfa-b0c4-cf51bae81dc2",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "68c8d1c7-79c3-436a-a5c1-7bcc5ff266d0",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "a0a24eff-4b2d-4105-bede-6140669227d8",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "a855e735-90f9-4491-b80d-1d4ceefe806a",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "6195db83-bb37-4586-b375-8e1cb53476ff",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "98bedc96-a17d-4896-a520-231927f21614",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "015efcd3-6e36-46ba-90f9-12f5fa38c216",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5471d574-5a15-4a9c-9730-562e49547117",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": 2,
+    "status": [
+      "attached"
+    ],
+    "paused": [],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      }
+    ]
+  },
+  {
+    "page": 3,
+    "status": [
+      "attached"
+    ],
+    "paused": [],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "status": [
+      "attached"
+    ],
+    "paused": [],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      }
+    ]
+  },
+  {
+    "page": 5,
+    "status": [
+      "attached"
+    ],
+    "paused": [],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "status": [
+      "attached"
+    ],
+    "paused": [],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      }
+    ]
+  },
+  {
+    "page": 7,
+    "status": [
+      "attached"
+    ],
+    "paused": [],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      }
+    ]
+  }
+]

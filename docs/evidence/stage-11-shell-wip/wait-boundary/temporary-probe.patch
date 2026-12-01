@@ -1,0 +1,139 @@
+diff --git a/src/server/transport.ts b/src/server/transport.ts
+index 8086285..ce9b0a3 100644
+--- a/src/server/transport.ts
++++ b/src/server/transport.ts
+@@ -54,6 +54,8 @@ import {
+   WORKFLOW_BODY_MAX_BYTES,
+ } from '../protocol/lobby-workflow.ts';
+ 
++type WaitProbe = { seat: string | null; stage: string; prepareAt: number; emitAt: number; receiptAt: number; emittedType: string; emittedSequence: number | null; sends: number; receipts: number; lastIntent: string; lastResult: string; lastVersion: number | null };
++const waitProbes = new WeakMap<object, WaitProbe>();
+ const GAMEPLAY_TYPES = new Set([
+   'draw-card',
+   'play-card',
+@@ -616,6 +618,8 @@ export class PenkyTransport {
+       next(new Error('unauthorized'));
+       return;
+     }
++    const probe: WaitProbe = { seat: null, stage: 'idle', prepareAt: 0, emitAt: 0, receiptAt: 0, emittedType: '', emittedSequence: null, sends: 0, receipts: 0, lastIntent: '', lastResult: '', lastVersion: null };
++    (globalThis as typeof globalThis & { penkyProbe?: { peers: WaitProbe[]; stops: unknown[] } }).penkyProbe?.peers.push(probe);
+     const peer: Peer = {
+       socket,
+       cancellation: new AbortController(),
+@@ -633,22 +637,23 @@ export class PenkyTransport {
+           // Socket.IO numeric ack IDs are predictable. Require an unpredictable
+           // per-emission receipt so speculative acks cannot fill socket buffers.
+           const receipt = randomUUID();
++          probe.emitAt = performance.now(); probe.sends++; probe.emittedType = message.type; probe.emittedSequence = 'delivery' in message ? message.delivery.sequence : null;
+           const echoed = await socket
+             .timeout(this.#delivery.ackTimeoutMs)
+             .emitWithAck('server-message', message, receipt);
++          probe.receiptAt = performance.now(); probe.receipts++; probe.stage = 'receipt-complete';
+           if (echoed !== receipt) throw new Error('Invalid delivery receipt');
+         },
+         () => this.#stop(peer),
+         this.#delivery,
+-        (work) =>
+-          peer.closed
+-            ? work()
+-            : this.#options.host.prepareDelivery(
+-                peer.lobbyId ?? peer.socket.id,
+-                peer.socket.id,
+-                work,
+-                peer.cancellation.signal,
+-              ),
++        (work) => {
++          probe.stage = 'permit-wait'; probe.prepareAt = performance.now();
++          return peer.closed ? work() : this.#options.host.prepareDelivery(
++            peer.lobbyId ?? peer.socket.id, peer.socket.id,
++            async () => { probe.stage = 'preparation-work'; await work(); probe.stage = 'wire-wait'; },
++            peer.cancellation.signal,
++          );
++        },
+       ),
+       watch: 0,
+       stopWatch: null,
+@@ -663,6 +668,7 @@ export class PenkyTransport {
+       pressureGame: null,
+       stopPressure: null,
+     };
++    waitProbes.set(peer, probe);
+     this.#peers.add(peer);
+     socket.conn.once('close', () => this.#stop(peer));
+     socket.once('disconnect', () => this.#stop(peer));
+@@ -685,6 +691,12 @@ export class PenkyTransport {
+ 
+   #stop(peer: Peer, finalError?: TechnicalError): void {
+     if (peer.closed) return;
++    if (!this.#closed && peer.socket.connected) {
++      const now = performance.now(); const probe = waitProbes.get(peer)!;
++      const events = (globalThis as typeof globalThis & { penkyProbe?: { peers: WaitProbe[]; stops: unknown[] } }).penkyProbe?.stops;
++      events?.push({ at: now, seat: peer.seatId, site: new Error().stack?.split('\n').slice(1,5).join(' | '), ...probe, prepareAge: now - probe.prepareAt, emitAge: now - probe.emitAt, receiptAge: now - probe.receiptAt, queuedAges: peer.publications.map(p => now-p.pinnedAt) });
++      if (events && events.length > 40) events.shift();
++    }
+     peer.closed = true;
+     this.#unwatch(peer);
+     if (finalError && peer.socket.connected) {
+@@ -771,6 +783,8 @@ export class PenkyTransport {
+           runtime.dispatch(command, dispatchOptions),
+         );
+       }
++      const probe = waitProbes.get(peer)!;
++      probe.lastIntent = intent.type; probe.lastResult = result.type === 'rejected' ? result.code : result.outcome; probe.lastVersion = result.head.version;
+       // A durable action is not undone if the caller departs during commit.
+       // Suppress its acknowledgment instead; the original ID can settle retry.
+       const valid = await this.#options.access.inspect(peer.token, this.#now());
+@@ -1407,6 +1421,7 @@ export class PenkyTransport {
+         return;
+       }
+       peer.seatId = binding.seatId;
++      waitProbes.get(peer)!.seat = binding.seatId;
+       const stop = await this.#options.host.subscribeCommittedCapture(
+         lobbyId,
+         (notice) => {
+diff --git a/tests/browser/dealing-helpers.ts b/tests/browser/dealing-helpers.ts
+index 6a491c0..add87f9 100644
+--- a/tests/browser/dealing-helpers.ts
++++ b/tests/browser/dealing-helpers.ts
+@@ -75,6 +75,9 @@ export async function setup(
+         ),
+       );
+       await info.attach('bootstrap-metadata', { path, contentType: 'application/json' });
++      const probePath = info.outputPath('bootstrap-wait-probe.json');
++      await writeFile(probePath, JSON.stringify((globalThis as typeof globalThis & { penkyProbe?: unknown }).penkyProbe, null, 2));
++      await info.attach('bootstrap-wait-probe', { path: probePath, contentType: 'application/json' });
+     } catch {
+       // Evidence failure must not replace the bootstrap error or skip cleanup.
+     } finally {
+diff --git a/tests/browser/fixtures.ts b/tests/browser/fixtures.ts
+index 1d39731..98831a3 100644
+--- a/tests/browser/fixtures.ts
++++ b/tests/browser/fixtures.ts
+@@ -1,5 +1,6 @@
+ import { test as base } from '@playwright/test';
+ import { readFileSync } from 'node:fs';
++import { writeFile } from 'node:fs/promises';
+ import { Pool } from 'pg';
+ import { migrate } from '../../src/persistence/postgres.ts';
+ import { startBrowserDevServer } from '../../src/dev/server.ts';
+@@ -27,12 +28,19 @@ export const test = base.extend<{ pool: Pool; origin: string; wall: { now: numbe
+       await pool.end();
+     }
+   },
+-  origin: async ({ wall, pool }, use) => {
++  origin: async ({ wall, pool }, use, info) => {
++    (globalThis as typeof globalThis & { penkyProbe?: unknown }).penkyProbe = { peers: [], stops: [] };
+     const server = await startBrowserDevServer({ pool, tls, port: 0, now: () => wall.now });
+     try {
+       await use(server.origin);
+     } finally {
++      if (info.status !== info.expectedStatus) {
++        const path = info.outputPath('wait-probe.json');
++        await writeFile(path, JSON.stringify((globalThis as typeof globalThis & { penkyProbe?: unknown }).penkyProbe, null, 2));
++        await info.attach('wait-probe', { path, contentType: 'application/json' });
++      }
+       await server.close();
++      delete (globalThis as typeof globalThis & { penkyProbe?: unknown }).penkyProbe;
+     }
+   },
+ });

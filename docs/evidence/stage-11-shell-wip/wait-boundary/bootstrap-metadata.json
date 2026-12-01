@@ -1,0 +1,4037 @@
+[
+  {
+    "page": 0,
+    "status": [
+      "disconnected"
+    ],
+    "paused": [],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      },
+      {
+        "order": 3,
+        "socket": 2,
+        "type": "match-start-ack",
+        "result": "started"
+      },
+      {
+        "order": 4,
+        "socket": 2,
+        "type": "socket-close"
+      },
+      {
+        "order": 5,
+        "socket": 3,
+        "type": "resync-sent"
+      },
+      {
+        "order": 6,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:5ef08077-ec1c-45ef-8ed2-ae4a82a55bc6",
+          "sequence": 1
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 5
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 7,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:5ef08077-ec1c-45ef-8ed2-ae4a82a55bc6",
+          "sequence": 3
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 6
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 8,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:5ef08077-ec1c-45ef-8ed2-ae4a82a55bc6",
+          "sequence": 5
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 7
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 9,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:5ef08077-ec1c-45ef-8ed2-ae4a82a55bc6",
+          "sequence": 7
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 8
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 10,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:5ef08077-ec1c-45ef-8ed2-ae4a82a55bc6",
+          "sequence": 9
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 9
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 11,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:5ef08077-ec1c-45ef-8ed2-ae4a82a55bc6",
+          "sequence": 11
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 10
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 12,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:5ef08077-ec1c-45ef-8ed2-ae4a82a55bc6",
+          "sequence": 13
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 11
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 13,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:5ef08077-ec1c-45ef-8ed2-ae4a82a55bc6",
+          "sequence": 15
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 12
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 14,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:5ef08077-ec1c-45ef-8ed2-ae4a82a55bc6",
+          "sequence": 17
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 13
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 15,
+        "socket": 3,
+        "type": "socket-close"
+      }
+    ]
+  },
+  {
+    "page": 1,
+    "status": [
+      "observing"
+    ],
+    "paused": [
+      "Paused"
+    ],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      },
+      {
+        "order": 3,
+        "socket": 2,
+        "type": "socket-close"
+      },
+      {
+        "order": 4,
+        "socket": 3,
+        "type": "resync-sent"
+      },
+      {
+        "order": 5,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 1
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 7
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 3
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 8
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 7,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 5
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 9
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 8,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 7
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 10
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 9,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 9
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 11
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 10,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 11
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 12
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 11,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 13
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 13
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 12,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 15
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 14
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 13,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 17
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 15
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 14,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 19
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 16
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 15,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 21
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 17
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 16,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 23
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 18
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": false,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 17,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 25
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 19
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 18,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:ed021ee9-2368-4d40-ac56-c7d147586033",
+          "sequence": 27
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 20
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": 2,
+    "status": [
+      "observing"
+    ],
+    "paused": [
+      "Paused"
+    ],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      },
+      {
+        "order": 3,
+        "socket": 2,
+        "type": "socket-close"
+      },
+      {
+        "order": 4,
+        "socket": 3,
+        "type": "resync-sent"
+      },
+      {
+        "order": 5,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 1
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 9
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 3
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 10
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 7,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 5
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 11
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 8,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 7
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 12
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 9,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 9
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 13
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 10,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 11
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 14
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 11,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 13
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 15
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 12,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 15
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 16
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 13,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 17
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 17
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 14,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 19
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 18
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": false,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 15,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 21
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 19
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 16,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:d7a893d0-f042-4439-9351-0055919902fe",
+          "sequence": 23
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 20
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": 3,
+    "status": [
+      "observing"
+    ],
+    "paused": [
+      "Paused"
+    ],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      },
+      {
+        "order": 3,
+        "socket": 2,
+        "type": "socket-close"
+      },
+      {
+        "order": 4,
+        "socket": 3,
+        "type": "resync-sent"
+      },
+      {
+        "order": 5,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:b064c4d6-6386-4e51-b33b-ccc45ba47a56",
+          "sequence": 1
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 11
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:b064c4d6-6386-4e51-b33b-ccc45ba47a56",
+          "sequence": 3
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 12
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 7,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:b064c4d6-6386-4e51-b33b-ccc45ba47a56",
+          "sequence": 5
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 13
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 8,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:b064c4d6-6386-4e51-b33b-ccc45ba47a56",
+          "sequence": 7
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 14
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 9,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:b064c4d6-6386-4e51-b33b-ccc45ba47a56",
+          "sequence": 9
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 15
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 10,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:b064c4d6-6386-4e51-b33b-ccc45ba47a56",
+          "sequence": 11
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 16
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 11,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:b064c4d6-6386-4e51-b33b-ccc45ba47a56",
+          "sequence": 13
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 17
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 12,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:b064c4d6-6386-4e51-b33b-ccc45ba47a56",
+          "sequence": 15
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 18
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": false,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 13,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:b064c4d6-6386-4e51-b33b-ccc45ba47a56",
+          "sequence": 17
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 19
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 14,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:b064c4d6-6386-4e51-b33b-ccc45ba47a56",
+          "sequence": 19
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 20
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "status": [
+      "observing"
+    ],
+    "paused": [
+      "Paused"
+    ],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      },
+      {
+        "order": 3,
+        "socket": 2,
+        "type": "socket-close"
+      },
+      {
+        "order": 4,
+        "socket": 3,
+        "type": "resync-sent"
+      },
+      {
+        "order": 5,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c664ca52-69a1-45ea-a0a3-de9c7875c95b",
+          "sequence": 1
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 13
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c664ca52-69a1-45ea-a0a3-de9c7875c95b",
+          "sequence": 3
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 14
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 7,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c664ca52-69a1-45ea-a0a3-de9c7875c95b",
+          "sequence": 5
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 15
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 8,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c664ca52-69a1-45ea-a0a3-de9c7875c95b",
+          "sequence": 7
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 16
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 9,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c664ca52-69a1-45ea-a0a3-de9c7875c95b",
+          "sequence": 9
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 17
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 10,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c664ca52-69a1-45ea-a0a3-de9c7875c95b",
+          "sequence": 11
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 18
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": false,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 11,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c664ca52-69a1-45ea-a0a3-de9c7875c95b",
+          "sequence": 13
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 19
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 12,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c664ca52-69a1-45ea-a0a3-de9c7875c95b",
+          "sequence": 15
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 20
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": 5,
+    "status": [
+      "observing"
+    ],
+    "paused": [
+      "Paused"
+    ],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      },
+      {
+        "order": 3,
+        "socket": 2,
+        "type": "socket-close"
+      },
+      {
+        "order": 4,
+        "socket": 3,
+        "type": "resync-sent"
+      },
+      {
+        "order": 5,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c7a2ace3-8a68-455f-8513-9cc493d1defd",
+          "sequence": 1
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 15
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c7a2ace3-8a68-455f-8513-9cc493d1defd",
+          "sequence": 3
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 16
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 7,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c7a2ace3-8a68-455f-8513-9cc493d1defd",
+          "sequence": 5
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 17
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 8,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c7a2ace3-8a68-455f-8513-9cc493d1defd",
+          "sequence": 7
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 18
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": false,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 9,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c7a2ace3-8a68-455f-8513-9cc493d1defd",
+          "sequence": 9
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 19
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 10,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:c7a2ace3-8a68-455f-8513-9cc493d1defd",
+          "sequence": 11
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 20
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "status": [
+      "observing"
+    ],
+    "paused": [
+      "Paused"
+    ],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      },
+      {
+        "order": 3,
+        "socket": 2,
+        "type": "socket-close"
+      },
+      {
+        "order": 4,
+        "socket": 3,
+        "type": "resync-sent"
+      },
+      {
+        "order": 5,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:f996bc72-df2e-416c-bcbd-b2046e274c4f",
+          "sequence": 1
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 17
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:f996bc72-df2e-416c-bcbd-b2046e274c4f",
+          "sequence": 3
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 18
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": false,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 7,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:f996bc72-df2e-416c-bcbd-b2046e274c4f",
+          "sequence": 5
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 19
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 8,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:f996bc72-df2e-416c-bcbd-b2046e274c4f",
+          "sequence": 7
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 20
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": 7,
+    "status": [
+      "observing"
+    ],
+    "paused": [
+      "Paused"
+    ],
+    "entries": [
+      {
+        "order": 1,
+        "socket": 2,
+        "type": "resync-sent"
+      },
+      {
+        "order": 2,
+        "socket": 2,
+        "type": "error",
+        "code": "unavailable"
+      },
+      {
+        "order": 3,
+        "socket": 2,
+        "type": "socket-close"
+      },
+      {
+        "order": 4,
+        "socket": 3,
+        "type": "resync-sent"
+      },
+      {
+        "order": 5,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:3b047e1a-b3a5-494f-921a-e4c997df5888",
+          "sequence": 1
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 19
+        },
+        "phase": "dealing",
+        "paused": false,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "socket": 3,
+        "type": "state",
+        "delivery": {
+          "epoch": "3d745fd4-bdb0-4bfe-8898-084ba4117abd:3b047e1a-b3a5-494f-921a-e4c997df5888",
+          "sequence": 3
+        },
+        "head": {
+          "gameId": "f2182d59-1f6d-4818-8070-7eb1b3b3562d",
+          "branchId": "3e60ecdf-5ef9-4fb5-b46b-207cc3504f57",
+          "version": 20
+        },
+        "phase": "dealing",
+        "paused": true,
+        "connections": [
+          {
+            "seatId": "0e2f5963-8b2a-455b-aec6-22b386ccbc93",
+            "connected": false,
+            "controller": "human"
+          },
+          {
+            "seatId": "ae6b00b4-a22f-44b8-be96-1ae9f4e6c236",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "f5992a53-b77e-4dd2-803b-4383e17a032c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "c9e1a280-331f-4095-bf4e-e88f0e8de22c",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "4b68780c-faac-4f9b-a0f7-ef0e19a7ac3f",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "104f0aff-4a40-4838-b617-2bc797a72f11",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "5fda90e0-5d87-4275-828e-dafc5782fbbb",
+            "connected": true,
+            "controller": "human"
+          },
+          {
+            "seatId": "dd16e075-806b-4362-91f2-0018e8d52888",
+            "connected": true,
+            "controller": "human"
+          }
+        ]
+      }
+    ]
+  }
+]

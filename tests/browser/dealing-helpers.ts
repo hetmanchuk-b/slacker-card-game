@@ -52,9 +52,19 @@ export async function setup(
     }
     await pages[0]!.getByRole('button', { name: 'Attempt first start', exact: true }).click();
     await expect(pages[0]!.getByTestId('game-phase')).toHaveText('dealing');
-    for (const page of pages.slice(1)) {
+    for (let index = 1; index < pages.length; index++) {
+      const page = pages[index]!;
       await page.getByRole('button', { name: 'Resync game', exact: true }).click();
       await expect(page.getByTestId('game-phase')).toHaveText('dealing');
+      await expect(page.getByTestId('game-paused')).toHaveText('Running');
+      const version = await page.getByTestId('game-version').innerText();
+      // Resync replaces a real socket and may publish pause/resume actions.
+      // Let existing viewers observe this reconnect before starting the next;
+      // a new seat's baseline alone does not prove their queues caught up.
+      for (const observer of pages.slice(0, index)) {
+        await expect(observer.getByTestId('game-version')).toHaveText(version);
+        await expect(observer.getByTestId('game-paused')).toHaveText('Running');
+      }
     }
     for (const page of pages) await expect(page.getByTestId('game-paused')).toHaveText('Running');
     await initialRecipient(pages);

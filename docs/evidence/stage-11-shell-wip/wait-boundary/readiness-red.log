@@ -1,0 +1,40 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\bootstrap-readiness.spec.ts:6:1 › eight-seat bootstrap lets existing viewers catch up between explicit resyncs under bounded receipt latency (14.4s)
+
+
+  1) tests\browser\bootstrap-readiness.spec.ts:6:1 › eight-seat bootstrap lets existing viewers catch up between explicit resyncs under bounded receipt latency 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('game-paused')
+    Expected: "Running"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByTestId('game-paused') with timeout 5000ms
+      - waiting for getByTestId('game-paused')
+
+
+       at dealing-helpers.ts:59
+
+      57 |       await expect(page.getByTestId('game-phase')).toHaveText('dealing');
+      58 |     }
+    > 59 |     for (const page of pages) await expect(page.getByTestId('game-paused')).toHaveText('Running');
+         |                                                                             ^
+      60 |     await initialRecipient(pages);
+      61 |     // Existing functional suites exercise the explicit native alternative, not
+      62 |     // an assumed document-style default. Graphical suites opt in below.
+        at setup (C:\home\code\vibe\razgildiaj\tests\browser\dealing-helpers.ts:59:77)
+        at C:\home\code\vibe\razgildiaj\tests\browser\bootstrap-readiness.spec.ts:13:20
+
+    attachment #1: bootstrap-metadata (application/json) ───────────────────────────────────────────
+    test-results\bootstrap-readiness-eight--dfa18-der-bounded-receipt-latency\attachments\bootstrap-metadata-72de60036c1cccb41ad3725f851699cd0a75c067.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\bootstrap-readiness-eight--dfa18-der-bounded-receipt-latency\error-context.md
+
+  1 failed
+    tests\browser\bootstrap-readiness.spec.ts:6:1 › eight-seat bootstrap lets existing viewers catch up between explicit resyncs under bounded receipt latency 

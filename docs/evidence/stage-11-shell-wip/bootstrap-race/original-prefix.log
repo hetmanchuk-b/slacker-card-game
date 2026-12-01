@@ -1,0 +1,102 @@
+
+Running 45 tests using 1 worker
+
+  ok  1 tests\browser\table-click.spec.ts:29:1 › real raycast deck clicks send one existing draw, including a deliberate wrong-turn attempt (4.2s)
+  ok  2 tests\browser\table-click.spec.ts:69:1 › real own-stump ray click is one deliberate punishable private peek, not a confirmation (46.0s)
+10:19:10 [vite] ws proxy error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+10:19:10 [vite] ws proxy socket error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+  ok  3 tests\browser\table-click.spec.ts:109:1 › projected legal stump opening and native table-hand Space reuse open/play commands once (3.7s)
+  ok  4 tests\browser\table-click.spec.ts:142:1 › held mesh presses cancel on movement, Escape, competing contacts, publications, resize and graphics loss (4.5s)
+  ok  5 tests\browser\table-click.spec.ts:235:1 › real touch deck taps send once at wide and narrow safe targets; native alternatives remain available (4.1s)
+  ok  6 tests\browser\table-click.spec.ts:293:1 › mixed canvas and native-hand primary contacts cancel the whole cohort before fresh input (3.9s)
+  ok  7 tests\browser\table-click.spec.ts:346:1 › table-hand clicks permit punishable out-of-turn play without optimistic movement (3.8s)
+  ok  8 tests\browser\table-dealing.spec.ts:28:1 › real committed dealing moves only a back to the observed actor, without locking input or replay on resync (3.8s)
+  ok  9 tests\browser\table-dealing.spec.ts:100:1 › real dealing overlays snap on resize, graphics loss, hidden state and reduced motion; rejected draws never move a card (6.6s)
+  ok 10 tests\browser\table-dealing.spec.ts:212:1 › draws received while already offscreen or graphics-unavailable are not replayed on return or recovery (3.9s)
+  ok 11 tests\browser\table-dealing.spec.ts:259:3 › real 4-seat dealing uses a scaled back at 1280px without changing the local orientation (7.0s)
+  ok 12 tests\browser\table-dealing.spec.ts:259:3 › real 8-seat dealing uses a scaled back at 360px without changing the local orientation (14.8s)
+  ok 13 tests\browser\table-dealing.spec.ts:309:1 › real final deal still explains the last committed hand draw when the deck mesh disappears (20.7s)
+  ok 14 tests\browser\table-discard.spec.ts:50:1 › projected discard is one back-only committed stack cue alongside the fresh played face, never delaying input or replaying (4.2s)
+  ok 15 tests\browser\table-discard.spec.ts:100:1 › projected pickup-empty boundary never becomes discard motion, including automatic pickup chains (9.3s)
+  ok 16 tests\browser\table-discard.spec.ts:130:3 › projected 4-seat discard retains fixed N through exits and a back-only path at 1280px (9.2s)
+  ok 17 tests\browser\table-discard.spec.ts:130:3 › projected 8-seat discard retains fixed N through exits and a back-only path at 360px (20.0s)
+  ok 18 tests\browser\table-discard.spec.ts:202:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay (33.3s)
+  ok 19 tests\browser\table-discard.spec.ts:303:1 › projected final discard survives match completion only as a fresh cue and clears on reduced motion and graphics recovery (4.8s)
+  ok 20 tests\browser\table-drag.spec.ts:22:1 › real mesh deck drag previews only a back, leaves ownership unchanged and draws once on release (6.3s)
+  ok 21 tests\browser\table-drag.spec.ts:139:1 › table hand preview uses only the authorized face and disappears on every publication, Escape and invalid drop (4.9s)
+  ok 22 tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle (3.8s)
+  ok 23 tests\browser\table-hand.spec.ts:66:1 › all 36 full-size hand sources remain reachable on narrow touch layout without scroll or focus commands (4.8s)
+  ok 24 tests\browser\table-hand.spec.ts:124:1 › same-count state-only hand replacement and reorder repaint current faces, cancel held input and release obsolete textures without idle redraws (4.5s)
+  ok 25 tests\browser\table-hand.spec.ts:217:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates (3.6s)
+  ok 26 tests\browser\table-pickup.spec.ts:33:1 › projected manual bottom pickup commits ownership before motion, with only the recipient face and no replay (3.9s)
+  ok 27 tests\browser\table-pickup.spec.ts:83:1 › projected play and two automatic pickups share one atomic lifetime across the empty-table round boundary (8.4s)
+  ok 28 tests\browser\table-pickup.spec.ts:118:1 › new pickup supersedes the old group; reduced motion cancels and never replays skipped travel (8.2s)
+  ok 29 tests\browser\table-pickup.spec.ts:165:3 › projected 4-seat pickup uses the old bottom position and scales its face at 1280px (8.4s)
+  ok 30 tests\browser\table-pickup.spec.ts:165:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px (18.5s)
+  ok 31 tests\browser\table-pickup.spec.ts:229:1 › real HTTPS/PostgreSQL bottom pickup uses one native command, immediate receipts and state-only resync without replay (40.3s)
+  ok 32 tests\browser\table-play.spec.ts:56:1 › projected legal play explains the fresh public face once without moving ownership optimistically or delaying receipts (4.3s)
+  ok 33 tests\browser\table-play.spec.ts:102:1 › explicit technical-refusal fixture settles only the attempted own slot, never a public or opponent face (4.7s)
+  ok 34 tests\browser\table-play.spec.ts:150:1 › local rejection faces cancel on preference, resize, graphics failure and epoch reset, without replaying skipped attempts (5.9s)
+  ok 35 tests\browser\table-play.spec.ts:213:1 › projected play faces survive an atomic discard only as fresh feedback, then cancel on epoch reset and procedure suspension (9.0s)
+  ok 36 tests\browser\table-play.spec.ts:274:3 › projected 4-seat play face stays within its scaled card at 1280px (10.2s)
+  x  37 tests\browser\table-play.spec.ts:274:3 › projected 8-seat play face stays within its scaled card at 360px (18.5s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\browser\table-play.spec.ts:274:3 › projected 8-seat play face stays within its scaled card at 360px 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('game-paused')
+    Expected: "Running"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByTestId('game-paused') with timeout 5000ms
+      - waiting for getByTestId('game-paused')
+
+
+       at dealing-helpers.ts:59
+
+      57 |       await expect(page.getByTestId('game-phase')).toHaveText('dealing');
+      58 |     }
+    > 59 |     for (const page of pages) await expect(page.getByTestId('game-paused')).toHaveText('Running');
+         |                                                                             ^
+      60 |     await initialRecipient(pages);
+      61 |     // Existing functional suites exercise the explicit native alternative, not
+      62 |     // an assumed document-style default. Graphical suites opt in below.
+        at setup (C:\home\code\vibe\razgildiaj\tests\browser\dealing-helpers.ts:59:77)
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-play.spec.ts:280:33
+
+    attachment #1: bootstrap-metadata (application/json) ───────────────────────────────────────────
+    test-results\table-play-projected-8-sea-29d34-in-its-scaled-card-at-360px\attachments\bootstrap-metadata-789edae450637479436bf1d3128cb6b928e9bfbc.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\table-play-projected-8-sea-29d34-in-its-scaled-card-at-360px\error-context.md
+
+  1 failed
+    tests\browser\table-play.spec.ts:274:3 › projected 8-seat play face stays within its scaled card at 360px 
+  8 did not run
+  36 passed (6.3m)
+  1 error was not a part of any test, see above for details

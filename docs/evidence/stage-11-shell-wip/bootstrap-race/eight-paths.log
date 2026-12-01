@@ -1,0 +1,12 @@
+
+Running 7 tests using 1 worker
+
+  ok 1 tests\browser\table-dealing.spec.ts:259:3 › real 8-seat dealing uses a scaled back at 360px without changing the local orientation (14.4s)
+  ok 2 tests\browser\table-discard.spec.ts:130:3 › projected 8-seat discard retains fixed N through exits and a back-only path at 360px (16.8s)
+  ok 3 tests\browser\table-pickup.spec.ts:165:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px (16.9s)
+  ok 4 tests\browser\table-play.spec.ts:274:3 › projected 8-seat play face stays within its scaled card at 360px (16.5s)
+  ok 5 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (18.9s)
+  ok 6 tests\browser\table-stump.spec.ts:144:3 › projected 8-seat opening retains the old slot and readable owner face at 360px (19.5s)
+  ok 7 tests\browser\table-transfer.spec.ts:146:3 › projected 8-seat transfer scales the authorized face at 360px and cancels on resize (20.1s)
+
+  7 passed (2.1m)

@@ -1,0 +1,546 @@
+
+Running 44 tests using 1 worker
+
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE 91a8ddc7-a3ca-4464-8724-e9a9e4e44852     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE 91a8ddc7-a3ca-4464-8724-e9a9e4e44852 forced close
+TEMP_STOP_SITE 672aa649-d6f3-4d5d-8263-32018a662be3     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE 672aa649-d6f3-4d5d-8263-32018a662be3 forced close
+  ok  1 tests\browser\table-click.spec.ts:29:1 › real raycast deck clicks send one existing draw, including a deliberate wrong-turn attempt (4.3s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 5ec9de5e-bb27-4f20-b256-4dffa38881ed transport close
+TEMP_ENGINE_CLOSE b00a4281-642e-4a45-981c-731e979b4c6e transport close
+TEMP_ENGINE_CLOSE 35eecefc-7291-4c5d-8b3a-2ae7e0d30341 transport close
+TEMP_STOP_SITE d4eefa5e-307a-4e90-ac12-8694dd576068     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE d4eefa5e-307a-4e90-ac12-8694dd576068 forced close
+  ok  2 tests\browser\table-click.spec.ts:69:1 › real own-stump ray click is one deliberate punishable private peek, not a confirmation (46.3s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 6747fb93-8d8e-4014-b723-6d294ed5eb74 transport close
+TEMP_ENGINE_CLOSE cace05f3-2ba8-4ada-bcb3-ac5f7590aad0 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok  3 tests\browser\table-click.spec.ts:109:1 › projected legal stump opening and native table-hand Space reuse open/play commands once (3.7s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE f5b17a1d-8daa-496c-82d3-df29b523c676 transport close
+TEMP_ENGINE_CLOSE 8f152c97-d163-4d2b-92f4-4de125400e6c transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok  4 tests\browser\table-click.spec.ts:142:1 › held mesh presses cancel on movement, Escape, competing contacts, publications, resize and graphics loss (5.0s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 2481753a-d4e9-4f0e-9daa-a09bf9f9a5d1 transport close
+TEMP_STOP_SITE 3d3b3c2a-d89c-47e3-8256-efe0f4a93931     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE 3d3b3c2a-d89c-47e3-8256-efe0f4a93931 forced close
+  ok  5 tests\browser\table-click.spec.ts:235:1 › real touch deck taps send once at wide and narrow safe targets; native alternatives remain available (4.1s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE afe12434-5343-4cbe-9403-d29505c882e1 transport close
+TEMP_ENGINE_CLOSE 29a9fd0e-878e-4e7b-9283-6cb3f387b7d9 transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok  6 tests\browser\table-click.spec.ts:293:1 › mixed canvas and native-hand primary contacts cancel the whole cohort before fresh input (3.8s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 88d725a2-4288-416b-becf-f77450acf97a transport close
+TEMP_ENGINE_CLOSE a951f93b-50a2-4028-a9bc-40e8bce5d214 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok  7 tests\browser\table-click.spec.ts:346:1 › table-hand clicks permit punishable out-of-turn play without optimistic movement (3.4s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 1590b661-f112-4f00-863a-d31f861f4528 transport close
+TEMP_ENGINE_CLOSE 1b6dc163-80b8-4a5f-9f14-a5641c5facde transport close
+TEMP_STOP_SITE 1590b661-f112-4f00-863a-d31f861f4528     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE 1590b661-f112-4f00-863a-d31f861f4528 forced close
+  ok  8 tests\browser\table-dealing.spec.ts:28:1 › real committed dealing moves only a back to the observed actor, without locking input or replay on resync (4.0s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE ccc12408-d648-4432-8203-09e4436e5eda transport close
+TEMP_STOP_SITE 7f6d125f-04d3-4bb0-91ae-bd57fa59870b     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE 7f6d125f-04d3-4bb0-91ae-bd57fa59870b forced close
+  ok  9 tests\browser\table-dealing.spec.ts:100:1 › real dealing overlays snap on resize, graphics loss, hidden state and reduced motion; rejected draws never move a card (6.4s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE fd2683e8-7a30-408d-92b4-918d97e1bafb     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE fd2683e8-7a30-408d-92b4-918d97e1bafb forced close
+TEMP_STOP_SITE e00d7dcf-6e85-4c29-b9d2-04b2bcaca6f2     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE e00d7dcf-6e85-4c29-b9d2-04b2bcaca6f2 forced close
+  ok 10 tests\browser\table-dealing.spec.ts:212:1 › draws received while already offscreen or graphics-unavailable are not replayed on return or recovery (3.7s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 20303833-6bae-4e99-b2b1-aad5493a96aa transport close
+TEMP_STOP_SITE 83c25f03-e381-4687-8915-da97432dbacb     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE 83c25f03-e381-4687-8915-da97432dbacb forced close
+TEMP_STOP_SITE 7d793566-8ef9-4e43-988e-460c0b967cdb     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE 7d793566-8ef9-4e43-988e-460c0b967cdb forced close
+TEMP_STOP_SITE 285238bd-5091-498a-9062-863b81c6bb34     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE 285238bd-5091-498a-9062-863b81c6bb34 forced close
+  ok 11 tests\browser\table-dealing.spec.ts:259:3 › real 4-seat dealing uses a scaled back at 1280px without changing the local orientation (6.9s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 6e138fb5-c87d-4b4a-bffb-66d5cdb5cc58 transport close
+TEMP_ENGINE_CLOSE 4da838b1-045d-49e3-899d-e533bcb70c65 transport close
+TEMP_ENGINE_CLOSE 807f87b3-0d68-4d1c-ad2d-df8d1b4287b4 transport close
+TEMP_ENGINE_CLOSE a152c496-b87a-4d9b-bb24-7aa1475213bb transport close
+TEMP_STOP_SITE 9d13ed02-6fdf-46e5-9858-ae4f66b433f3     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE 9d13ed02-6fdf-46e5-9858-ae4f66b433f3 forced close
+TEMP_STOP_SITE fe632408-5377-404f-8c17-a79ed4f51576     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE fe632408-5377-404f-8c17-a79ed4f51576 forced close
+TEMP_STOP_SITE 340d0cb3-3631-410b-ab5f-d88f76213b35     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE 340d0cb3-3631-410b-ab5f-d88f76213b35 forced close
+TEMP_STOP_SITE f54e51bf-f61e-483c-bb26-33dde846bf8d     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE f54e51bf-f61e-483c-bb26-33dde846bf8d forced close
+  ok 12 tests\browser\table-dealing.spec.ts:259:3 › real 8-seat dealing uses a scaled back at 360px without changing the local orientation (15.3s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE a06285cc-2aba-4d2e-82c5-eb0ac22645ba transport close
+TEMP_STOP_SITE a0a378a0-f882-43ac-8152-f1772407a91e     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE a0a378a0-f882-43ac-8152-f1772407a91e forced close
+  ok 13 tests\browser\table-dealing.spec.ts:309:1 › real final deal still explains the last committed hand draw when the deck mesh disappears (20.6s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE c530671e-8321-4bef-bb51-1dd182b8c18a transport close
+TEMP_ENGINE_CLOSE 28ccb5fa-396a-44c7-907a-db5bd3cc544f transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 14 tests\browser\table-discard.spec.ts:50:1 › projected discard is one back-only committed stack cue alongside the fresh played face, never delaying input or replaying (3.8s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 11875336-c17c-42a0-8ed5-dfcf4f918af9 transport close
+TEMP_ENGINE_CLOSE a8a5f7ea-a09c-487c-826c-55ba3364e63f transport close
+TEMP_ENGINE_CLOSE 5af41b43-3ca5-43c5-bd95-beaafa294b88 transport close
+TEMP_ENGINE_CLOSE 1217b623-61c7-42cc-8237-32c2bf57dfca transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 15 tests\browser\table-discard.spec.ts:100:1 › projected pickup-empty boundary never becomes discard motion, including automatic pickup chains (9.4s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 49afaa24-51d8-45ea-a1b9-deb03355fe9c transport close
+TEMP_ENGINE_CLOSE 82886dfe-c380-4512-83e0-9fc29082d698 transport close
+TEMP_ENGINE_CLOSE b1e534fa-520c-44aa-a776-77ab63faab37 transport close
+TEMP_ENGINE_CLOSE d089cfd7-cca3-4ea1-8fcd-4e6fa629b708 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 16 tests\browser\table-discard.spec.ts:130:3 › projected 4-seat discard retains fixed N through exits and a back-only path at 1280px (8.3s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 6f689f7f-1f38-4d47-89e0-d61411c8dd77 transport close
+TEMP_ENGINE_CLOSE c42764e6-80d0-4544-bd63-82f88fb8eed7 transport close
+TEMP_ENGINE_CLOSE f6c9542a-b10a-49eb-bdc1-3bcf0bd0d7b5 transport close
+TEMP_ENGINE_CLOSE 79909631-22a1-4f44-86e6-f53cde9982cf transport close
+TEMP_ENGINE_CLOSE e3fda591-96b5-438a-97d6-4acef66e3d5f transport close
+TEMP_ENGINE_CLOSE 3322def9-446f-4f5f-90ee-66ba557c1c2e transport close
+TEMP_ENGINE_CLOSE 29b63114-4730-439b-a9aa-70967f3aa2ab transport close
+TEMP_ENGINE_CLOSE 51fbc4d3-6d10-4faf-92a4-0e97ad85dcda transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 17 tests\browser\table-discard.spec.ts:130:3 › projected 8-seat discard retains fixed N through exits and a back-only path at 360px (18.6s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 377c0066-e2e3-45f5-8765-fd033d594ec8 transport close
+TEMP_ENGINE_CLOSE f05eeaf1-c8ad-4299-9c36-7e51b111b86e transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 18 tests\browser\table-discard.spec.ts:303:1 › projected final discard survives match completion only as a fresh cue and clears on reduced motion and graphics recovery (4.1s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 8a509490-ee09-4d3f-84e2-3d273c02cbf8 transport close
+TEMP_ENGINE_CLOSE 170b6947-a2bb-4b09-9d4b-191aae554d37 transport close
+TEMP_STOP_SITE 8a509490-ee09-4d3f-84e2-3d273c02cbf8     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE 8a509490-ee09-4d3f-84e2-3d273c02cbf8 forced close
+  ok 19 tests\browser\table-drag.spec.ts:22:1 › real mesh deck drag previews only a back, leaves ownership unchanged and draws once on release (5.0s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE cb7df6c9-38fd-4407-bbd8-1595aefd352d transport close
+TEMP_ENGINE_CLOSE a2c929f0-163c-446f-a3c7-993030c9790f transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+  ok 20 tests\browser\table-drag.spec.ts:139:1 › table hand preview uses only the authorized face and disappears on every publication, Escape and invalid drop (4.3s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 54d1c1f0-fb3b-4ee4-ba4e-2ebe9b2630b5 transport close
+TEMP_ENGINE_CLOSE 57a6b9ca-85cf-4421-a59e-c0ed11c156ac transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 21 tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle (3.3s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 9c771a32-498c-4236-8391-e7a075ebe511 transport close
+TEMP_ENGINE_CLOSE 068d8271-6a3f-4684-842c-3deaf3448633 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 22 tests\browser\table-hand.spec.ts:66:1 › all 36 full-size hand sources remain reachable on narrow touch layout without scroll or focus commands (4.5s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE cb51644b-e1e8-4cc2-bcfa-521f8a82f617 transport close
+TEMP_ENGINE_CLOSE 06752d5a-2dcf-4da5-bccf-01bee5883939 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 23 tests\browser\table-hand.spec.ts:124:1 › same-count state-only hand replacement and reorder repaint current faces, cancel held input and release obsolete textures without idle redraws (4.2s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 02a9272a-babf-439f-9db6-3e45f248afee transport close
+TEMP_ENGINE_CLOSE af900eae-e815-4b5e-8782-7bd5316f8735 transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 24 tests\browser\table-hand.spec.ts:217:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates (3.2s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE e3ba9826-60c8-40e6-9aa1-b132627eba50 transport close
+TEMP_ENGINE_CLOSE cf54553c-1fc8-4d52-9e22-a9c82c2998c8 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 25 tests\browser\table-pickup.spec.ts:33:1 › projected manual bottom pickup commits ownership before motion, with only the recipient face and no replay (3.9s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 0e6b607c-037e-47f7-934c-b29c61e9895e transport close
+TEMP_ENGINE_CLOSE d3a92f2e-f2f1-4321-a71b-48374d122a47 transport close
+TEMP_ENGINE_CLOSE 1961ccf2-e3fa-4617-b988-e196c91a28bd transport close
+TEMP_ENGINE_CLOSE 34d5486e-43f6-43f5-b10a-504a607827e8 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 26 tests\browser\table-pickup.spec.ts:83:1 › projected play and two automatic pickups share one atomic lifetime across the empty-table round boundary (8.4s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 1cfef894-290c-4547-91c1-e4426b170678 transport close
+TEMP_ENGINE_CLOSE c34ee59e-2073-491e-818c-b2938a6911a5 transport close
+TEMP_ENGINE_CLOSE a8cf945a-06a5-4f4a-bc87-c977df380106 transport close
+TEMP_ENGINE_CLOSE 165a8152-2e99-4b21-a8c3-aec6e4beb8bc transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 27 tests\browser\table-pickup.spec.ts:118:1 › new pickup supersedes the old group; reduced motion cancels and never replays skipped travel (8.7s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE e8aca3a9-4358-41d7-9046-8e24e2f3a844 transport close
+TEMP_ENGINE_CLOSE e26c3fcd-6d3b-4878-9601-0f6c600c7f93 transport close
+TEMP_ENGINE_CLOSE 68995d12-6af4-4ebb-b408-5664d68540f1 transport close
+TEMP_ENGINE_CLOSE 961183c7-6011-49c4-ad34-b6da66fa6b5f transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 28 tests\browser\table-pickup.spec.ts:165:3 › projected 4-seat pickup uses the old bottom position and scales its face at 1280px (8.0s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 2b9b43cf-7177-4e88-8c37-ecb5664b72ac transport close
+TEMP_ENGINE_CLOSE 962163ac-f9b1-4906-9a49-870f6b9da010 transport close
+TEMP_ENGINE_CLOSE 4571be7a-c468-4a22-881a-4d90a781f2f1 transport close
+TEMP_ENGINE_CLOSE cbc8bc7e-c5e1-420a-a3f8-ebb109cf9035 transport close
+TEMP_ENGINE_CLOSE 651f49f0-7793-449d-bda0-db53dc9f2614 transport close
+TEMP_ENGINE_CLOSE 8bdad209-345e-4953-b3f4-c424c974bfc9 transport close
+TEMP_ENGINE_CLOSE 0c35b36f-036f-4d45-8386-85d04eb3d98b transport close
+TEMP_ENGINE_CLOSE a2ae388c-9301-4654-8803-9a8fd5a13486 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 29 tests\browser\table-pickup.spec.ts:165:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px (15.5s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE ff60bd07-97e3-4f04-85ba-fe65b35ceb87 transport close
+TEMP_ENGINE_CLOSE 7ab5f663-6e61-400a-afbf-93ba69a9f74e transport close
+TEMP_STOP_SITE ff60bd07-97e3-4f04-85ba-fe65b35ceb87     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE ff60bd07-97e3-4f04-85ba-fe65b35ceb87 forced close
+  ok 30 tests\browser\table-pickup.spec.ts:229:1 › real HTTPS/PostgreSQL bottom pickup uses one native command, immediate receipts and state-only resync without replay (30.9s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 28b70685-3522-4c72-b67a-b6e45e525d3d transport close
+TEMP_ENGINE_CLOSE 8d772434-3698-4581-9ddd-d5402f17730f transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 31 tests\browser\table-play.spec.ts:56:1 › projected legal play explains the fresh public face once without moving ownership optimistically or delaying receipts (3.8s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE cbf29b2b-e7a7-46d3-a5db-04e69a71eb99 transport close
+TEMP_ENGINE_CLOSE d474da4a-b1f8-485a-97ab-00fe8cc189f3 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 32 tests\browser\table-play.spec.ts:102:1 › explicit technical-refusal fixture settles only the attempted own slot, never a public or opponent face (3.5s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 2ed1e912-05f2-47a3-a046-0797a4f7bc84 transport close
+TEMP_ENGINE_CLOSE 9cc957d3-f5e8-4ceb-ac6d-51b16f3b4df3 transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 33 tests\browser\table-play.spec.ts:150:1 › local rejection faces cancel on preference, resize, graphics failure and epoch reset, without replaying skipped attempts (4.0s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 4c5f4cc5-78d4-4c1d-85f5-e33d18312e3c transport close
+TEMP_ENGINE_CLOSE ff96a739-4696-47e4-9eec-0f0bfaa746a1 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 34 tests\browser\table-play.spec.ts:213:1 › projected play faces survive an atomic discard only as fresh feedback, then cancel on epoch reset and procedure suspension (4.8s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 686bc009-1c5f-4b73-8223-33700144ade3 transport close
+TEMP_ENGINE_CLOSE 389bd7d6-bf0e-45e0-a1c1-c79152fa242f transport close
+TEMP_ENGINE_CLOSE 63404f59-9b2c-4617-bc95-9038c0c04fbd transport close
+TEMP_ENGINE_CLOSE a60e2742-ae4d-433f-8587-b7484dbfbb4e transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 35 tests\browser\table-play.spec.ts:274:3 › projected 4-seat play face stays within its scaled card at 1280px (8.1s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 003ac389-7102-4952-80d0-b7b12bc93adb transport close
+TEMP_ENGINE_CLOSE e93312d0-fdf4-4e7c-b74c-4e61a029bbb4 transport close
+TEMP_ENGINE_CLOSE ec4ea4a6-175e-47a1-9af2-80a9db9de757 transport close
+TEMP_ENGINE_CLOSE e9fd1089-d094-4083-bc69-cfca1f39339d transport close
+TEMP_ENGINE_CLOSE 4bf9a842-197b-4a19-868b-b68506a80bff transport close
+TEMP_ENGINE_CLOSE aac662b9-1572-473d-b7a6-2f51888108d8 transport close
+TEMP_ENGINE_CLOSE 681517ae-dcd6-4514-9ae4-944bab535415 transport close
+TEMP_ENGINE_CLOSE 148b5cb2-c2ad-473a-9bd7-1af6a9e72131 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 36 tests\browser\table-play.spec.ts:274:3 › projected 8-seat play face stays within its scaled card at 360px (16.0s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE a920d86e-f41b-45f8-b9e6-a6b102869775 transport close
+TEMP_ENGINE_CLOSE d6698895-793f-46dd-a5be-dca82e1217a6 transport close
+TEMP_STOP_SITE a920d86e-f41b-45f8-b9e6-a6b102869775     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE a920d86e-f41b-45f8-b9e6-a6b102869775 forced close
+  ok 37 tests\browser\table-play.spec.ts:325:1 › real HTTPS/PostgreSQL play animates its authorized public face once, with native input and receipt independent of motion (30.6s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 80f089f5-425c-4b85-8dbe-e90048604f5c transport close
+TEMP_STOP_SITE b231666b-c9bc-4fde-a63d-b5e7032aa3a5     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE b231666b-c9bc-4fde-a63d-b5e7032aa3a5 forced close
+  ok 38 tests\browser\table-presentation.spec.ts:8:1 › real two-seat table is idle, locally oriented and clears on disconnect (2.7s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 70cdee28-be51-4192-8fbd-55d6eb9c8f2b transport close
+TEMP_ENGINE_CLOSE fcba9bca-1c52-48b0-8872-f823d57d4168 transport close
+TEMP_ENGINE_CLOSE dfd93d3b-1ba0-464f-a7cd-c9eb4af0793f transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 39 tests\browser\table-presentation.spec.ts:71:3 › 3-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (5.9s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 1f9c6c9a-d579-4354-8337-42c02498496d transport close
+TEMP_ENGINE_CLOSE 7362c852-2814-4d16-81bc-d4a78f8249c4 transport close
+TEMP_ENGINE_CLOSE 0a7b54f8-4760-4ed1-9522-cb7bd30d9080 transport close
+TEMP_ENGINE_CLOSE 5cb1c6c7-6323-487a-9f2f-2cc94392d592 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 40 tests\browser\table-presentation.spec.ts:71:3 › 4-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (8.4s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE b68acb4e-4d36-4d52-b395-a6a7d4781160 transport close
+TEMP_ENGINE_CLOSE f8de6467-1bde-4e19-9353-ff03b72a8ab6 transport close
+TEMP_ENGINE_CLOSE be3377cb-2826-4f5a-8ee1-bb539bd99516 transport close
+TEMP_ENGINE_CLOSE 66a34626-4ebc-48e0-81dd-bf8633649c29 transport close
+TEMP_ENGINE_CLOSE b68312c4-d4ce-41fe-90b2-17b7f5970dd2 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 41 tests\browser\table-presentation.spec.ts:71:3 › 5-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (11.3s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 70a4764b-890a-498c-bde2-9da5a60672e8 transport close
+TEMP_ENGINE_CLOSE d2ae3937-cad8-428c-8c73-4f989f91d800 transport close
+TEMP_ENGINE_CLOSE 09e28e4d-d623-4744-81b9-8f5e5cfe26cd transport close
+TEMP_ENGINE_CLOSE c1089fe6-728d-4401-8920-9ccb02e1fa2e transport close
+TEMP_ENGINE_CLOSE b3c79f9b-6364-44ba-a9e8-f3a89d9dcbc2 transport close
+TEMP_ENGINE_CLOSE 5a5ee630-24bd-44f6-9e40-b3079a75a383 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 42 tests\browser\table-presentation.spec.ts:71:3 › 6-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (12.4s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 5480bcc3-ee5e-436e-800f-0215fca7a428 transport close
+TEMP_ENGINE_CLOSE 9d4e62df-cb62-4ddb-84c3-3e8d19972efb transport close
+TEMP_ENGINE_CLOSE 261d156e-ff94-4892-b93d-05da350a211f transport close
+TEMP_ENGINE_CLOSE 094a2c0f-f570-4893-b6b0-a619d8c5d74a transport close
+TEMP_ENGINE_CLOSE 6e765699-de7b-4b48-a9e8-61c592fb18ee transport close
+TEMP_ENGINE_CLOSE e2c5d873-716a-4f6d-b489-5c333dd05ff7 transport close
+TEMP_ENGINE_CLOSE 394525eb-ebc3-4220-a233-a04553881fa4 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 43 tests\browser\table-presentation.spec.ts:71:3 › 7-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (16.9s)
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE 7aaefb94-dc54-4427-8ccb-c45fb3e0c314 transport close
+TEMP_ENGINE_CLOSE 349a5391-90a6-4d12-b26c-355e04f56048 transport close
+TEMP_ENGINE_CLOSE ee7e19c3-6424-4a2e-b167-ece0d2ce149b transport close
+TEMP_ENGINE_CLOSE e3df55f2-966f-40ae-a0bf-13d6fac9601c transport close
+TEMP_ENGINE_CLOSE fa1ca104-ec39-4693-a67f-cdb30ad72f6c transport close
+TEMP_ENGINE_CLOSE fae4bb1b-1de9-40c8-9a41-6b9781c5c4f4 transport close
+TEMP_ENGINE_CLOSE 283d3fad-14b2-4603-a47e-dff16325b6d8 transport close
+TEMP_ENGINE_CLOSE a68d38a5-58e0-40d9-9f52-eb2e32332126 transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_ENGINE_CLOSE null transport close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+TEMP_STOP_SITE null     at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:694:77) |     at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:360:47) |     at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:62:28 |     at processTicksAndRejections (node:internal/process/task_queues:104:5)
+TEMP_ENGINE_CLOSE null forced close
+  ok 44 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (18.3s)
+
+  44 passed (7.0m)

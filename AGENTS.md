@@ -45,3 +45,11 @@ Applies to Pi and other coding agents/subagents in this repository. Preserve the
 - Follow ownership in `docs/INDEX.md`: update the short roadmap/status, owning contract and rule-to-test coverage only when materially affected. Keep `HANDOFF.md` a compact replaceable checkpoint; link acceptance reports instead of copying their histories. Preserve approved requirements/decisions and failed-run qualifications when archiving evidence.
 - After each verified increment, commit related changes/documentation and push to the configured upstream. Preserve unrelated work; never force-push without explicit approval. Report commit ID/push result. If verification/push is blocked, state exactly what is verified and what decision/environment is needed; do not claim completion.
 - Final report: behavior/files changed, checks actually run (including skips), review findings/fixes, unresolved risks and next dependency-ready step. Stop at the agreed boundary rather than starting another stage.
+
+## Language policy
+
+- Always communicate in English, regardless of the user's input language.
+- Use English for progress updates, explanations, status reports and final responses.
+- Use English for documentation, code comments, commit messages and subagent communication.
+- Prefer English in reasoning where supported.
+- Do not switch languages unless explicitly requested.

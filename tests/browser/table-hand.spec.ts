@@ -124,6 +124,9 @@ test('all 36 full-size hand sources remain reachable on narrow touch layout with
 for (const viewport of [
   { width: 360, height: 800 },
   { width: 800, height: 360 },
+  // Reduced-height and reflow emulation, not a physical phone/keyboard or native browser zoom.
+  { width: 360, height: 320 },
+  { width: 320, height: 640 },
 ]) {
   test(`sequential keyboard traversal reveals all 36 hand sources without moves at ${viewport.width}x${viewport.height}`, async ({
     browser,
@@ -143,8 +146,14 @@ for (const viewport of [
       const buttons = hand.getByRole('button');
       await expect(page.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
       await expect(buttons).toHaveCount(36);
-      // Seed focus once outside the hand; every hand transition is native Tab.
-      await page.getByRole('button', { name: 'History', exact: true }).focus();
+      // Seed focus once outside the hand; all HUD/hand transitions use native Tab.
+      await page.getByRole('button', { name: 'Room', exact: true }).focus();
+      for (const [index, name] of ['Room', 'Chat', 'Procedures', 'Controls', 'History'].entries()) {
+        if (index > 0) await page.keyboard.press('Tab');
+        const button = page.getByRole('button', { name, exact: true });
+        await expect(button).toBeFocused();
+        await expect(button).toBeInViewport({ ratio: 1 });
+      }
       const visibleFocus = async (index: number) => {
         const button = buttons.nth(index);
         await expect(button).toBeFocused();
@@ -180,6 +189,9 @@ for (const viewport of [
         if (index > 0) await page.keyboard.press('Shift+Tab');
       }
       expect(fixture.intents).toEqual([]);
+      await page.screenshot({
+        path: test.info().outputPath(`keyboard-${viewport.width}x${viewport.height}.png`),
+      });
       await page.keyboard.press('Space');
       await expect.poll(() => fixture.intents.length).toBe(1);
       const baseline = fixture.packets[0]!.find(

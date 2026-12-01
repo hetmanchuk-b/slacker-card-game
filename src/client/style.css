@@ -631,6 +631,7 @@ dialog::backdrop {
   min-block-size: 64px;
   max-block-size: 150px;
   overflow: auto;
+  scroll-padding-block: 8px;
 }
 .game-brand {
   font-weight: 700;
@@ -940,14 +941,18 @@ dialog::backdrop {
   }
 }
 @media (max-width: 1099px) and (max-height: 500px) {
+  .game-shell[data-active='true'] {
+    /* Reserve 196px for full-size hand access, plus the 8px gap and 60px footer. */
+    --compact-hud-height: clamp(64px, calc(100dvh - 264px), 96px);
+  }
   .game-shell[data-active='true'] .game-hud {
-    max-block-size: 96px;
+    max-block-size: var(--compact-hud-height);
   }
   .game-shell[data-active='true'] .table-presentation {
-    inset-block-start: 104px;
+    inset-block-start: calc(var(--compact-hud-height) + 8px);
   }
   .game-shell[data-active='true'] > .game-feedback {
-    top: 104px;
+    top: calc(var(--compact-hud-height) + 8px);
   }
 }
 .game-shell[data-active='true'] .rollback-confirmation .game-feedback {

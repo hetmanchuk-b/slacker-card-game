@@ -2,41 +2,40 @@
 
 ## Objective and Git
 
-Continue **Stage11 / remaining R3a technical responsive/accessibility checks**, not R3b/art. Follow `AGENTS.md`, [Stage11 requirements/scope amendment](docs/stages/stage-11.md) and [completion gates](docs/stages/completion-gates.md). Load further contracts through `docs/INDEX.md` only as needed.
+Continue **Stage11 / bounded R3a stabilization**, not R3b/art/auth. Follow `AGENTS.md`, [Stage11 requirements/backlog](docs/stages/stage-11.md) and [completion gates](docs/stages/completion-gates.md). Load further contracts through `docs/INDEX.md` only as needed.
 
-This bounded increment follows pushed `0e38aa6`; final commit/push result belongs in the session report. The user's pre-existing **`AGENTS.md`** language-policy edit remains unchanged and excluded. Keep `.pi/` and global configuration out of scope.
+This increment follows pushed `1432ce7`; final commit/push result belongs in the session report. The user's pre-existing **`AGENTS.md`** language-policy edit remains unchanged/excluded. Keep `.pi/` and global configuration out of scope.
 
-## Explicit user scope amendment
+## User feedback / preserved boundaries
 
-The user volunteered for human review and has Android/Chrome but no USB connection. They subsequently **deferred physical-device testing and private-LAN HTTPS support**, prohibited the proposed launcher/network infrastructure changes, and authorized continued loopback responsive/mobile-viewport/emulated-touch/accessibility work. Physical-device testing is explicitly deferred acceptance, **not a mandatory Stage11 exit blocker**. No real-device compatibility may be claimed. Desktop human usability and R3b/R6 composition/visual approvals remain pending; technical continuation is not full R2/human acceptance.
+The [concise Stage11 backlog VF01–VF07](docs/stages/stage-11.md#visual-feedback-backlog--open-until-implemented-and-visually-verified) records card-design mismatch, after-action whole-screen flicker, coherent single-screen experience including pre-game, outside-scene UI refinement, username/PIN with names in chat/table, easier lobby creation/join and tiny public-card values. **All remain open until implemented and visually verified.** User feedback is not a formal passed keyboard/visual acceptance session.
 
-No LAN/launcher/TLS/firewall/certificate changes were implemented. Do not ask again for phone connectivity or recreate that infrastructure without a separately agreed task.
+VF02 belongs to current R3a stabilization/R4 regression closure; VF01/VF07 to upcoming art/readability/composition packets; VF03/VF06 to a bounded pre-game/onboarding polish slice; VF04 splits accessibility from visual treatment. **VF05 is an architectural identity request**, not visual polish: agree credential/name/PIN/recovery/rate-limit/seat-migration and public DTO/persistence scope before implementation. Do not silently replace guest-cookie authority or invent PIN semantics. It does not invalidate the current responsive seam or authorize affected backend changes.
 
-## Current bounded increment
+Physical-device testing and private-LAN HTTPS remain explicitly deferred by the user's prior amendment, not Stage11 exit blockers. Use existing loopback setup only; no real-device compatibility claim. Desktop human usability, R3b/R6 composition/visual approval, Variant A proof/source/integration gates remain pending.
 
-[Compact keyboard evidence](docs/evidence/stage-11-shell-wip/keyboard-compact/README.md) owns the new red/green regressions and qualifications:
+## Current bounded delivery
 
-- All36 full-size hand sources are reached in both directions using native Tab/Shift+Tab at360×800 and800×360, with visible/frontmost focus, no navigation intents and one exact deliberate Space activation.
-- `src/client/style.css`: short compact HUD/table reservations prevent card clipping; hand overlay uses `overflow: clip` so native focus does not double-scroll scene offsets. Panel scroll padding keeps focused controls within the short modal viewport.
-- `src/client/GamePanels.tsx`: own native cancel synchronizes selected-panel state before close/focus restoration, allowing immediate keyboard reopening. Target guard preserves nested rollback cancellation/focus. Mounted drafts/client/command paths unchanged.
-- `tests/browser/game-shell.spec.ts`: short modal Chat traversal/draft/rapid-reopen coverage. Existing rollback test caught and guards the intermediate nested-cancel regression.
+[Reduced-height/reflow evidence](docs/evidence/stage-11-shell-wip/reduced-height/README.md) owns red/green runs, screenshots, exact commands and limits:
 
-No gameplay, authority, protocol, persistence, dependencies, renderer, camera or final-art changes. No second command engine/custom focus trap. Provisional shell remains WIP; Variant A's proof is unaccepted/unintegrated.
+- `tests/browser/table-hand.spec.ts` extends native sequential Room→all HUD controls→all36 hand sources forward/backward to360×320 and320×640, alongside360×800/800×360. No navigation intent; one exact deliberate Space activation. Captures copied outside disposable test output and agent-inspected.
+- `src/client/style.css` uses a64–96px dynamic compact HUD cap with table/feedback8px below it, preserving full-size hand access at320px height. HUD scroll padding prevents native focused controls being fractionally clipped. Existing hand scene-owned scroll, command paths, camera and renderer unchanged.
+- No flicker/art/onboarding/auth/lobby/public-card-size implementation or visual backlog closure. At short heights the full-size hand dominates the field and labels overlap background composition; full seat-ring/readability acceptance remains pending. This is viewport/reflow emulation, not real browser zoom or native virtual-keyboard/device verification.
 
-## Verification and qualifications
+Earlier [compact keyboard evidence](docs/evidence/stage-11-shell-wip/keyboard-compact/README.md) owns hand-overlay double-scroll and native panel Escape/reopen/nested rollback fixes; do not repeat those investigations absent regression evidence.
 
-Final affected browser gate: **43 passed** (hand/click/drag/resources/presentation, full shell, chat and rollback), one Chromium worker, actual loopback HTTPS/disposable PostgreSQL composition, with labelled projected late-game scenarios. Includes real4/8-seat dealing,2–8 bootstrap/recovery, synthetic touch, D002 and native fallback. Not all motion/bootstrap-diagnostic/browser suites and not physical Android/Chrome, AT or other engines.
+## Verification / limits
 
-Fresh `npm run check` passed format/lint/types, **572 Node tests/9 explicit DB skips**, both builds;965.68KB chunk warning remains. No dedicated destructive `test:postgres` run; full real-DB/browser gates remain at R4/R7. Independent read-only implementation and final documentation/evidence reviews found no confirmed findings; no child runners/live environment/device checks. Local-link target/diff checks and source/new-document formatting passed (anchors not validated; retained logs have trailing whitespace normalized).
+**32 affected Chromium browser cases passed**, one worker, real loopback HTTPS/disposable PostgreSQL bootstrap plus labelled projected scenarios. Includes all hand/click/drag/resources/presentation and five shell safety cases,2–8 bootstrap/recovery, synthetic touch and native fallback. The runner explicitly excluded three owner rollback modal and two real4/8 dealing visual cases; they passed at the previous checkpoint, not newly claimed here. No full browser/motion-suite pass.
 
-Preserve earlier failures: initial short-hand clipping; remaining native UL scroll; panel focused clipping; invalid test-only native Tab-wrap expectation; rapid reopen race; first43-case run42 passed/1 nested rollback regression, corrected and clean43-case run afterward. No sleeps/retries/timeout increases/assertion weakening. The first shell command used wrong environment syntax and ran no tests. Raw logs are retained in the evidence report.
+Fresh `npm run check` passed format/lint/types, **572 Node passes/9 explicit DB skips**, both builds;965.68KB chunk warning retained. No dedicated destructive `test:postgres`; R4/R7 gates remain due. Focused independent read-only implementation/backlog review found no confirmed issues; no child runners/live DB/browser/device or committed-range verification. Final independent documentation/log/static-screenshot review also found no issues; it did not independently verify screenshot provenance or execute runners. Link-target (154; anchors not validated), diff, targeted formatting, seven open backlog rows and four screenshot-dimension checks passed; details belong to the evidence report.
 
-Prior [readiness evidence](docs/evidence/stage-11-shell-wip/wait-boundary/README.md) retains its64-case result and bootstrap/native-discard qualifications. The older native-discard version44 stall remains undiagnosed; no capacity claim or repeated tracing without contradictory evidence.
+Preserve failed-run qualifications: new360×320 first-card clipping (93.66% visible), first hand green followed by strengthened HUD Room clipping (99.68% visible), then corrected4-case and32-case passes. No retries, sleeps, timeout increase or weaker full-visibility assertion. Vite teardown ended-socket output is retained, not used to explain failures. Earlier bootstrap/native-discard evidence/failed calibrations remain qualified; older native-discard version44 stall is undiagnosed.
 
-## Next dependency-ready step / stop boundary
+## Exact next dependency-ready step
 
-Finish only remaining **R3a** checks:2/4/8 layouts, zoom/reflow and smaller/virtual-keyboard-like viewports, reachable panels/labels/targets, contrast, reduced motion and fallback where not already demonstrated. Split concrete defects into small TDD increments. Emulated viewport reduction is not a real virtual-keyboard/device check. Human desktop observations can be arranged separately; do not fabricate them or mark whole R2/R3a/Stage11 accepted.
+**Reproduce/capture VF02 after-action whole-screen flicker** in a bounded R3a stabilization increment using current browser/frame evidence. Do not presume renderer/transport cause or equate intended motion/input fences with flicker. Do not delay authoritative receipts, mask resets or rebuild foundations without a confirmed cause. Add an observable regression and the smallest fix only after reproduction; seek approval if the required change is architectural. Preserve every backlog item until actual implementation/visual verification.
 
-Do not begin R3b camera/composition or final assets automatically. R3b running-game human composition review, R4 whole-shell browser/real-DB gates, art-proof/integration approval, final visual approval and Stage11 exit remain pending. Do not begin Stage11a/12.
+Then finish remaining R3a2/4/8 geometry/readability, zoom/reflow/contrast and fallback checks. Do not start R3b composition, final assets, auth or onboarding redesign automatically. Human/full-shell browser/real-DB acceptance, R5/R6 approvals and Stage11 exit remain pending; no Stage11a/12 advancement.
 
-Disposable PostgreSQL18 **`penky-shell-test` was reconfirmed, started for serial browser runners, then stopped**, not removed (loopback55434, DB `penky_shell_test`, fixture credentials/tmpfs). No task app/dev/test runner retained. Reconfirm configuration/safety through [PostgreSQL operations](docs/postgres.md) before mutating runs; do not assume tmpfs data survives restart.
+Disposable PostgreSQL18 **`penky-shell-test` was reconfirmed, started for serial runners, then stopped**, not removed (127.0.0.1:55434, DB `penky_shell_test`, fixture credentials/tmpfs). No task app/dev/test runner retained. Earlier manual app PID20444 and its database were stopped on user request; do not assume any manual session is running. Reconfirm safety/configuration via [PostgreSQL operations](docs/postgres.md) before mutating runners; do not assume tmpfs survives restart.

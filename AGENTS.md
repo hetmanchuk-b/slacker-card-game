@@ -53,3 +53,20 @@ Applies to Pi and other coding agents/subagents in this repository. Preserve the
 - Use English for documentation, code comments, commit messages and subagent communication.
 - Prefer English in reasoning where supported.
 - Do not switch languages unless explicitly requested.
+
+## MVP-first development
+
+Prioritize player-visible value and core playability.
+
+Before expanding scope, determine whether the proposed
+work is necessary for the playable MVP.
+
+Defer nonessential features, speculative optimization,
+and additional infrastructure.
+
+Prefer the smallest sufficient implementation.
+
+Do not compromise gameplay correctness, privacy,
+security, or state integrity.
+
+Do not reopen completed work without regression evidence.

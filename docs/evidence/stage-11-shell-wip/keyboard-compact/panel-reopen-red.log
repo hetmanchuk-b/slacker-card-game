@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves (8.7s)
+
+
+  1) tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: locator('dialog:modal').getByRole('textbox', { name: 'Chat message (required)', exact: true })
+    Expected: "Retained keyboard draft"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" locator('dialog:modal').getByRole('textbox', { name: 'Chat message (required)', exact: true }) with timeout 5000ms
+      - waiting for locator('dialog:modal').getByRole('textbox', { name: 'Chat message (required)', exact: true })
+
+
+      190 |     await expect(trigger).toBeFocused();
+      191 |     await page.keyboard.press('Enter');
+    > 192 |     await expect(input).toHaveValue('Retained keyboard draft');
+          |                         ^
+      193 |     await page.keyboard.press('Escape');
+      194 |     await expect(trigger).toBeFocused();
+      195 |     expect(fixture.intents).toEqual([]);
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:192:25
+
+    Error Context: test-results\game-shell-short-compact-c-dbab5-s-its-trigger-without-moves\error-context.md
+
+  1 failed
+    tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves

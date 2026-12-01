@@ -144,6 +144,57 @@ test('large scene hand scrolls without commands; keyboard reveals offscreen sour
   }
 });
 
+test('short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves', async ({
+  browser,
+  origin,
+  wall,
+}) => {
+  const { pages, contexts } = await setup(browser, origin, wall, 2);
+  try {
+    const fixture = await installScenario(pages, scenario({ hands: [[heart(6)], [club(7)]] }));
+    const page = pages[0]!;
+    await page.setViewportSize({ width: 800, height: 360 });
+    const trigger = page.getByRole('button', { name: 'Chat', exact: true });
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const dialog = page.locator('dialog:modal');
+    const close = dialog.getByRole('button', { name: 'Close panel', exact: true });
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Tab');
+    const input = dialog.getByRole('textbox', { name: 'Chat message (required)', exact: true });
+    await expect(input).toBeFocused();
+    await expect(input).toBeInViewport({ ratio: 1 });
+    await page.keyboard.type('Retained keyboard draft');
+    for (const name of ['Post chat message', 'Read chat from beginning', 'Read next chat page']) {
+      await page.keyboard.press('Tab');
+      const button = dialog.getByRole('button', { name, exact: true });
+      await expect(button).toBeFocused();
+      await expect(button).toBeInViewport({ ratio: 1 });
+    }
+    // Native dialogs may let Tab visit browser chrome; do not require a custom wrap trap.
+    for (const target of [
+      dialog.getByRole('button', { name: 'Read chat from beginning', exact: true }),
+      dialog.getByRole('button', { name: 'Post chat message', exact: true }),
+      input,
+      close,
+    ]) {
+      await page.keyboard.press('Shift+Tab');
+      await expect(target).toBeFocused();
+      await expect(target).toBeInViewport({ ratio: 1 });
+    }
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(input).toHaveValue('Retained keyboard draft');
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    expect(fixture.intents).toEqual([]);
+  } finally {
+    await Promise.all(contexts.map((context) => context.close()));
+  }
+});
+
 test('physical card edge cannot cover the opaque navy deck surface', async ({
   browser,
   origin,

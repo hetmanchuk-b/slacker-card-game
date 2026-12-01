@@ -194,6 +194,8 @@ npm run dev
 
 The launcher prints `https://127.0.0.1:5173` (or the configured port), uses bounded pool connection/statement timeouts, logs fixed errors without SQL/credentials and drains frontend/transport/host/pool on shutdown. It never installs certificates or runs migrations itself. Public test fixtures are **not** development credentials for valuable data or production.
 
+The Stage11 compact keyboard correction keeps the projected hand overlay non-scrolling (`overflow: clip`): native focus must not add DOM scroll on top of scene-owned offsets. Compact viewports up to500px tall cap the scrollable HUD at96px and begin the table at104px, retaining full-size hand cards. Panel scroll padding leaves room for focused controls below the sticky heading. Native modal cancellation synchronizes panel selection before closing/focus restoration so immediate keyboard reopening works; no custom focus trap or second command engine is added. [Evidence](evidence/stage-11-shell-wip/keyboard-compact/README.md) distinguishes real loopback transport from projected scenarios and automated focus/touch from human observations. Physical-device verification and private-LAN HTTPS are explicitly deferred by the [Stage11 amendment](stages/stage-11.md#approved-verification-scope-amendment--physical-devices-deferred); the launcher remains loopback-only, with no real-device compatibility claim.
+
 ## Build, typing and linting
 
 `npm run build` preserves server JS/declarations in `dist/` and additionally builds browser assets in `dist/client/`. Development sources and client sources are excluded from server emission. Vite is not a production asset-hosting policy. No new server API, schema or persistence format is introduced.

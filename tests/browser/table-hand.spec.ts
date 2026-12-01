@@ -121,6 +121,83 @@ test('all 36 full-size hand sources remain reachable on narrow touch layout with
   }
 });
 
+for (const viewport of [
+  { width: 360, height: 800 },
+  { width: 800, height: 360 },
+]) {
+  test(`sequential keyboard traversal reveals all 36 hand sources without moves at ${viewport.width}x${viewport.height}`, async ({
+    browser,
+    origin,
+    wall,
+  }) => {
+    const { pages, contexts } = await setupGraphical(browser, origin, wall, 2);
+    try {
+      const fixture = await installScenario(
+        pages,
+        scenario({ hands: [createDeck(), []], wonSeats: [1] }),
+        { rejectPlays: true },
+      );
+      const page = pages[0]!;
+      await page.setViewportSize(viewport);
+      const hand = page.getByTestId('table-private-hand');
+      const buttons = hand.getByRole('button');
+      await expect(page.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
+      await expect(buttons).toHaveCount(36);
+      // Seed focus once outside the hand; every hand transition is native Tab.
+      await page.getByRole('button', { name: 'History', exact: true }).focus();
+      const visibleFocus = async (index: number) => {
+        const button = buttons.nth(index);
+        await expect(button).toBeFocused();
+        await expect(button).toBeInViewport({ ratio: 1 });
+        await expect
+          .poll(() =>
+            button.evaluate((node) => {
+              const box = node.getBoundingClientRect();
+              const style = getComputedStyle(node);
+              return (
+                node.matches(':focus-visible') &&
+                !node.closest('[hidden], [inert], [aria-hidden="true"]') &&
+                style.opacity === '1' &&
+                style.outlineStyle !== 'none' &&
+                document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === node
+              );
+            }),
+          )
+          .toBe(true);
+      };
+      for (let index = 0; index < 36; index++) {
+        await page.keyboard.press('Tab');
+        await visibleFocus(index);
+      }
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('button', { name: 'Earlier cards', exact: true })).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('button', { name: 'Later cards', exact: true })).toBeFocused();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Shift+Tab');
+      for (let index = 35; index >= 0; index--) {
+        await visibleFocus(index);
+        if (index > 0) await page.keyboard.press('Shift+Tab');
+      }
+      expect(fixture.intents).toEqual([]);
+      await page.keyboard.press('Space');
+      await expect.poll(() => fixture.intents.length).toBe(1);
+      const baseline = fixture.packets[0]!.find(
+        (message) => (message as StateMessage).type === 'state',
+      ) as StateMessage;
+      expect(fixture.intents[0]).toEqual({
+        type: 'play-card',
+        gameId: baseline.view.head.gameId,
+        branchId: baseline.view.head.branchId,
+        cardId: baseline.view.state!.own!.hand[0]!.id,
+      });
+      await expect(page.getByTestId('move-result')).toContainText('technically rejected');
+    } finally {
+      await Promise.all(contexts.map((context) => context.close()));
+    }
+  });
+}
+
 test('same-count state-only hand replacement and reorder repaint current faces, cancel held input and release obsolete textures without idle redraws', async ({
   browser,
   origin,

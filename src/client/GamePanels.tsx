@@ -39,6 +39,13 @@ export function GamePanels({
       ref={dialog}
       className="game-panels"
       aria-label={active ? 'Game panel' : 'Room and game controls'}
+      onCancel={(event) => {
+        // Nested rollback confirmation owns its own cancellation and focus return.
+        if (event.target !== event.currentTarget) return;
+        // Synchronize selection before native focus restoration allows reopening.
+        event.preventDefault();
+        onClose();
+      }}
       onClose={() => {
         if (!dialog.current?.open) onClose();
       }}

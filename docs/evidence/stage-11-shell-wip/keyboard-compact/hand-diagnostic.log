@@ -1,0 +1,60 @@
+
+Running 1 test using 1 worker
+
+temporary focus geometry {
+  rect: {
+    x: -410,
+    y: 129.1875,
+    width: 84,
+    height: 117.59375,
+    top: 129.1875,
+    right: -326,
+    bottom: 246.78125,
+    left: -410
+  },
+  ancestors: [
+    { tag: 'LI', class: 'table-hand-card', x: 0, y: 0 },
+    { tag: 'UL', class: 'table-private-hand', x: 442, y: 0 },
+    { tag: 'SECTION', class: 'table-presentation', x: 0, y: 0 },
+    { tag: 'SECTION', class: 'game-shell', x: 0, y: 0 },
+    { tag: 'SECTION', class: 'place lobby-place', x: 0, y: 0 },
+    { tag: 'MAIN', class: '', x: 0, y: 0 },
+    { tag: 'DIV', class: 'app at-table', x: 0, y: 0 },
+    { tag: 'DIV', class: '', x: 0, y: 0 },
+    { tag: 'BODY', class: '', x: 0, y: 0 },
+    { tag: 'HTML', class: '', x: 0, y: 0 }
+  ]
+}
+  x  1 tests\browser\table-hand.spec.ts:128:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 800x360 (8.8s)
+
+
+  1) tests\browser\table-hand.spec.ts:128:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 800x360
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByTestId('table-private-hand').getByRole('button').nth(8)
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeInViewport" getByTestId('table-private-hand').getByRole('button').nth(8) with timeout 5000ms
+      - waiting for getByTestId('table-private-hand').getByRole('button').nth(8)
+        14 × locator resolved to <button type="button" draggable="false" class="card-drag-source" aria-label="Play Ace of clubs from table hand">Play Ace of clubs</button>
+           - unexpected value "viewport ratio 0"
+
+
+      155 |           })));
+      156 |         }
+    > 157 |         await expect(button).toBeInViewport({ ratio: 1 });
+          |                              ^
+      158 |         await expect
+      159 |           .poll(() =>
+      160 |             button.evaluate((node) => {
+        at visibleFocus (C:\home\code\vibe\razgildiaj\tests\browser\table-hand.spec.ts:157:30)
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-hand.spec.ts:176:9
+
+    Error Context: test-results\table-hand-sequential-keyb-9c5e2-es-without-moves-at-800x360\error-context.md
+
+  1 failed
+    tests\browser\table-hand.spec.ts:128:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 800x360

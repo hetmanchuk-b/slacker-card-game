@@ -1,0 +1,38 @@
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\browser\table-hand.spec.ts:128:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 360x800 (7.2s)
+  x  2 tests\browser\table-hand.spec.ts:128:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 800x360 (9.2s)
+
+
+  1) tests\browser\table-hand.spec.ts:128:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 800x360
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByTestId('table-private-hand').getByRole('button').nth(8)
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeInViewport" getByTestId('table-private-hand').getByRole('button').nth(8) with timeout 5000ms
+      - waiting for getByTestId('table-private-hand').getByRole('button').nth(8)
+        14 × locator resolved to <button type="button" draggable="false" class="card-drag-source" aria-label="Play Ace of clubs from table hand">Play Ace of clubs</button>
+           - unexpected value "viewport ratio 0"
+
+
+      149 |         const button = buttons.nth(index);
+      150 |         await expect(button).toBeFocused();
+    > 151 |         await expect(button).toBeInViewport({ ratio: 1 });
+          |                              ^
+      152 |         await expect
+      153 |           .poll(() =>
+      154 |             button.evaluate((node) => {
+        at visibleFocus (C:\home\code\vibe\razgildiaj\tests\browser\table-hand.spec.ts:151:30)
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-hand.spec.ts:170:9
+
+    Error Context: test-results\table-hand-sequential-keyb-9c5e2-es-without-moves-at-800x360\error-context.md
+
+  1 failed
+    tests\browser\table-hand.spec.ts:128:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 800x360
+  1 passed (17.7s)

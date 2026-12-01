@@ -2,28 +2,41 @@
 
 ## Objective and Git
 
-Continue **Stage11 / R2 human usability gate**, not R3. Follow `AGENTS.md`, [Stage11 requirements](docs/stages/stage-11.md#remaining-work-from-the-unpublished-shell-checkpoint) and [completion gates](docs/stages/completion-gates.md). Load further contracts through `docs/INDEX.md` only as needed.
+Continue **Stage11 / remaining R3a technical responsive/accessibility checks**, not R3b/art. Follow `AGENTS.md`, [Stage11 requirements/scope amendment](docs/stages/stage-11.md) and [completion gates](docs/stages/completion-gates.md). Load further contracts through `docs/INDEX.md` only as needed.
 
-This documentation-only increment follows pushed `5f0d50e` (implementation `3294960`); publication result belongs in the final session report. The pre-existing user language-policy edit in **`AGENTS.md`** remains excluded and unchanged. Keep `.pi/` and global configuration out of scope.
+This bounded increment follows pushed `0e38aa6`; final commit/push result belongs in the session report. The user's pre-existing **`AGENTS.md`** language-policy edit remains unchanged and excluded. Keep `.pi/` and global configuration out of scope.
 
-## Current increment and boundary
+## Explicit user scope amendment
 
-[R2 acceptance reconciliation](docs/evidence/stage-11-shell-wip/r2-acceptance.md) maps every R2 technical area to retained test/evidence coverage and supplies a focused human checklist. No concrete incomplete technical criterion was identified; **human keyboard/touch usability is still pending, R2 is not accepted**. No code, tests, gameplay, server limits, protocol, persistence, dependencies, renderer or artwork changed. No new runtime TDD cycle was warranted for this documentation-only increment.
+The user volunteered for human review and has Android/Chrome but no USB connection. They subsequently **deferred physical-device testing and private-LAN HTTPS support**, prohibited the proposed launcher/network infrastructure changes, and authorized continued loopback responsive/mobile-viewport/emulated-touch/accessibility work. Physical-device testing is explicitly deferred acceptance, **not a mandatory Stage11 exit blocker**. No real-device compatibility may be claimed. Desktop human usability and R3b/R6 composition/visual approvals remain pending; technical continuation is not full R2/human acceptance.
 
-The 36-card test individually focuses sources; it does not prove human sequential Tab traversal. CDP touch is not physical-device coverage. No human reviewer/device/session has been confirmed, and no live app/browser/database was started here. Do not substitute automation for human approval or silently create a public debug/fixture interface to stage the large-hand check.
+No LAN/launcher/TLS/firewall/certificate changes were implemented. Do not ask again for phone connectivity or recreate that infrastructure without a separately agreed task.
 
-Preserve the implemented fullscreen scene-first shell, physical foreground hand/fan/continuous scroll, mounted client/draft ownership, minimal HUD/on-demand panels, native alternatives and recovery. Approved compositions are layout studies, not final graphical-quality targets. Variant A's existing proof is still unaccepted/unintegrated.
+## Current bounded increment
+
+[Compact keyboard evidence](docs/evidence/stage-11-shell-wip/keyboard-compact/README.md) owns the new red/green regressions and qualifications:
+
+- All36 full-size hand sources are reached in both directions using native Tab/Shift+Tab at360×800 and800×360, with visible/frontmost focus, no navigation intents and one exact deliberate Space activation.
+- `src/client/style.css`: short compact HUD/table reservations prevent card clipping; hand overlay uses `overflow: clip` so native focus does not double-scroll scene offsets. Panel scroll padding keeps focused controls within the short modal viewport.
+- `src/client/GamePanels.tsx`: own native cancel synchronizes selected-panel state before close/focus restoration, allowing immediate keyboard reopening. Target guard preserves nested rollback cancellation/focus. Mounted drafts/client/command paths unchanged.
+- `tests/browser/game-shell.spec.ts`: short modal Chat traversal/draft/rapid-reopen coverage. Existing rollback test caught and guards the intermediate nested-cancel regression.
+
+No gameplay, authority, protocol, persistence, dependencies, renderer, camera or final-art changes. No second command engine/custom focus trap. Provisional shell remains WIP; Variant A's proof is unaccepted/unintegrated.
 
 ## Verification and qualifications
 
-[Readiness evidence](docs/evidence/stage-11-shell-wip/wait-boundary/README.md) owns the **prior implementation checkpoint's** executed 64/64 combined browser cases, four shell safety cases and repository check (572 Node passes/9 DB skips; 965.61 KB chunk warning). These were **not rerun** for this documentation increment. Preserve failed 700 ms calibration/typecheck and earlier bootstrap/native-discard qualifications. Wire-credit waiting at a captured expiry does not explain all historical delays; native-discard's older version44 stall remains undiagnosed. Do not reopen without contradictory evidence.
+Final affected browser gate: **43 passed** (hand/click/drag/resources/presentation, full shell, chat and rollback), one Chromium worker, actual loopback HTTPS/disposable PostgreSQL composition, with labelled projected late-game scenarios. Includes real4/8-seat dealing,2–8 bootstrap/recovery, synthetic touch, D002 and native fallback. Not all motion/bootstrap-diagnostic/browser suites and not physical Android/Chrome, AT or other engines.
 
-Current increment: 63 local link targets exist (anchors not validated); diff check and targeted Prettier check passed after formatting corrections. Focused independent read-only review found no confirmed issues; no child runners or live-environment verification. The reconciliation owns details. No browser, Node behavior tests, full repository check or real-DB suite is newly claimed. R4/R7 mandatory fresh full gates remain pending.
+Fresh `npm run check` passed format/lint/types, **572 Node tests/9 explicit DB skips**, both builds;965.68KB chunk warning remains. No dedicated destructive `test:postgres` run; full real-DB/browser gates remain at R4/R7. Independent read-only implementation and final documentation/evidence reviews found no confirmed findings; no child runners/live environment/device checks. Local-link target/diff checks and source/new-document formatting passed (anchors not validated; retained logs have trailing whitespace normalized).
 
-## Exact next step / remaining gates
+Preserve earlier failures: initial short-hand clipping; remaining native UL scroll; panel focused clipping; invalid test-only native Tab-wrap expectation; rapid reopen race; first43-case run42 passed/1 nested rollback regression, corrected and clean43-case run afterward. No sleeps/retries/timeout increases/assertion weakening. The first shell command used wrong environment syntax and ran no tests. Raw logs are retained in the evidence report.
 
-**Ask the user to participate in or nominate a reviewer for the focused keyboard/touch session in the reconciliation.** Confirm a physical touch device or record its absence and seek a decision before acceptance. Agree a private interactive large-hand setup if real play cannot supply it; existing automated fixtures are not an interactive launcher. Record reviewer, commit/environment, setup, per-row observations and unavailable coverage. Fix only confirmed defects with TDD and independent review.
+Prior [readiness evidence](docs/evidence/stage-11-shell-wip/wait-boundary/README.md) retains its64-case result and bootstrap/native-discard qualifications. The older native-discard version44 stall remains undiagnosed; no capacity claim or repeated tracing without contradictory evidence.
 
-Do not mark R2 accepted or start R3 until the usability gate is resolved. R3 responsive/composition work, R4 whole-shell/browser/real-DB gates, human composition/visual approval, final-art integration and Stage11 exit remain pending. Do not start Stage11a/12.
+## Next dependency-ready step / stop boundary
 
-Disposable PostgreSQL18 **`penky-shell-test` was stopped at the prior checkpoint**, not removed (loopback55434, DB `penky_shell_test`, fixture credentials/tmpfs). No environment inspection/restart was needed here. Reconfirm safety/configuration through [PostgreSQL operations](docs/postgres.md) before serial mutating runners; do not assume tmpfs data survives restart.
+Finish only remaining **R3a** checks:2/4/8 layouts, zoom/reflow and smaller/virtual-keyboard-like viewports, reachable panels/labels/targets, contrast, reduced motion and fallback where not already demonstrated. Split concrete defects into small TDD increments. Emulated viewport reduction is not a real virtual-keyboard/device check. Human desktop observations can be arranged separately; do not fabricate them or mark whole R2/R3a/Stage11 accepted.
+
+Do not begin R3b camera/composition or final assets automatically. R3b running-game human composition review, R4 whole-shell browser/real-DB gates, art-proof/integration approval, final visual approval and Stage11 exit remain pending. Do not begin Stage11a/12.
+
+Disposable PostgreSQL18 **`penky-shell-test` was reconfirmed, started for serial browser runners, then stopped**, not removed (loopback55434, DB `penky_shell_test`, fixture credentials/tmpfs). No task app/dev/test runner retained. Reconfirm configuration/safety through [PostgreSQL operations](docs/postgres.md) before mutating runs; do not assume tmpfs data survives restart.

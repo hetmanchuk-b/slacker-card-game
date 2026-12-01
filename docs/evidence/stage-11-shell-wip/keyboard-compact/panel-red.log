@@ -1,0 +1,35 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves (8.7s)
+
+
+  1) tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  locator('dialog:modal').getByRole('button', { name: 'Read chat from beginning', exact: true })
+    Expected: in viewport
+    Received: viewport ratio 0.9900568127632141
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeInViewport" locator('dialog:modal').getByRole('button', { name: 'Read chat from beginning', exact: true }) with timeout 5000ms
+      - waiting for locator('dialog:modal').getByRole('button', { name: 'Read chat from beginning', exact: true })
+        14 × locator resolved to <button type="button">Read chat from beginning</button>
+           - unexpected value "viewport ratio 0.9900568127632141"
+
+
+      173 |       const button = dialog.getByRole('button', { name, exact: true });
+      174 |       await expect(button).toBeFocused();
+    > 175 |       await expect(button).toBeInViewport({ ratio: 1 });
+          |                            ^
+      176 |     }
+      177 |     await page.keyboard.press('Tab');
+      178 |     await expect(close).toBeFocused();
+        at C:\home\code\vibe\razgildiaj\tests\browser\game-shell.spec.ts:175:28
+
+    Error Context: test-results\game-shell-short-compact-c-dbab5-s-its-trigger-without-moves\error-context.md
+
+  1 failed
+    tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves

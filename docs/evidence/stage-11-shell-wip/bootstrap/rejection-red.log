@@ -1,0 +1,43 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\bootstrap-diagnostics.spec.ts:112:1 › bootstrap diagnostics retain start rejection metadata without request identity or arbitrary codes (8ms)
+
+
+  1) tests\browser\bootstrap-diagnostics.spec.ts:112:1 › bootstrap diagnostics retain start rejection metadata without request identity or arbitrary codes 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 15
+    + Received  +  1
+
+    - Array [
+    -   Object {
+    -     "code": "not-ready",
+    -     "order": 1,
+    -     "result": "rejected",
+    -     "socket": 1,
+    -     "type": "match-start-ack",
+    -   },
+    -   Object {
+    -     "order": 2,
+    -     "result": "started",
+    -     "socket": 1,
+    -     "type": "match-start-ack",
+    -   },
+    - ]
+    + Array []
+
+      115 |   diagnostics.frame(1, 'received', '422["server-message",{"type":"match-start-ack","requestId":"SECRET","result":{"type":"started","gameId":"SECRET","duplicate":false}},"SECRET"]');
+      116 |   diagnostics.frame(1, 'received', '423["server-message",{"type":"match-start-ack","result":{"type":"rejected","code":"SECRET"}}]');
+    > 117 |   expect(diagnostics.entries).toEqual([
+          |                               ^
+      118 |     { order: 1, socket: 1, type: 'match-start-ack', result: 'rejected', code: 'not-ready' },
+      119 |     { order: 2, socket: 1, type: 'match-start-ack', result: 'started' },
+      120 |   ]);
+        at C:\home\code\vibe\razgildiaj\tests\browser\bootstrap-diagnostics.spec.ts:117:31
+
+    Error Context: test-results\bootstrap-diagnostics-boot-5aaa1-identity-or-arbitrary-codes\error-context.md
+
+  1 failed
+    tests\browser\bootstrap-diagnostics.spec.ts:112:1 › bootstrap diagnostics retain start rejection metadata without request identity or arbitrary codes 

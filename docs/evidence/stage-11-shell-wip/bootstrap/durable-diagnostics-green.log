@@ -1,0 +1,10 @@
+
+Running 5 tests using 1 worker
+
+  ok 1 tests\browser\bootstrap-diagnostics.spec.ts:7:1 › bootstrap diagnostics correlate sockets and retain only bounded public lifecycle metadata (6ms)
+  ok 2 tests\browser\bootstrap-diagnostics.spec.ts:46:1 › bootstrap failure attaches current metadata before closing every context and preserves the error (728ms)
+  ok 3 tests\browser\bootstrap-diagnostics.spec.ts:79:1 › bootstrap watcher records actual authenticated state without faces or receipt data (2.8s)
+  ok 4 tests\browser\bootstrap-diagnostics.spec.ts:126:1 › bootstrap diagnostics retain start rejection metadata without request identity or arbitrary codes (1ms)
+  ok 5 tests\browser\bootstrap-diagnostics.spec.ts:149:1 › bootstrap diagnostics ignore credentials, receipt frames, private observations and malformed packets (1ms)
+
+  5 passed (4.6s)

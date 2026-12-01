@@ -1,0 +1,18 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-presentation.spec.ts --grep ^8-seat --workers=1
+SyntaxError: C:\home\code\vibe\razgildiaj\tests\browser\dealing-helpers.ts: Unexpected keyword 'null'. (102:13)
+
+   at dealing-helpers.ts:102
+
+  100 |         paused: await page.getByTestId('game-paused').textContent().catch(() => null),
+  101 |         entries: diagnostics[index],
+> 102 |       })))), null, 2),
+      |              ^
+  103 |     });
+  104 |     await Promise.all(contexts.map((context) => context.close()));
+  105 |     throw error;
+    at eval (<anonymous>:1:1)
+Error: No tests found.
+Make sure that arguments are regular expressions matching test files.
+You may need to escape symbols like "$" or "*" and quote the arguments.
+

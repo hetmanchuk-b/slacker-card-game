@@ -1,0 +1,15 @@
+
+Running 10 tests using 1 worker
+
+  ok  1 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.3s)
+  ok  2 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.8s)
+  ok  3 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.9s)
+  ok  4 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.3s)
+  ok  5 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (18.4s)
+  ok  6 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.3s)
+  ok  7 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.1s)
+  ok  8 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (18.5s)
+  ok  9 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.9s)
+  ok 10 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.4s)
+
+  10 passed (3.1m)

@@ -1,0 +1,18 @@
+
+Running 9 tests using 1 worker
+
+  ok 1 tests\browser\table-presentation.spec.ts:8:1 › real two-seat table is idle, locally oriented and clears on disconnect (3.0s)
+  ok 2 tests\browser\table-presentation.spec.ts:71:3 › 3-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (6.1s)
+  ok 3 tests\browser\table-presentation.spec.ts:71:3 › 4-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (8.3s)
+  ok 4 tests\browser\table-presentation.spec.ts:71:3 › 5-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (10.4s)
+  ok 5 tests\browser\table-presentation.spec.ts:71:3 › 6-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (12.6s)
+  ok 6 tests\browser\table-presentation.spec.ts:71:3 › 7-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (15.3s)
+  ok 7 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (18.4s)
+  ok 8 tests\browser\table-presentation.spec.ts:174:1 › large private hands remain reachable and state-only resets rebuild without commands (3.8s)
+10:01:39 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+10:01:39 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+10:01:39 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+10:01:39 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+  ok 9 tests\browser\table-presentation.spec.ts:208:1 › WebGL initialization failure leaves real HTML drawing operational (2.1s)
+
+  9 passed (1.3m)

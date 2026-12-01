@@ -1,0 +1,35 @@
+
+Running 14 tests using 1 worker
+
+  ok  1 tests\browser\bootstrap-diagnostics.spec.ts:6:1 › bootstrap diagnostics correlate sockets and retain only bounded public lifecycle metadata (5ms)
+  ok  2 tests\browser\bootstrap-diagnostics.spec.ts:45:1 › bootstrap failure attaches current metadata before closing every context and preserves the error (764ms)
+  ok  3 tests\browser\bootstrap-diagnostics.spec.ts:78:1 › bootstrap watcher records actual authenticated state without faces or receipt data (2.9s)
+  ok  4 tests\browser\bootstrap-diagnostics.spec.ts:125:1 › bootstrap diagnostics retain start rejection metadata without request identity or arbitrary codes (0ms)
+  ok  5 tests\browser\bootstrap-diagnostics.spec.ts:148:1 › bootstrap diagnostics ignore credentials, receipt frames, private observations and malformed packets (0ms)
+  ok  6 tests\browser\table-presentation.spec.ts:8:1 › real two-seat table is idle, locally oriented and clears on disconnect (2.8s)
+  ok  7 tests\browser\table-presentation.spec.ts:71:3 › 3-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (6.2s)
+  ok  8 tests\browser\table-presentation.spec.ts:71:3 › 4-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (8.5s)
+10:07:54 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+10:07:54 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok  9 tests\browser\table-presentation.spec.ts:71:3 › 5-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (10.4s)
+  ok 10 tests\browser\table-presentation.spec.ts:71:3 › 6-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (12.3s)
+  ok 11 tests\browser\table-presentation.spec.ts:71:3 › 7-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (14.9s)
+10:08:35 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+10:08:35 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 12 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.7s)
+  ok 13 tests\browser\table-presentation.spec.ts:174:1 › large private hands remain reachable and state-only resets rebuild without commands (3.5s)
+10:08:45 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+10:08:45 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+10:08:45 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+10:08:45 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+  ok 14 tests\browser\table-presentation.spec.ts:208:1 › WebGL initialization failure leaves real HTML drawing operational (2.3s)
+
+  14 passed (1.4m)

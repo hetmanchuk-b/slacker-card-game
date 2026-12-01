@@ -2,41 +2,28 @@
 
 ## Objective and Git
 
-Continue **Stage11 / R2 gate closure**: diagnose the recurring eight-seat bootstrap that remains Paused. Do not advance to R3 yet. Follow `AGENTS.md`, [Stage11 requirements](docs/stages/stage-11.md#remaining-work-from-the-unpublished-shell-checkpoint) and [completion gates](docs/stages/completion-gates.md).
+Continue **Stage11 / R2 bootstrap diagnosis**, not R3. Follow `AGENTS.md`, [Stage11 requirements](docs/stages/stage-11.md#remaining-work-from-the-unpublished-shell-checkpoint) and [completion gates](docs/stages/completion-gates.md).
 
-Implementation checkpoint **`c84ace8`** is committed and pushed to `origin/main`; `main` tracks that upstream. The user explicitly authorized this **WIP checkpoint**, not R2/R4 acceptance or release. The tree was clean before this handoff-only update; no uncommitted application work was present. Preserve any subsequent work and keep `.pi/`/global configuration out of scope.
+The inherited functional shell/R1/R2 application checkpoint is **`c84ace8`**, pushed to `origin/main`; `66adc70` is its handoff refresh. This increment adds **test-only diagnostic capture**, not a production fix or R2 acceptance. Publication status is recorded in the final report. Preserve subsequent work and keep `.pi/`/global configuration out of scope.
 
-## Approved scope and implemented progress
+## Scope preserved
 
-The [approved compositions/minimal scope](docs/design/game-shell-mockups/README.md) are layout studies, **not final graphical-quality targets**. Preserve the immersive fullscreen 3D tabletop, physical foreground hand, minimal HUD, stable camera/on-demand panels and native Controls/fallback. [Table presentation/P1–P6](docs/table-presentation.md) and [D002 transient disclosures](docs/open-decisions.md#d002--transient-disclosure-presentation) remain authoritative.
+Do not rebuild the existing fullscreen scene-first shell, physical hand/fan/continuous scroll, mounted client/draft ownership, minimal HUD/panels, native alternatives, graphics recovery or reviewed R1/R2 input/motion/foreground corrections. Approved compositions are layout studies, not final graphical targets. [R2b evidence](docs/evidence/stage-11-shell-wip/r2b/README.md) owns implemented behavior and prior qualifications; [table presentation](docs/table-presentation.md) and D002 remain authoritative. No rules/backend/protocol/persistence/dependency/rendering changes here.
 
-Already implemented; do not rebuild:
+## Current diagnostic checkpoint
 
-- Fullscreen match/recovery shell, separate room presentation and mounted client/draft/retry ownership.
-- Authorized hand/fan/continuous scroll, projected native sources, keyboard/focus access and graphics recovery. Hand input reuses `CardDrag`; `TableClick` stays deck/stump-only; `TableMotion` remains the sole coordinator.
-- R1 rollback-modal feedback/urgent-response reachability; Respond cancels confirmation without consenting.
-- R2a initial camera matrix, fan depth ordering and focus-preserving painted-view input fences.
-- R2b foreground-hand occlusion fix, same-count face/order/texture-lifetime coverage, physical-card movement endpoints and real-UI navigation/reset checks.
+[Bootstrap evidence](docs/evidence/stage-11-shell-wip/bootstrap/README.md) owns exact commands, failed launches/red tests, passing runs and review qualifications.
 
-Preserve viewer-only faces/common opaque backs, stationary peeks/reservations, source-only penalty baselines, immediate receipts/ownership/input and shared cancellation. No rules/backend/protocol/persistence/dependency change was made.
+- Resync game replaces the socket. Seven post-start reconnects can legitimately produce transient Paused states; this **does not explain the recurring persistent failure**. Independent read-only inspection found no confirmed host-presence or same-head client defect.
+- `tests/browser/dealing-helpers.ts` now writes and attaches **`bootstrap-metadata.json` before context cleanup on failure**. `bootstrap-diagnostics.ts` keeps bounded public lifecycle/head/presence metadata, socket ordinals/event order and allowlisted errors/start results. No raw frames, credentials, receipt nonces, request identities, cards/private observations or authority are archived. Assertions, limits and bootstrap actions are unchanged.
+- Focused eight-seat diagnostics1+5+10 passed; presentation9 passed. No reproduction; no inferred environmental cause. Combined diagnostic/presentation14 passed before the file-backed attachment correction; final diagnostic5 passed after that correction. Intentional early-failure and deliberate disconnect tests prove capture mechanics, **not reproduction of the intermittent defect**.
+- Final `npm run check`:572 passed,9 DB skips; format/lint/types/both builds passed. Chunk warning965.61KB unchanged. No dedicated destructive PostgreSQL suite or full58-case rerun. The inherited57/58 gate is **still not clean**.
+- Focused independent implementation review: **no confirmed findings**; read-only inspection of the diagnostic delta/tests/retained evidence, no child runners or independent reproduction. No whole-shell review or human acceptance claim.
 
-## Verification and blocker
+## Exact next step / approval boundary
 
-[R2b evidence](docs/evidence/stage-11-shell-wip/r2b/README.md) owns commands, raw logs, intermediate failures and review limits; [R2a/R1 evidence](docs/evidence/stage-11-shell-wip/README.md) retains earlier qualifications.
+Use the new recorder on the next failing eight-seat bootstrap path. Copy its `test-results/.../bootstrap-metadata.json` (or attached copy) outside disposable test output **before another runner clears it**. Compare per-page latest authorized server presence/paused/head/delivery with UI status and socket/resync ordering; distinguish actual absence, missing delivery and client installation. Do not repeat successful focused loops, raise timeouts, weaken Running, substitute trusted bootstrap or change production behavior based on hypotheses. Stop for approval if the confirmed fix needs significant architecture/public-contract changes.
 
-- Repository check: **572 passed,9 DB skips**; format/lint/types/both builds passed. Chunk warning965.61KB remains. No dedicated destructive PostgreSQL suite ran.
-- Combined table browser gate: **57 passed/1 failed**. All35 movement cases and hand/input/resource/fallback cases passed. Eight-seat presentation failed **during bootstrap**, expecting Running but receiving Paused, before projected scenario installation. Unchanged focused rerun **1 passed**; this does not make the58-case batch clean.
-- Four shell safety cases **4 passed**.
-- Focused independent R2b review: **no confirmed findings**; not whole-shell review. Earlier review’s focus-loss finding was fixed and tested.
+R2 closure, R3 responsive/accessibility/composition, R4 whole-shell/browser/real-DB gates and human acceptance remain pending. Variant A proof remains selected but unaccepted/unintegrated. No final assets or Stage11a/12 work. Stop after the next bounded increment.
 
-Cause of the recurring bootstrap failure is **unknown**, not established as environmental or harmless. [Retained context](docs/evidence/stage-11-shell-wip/r2b/eight-bootstrap-context.md) is not sufficient to infer the cause after cleanup.
-
-## Exact next step and remaining gates
-
-Inspect `tests/browser/dealing-helpers.ts`’s Running check after all8 initial resyncs, called by the eight-seat case in `table-presentation.spec.ts`. Run that focused path with one worker. Capture **before cleanup**, per page, only authorized connection/presence/status/head and relevant delivery/reset/rejection metadata—never credentials, raw authority or private faces. Identify which path remains paused and why.
-
-Do not repeat the58-case run merely to rediscover this assertion, increase timeouts, weaken Running or substitute trusted bootstrap. Do not reopen completed history/camera/fan/focus/foreground investigations without new evidence. Stop for approval if the confirmed fix requires significant architecture/public-contract changes.
-
-R2 closure, R3 responsive/accessibility/composition work, R4 whole-shell review/browser/real-DB gates and human acceptance remain pending. [Variant A proof](docs/design/variant-a/REVIEW.md) is selected but unaccepted/unintegrated; no final assets or Stage11a/12 work. The [foreground capture](docs/evidence/stage-11-shell-wip/r2b/foreground-hand-replacement.png) is synthetic projected evidence, not visual acceptance.
-
-Disposable PostgreSQL18 container **`penky-shell-test` is stopped**, not removed (loopback55434, DB `penky_shell_test`). Reconfirm disposal safety/configuration via [PostgreSQL operations](docs/postgres.md) before serial mutating runners; fixtures migrate explicitly. Do not assume tmpfs data survives restart. No task app/test/dev runner was retained. Stop after the next bounded increment.
+Disposable PostgreSQL18 container **`penky-shell-test` is stopped**, not removed; task-created/reconfirmed (loopback55434, DB `penky_shell_test`, fixture credentials/tmpfs). Reconfirm state and safety via [PostgreSQL operations](docs/postgres.md) before serial mutating runners; fixtures migrate explicitly. No task app/dev/test runner remains. No shared/valuable DB used; do not assume tmpfs data survives restart.

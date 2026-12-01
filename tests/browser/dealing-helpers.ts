@@ -1,4 +1,6 @@
-import { expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+import { watchBootstrap } from './bootstrap-diagnostics.ts';
 import type { Browser, BrowserContext, Page } from '@playwright/test';
 
 export async function setup(
@@ -12,6 +14,7 @@ export async function setup(
 ) {
   const contexts: BrowserContext[] = [];
   const pages: Page[] = [];
+  const diagnostics: ReturnType<typeof watchBootstrap>[] = [];
   try {
     let lobbyId = '';
     for (let index = 0; index < count; index++) {
@@ -20,6 +23,7 @@ export async function setup(
       contexts.push(context);
       const page = await context.newPage();
       pages.push(page);
+      diagnostics.push(watchBootstrap(page));
       await page.clock.install();
       if (index === 0 || prepareEach) await prepare?.(page);
       await page.goto(origin);
@@ -59,7 +63,23 @@ export async function setup(
     if (presentation === 'native') for (const page of pages) await nativeControls(page);
     return { contexts, pages };
   } catch (error) {
-    await Promise.all(contexts.map((context) => context.close()));
+    try {
+      const info = test.info();
+      const path = info.outputPath('bootstrap-metadata.json');
+      await writeFile(
+        path,
+        JSON.stringify(
+          await Promise.all(diagnostics.map(async (read, page) => ({ page, ...(await read()) }))),
+          null,
+          2,
+        ),
+      );
+      await info.attach('bootstrap-metadata', { path, contentType: 'application/json' });
+    } catch {
+      // Evidence failure must not replace the bootstrap error or skip cleanup.
+    } finally {
+      await Promise.allSettled(contexts.map((context) => context.close()));
+    }
     throw error;
   }
 }

@@ -1,0 +1,71 @@
+
+Running 2 tests using 1 worker
+
+  x  1 tests\browser\bootstrap-diagnostics.spec.ts:4:1 › bootstrap diagnostics correlate sockets and retain only bounded public lifecycle metadata (7ms)
+  ok 2 tests\browser\bootstrap-diagnostics.spec.ts:22:1 › bootstrap diagnostics ignore credentials, receipt frames, private observations and malformed packets (4ms)
+
+
+  1) tests\browser\bootstrap-diagnostics.spec.ts:4:1 › bootstrap diagnostics correlate sockets and retain only bounded public lifecycle metadata 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 41
+    + Received  +  1
+
+    - Array [
+    -   Object {
+    -     "order": 1,
+    -     "socket": 1,
+    -     "type": "resync-sent",
+    -   },
+    -   Object {
+    -     "connections": Array [
+    -       Object {
+    -         "connected": false,
+    -         "controller": "human",
+    -         "seatId": "seat",
+    -       },
+    -     ],
+    -     "delivery": Object {
+    -       "epoch": "epoch",
+    -       "sequence": 1,
+    -     },
+    -     "head": Object {
+    -       "branchId": "branch",
+    -       "gameId": "game",
+    -       "version": 2,
+    -     },
+    -     "order": 2,
+    -     "paused": true,
+    -     "phase": "dealing",
+    -     "socket": 1,
+    -     "type": "state",
+    -   },
+    -   Object {
+    -     "order": 3,
+    -     "socket": 1,
+    -     "type": "socket-close",
+    -   },
+    -   Object {
+    -     "code": "unavailable",
+    -     "order": 4,
+    -     "socket": 2,
+    -     "type": "error",
+    -   },
+    - ]
+    + Array []
+
+       8 |   diagnostics.closed(1);
+       9 |   diagnostics.frame(2, 'received', '422["server-message",{"type":"error","code":"unavailable","secret":"SECRET"},"SECRET"]');
+    > 10 |   expect(diagnostics.entries).toEqual([
+         |                               ^
+      11 |     { order: 1, socket: 1, type: 'resync-sent' },
+      12 |     { order: 2, socket: 1, type: 'state', delivery: { epoch: 'epoch', sequence: 1 }, head: { gameId: 'game', branchId: 'branch', version: 2 }, phase: 'dealing', paused: true, connections: [{ seatId: 'seat', connected: false, controller: 'human' }] },
+      13 |     { order: 3, socket: 1, type: 'socket-close' },
+        at C:\home\code\vibe\razgildiaj\tests\browser\bootstrap-diagnostics.spec.ts:10:31
+
+    Error Context: test-results\bootstrap-diagnostics-boot-58ad5-d-public-lifecycle-metadata\error-context.md
+
+  1 failed
+    tests\browser\bootstrap-diagnostics.spec.ts:4:1 › bootstrap diagnostics correlate sockets and retain only bounded public lifecycle metadata 
+  1 passed (827ms)

@@ -1,0 +1,25 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\bootstrap-diagnostics.spec.ts:46:1 › bootstrap failure attaches current metadata before closing every context and preserves the error (732ms)
+
+
+  1) tests\browser\bootstrap-diagnostics.spec.ts:46:1 › bootstrap failure attaches current metadata before closing every context and preserves the error 
+
+    Error: expect(received).toBeDefined()
+
+    Received: undefined
+
+      68 |     expect(browser.contexts()).toHaveLength(before);
+      69 |     const attachment = info.attachments.find((a) => a.name === 'bootstrap-metadata');
+    > 70 |     expect(attachment?.path).toBeDefined();
+         |                              ^
+      71 |     const metadata = JSON.parse(await readFile(attachment!.path!, 'utf8'));
+      72 |     expect(metadata).toEqual([
+      73 |       { page: 0, status: ['disconnected'], paused: [], entries: [] },
+        at C:\home\code\vibe\razgildiaj\tests\browser\bootstrap-diagnostics.spec.ts:70:30
+
+    Error Context: test-results\bootstrap-diagnostics-boot-746d5-ext-and-preserves-the-error\error-context.md
+
+  1 failed
+    tests\browser\bootstrap-diagnostics.spec.ts:46:1 › bootstrap failure attaches current metadata before closing every context and preserves the error 

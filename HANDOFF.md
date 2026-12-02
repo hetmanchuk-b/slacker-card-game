@@ -4,7 +4,7 @@
 
 Finish the approved **playable, visually coherent online multiplayer MVP**, one bounded increment at a time. Follow `AGENTS.md`, the [roadmap](IMPLEMENTATION_PLAN.md), [Stage11](docs/stages/stage-11.md), [presentation contract](docs/table-presentation.md) and [completion gates](docs/stages/completion-gates.md).
 
-This checkpoint implements the approved **36 Variant A faces only**, based on `eb13bad` on `main`. Publication status/commit is reported in the continuation's final response; use live Git status/log to confirm. No unrelated work was present at entry. Keep `AGENTS.md`, `.pi/` and global configuration untouched.
+Implementation checkpoint **`9c6eb41`** integrated the approved36 Variant A faces and was pushed to `origin/main`. The user subsequently confirmed **“Face/flicker accepted.”** This documentation update records only that acceptance; use live Git status/log to confirm publication. No unrelated work was present at entry. Keep `AGENTS.md`, `.pi/` and global configuration untouched.
 
 ## Verified progress
 
@@ -18,14 +18,14 @@ This checkpoint implements the approved **36 Variant A faces only**, based on `e
 ## Verification limits / blockers
 
 - The final78-case table selection is **not** the older85-case table/bootstrap gate or the whole browser suite. Prior committed-table85-case qualification (84 passes/1 timeout plus focused pass) remains in its evidence report.
-- Human integrated-face/interaction and flicker recheck remains pending. Wood/coherence/room/whole-shell acceptance, R4/R7/12 critical browser/real-DB, deployment/recovery and real manual multiplayer gates remain incomplete. No standalone destructive DB/full-match/successor/bootstrap/whole-browser gate was newly run.
+- Human integrated-face appearance and reported flicker are accepted. Broader interaction, wood/coherence/room/whole-shell acceptance, R4/R7/12 critical browser/real-DB, deployment/recovery and real manual multiplayer gates remain incomplete. No standalone destructive DB/full-match/successor/bootstrap/whole-browser gate was newly run.
 - JS chunk1068.08KB/gzip268.64KB retains the>500KB warning; approximately99.73KB over prior968.35KB checkpoint. No speculative optimization is authorized. Delayed-load test proves no resurrection after final teardown; existing suites separately cover current-face replacement/idle/disposal, hidden/reset/context recovery. No physical-device/other-engine certification.
 
 ## Exact next approved step
 
 **Player-facing Chat exclusion only**, preserving backend/tests/storage/privacy. Read [D014](docs/open-decisions.md#d014--playable-mvp-product-priority-and-release-boundary) and relevant existing shell/panel callers/tests before choosing the smallest implementation. Do not delete retained chat/storage/protocol capability or combine this with penalty work. Use required TDD, affected gates, independent review, documentation/commit/push, then stop.
 
-Separate later approved increment: **penalty dim/prompt and eligible donor own-hand-click response**, preserving refusal, last-card/closed-stump restrictions, deadlines/reservations/server completion and rules. Human face/flicker recheck should accompany these continuations; do not claim it already passed.
+Separate later approved increment: **penalty dim/prompt and eligible donor own-hand-click response**, preserving refusal, last-card/closed-stump restrictions, deadlines/reservations/server completion and rules. Human face/flicker acceptance is recorded; do not reopen it without concrete regression evidence. Broader interaction acceptance remains separate.
 
 Back/wood integration is unapproved. Keep existing guest auth/revision1.3 results and all privacy/replay/durability/recovery guarantees. Stage11a/revision1.4, username/PIN, physical-device/LAN and expanded certification remain deferred; no automatic stage advancement.
 

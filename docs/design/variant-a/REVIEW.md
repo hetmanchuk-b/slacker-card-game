@@ -1,6 +1,6 @@
 # Variant A — complete asset proof for human approval
 
-**Status: review proof, not integrated or accepted final art.** The user approved Variant A and the bounded asset-production increment. This proof implements that scope only. [Presentation §10](../../table-presentation.md#10-approved-decisions-and-remaining-authorization-boundary) records the approval; [source/asset manifest](ASSET-MANIFEST.md) and [CC0-1.0 license text](LICENSE-CC0.txt) were recorded before artwork generation. Nothing in `src/`, dependencies, wire contracts or gameplay changed. Stage11a/12 remain excluded.
+**Status:36 existing face SVGs accepted and explicitly authorized for bounded integration; not yet integrated. Back/wood proof acceptance and integration remain pending.** The user approved Variant A and the bounded asset-production increment. This proof implements that scope only. [Presentation §10](../../table-presentation.md#10-approved-decisions-and-remaining-authorization-boundary) records the approval; [source/asset manifest](ASSET-MANIFEST.md) and [CC0-1.0 license text](LICENSE-CC0.txt) were recorded before artwork generation. Nothing in `src/`, dependencies, wire contracts or gameplay changed. Stage11a/12 remain excluded.
 
 ## Please review these proofs
 
@@ -22,7 +22,9 @@
 
 [Scalable surface proof](surfaces-proof.svg), [wood source](wood.svg), [single opaque back](back.svg). The oval is a flat art/finish preview, not a render of the game camera or an approved layout change. Warmth is baked into the wood alone. The neutral ivory stock, opaque navy back and common edge have no suit-dependent variants. No room, lighting rig, environment map, varnish, shader or idle animation was added.
 
-## Human approval requested (not yet received)
+## Human approval — faces accepted; back/wood pending
+
+After reporting that the runtime cards do not match this design, the user explicitly confirmed approval to integrate these existing36 face SVGs, leaving backs and wood unchanged. [D014](../../open-decisions.md#d014--playable-mvp-product-priority-and-release-boundary) records this bounded authorization. It does not certify integrated readability/privacy or overall visual acceptance. The original review checklist below is preserved; back/wood items remain open.
 
 Please accept or identify specific corrections to:
 
@@ -31,7 +33,7 @@ Please accept or identify specific corrections to:
 3. **Back:** identical navy/ivory diamond pattern in every hypothetical hidden zone, opaque interior, 180° symmetry, no logo/unique marks. The proof has one back file, not rank/suit/back variants. Actual-size lines should not shimmer or merge distractingly.
 4. **Wood/finish:** honey oak, subdued natural grain, darker narrow rim and restrained warm upper-left finish. No pronounced repeating knot/plank seam, busy decoration or tinting of faces.
 
-Approval of these proofs is **not** gameplay/privacy/accessibility/stage-exit certification. After proof acceptance, separately authorize the smallest runtime-integration increment, preserving HTML controls/labels, authorized face lifetimes, existing inputs/commands, `TableMotion`, disposal/reset/fallback and all P1–P6 guarantees. Do not import these proofs into the game automatically.
+Approval of these proofs is **not** gameplay/privacy/accessibility/stage-exit certification. The smallest face-only runtime-integration increment is now explicitly authorized, preserving HTML controls/labels, authorized face lifetimes, existing inputs/commands, `TableMotion`, disposal/reset/fallback and all P1–P6 guarantees. Do not import the back/wood proofs into the game without separate approval.
 
 ## Production and verification evidence
 
@@ -40,4 +42,4 @@ Approval of these proofs is **not** gameplay/privacy/accessibility/stage-exit ce
 - Run `node --test docs/design/variant-a/generate.test.mjs`, then `node docs/design/variant-a/render-proof.mjs` to reproduce source/preview evidence. Assets and derivatives are CC0-1.0 as recorded in the manifest, not external font/pack downloads. The accompanying legal text came from the official Creative Commons source.
 - XML parsing, unique-ID/local-reference and static-art checks passed for all **42 SVGs**; affected Markdown file-link checks and `git diff --check` passed. The three new proof scripts passed a separate Prettier check (repository formatting globs exclude `docs/`). `npm run check` passed: format/lint/server+client type checks, **572 Node tests passed / 9 DB skips**, server/client builds. No DB URL was configured. The build retained the **945.43KB** JS chunk warning; this proof is not bundled into the client.
 - Independent read-only review found **no issues**, including provenance/license scope, complete faces/back and separate human/integration gates. The reviewer did not rerun generators/tests/renders; the executed evidence above is from the parent agent.
-- No game/browser-flow/real-PostgreSQL acceptance, native-device/assistive-technology/other-engine review, or human artwork approval is claimed. All Stage11 exit obligations remain. No pre-existing runtime investigation was repeated.
+- No game/browser-flow/real-PostgreSQL acceptance, native-device/assistive-technology/other-engine review, or integrated human artwork acceptance was claimed by the original production evidence. The later face-only approval above does not retroactively expand those test results. All Stage11 exit obligations remain. No pre-existing runtime investigation was repeated.

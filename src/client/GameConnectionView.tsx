@@ -290,9 +290,9 @@ export function GameConnectionView({
           This is not an unassigned lobby.
         </p>
       ) : null}
-      {state && view ? (
+      {active && connection.status === 'observing' && (!view || state) ? (
         <TablePresentation
-          key={JSON.stringify([view.head.gameId, view.head.branchId])}
+          key={connection.interactionRevision}
           view={view}
           seatId={membership.seatId}
           motion={motion}

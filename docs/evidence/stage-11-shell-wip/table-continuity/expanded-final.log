@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ok 1 tests\browser\table-continuity.spec.ts:33:5 › real draw preserves the neutral tabletop across a state gap without stale sources (1440) (3.5s)
+  ok 2 tests\browser\table-continuity.spec.ts:33:5 › real play preserves the neutral tabletop across a state gap without stale sources (1440) (24.4s)
+  ok 3 tests\browser\table-continuity.spec.ts:33:5 › real draw preserves the neutral tabletop across a state gap without stale sources (360) (3.1s)
+  ok 4 tests\browser\table-continuity.spec.ts:33:5 › real play preserves the neutral tabletop across a state gap without stale sources (360) (20.8s)
+
+  4 passed (52.9s)

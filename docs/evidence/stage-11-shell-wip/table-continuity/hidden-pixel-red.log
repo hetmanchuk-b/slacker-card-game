@@ -1,0 +1,30 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-continuity.spec.ts:34:5 › real play preserves the neutral tabletop across a state gap without stale sources (1440 hidden) (24.3s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\browser\table-continuity.spec.ts:34:5 › real play preserves the neutral tabletop across a state gap without stale sources (1440 hidden)
+
+    Error: No old own face may remain in its gap-frame region
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 9447
+
+      155 |             await cardStockPixels(actor, handBox),
+      156 |             'No old own face may remain in its gap-frame region',
+    > 157 |           ).toBe(0);
+          |             ^
+      158 |         gate.release!();
+      159 |         if (action === 'draw') await expect(actor.getByTestId('deck-count')).toHaveText('35');
+      160 |         else {
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-continuity.spec.ts:157:13
+
+    Error Context: test-results\table-continuity-real-play-6ab1d--stale-sources-1440-hidden-\error-context.md
+
+  1 failed
+    tests\browser\table-continuity.spec.ts:34:5 › real play preserves the neutral tabletop across a state gap without stale sources (1440 hidden)
+  1 error was not a part of any test, see above for details

@@ -1,0 +1,38 @@
+
+Running 2 tests using 1 worker
+
+  x  1 tests\browser\table-continuity.spec.ts:10:3 › real card action preserves the neutral tabletop across a state gap without stale sources (1440) (8.4s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\browser\table-continuity.spec.ts:10:3 › real card action preserves the neutral tabletop across a state gap without stale sources (1440)
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.table-field canvas')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.table-field canvas') with timeout 5000ms
+      - waiting for locator('.table-field canvas')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      60 |       await expect(actor.getByTestId('table-deck-source')).toHaveCount(0);
+      61 |       await expect(actor.locator('.table-motion-card')).toHaveCount(0);
+    > 62 |       await expect(canvas).toHaveCount(1);
+         |                            ^
+      63 |       expect(await surface.evaluate((node) => node.isConnected)).toBe(true);
+      64 |       expect(await canvas.boundingBox()).toEqual(box);
+      65 |       await actor.screenshot({ path: info.outputPath(`gap-${viewport.width}.png`) });
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-continuity.spec.ts:62:28
+
+    Error Context: test-results\table-continuity-real-card-a0de7-without-stale-sources-1440-\error-context.md
+
+  1 failed
+    tests\browser\table-continuity.spec.ts:10:3 › real card action preserves the neutral tabletop across a state gap without stale sources (1440)
+  1 did not run
+  1 error was not a part of any test, see above for details

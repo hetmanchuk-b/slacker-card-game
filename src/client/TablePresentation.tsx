@@ -25,7 +25,7 @@ export function TablePresentation({
   recoveryRef,
   onUnavailable,
 }: Readonly<{
-  view: GameSnapshot;
+  view: GameSnapshot | null;
   seatId: string;
   motion: TableMotion;
   drawEnabled: boolean;
@@ -93,9 +93,10 @@ export function TablePresentation({
       // A retiring table can become nonvisible during an action/state gap.
       // Consume its current overlay, not the next baseline's pending draw.
       const move = motion.current;
-      const head = latest.current.view.head;
+      const head = latest.current.view?.head;
       if (
         move &&
+        head &&
         move.head.gameId === head.gameId &&
         move.head.branchId === head.branchId &&
         move.head.version === head.version
@@ -150,7 +151,7 @@ export function TablePresentation({
         height = path.height;
       if (move.type === 'return') {
         const slot = current?.handTarget(move.card.id);
-        if (!slot?.safe || latest.current.view.state?.own.hand[move.index]?.id !== move.card.id) {
+        if (!slot?.safe || latest.current.view?.state?.own.hand[move.index]?.id !== move.card.id) {
           return;
         }
         from.x = to.x = slot.left + slot.width / 2;
@@ -267,7 +268,7 @@ export function TablePresentation({
     const unavailable = () => {
       if (!active || failed) return;
       failed = true;
-      motion.setAvailable(latest.current.view, false);
+      if (latest.current.view) motion.setAvailable(latest.current.view, false);
       cancelMotion();
       // Graphics failure removes the native tray as well as canvas sources.
       drag.cancel();
@@ -282,6 +283,23 @@ export function TablePresentation({
       observer.disconnect();
     };
     const draw = () => {
+      if (!active) return;
+      if (!latest.current.view) {
+        // An ordinary action/state gap invalidates cards and input, not the
+        // neutral tabletop. Clear synchronously: never retain a private frame
+        // while waiting for the next authorized baseline or a deferred draw.
+        if (pending !== null) clearTimeout(pending);
+        pending = null;
+        stopMotion();
+        setSeats(current?.update(null, latest.current.seatId) ?? []);
+        setDeckTarget(null);
+        setStumpTargets([]);
+        setHandTargets([]);
+        setScrollable(false);
+        painted = null;
+        setPaintedView(null);
+        return;
+      }
       if (
         motionKey !== null &&
         (motion.current?.key !== motionKey ||
@@ -289,7 +307,6 @@ export function TablePresentation({
           latest.current.view.hasProcedure)
       )
         stopMotion();
-      if (!active) return;
       if (failed || document.hidden || (visibilityKnown && !visible)) {
         motion.setAvailable(latest.current.view, false);
         cancelMotion();
@@ -301,7 +318,7 @@ export function TablePresentation({
       // first setup is canceled before it can allocate a second WebGL renderer.
       pending = setTimeout(() => {
         pending = null;
-        if (!active || failed || document.hidden || !visible) return;
+        if (!active || failed || document.hidden || !visible || !latest.current.view) return;
         try {
           current ??= createTableScene(element);
           const box = container.getBoundingClientRect();
@@ -342,7 +359,7 @@ export function TablePresentation({
     };
     scrollHand.current = (delta, index) => {
       if (!current || failed || !visible) return;
-      const id = index === undefined ? null : latest.current.view.state?.own.hand[index]?.id;
+      const id = index === undefined ? null : latest.current.view?.state?.own.hand[index]?.id;
       if (id && current.handTarget(id)?.safe) return;
       drag.cancel();
       input.cancel();
@@ -372,7 +389,7 @@ export function TablePresentation({
       if (visible) draw();
       else {
         input.cancel();
-        motion.setAvailable(latest.current.view, false);
+        if (latest.current.view) motion.setAvailable(latest.current.view, false);
         cancelMotion();
         if (pending !== null) {
           clearTimeout(pending);
@@ -429,7 +446,7 @@ export function TablePresentation({
   useLayoutEffect(() => {
     latest.current.onUnavailable = onUnavailable;
   }, [onUnavailable]);
-  const state = view.state;
+  const state = view?.state;
   const ordinary = state?.phase === 'round' || state?.phase === 'between-rounds';
   const unavailable = status.startsWith('Table unavailable');
   return (

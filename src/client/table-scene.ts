@@ -391,7 +391,7 @@ export function createTableScene(canvas: HTMLCanvasElement) {
       return seats();
     }
     return {
-      update(view: GameSnapshot, localSeatId: string) {
+      update(view: GameSnapshot | null, localSeatId: string) {
         snapshot = view;
         seatId = localSeatId;
         const nextKey = JSON.stringify([
@@ -399,15 +399,17 @@ export function createTableScene(canvas: HTMLCanvasElement) {
           width,
           height,
           handOffset,
-          view.state?.own.hand,
-          view.state?.players.map((p) => [p.id, p.handCount, p.stumpCount]),
-          view.state?.table,
-          view.state?.own.stumps,
-          view.state?.deckCount,
-          view.state?.discardCount,
+          view?.state?.own.hand,
+          view?.state?.players.map((p) => [p.id, p.handCount, p.stumpCount]),
+          view?.state?.table,
+          view?.state?.own.stumps,
+          view?.state?.deckCount,
+          view?.state?.discardCount,
         ]);
-        // Presence/procedure publications update HTML labels but do not redraw unchanged cards.
-        if (geometryKey === nextKey) return seats();
+        // Presence/procedure publications update HTML labels without redrawing
+        // unchanged cards. A null view must repaint the neutral scene on return
+        // from a hidden tab: its invalidation may have skipped GPU work there.
+        if (geometryKey === nextKey) return view ? seats() : render();
         geometryKey = nextKey;
         scene.remove(cards);
         surfaces = [];
@@ -415,7 +417,7 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         targets = new WeakMap();
         cards = new THREE.Group();
         scene.add(cards);
-        const state = view.state;
+        const state = view?.state;
         const used = new Set<string>();
         for (const c of [...(state?.own.hand ?? []), ...(state?.table ?? [])])
           used.add(`${c.face.rank}:${c.face.suit}`);

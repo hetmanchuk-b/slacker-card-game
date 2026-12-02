@@ -1,0 +1,31 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-continuity.spec.ts:34:5 › real play preserves the neutral tabletop across a state gap without stale sources (1440 hidden) (27.7s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\browser\table-continuity.spec.ts:34:5 › real play preserves the neutral tabletop across a state gap without stale sources (1440 hidden)
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      120 |           await actor.getByRole('button', { name: 'Draw card', exact: true }).click();
+      121 |         else await hand.first().click();
+    > 122 |         await expect.poll(() => gate.release !== null).toBe(true);
+          |                                                        ^
+      123 |         if (viewport.background) {
+      124 |           expect(gate.action).not.toBeNull();
+      125 |           // Synthetic visibility boundary, not physical background-tab certification.
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-continuity.spec.ts:122:56
+
+    Error Context: test-results\table-continuity-real-play-6ab1d--stale-sources-1440-hidden-\error-context.md
+
+  1 failed
+    tests\browser\table-continuity.spec.ts:34:5 › real play preserves the neutral tabletop across a state gap without stale sources (1440 hidden)
+  1 error was not a part of any test, see above for details

@@ -1,0 +1,31 @@
+
+Running 4 tests using 1 worker
+
+  x  1 tests\browser\table-continuity.spec.ts:30:5 › real draw preserves the neutral tabletop across a state gap without stale sources (1440) (5.8s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\browser\table-continuity.spec.ts:30:5 › real draw preserves the neutral tabletop across a state gap without stale sources (1440)
+
+    Error: No old card stock may remain in the gap frame
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1883
+
+      100 |         expect(await surface.evaluate((node) => node.isConnected)).toBe(true);
+      101 |         expect(await canvas.boundingBox()).toEqual(box);
+    > 102 |         expect(await cardStockPixels(actor), 'No old card stock may remain in the gap frame').toBe(
+          |                                                                                               ^
+      103 |           0,
+      104 |         );
+      105 |         await actor.screenshot({ path: info.outputPath(`gap-${action}-${viewport.width}.png`) });
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-continuity.spec.ts:102:95
+
+    Error Context: test-results\table-continuity-real-draw-7cac0-without-stale-sources-1440-\error-context.md
+
+  1 failed
+    tests\browser\table-continuity.spec.ts:30:5 › real draw preserves the neutral tabletop across a state gap without stale sources (1440)
+  3 did not run
+  1 error was not a part of any test, see above for details

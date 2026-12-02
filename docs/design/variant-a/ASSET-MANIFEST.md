@@ -1,6 +1,6 @@
 # Variant A — original asset manifest
 
-**Pre-production record:** created before the generator/artwork. The user selected Variant A and explicitly approved the bounded manifest/license + complete 36-face/back/wood proof increment. The proposal's original-art CC0-1.0 grant and proof-before-integration checkpoints apply. **Runtime integration and human final-art acceptance are not approved.**
+**Pre-production record:** created before the generator/artwork. The user selected Variant A and explicitly approved the bounded manifest/license + complete 36-face/back/wood proof increment. The proposal's original-art CC0-1.0 grant and proof-before-integration checkpoints apply. **Subsequent approval:** the user accepts the existing36 face SVGs and explicitly authorizes their bounded runtime integration, leaving backs/wood unchanged; see [D014](../../open-decisions.md#d014--playable-mvp-product-priority-and-release-boundary). Face integration is not yet implemented. Back/wood integration and human integrated-shell acceptance remain unapproved.
 
 ## Provenance and grant
 
@@ -9,7 +9,7 @@
 - Asset-only grant: **CC0-1.0**, owner-approved through Variant A selection followed by explicit approval of this bounded production increment, to the extent applicable rights are held. The application and unrelated files are not relicensed. No guarantee of copyright eligibility or legal clearance is implied by assistant authorship.
 - License text: `LICENSE-CC0.txt`, copied verbatim from <https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt>. Attribution is not required by CC0; retain this provenance record.
 - Modifications from concept: complete all 36 faces; replace preview font-rendered indices with original path outlines; correct conventional 6–10 pip arrangements; refine differentiated double-ended courts; center the shared back pattern for exact rotational symmetry; create review sheets at enlarged and 72×100.8 CSS-unit sizes; use original low-contrast deterministic oak grain with baked warm illumination.
-- Review state: produced proofs require human review for court quality/readability/wood finish before replacement of any runtime surface. The old concept is not final-art acceptance.
+- Review state: the existing36 face proofs are accepted for face-only integration; back/wood proofs still require human acceptance and separate integration approval. Integrated card comfort/privacy/fallback checks and human whole-shell review remain due. The old concept alone is not final-art acceptance.
 
 ## Stable asset IDs and generated outputs
 

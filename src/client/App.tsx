@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { CREATION_REFERENCE, LobbyCreation } from './lobby-creation.ts';
 import type { CreationResult } from './lobby-creation.ts';
@@ -123,121 +123,133 @@ export function App() {
     inFlight.current = false;
   }
   const membership = result && result.type !== 'error' ? result.membership : null;
+  const EntryTitle = membership ? 'h2' : 'h1';
+  const placeTitle = useRef<HTMLHeadingElement>(null);
+  const lobbyId = membership?.lobbyId;
+  const seatId = membership?.seatId;
+  useEffect(() => {
+    // Admission is an explicit workflow change, not a background panel update.
+    if (lobbyId && seatId) placeTitle.current?.focus();
+  }, [lobbyId, seatId]);
   return (
-    <div className={atTable ? 'app at-table' : 'app'}>
+    <div className={atTable ? 'app at-table' : membership ? 'app in-room' : 'app'}>
       <header className="masthead" hidden={atTable}>
         <span className="brand">Penky</span>
         <span>A place for your next game</span>
       </header>
       <main>
-        <section className="welcome" aria-labelledby="welcome-title" hidden={atTable}>
-          <h1 id="welcome-title">Create a lobby</h1>
-          <p className="intro">
-            Start with a place at the table. Your browser keeps your guest session; no account is
-            required.
-          </p>
-          <form
-            action="/api/lobbies"
-            method="post"
-            aria-labelledby="welcome-title"
-            onSubmit={create}
-          >
-            <p id="guest-warning" className="notice">
-              Keep this browser’s site data. Losing your guest session loses access to your seat and
-              owner controls.
+        <details className="room-access" open={!membership} hidden={atTable}>
+          <summary hidden={!membership}>Lobby access</summary>
+          <section className="welcome" aria-labelledby="welcome-title">
+            <EntryTitle id="welcome-title">Create a lobby</EntryTitle>
+            <p className="intro">
+              Start with a place at the table. Your browser keeps your guest session; no account is
+              required.
             </p>
-            <button type="submit" disabled={busy || !secure} aria-describedby="guest-warning">
-              {busy
-                ? 'Confirming…'
-                : result?.type === 'created'
-                  ? 'Confirm lobby identity'
-                  : hasReference
-                    ? 'Resume lobby creation'
-                    : 'Create lobby'}
-            </button>
-          </form>
-          <section className="join" aria-labelledby="join-title">
-            <h2 id="join-title">Join or restore a lobby</h2>
             <form
-              action="/api/lobbies/join"
+              action="/api/lobbies"
               method="post"
-              aria-labelledby="join-title"
-              onSubmit={join}
+              aria-labelledby="welcome-title"
+              onSubmit={create}
             >
-              <label htmlFor="lobby-reference">Lobby reference (required)</label>
-              <input
-                ref={targetInput}
-                id="lobby-reference"
-                name="lobbyId"
-                type="text"
-                required
-                maxLength={256}
-                value={joinTarget}
-                readOnly={busy}
-                autoComplete="off"
-                autoCorrect="off"
-                autoCapitalize="none"
-                spellCheck={false}
-                enterKeyHint="go"
-                aria-invalid={invalidTarget || undefined}
-                aria-describedby="join-help"
-                onInvalid={() => setInvalidTarget(true)}
-                onChange={(event) => {
-                  setJoinTarget(event.target.value);
-                  event.target.setCustomValidity('');
-                  setInvalidTarget(false);
-                  setResult(null);
-                }}
-              />
-              <p id="join-help" className="quiet">
-                Use the exact reference or open a lobby link. Confirm with your original browser
-                session to restore your seat. A link is not a recovery credential.
+              <p id="guest-warning" className="notice">
+                Keep this browser’s site data. Losing your guest session loses access to your seat
+                and owner controls.
               </p>
-              <label className="consent">
-                <input
-                  type="checkbox"
-                  name="newGuest"
-                  checked={newGuest}
-                  disabled={busy}
-                  onChange={(event) => setNewGuest(event.target.checked)}
-                />
-                Allow a new guest if no session exists. This creates a new identity, not recovery of
-                a lost seat.
-              </label>
-              <button type="submit" disabled={busy || !secure}>
-                {newGuest
-                  ? 'Join as a new guest'
-                  : locator === joinTarget
-                    ? 'Restore my seat'
-                    : 'Join lobby'}
+              <button type="submit" disabled={busy || !secure} aria-describedby="guest-warning">
+                {busy
+                  ? 'Confirming…'
+                  : result?.type === 'created'
+                    ? 'Confirm lobby identity'
+                    : hasReference
+                      ? 'Resume lobby creation'
+                      : 'Create lobby'}
               </button>
             </form>
+            <section className="join" aria-labelledby="join-title">
+              <h2 id="join-title">Join or restore a lobby</h2>
+              <form
+                action="/api/lobbies/join"
+                method="post"
+                aria-labelledby="join-title"
+                onSubmit={join}
+              >
+                <label htmlFor="lobby-reference">Lobby reference (required)</label>
+                <input
+                  ref={targetInput}
+                  id="lobby-reference"
+                  name="lobbyId"
+                  type="text"
+                  required
+                  maxLength={256}
+                  value={joinTarget}
+                  readOnly={busy}
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="go"
+                  aria-invalid={invalidTarget || undefined}
+                  aria-describedby="join-help"
+                  onInvalid={() => setInvalidTarget(true)}
+                  onChange={(event) => {
+                    setJoinTarget(event.target.value);
+                    event.target.setCustomValidity('');
+                    setInvalidTarget(false);
+                    setResult(null);
+                  }}
+                />
+                <p id="join-help" className="quiet">
+                  Use the exact reference or open a lobby link. Confirm with your original browser
+                  session to restore your seat. A link is not a recovery credential.
+                </p>
+                <label className="consent">
+                  <input
+                    type="checkbox"
+                    name="newGuest"
+                    checked={newGuest}
+                    disabled={busy}
+                    onChange={(event) => setNewGuest(event.target.checked)}
+                  />
+                  Allow a new guest if no session exists. This creates a new identity, not recovery
+                  of a lost seat.
+                </label>
+                <button type="submit" disabled={busy || !secure}>
+                  {newGuest
+                    ? 'Join as a new guest'
+                    : locator === joinTarget
+                      ? 'Restore my seat'
+                      : 'Join lobby'}
+                </button>
+              </form>
+            </section>
+            {!secure ? (
+              <p role="alert" className="error">
+                Open Penky over HTTPS before creating a lobby.
+              </p>
+            ) : null}
+            <p role="status">{busy ? 'Confirming the request with the server.' : ''}</p>
+            {result?.type === 'error' ? (
+              <p role="alert" className="error">
+                {messages[result.code]}
+              </p>
+            ) : null}
           </section>
-          {!secure ? (
-            <p role="alert" className="error">
-              Open Penky over HTTPS before creating a lobby.
-            </p>
-          ) : null}
-          <p role="status">{busy ? 'Confirming the request with the server.' : ''}</p>
+        </details>
+        <section
+          className={membership ? 'place lobby-place' : 'place'}
+          aria-labelledby="place-title"
+          hidden={!membership}
+        >
+          <h1 id="place-title" ref={placeTitle} tabIndex={-1} hidden={atTable}>
+            Your lobby
+          </h1>
           {navigationWarning ? (
-            <p role="alert">
+            <p role="alert" className="notice" hidden={atTable}>
               Lobby confirmed, but its address could not be saved. Keep the lobby reference or open
               its link in another tab.
             </p>
           ) : null}
-          {result?.type === 'error' ? (
-            <p role="alert" className="error">
-              {messages[result.code]}
-            </p>
-          ) : null}
-        </section>
-        <section
-          className={membership ? 'place lobby-place' : 'place'}
-          aria-labelledby="place-title"
-        >
-          <h2 id="place-title" hidden={atTable}>
-            {membership ? 'Your lobby' : 'Your place'}
-          </h2>
           {membership ? (
             <GameConnectionView
               key={`game:${membership.lobbyId}:${membership.seatId}`}
@@ -262,7 +274,7 @@ export function App() {
                   <a href={lobbyFragment(membership.lobbyId)} target="_blank" rel="noopener">
                     Open lobby in another tab
                   </a>
-                  <dl>
+                  <dl className="room-identity">
                     <dt>Lobby reference</dt>
                     <dd data-testid="lobby-id" className="reference">
                       {membership.lobbyId}

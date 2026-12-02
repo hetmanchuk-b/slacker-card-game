@@ -562,7 +562,171 @@ dialog::backdrop {
   }
 }
 
-/* Scene-first match presentation; room management keeps normal document flow. */
+/* Pre-game uses the existing tabletop palette and one scrollable workspace.
+   Disclosures/panels stay mounted: visibility never owns guest/client drafts. */
+.app:not(.at-table) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'header' 'workspace' 'footer';
+  block-size: 100dvh;
+  color: #fffcf3;
+  background: #201a15;
+  overflow-wrap: break-word;
+}
+.app:not(.at-table) .game-hud {
+  overflow-wrap: anywhere;
+}
+.app:not(.at-table) .masthead {
+  grid-area: header;
+}
+.app:not(.at-table) footer {
+  grid-area: footer;
+}
+/* The confirmed room already has its own branded HUD. Keep the workspace,
+   rather than duplicate masthead/footer chrome, available at enlarged text. */
+.app.in-room .masthead,
+.app.in-room > footer {
+  display: none;
+}
+.app:not(.at-table) .masthead,
+.app:not(.at-table) footer {
+  inline-size: 100%;
+  padding-block: 0.65rem;
+  border-color: #89704e;
+}
+.app:not(.at-table) .masthead > span:last-child,
+.app:not(.at-table) .quiet,
+.app:not(.at-table) dt,
+.app:not(.at-table) footer {
+  color: #d6c9b8;
+}
+.app:not(.at-table) main {
+  grid-area: workspace;
+  inline-size: 100%;
+  min-block-size: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1rem;
+  padding-block: 1rem;
+  padding-inline: clamp(0.5rem, 4vw, 3rem);
+  overflow: auto;
+  scroll-padding-block: 1rem;
+}
+.app:not(.at-table) button {
+  max-inline-size: 100%;
+  padding-inline: 0.75rem;
+  white-space: normal;
+  overflow-wrap: normal;
+  color: #fffcf3;
+  background: linear-gradient(#453528, #30271f);
+  border-color: #89704e;
+}
+.app:not(.at-table) button:hover:not(:disabled) {
+  background: #604b32;
+}
+.app:not(.at-table) button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.app:not(.at-table) a {
+  color: #e9be70;
+}
+.app:not(.at-table) .error {
+  color: #fffcf3;
+}
+.app:not(.at-table) :focus-visible {
+  outline: 3px solid #e9be70;
+  outline-offset: 3px;
+}
+.app:not(.at-table) input[type='text'],
+.app:not(.at-table) textarea,
+.app:not(.at-table) select {
+  color: #20303a;
+  background: #fffcf3;
+}
+.room-access {
+  min-inline-size: 0;
+}
+.room-access > summary,
+.connection-help > summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  padding-block: 0.5rem;
+}
+.app:not(.at-table) .welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 3rem;
+}
+.welcome > h1,
+.welcome > h2,
+.welcome > .intro,
+.welcome > form,
+.welcome > p {
+  grid-column: 1;
+}
+.app:not(.at-table) #welcome-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-block-end: 1rem;
+}
+.app:not(.at-table) .intro {
+  margin-block: 0 1rem;
+}
+.app:not(.at-table) .join {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.app.in-room .lobby-place {
+  background: #29221d;
+  border: 1px solid #89704e;
+  padding: clamp(0.5rem, 3vw, 1.25rem);
+}
+.app.in-room #place-title {
+  font-size: 2rem;
+  margin-block-end: 1rem;
+}
+.app.in-room .seat {
+  display: none;
+}
+.room-identity {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+}
+.room-identity dt {
+  margin: 0;
+}
+.app.in-room .agreements {
+  margin-block-start: 1rem;
+  padding-block-start: 1rem;
+  border-color: #89704e;
+}
+.connection-help {
+  margin-block: 0.5rem;
+}
+@media (max-width: 699px) {
+  .app:not(.at-table) .welcome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app:not(.at-table) .join {
+    grid-column: 1;
+    grid-row: auto;
+    padding-block-start: 1rem;
+  }
+  .room-identity {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .room-identity dd {
+    margin-block-end: 0.5rem;
+  }
+}
+
+/* Scene-first match presentation. */
 [hidden] {
   display: none !important;
 }

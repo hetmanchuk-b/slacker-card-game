@@ -1,0 +1,53 @@
+
+Running 2 tests using 1 worker
+
+  x  1 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 360px (1.2s)
+  x  2 tests\browser\room-shell.spec.ts:146:1 › confirmed admission keeps an address-save warning visible outside collapsed lobby access (5.7s)
+
+
+  1) tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 360px
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 320
+    Received:    345.515625
+
+      68 |       const workspace = (await page.locator('main').boundingBox())!;
+      69 |       expect(control.x).toBeGreaterThanOrEqual(workspace.x);
+    > 70 |       expect(control.x + control.width).toBeLessThanOrEqual(workspace.x + workspace.width);
+         |                                         ^
+      71 |       expect(control.y).toBeGreaterThanOrEqual(workspace.y);
+      72 |       expect(control.y + control.height).toBeLessThanOrEqual(workspace.y + workspace.height);
+      73 |       expect(
+        at C:\home\code\vibe\razgildiaj\tests\browser\room-shell.spec.ts:70:41
+
+    Error Context: test-results\room-shell-room-creation-j-aed28-nters-a-real-match-at-360px\error-context.md
+
+  2) tests\browser\room-shell.spec.ts:146:1 › confirmed admission keeps an address-save warning visible outside collapsed lobby access
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "address could not be saved"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+
+
+      156 |   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
+      157 |   await expect(page.getByTestId('lobby-id')).toBeVisible();
+    > 158 |   await expect(page.getByRole('alert')).toContainText('address could not be saved');
+          |                                         ^
+      159 |   await expect(page.getByRole('alert')).toBeVisible();
+      160 |   await expect(page.getByRole('heading', { name: 'Create a lobby', exact: true })).toBeHidden();
+      161 |   const lobby = await page.getByTestId('lobby-id').innerText();
+        at C:\home\code\vibe\razgildiaj\tests\browser\room-shell.spec.ts:158:41
+
+    Error Context: test-results\room-shell-confirmed-admis-b84e6-side-collapsed-lobby-access\error-context.md
+
+  2 failed
+    tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 360px
+    tests\browser\room-shell.spec.ts:146:1 › confirmed admission keeps an address-save warning visible outside collapsed lobby access

@@ -8,6 +8,20 @@ import type { ServerMessage, StateMessage } from '../../src/protocol/contracts.t
 /** Authenticated Node seat driver precondition, NOT a browser/UI-completed match.
  * Choices use only each seat's own wire hand, public table and remembered reveal. */
 export async function finishThroughSeats(pages: Page[], origin: string, wall: { now: number }) {
+  // Freeze observers before any Node connections/resync clock advances. A new
+  // member need not have attached to this game; an observer is never dropped
+  // later merely because delivery disconnects/falls behind.
+  await expect(pages[0]!.getByTestId('connection-status')).toHaveText('observing');
+  const observedGame = await pages[0]!.getByTestId('game-id').innerText();
+  const observers: Page[] = [];
+  for (const page of pages) {
+    if ((await page.getByTestId('connection-status').innerText()) !== 'observing') continue;
+    const game = page.getByTestId('game-id');
+    if ((await game.count()) && (await game.innerText()) === observedGame) observers.push(page);
+  }
+  expect(observers.includes(pages[0]!), 'The owner observes the Node-driven precondition').toBe(
+    true,
+  );
   const peers = await Promise.all(
     pages.map(async (page) => {
       const cookie = (await page.context().cookies(origin)).find(
@@ -77,8 +91,18 @@ export async function finishThroughSeats(pages: Page[], origin: string, wall: { 
     });
   }
   try {
-    for (const peer of peers)
-      expect((await rpc(peer, { type: 'resync', lobbyId: peer.lobbyId })).type).toBe('state');
+    for (const peer of peers) {
+      const baseline = await rpc(peer, { type: 'resync', lobbyId: peer.lobbyId });
+      expect(baseline.type).toBe('state');
+      if (baseline.type !== 'state') throw Error('No Node precondition baseline');
+      expect(baseline.view.head.gameId).toBe(observedGame);
+      // Resync/presence effects also require browser delivery before advancing
+      // the injected policy clock for the next peer, not just ordinary moves.
+      for (const page of observers)
+        await expect(page.getByTestId('game-version')).toHaveText(
+          String(baseline.view.head.version),
+        );
+    }
     const first = peers.findIndex((p) => p.state!.view.transient.initialRecipientNotice);
     expect(first).toBeGreaterThanOrEqual(0);
     async function command(peer: (typeof peers)[number], intent: object) {
@@ -90,6 +114,11 @@ export async function finishThroughSeats(pages: Page[], origin: string, wall: { 
       await expect
         .poll(() => peers.every((p) => p.state?.view.head.version === version))
         .toBe(true);
+      // Node acknowledgments/peer state are not browser delivery barriers.
+      // Observe each browser's committed baseline before the next injected
+      // rate-policy clock advance, preserving real outbound age/credit limits.
+      for (const page of observers)
+        await expect(page.getByTestId('game-version')).toHaveText(String(version));
     }
     for (let n = 0; n < 36; n++) {
       const peer = peers[(first + n) % peers.length]!;

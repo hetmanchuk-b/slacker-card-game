@@ -43,6 +43,7 @@ test('same-cookie owner and member identities restore on reload and an independe
     await expect(member.getByTestId('seat-role')).toHaveText('Member');
     const seat = await member.getByTestId('seat-id').innerText();
     expect(seat).not.toBe(ownerSeat);
+    await member.getByText('Lobby access', { exact: true }).press('Space');
     await expect(member.getByRole('checkbox')).not.toBeChecked();
     await member.reload();
     await expect(member.getByTestId('seat-id')).toHaveCount(0);
@@ -143,6 +144,7 @@ test('joining another lobby preserves the original canonical creation and labels
   try {
     const owner = await other.newPage();
     const target = await create(owner, origin);
+    await page.getByText('Lobby access', { exact: true }).press('Space');
     await page.getByLabel('Lobby reference (required)').fill(target);
     await page.getByRole('button', { name: 'Join lobby', exact: true }).click();
     await expect(page.getByTestId('lobby-id')).toHaveText(target);
@@ -150,6 +152,7 @@ test('joining another lobby preserves the original canonical creation and labels
     expect(await page.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1'))).toBe(
       reference,
     );
+    await page.getByText('Lobby access', { exact: true }).press('Space');
     await page.getByRole('button', { name: 'Resume lobby creation' }).click();
     await expect(page.getByTestId('lobby-id')).toHaveText(original);
     await expect(page.getByTestId('seat-role')).toHaveText('Owner');
@@ -197,6 +200,7 @@ test('a successful creation clears an earlier invalid join field so restoration 
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('lobby-id')).toBeVisible();
   await expect(input).not.toHaveAttribute('aria-invalid', 'true');
+  await page.getByText('Lobby access', { exact: true }).press('Space');
   const restored = page.waitForResponse(
     (response) => new URL(response.url()).pathname === '/api/lobbies/join',
   );

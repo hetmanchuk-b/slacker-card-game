@@ -172,9 +172,11 @@ test('real rate-limit feedback retains the original creation reference', async (
   const original = await page.getByTestId('lobby-id').innerText();
   const reference = await page.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1'));
   for (let index = 1; index < 12; index++) {
+    await page.getByText('Lobby access', { exact: true }).press('Space');
     await page.getByRole('button', { name: 'Confirm lobby identity' }).click();
     await expect(page.getByTestId('lobby-id')).toHaveText(original);
   }
+  await page.getByText('Lobby access', { exact: true }).press('Space');
   await page.getByRole('button', { name: 'Confirm lobby identity' }).click();
   await expect(page.getByRole('alert')).toContainText('Too many requests');
   expect(await page.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1'))).toBe(

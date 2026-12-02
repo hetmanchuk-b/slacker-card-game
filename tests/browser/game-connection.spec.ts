@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
+import { nativeControls } from './dealing-helpers.ts';
 import { io } from 'socket.io-client';
 import type { Socket } from 'socket.io-client';
 import { readFileSync } from 'node:fs';
@@ -110,6 +111,7 @@ test('real browser sockets attach, start, resync and show live suspension contro
     ).toHaveCount(0);
     await page.getByRole('button', { name: 'Attempt first start', exact: true }).click();
     await expect(page.getByTestId('game-phase')).toHaveText('dealing');
+    await nativeControls(page);
     await expect(page.getByTestId('agreements-text')).toHaveCount(0);
     const gameId = await page.getByTestId('game-id').innerText();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
@@ -123,6 +125,7 @@ test('real browser sockets attach, start, resync and show live suspension contro
     ).toBeDisabled();
     await member.getByRole('button', { name: 'Resync game', exact: true }).click();
     await expect(member.getByTestId('game-id')).toHaveText(gameId);
+    await nativeControls(member);
     await expect(member.getByTestId('game-paused')).toHaveText('Running');
     const version = await member.getByTestId('game-version').innerText();
     await page.getByRole('button', { name: 'Disconnect game', exact: true }).click();
@@ -139,6 +142,7 @@ test('real browser sockets attach, start, resync and show live suspension contro
     await expect(page.getByTestId('seat-role')).toHaveText('Owner');
     await page.getByRole('button', { name: 'Connect game', exact: true }).click();
     await expect(page.getByTestId('game-id')).toHaveText(gameId);
+    await nativeControls(page);
     await page.getByRole('button', { name: 'Retry original first start', exact: true }).click();
     await expect(page.getByTestId('connection-status')).toHaveText('observing');
     await expect(page.getByRole('button', { name: 'Resync game', exact: true })).toBeEnabled();
@@ -176,6 +180,7 @@ test('real browser sockets attach, start, resync and show live suspension contro
       await expect(tab.getByTestId('seat-id')).toBeVisible();
       await tab.getByRole('button', { name: 'Connect game', exact: true }).click();
       await expect(tab.getByTestId('game-null-state')).toBeVisible();
+      await nativeControls(tab);
       await expect(
         tab.getByRole('button', { name: 'Attempt first start', exact: true }),
       ).toBeDisabled();
@@ -232,6 +237,7 @@ test('a committed lost first-start acknowledgment is explicitly retried with the
     await expect(page.getByTestId('game-id')).toHaveCount(0);
     await page.getByRole('button', { name: 'Connect game', exact: true }).click();
     await expect(page.getByTestId('game-id')).toHaveText(committed);
+    await nativeControls(page);
     await page.getByRole('button', { name: 'Retry original first start', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Resync game', exact: true })).toBeEnabled();
     await expect(page.getByTestId('game-id')).toHaveText(committed);
@@ -326,6 +332,7 @@ test('expired socket credentials clear the baseline and reconnect never issues a
     await expect(page.getByTestId('connection-status')).toHaveText('attached');
     await page.getByRole('button', { name: 'Attempt first start', exact: true }).click();
     await expect(page.getByTestId('game-phase')).toHaveText('dealing');
+    await nativeControls(page);
     const issuance: string[] = [];
     page.on('request', (request) => {
       if (new URL(request.url()).pathname === '/api/guest/session') issuance.push(request.method());

@@ -12,6 +12,7 @@ async function create(page: Page, origin: string) {
   await expect(page.getByTestId('lobby-id')).toBeVisible();
   await page.getByRole('button', { name: 'Connect game', exact: true }).click();
   await expect(page.getByTestId('connection-status')).toHaveText('attached');
+  await page.getByRole('button', { name: 'Chat', exact: true }).click();
 }
 async function post(page: Page, text: string) {
   await page.getByLabel('Chat message (required)').fill(text);
@@ -49,6 +50,7 @@ test('real no-game chat preserves plain text and pages byte-bounded prefixes wit
   );
   await page.getByRole('button', { name: 'Read next chat page', exact: true }).click();
   await expect(page.getByTestId('chat-cursor')).toContainText('Empty page');
+  await page.getByRole('button', { name: 'Room', exact: true }).click();
   await page.getByRole('button', { name: 'Refresh agreements', exact: true }).click();
   await expect(page.getByTestId('agreements-text')).toBeVisible();
 });
@@ -116,8 +118,10 @@ test('real committed lost chat reply retries the original message ID/text after 
   await page.getByRole('button', { name: 'Post chat message', exact: true }).click();
   await expect(page.getByTestId('chat-status')).toContainText('uncertain');
   await expect(page.getByLabel('Chat message (required)')).toBeDisabled();
+  await page.getByRole('button', { name: 'Room', exact: true }).click();
   await page.getByRole('button', { name: 'Connect game', exact: true }).click();
   await expect(page.getByTestId('connection-status')).toHaveText('attached');
+  await page.getByRole('button', { name: 'Chat', exact: true }).click();
   expect(posts).toHaveLength(1);
   await page.getByRole('button', { name: 'Retry original chat message', exact: true }).click();
   await expect(page.getByLabel('Chat message (required)')).toHaveValue('');

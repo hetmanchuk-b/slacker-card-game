@@ -199,7 +199,8 @@ export function GameConnectionView({
       ) : null}
     </>
   );
-  const show = (panel: Panel) => !active || native || selected === panel;
+  const show = (panel: Panel) =>
+    active ? native || selected === panel : (selected ?? 'room') === panel;
   const feedbackInPanel = modal || native;
   return (
     <section
@@ -242,32 +243,30 @@ export function GameConnectionView({
                       : 'Current game'}
           </span>
         ) : null}
-        {active ? (
-          <nav aria-label="Game panels">
-            <button type="button" onClick={() => open('room')}>
-              Room
+        <nav aria-label={active ? 'Game panels' : 'Room panels'}>
+          <button type="button" onClick={() => open('room')}>
+            Room
+          </button>
+          <button type="button" onClick={() => open('chat')}>
+            Chat
+          </button>
+          <button type="button" onClick={() => open('procedures')}>
+            Procedures
+          </button>
+          <button type="button" onClick={() => open('controls')}>
+            Controls
+          </button>
+          {membership.isOwner ? (
+            <button type="button" onClick={() => open('history')}>
+              History
             </button>
-            <button type="button" onClick={() => open('chat')}>
-              Chat
+          ) : null}
+          {state?.result || connection.successorRetry ? (
+            <button type="button" onClick={() => open('results')}>
+              Results
             </button>
-            <button type="button" onClick={() => open('procedures')}>
-              Procedures
-            </button>
-            <button type="button" onClick={() => open('controls')}>
-              Controls
-            </button>
-            {membership.isOwner ? (
-              <button type="button" onClick={() => open('history')}>
-                History
-              </button>
-            ) : null}
-            {state?.result || connection.successorRetry ? (
-              <button type="button" onClick={() => open('results')}>
-                Results
-              </button>
-            ) : null}
-          </nav>
-        ) : null}
+          ) : null}
+        </nav>
       </header>
       {connection.note !== 'none' ? (
         <p className="shell-error" role="status">
@@ -371,8 +370,13 @@ export function GameConnectionView({
         feedback={!rollbackDialog && feedbackInPanel ? feedback : null}
       >
         <section hidden={!show('room')}>
-          {room}
-          <h3>Game connection</h3>
+          <h2>Game connection</h2>
+          {!active ? (
+            <p className="room-guide">
+              Share the lobby link, review saved agreements and connect. Only the owner can start
+              after every member accepts.
+            </p>
+          ) : null}
           <div className="connection-actions">
             <button type="button" disabled={busy} onClick={() => client.connect()}>
               {attached ? 'Resync game' : 'Connect game'}
@@ -399,11 +403,15 @@ export function GameConnectionView({
               </button>
             ) : null}
           </div>
-          <p className="quiet">
-            Resync uses a fresh connection to fence old packets. No offline commands or missed
-            observations are replayed. First-start retries keep the original ID and null expected
-            head. Refresh agreements before a new start.
-          </p>
+          <details className="connection-help">
+            <summary>Connection and retry details</summary>
+            <p className="quiet">
+              Resync uses a fresh connection to fence old packets. No offline commands or missed
+              observations are replayed. First-start retries keep the original ID and null expected
+              head. Refresh agreements before a new start.
+            </p>
+          </details>
+          {room}
         </section>
         <section hidden={!show('controls')}>
           <h3>HTML table controls</h3>

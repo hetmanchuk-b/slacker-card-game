@@ -1,0 +1,45 @@
+
+Running 8 tests using 1 worker
+
+  ok 1 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 1280px (4.8s)
+  ok 2 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 360px (5.3s)
+  ok 3 tests\browser\room-shell.spec.ts:146:1 › confirmed admission keeps an address-save warning visible outside collapsed lobby access (848ms)
+  x  4 tests\browser\successor-real.spec.ts:6:1 › real HTTPS/PG successor: Node-seat finished precondition; UI consent/new member, denial, lost ack and exact retry (1.1m)
+  ok 5 tests\browser\successor-real.spec.ts:183:1 › real HTTPS/PG race: held UI next-start does not close rollback; authenticated rollback wins and stale finished head rejects without clearing consent (59.0s)
+  ok 6 tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps (4.9s)
+  ok 7 tests\browser\table-public.spec.ts:10:3 › 4-seat public faces stay hand-readable and their label identifies the pile, not local stumps (9.3s)
+  ok 8 tests\browser\table-public.spec.ts:10:3 › 8-seat public faces stay hand-readable and their label identifies the pile, not local stumps (23.8s)
+
+
+  1) tests\browser\successor-real.spec.ts:6:1 › real HTTPS/PG successor: Node-seat finished precondition; UI consent/new member, denial, lost ack and exact retry
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('game-version')
+    Expected: "4"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByTestId('game-version') with timeout 5000ms
+      - waiting for getByTestId('game-version')
+
+
+       at successor-helpers.ts:97
+
+       95 |       // rate-policy clock advance, preserving real outbound age/credit limits.
+       96 |       for (const page of pages)
+    >  97 |         await expect(page.getByTestId('game-version')).toHaveText(String(version));
+          |                                                        ^
+       98 |     }
+       99 |     for (let n = 0; n < 36; n++) {
+      100 |       const peer = peers[(first + n) % peers.length]!;
+        at command (C:\home\code\vibe\razgildiaj\tests\browser\successor-helpers.ts:97:56)
+        at finishThroughSeats (C:\home\code\vibe\razgildiaj\tests\browser\successor-helpers.ts:102:7)
+        at C:\home\code\vibe\razgildiaj\tests\browser\successor-real.spec.ts:148:14
+
+    Error Context: test-results\successor-real-real-HTTPS--e6684-al-lost-ack-and-exact-retry\error-context.md
+
+  1 failed
+    tests\browser\successor-real.spec.ts:6:1 › real HTTPS/PG successor: Node-seat finished precondition; UI consent/new member, denial, lost ack and exact retry
+  7 passed (3.0m)

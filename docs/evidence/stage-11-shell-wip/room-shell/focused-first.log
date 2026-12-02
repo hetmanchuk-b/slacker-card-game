@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 1280px (4.3s)
+  ok 2 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 360px (4.1s)
+
+  2 passed (9.7s)

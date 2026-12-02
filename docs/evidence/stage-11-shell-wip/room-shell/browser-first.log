@@ -1,0 +1,68 @@
+
+Running 41 tests using 1 worker
+
+  ok  1 tests\browser\chat.spec.ts:24:1 › real no-game chat preserves plain text and pages byte-bounded prefixes without treating short pages as complete (2.9s)
+  ok  2 tests\browser\chat.spec.ts:58:1 › explicit game-denial reply fixture leaves real membership chat usable without a game baseline (932ms)
+  ok  3 tests\browser\chat.spec.ts:88:1 › real committed lost chat reply retries the original message ID/text after reconnect without duplicate insertion (2.8s)
+  ok  4 tests\browser\chat.spec.ts:135:1 › real retained chat keeps its original game context after owner rollback to null and state-only reconnect (4.1s)
+  ok  5 tests\browser\game-connection.spec.ts:80:1 › real browser sockets attach, start, resync and show live suspension controls (6.3s)
+  ok  6 tests\browser\game-connection.spec.ts:196:1 › a committed lost first-start acknowledgment is explicitly retried with the same intent after reconnect (3.8s)
+  ok  7 tests\browser\game-connection.spec.ts:251:1 › suppressing real transport nonce receipts disconnects the browser rather than advancing delivery (3.1s)
+  ok  8 tests\browser\game-connection.spec.ts:273:1 › a not-ready first start never retries automatically when another member later accepts (2.0s)
+  ok  9 tests\browser\game-connection.spec.ts:312:1 › expired socket credentials clear the baseline and reconnect never issues a replacement guest (2.7s)
+01:57:27 [vite] ws proxy error:
+Error: socket hang up
+    at TLSSocket.socketOnEnd (node:_http_client:821:25)
+    at TLSSocket.emit (node:events:526:24)
+    at endReadableNT (node:internal/streams/readable:2147:12)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ok 10 tests\browser\game-connection.spec.ts:351:1 › the verified HTTPS and WSS proxy preserves exact Origin rejection (623ms)
+  ok 11 tests\browser\lobby-agreements.spec.ts:39:1 › owner edits literal text, accepts agreements, preserves an identical save and resets on change (920ms)
+  ok 12 tests\browser\lobby-agreements.spec.ts:65:1 › different members confirm one epoch concurrently, withdraw only their own consent and reset on a new member (2.0s)
+  ok 13 tests\browser\lobby-agreements.spec.ts:104:1 › stale edits and acceptance require explicit refresh without retargeting a draft or decision (1.7s)
+  ok 14 tests\browser\lobby-agreements.spec.ts:146:1 › lost committed edit and acceptance replies stay uncertain until an explicit fresh read (998ms)
+  x  15 tests\browser\lobby-agreements.spec.ts:177:1 › UTF-8 validation permits empty text, refresh clears validation, and in-flight requests lock all lobby controls (6.0s)
+  ok 16 tests\browser\lobby-agreements.spec.ts:219:1 › failed and successful trusted start preconditions preserve/reset UI consent and expose locked original match terms (2.1s)
+  ok 17 tests\browser\lobby-agreements.spec.ts:297:1 › refresh and an unedited save preserve existing CRLF text exactly (756ms)
+  ok 18 tests\browser\lobby-agreements.spec.ts:321:1 › original match text is a separate read-only panel even when current terms differ (757ms)
+  x  19 tests\browser\lobby-agreements.spec.ts:356:1 › switching confirmed lobbies discards old drafts, snapshots and owner controls (30.0s)
+Testing stopped early after 2 maximum allowed failures.
+
+
+  1) tests\browser\lobby-agreements.spec.ts:177:1 › UTF-8 validation permits empty text, refresh clears validation, and in-flight requests lock all lobby controls
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator: getByRole('button', { name: 'Confirming…', exact: true })
+    Expected: disabled
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('button', { name: 'Confirming…', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Confirming…', exact: true })
+
+
+      206 |   try {
+      207 |     await page.getByRole('button', { name: 'Refresh agreements', exact: true }).click();
+    > 208 |     await expect(page.getByRole('button', { name: 'Confirming…', exact: true })).toBeDisabled();
+          |                                                                                  ^
+      209 |     await expect(page.getByRole('button', { name: 'Save agreements', exact: true })).toBeDisabled();
+      210 |     await expect(page.getByLabel('Lobby reference (required)')).toHaveAttribute('readonly', '');
+      211 |   } finally {
+        at C:\home\code\vibe\razgildiaj\tests\browser\lobby-agreements.spec.ts:208:82
+
+    Error Context: test-results\lobby-agreements-UTF-8-val-15d19-sts-lock-all-lobby-controls\error-context.md
+
+  2) tests\browser\lobby-agreements.spec.ts:356:1 › switching confirmed lobbies discards old drafts, snapshots and owner controls
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: test-results\lobby-agreements-switching-e6276-napshots-and-owner-controls\error-context.md
+
+  2 failed
+    tests\browser\lobby-agreements.spec.ts:177:1 › UTF-8 validation permits empty text, refresh clears validation, and in-flight requests lock all lobby controls
+    tests\browser\lobby-agreements.spec.ts:356:1 › switching confirmed lobbies discards old drafts, snapshots and owner controls
+  22 did not run
+  17 passed (1.3m)
+  1 error was not a part of any test, see above for details

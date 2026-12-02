@@ -1,0 +1,122 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\room-shell.spec.ts:5:1 › confirmed room emphasizes agreements and start without exposing inactive match forms (21.1s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\browser\room-shell.spec.ts:5:1 › confirmed room emphasizes agreements and start without exposing inactive match forms
+
+    Error: Room uses its viewport rather than a long inactive document
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      17 |       'Room uses its viewport rather than a long inactive document',
+      18 |     )
+    > 19 |     .toBe(true);
+         |      ^
+      20 |   await expect
+      21 |     .soft(page.getByRole('heading', { name: 'HTML table controls', exact: true }))
+      22 |     .toBeHidden();
+        at C:\home\code\vibe\razgildiaj\tests\browser\room-shell.spec.ts:19:6
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByRole('heading', { name: 'HTML table controls', exact: true })
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "soft toBeHidden" getByRole('heading', { name: 'HTML table controls', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'HTML table controls', exact: true })
+        14 × locator resolved to <h3>HTML table controls</h3>
+           - unexpected value "visible"
+
+
+      20 |   await expect
+      21 |     .soft(page.getByRole('heading', { name: 'HTML table controls', exact: true }))
+    > 22 |     .toBeHidden();
+         |      ^
+      23 |   await expect.soft(page.getByLabel('Chat message (required)')).toBeHidden();
+      24 |   await expect
+      25 |     .soft(page.getByRole('button', { name: 'Connect game', exact: true }))
+        at C:\home\code\vibe\razgildiaj\tests\browser\room-shell.spec.ts:22:6
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  getByLabel('Chat message (required)')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "soft toBeHidden" getByLabel('Chat message (required)') with timeout 5000ms
+      - waiting for getByLabel('Chat message (required)')
+        14 × locator resolved to <textarea id="_r_4_" required="" name="chatText" maxlength="4096"></textarea>
+           - unexpected value "visible"
+
+
+      21 |     .soft(page.getByRole('heading', { name: 'HTML table controls', exact: true }))
+      22 |     .toBeHidden();
+    > 23 |   await expect.soft(page.getByLabel('Chat message (required)')).toBeHidden();
+         |                                                                 ^
+      24 |   await expect
+      25 |     .soft(page.getByRole('button', { name: 'Connect game', exact: true }))
+      26 |     .toBeInViewport();
+        at C:\home\code\vibe\razgildiaj\tests\browser\room-shell.spec.ts:23:65
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByRole('button', { name: 'Connect game', exact: true })
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "soft toBeInViewport" getByRole('button', { name: 'Connect game', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Connect game', exact: true })
+        14 × locator resolved to <button type="button">Connect game</button>
+           - unexpected value "viewport ratio 0"
+
+
+      24 |   await expect
+      25 |     .soft(page.getByRole('button', { name: 'Connect game', exact: true }))
+    > 26 |     .toBeInViewport();
+         |      ^
+      27 |   await expect(page.getByRole('button', { name: 'Create lobby', exact: true })).toBeHidden();
+      28 |   await expect(page.getByRole('heading', { name: 'Your lobby', exact: true })).toBeFocused();
+      29 |   await page.getByRole('button', { name: 'Refresh agreements', exact: true }).click();
+        at C:\home\code\vibe\razgildiaj\tests\browser\room-shell.spec.ts:26:6
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('heading', { name: 'Your lobby', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('heading', { name: 'Your lobby', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Your lobby', exact: true })
+        14 × locator resolved to <h2 id="place-title">Your lobby</h2>
+           - unexpected value "inactive"
+
+
+      26 |     .toBeInViewport();
+      27 |   await expect(page.getByRole('button', { name: 'Create lobby', exact: true })).toBeHidden();
+    > 28 |   await expect(page.getByRole('heading', { name: 'Your lobby', exact: true })).toBeFocused();
+         |                                                                                ^
+      29 |   await page.getByRole('button', { name: 'Refresh agreements', exact: true }).click();
+      30 |   await page.getByLabel('Edit lobby agreements').fill('Unposted house-rule draft');
+      31 |   await page.getByRole('button', { name: 'Chat', exact: true }).click();
+        at C:\home\code\vibe\razgildiaj\tests\browser\room-shell.spec.ts:28:80
+
+    Error Context: test-results\room-shell-confirmed-room--d6270-posing-inactive-match-forms\error-context.md
+
+  1 failed
+    tests\browser\room-shell.spec.ts:5:1 › confirmed room emphasizes agreements and start without exposing inactive match forms
+  1 error was not a part of any test, see above for details

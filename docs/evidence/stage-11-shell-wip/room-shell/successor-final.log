@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\browser\successor-real.spec.ts:6:1 › real HTTPS/PG successor: Node-seat finished precondition; UI consent/new member, denial, lost ack and exact retry (2.1m)
+  ok 2 tests\browser\successor-real.spec.ts:183:1 › real HTTPS/PG race: held UI next-start does not close rollback; authenticated rollback wins and stale finished head rejects without clearing consent (50.7s)
+
+  2 passed (2.9m)

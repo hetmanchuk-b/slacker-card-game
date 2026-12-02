@@ -204,6 +204,7 @@ test('UTF-8 validation permits empty text, refresh clears validation, and in-fli
     await route.continue();
   });
   try {
+    await page.getByText('Lobby access', { exact: true }).press('Space');
     await page.getByRole('button', { name: 'Refresh agreements', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Confirming…', exact: true })).toBeDisabled();
     await expect(page.getByRole('button', { name: 'Save agreements', exact: true })).toBeDisabled();
@@ -366,6 +367,7 @@ test('switching confirmed lobbies discards old drafts, snapshots and owner contr
   try {
     const owner = await other.newPage();
     const target = await create(owner, origin);
+    await page.getByText('Lobby access', { exact: true }).press('Space');
     await page.getByLabel('Lobby reference (required)').fill(target);
     await expect(page.getByTestId('agreements-text')).toHaveCount(0);
     await page.getByRole('button', { name: 'Join lobby', exact: true }).click();

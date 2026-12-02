@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 1280px (4.0s)
+  ok 2 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 360px (3.9s)
+  ok 3 tests\browser\room-shell.spec.ts:157:1 › confirmed admission keeps an address-save warning visible outside collapsed lobby access (589ms)
+
+  3 passed (9.6s)

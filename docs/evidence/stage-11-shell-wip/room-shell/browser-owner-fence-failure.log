@@ -1,0 +1,100 @@
+
+Running 59 tests using 1 worker
+
+{"seats":2,"step":0,"totals":{"play":0,"take":0,"open":0}}
+{"seats":2,"step":50,"totals":{"play":39,"take":9,"open":2}}
+{"seats":2,"completed":true,"totals":{"play":44,"take":12,"open":4},"nativeRequests":104,"intents":{"resync":7,"start-match":1,"draw-card":36,"play-card":44,"take-bottom":12,"open-stump":4},"acceptedAcksObservedAtProxy":96,"result":"Last player — loser: Seat 1.\n\nWinners: Seat 2.\n\nResults use the current executable rules. No post-game minigame is available. Owner rollback remains server-authorized until an actual next match starts."}
+  ok  1 tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 2-seat match (1.2m)
+  ok  2 tests\browser\chat.spec.ts:24:1 › real no-game chat preserves plain text and pages byte-bounded prefixes without treating short pages as complete (3.0s)
+  ok  3 tests\browser\chat.spec.ts:58:1 › explicit game-denial reply fixture leaves real membership chat usable without a game baseline (1.1s)
+  ok  4 tests\browser\chat.spec.ts:88:1 › real committed lost chat reply retries the original message ID/text after reconnect without duplicate insertion (3.0s)
+  ok  5 tests\browser\chat.spec.ts:135:1 › real retained chat keeps its original game context after owner rollback to null and state-only reconnect (3.3s)
+  ok  6 tests\browser\game-connection.spec.ts:80:1 › real browser sockets attach, start, resync and show live suspension controls (5.7s)
+  ok  7 tests\browser\game-connection.spec.ts:196:1 › a committed lost first-start acknowledgment is explicitly retried with the same intent after reconnect (3.8s)
+  ok  8 tests\browser\game-connection.spec.ts:251:1 › suppressing real transport nonce receipts disconnects the browser rather than advancing delivery (3.2s)
+  ok  9 tests\browser\game-connection.spec.ts:273:1 › a not-ready first start never retries automatically when another member later accepts (2.0s)
+  ok 10 tests\browser\game-connection.spec.ts:312:1 › expired socket credentials clear the baseline and reconnect never issues a replacement guest (2.7s)
+02:22:44 [vite] ws proxy error:
+Error: socket hang up
+    at TLSSocket.socketOnEnd (node:_http_client:821:25)
+    at TLSSocket.emit (node:events:526:24)
+    at endReadableNT (node:internal/streams/readable:2147:12)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ok 11 tests\browser\game-connection.spec.ts:351:1 › the verified HTTPS and WSS proxy preserves exact Origin rejection (723ms)
+  ok 12 tests\browser\game-shell.spec.ts:8:1 › active match is a viewport game with stable composition and on-demand native panels (9.2s)
+  ok 13 tests\browser\game-shell.spec.ts:59:1 › physical hand pointer play dispatches once and narrow panels preserve D002 and modal focus (4.1s)
+  ok 14 tests\browser\game-shell.spec.ts:101:1 › large scene hand scrolls without commands; keyboard reveals offscreen sources; graphics loss exposes HTML controls (3.9s)
+  ok 15 tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves (3.9s)
+  ok 16 tests\browser\game-shell.spec.ts:198:1 › physical card edge cannot cover the opaque navy deck surface (2.8s)
+  ok 17 tests\browser\lobby-agreements.spec.ts:39:1 › owner edits literal text, accepts agreements, preserves an identical save and resets on change (919ms)
+  ok 18 tests\browser\lobby-agreements.spec.ts:65:1 › different members confirm one epoch concurrently, withdraw only their own consent and reset on a new member (1.8s)
+  ok 19 tests\browser\lobby-agreements.spec.ts:104:1 › stale edits and acceptance require explicit refresh without retargeting a draft or decision (1.3s)
+  ok 20 tests\browser\lobby-agreements.spec.ts:146:1 › lost committed edit and acceptance replies stay uncertain until an explicit fresh read (1.3s)
+  ok 21 tests\browser\lobby-agreements.spec.ts:177:1 › UTF-8 validation permits empty text, refresh clears validation, and in-flight requests lock all lobby controls (970ms)
+  ok 22 tests\browser\lobby-agreements.spec.ts:220:1 › failed and successful trusted start preconditions preserve/reset UI consent and expose locked original match terms (1.8s)
+  ok 23 tests\browser\lobby-agreements.spec.ts:298:1 › refresh and an unedited save preserve existing CRLF text exactly (709ms)
+  ok 24 tests\browser\lobby-agreements.spec.ts:322:1 › original match text is a separate read-only panel even when current terms differ (665ms)
+  ok 25 tests\browser\lobby-agreements.spec.ts:357:1 › switching confirmed lobbies discards old drafts, snapshots and owner controls (1.3s)
+  ok 26 tests\browser\lobby-agreements.spec.ts:385:1 › a malformed committed mutation response keeps the local draft copyable but disables stale authority (783ms)
+  ok 27 tests\browser\lobby-agreements.spec.ts:415:1 › malformed/private workflow responses clear authority and never echo diagnostics or issue credentials (769ms)
+  ok 28 tests\browser\lobby-creation.spec.ts:5:1 › a real HTTPS browser creates a lobby and receives only its own identity (571ms)
+  ok 29 tests\browser\lobby-creation.spec.ts:33:1 › expired original sessions do not issue replacement credentials or replay creation (788ms)
+  ok 30 tests\browser\lobby-creation.spec.ts:61:1 › a lost committed response resumes the original lobby after reload (857ms)
+  ok 31 tests\browser\lobby-creation.spec.ts:88:1 › independent browser contexts receive distinct cookies, lobbies and own seats (961ms)
+  ok 32 tests\browser\lobby-creation.spec.ts:121:1 › an invalid retained named cookie is never silently overwritten (515ms)
+  ok 33 tests\browser\lobby-creation.spec.ts:147:1 › blocked tab storage prevents an unrepeatable lobby request (526ms)
+  ok 34 tests\browser\lobby-creation.spec.ts:165:1 › real rate-limit feedback retains the original creation reference (1.6s)
+The request id "C:\home\code\vibe\razgildiaj\src\server\guest-access.ts" is outside of Vite serving allow list.
+  ok 35 tests\browser\lobby-creation.spec.ts:187:1 › development proxy preserves Origin rejection and does not serve private server source (422ms)
+  ok 36 tests\browser\lobby-creation.spec.ts:205:1 › keyboard creation works at a narrow viewport without horizontal overflow (599ms)
+  ok 37 tests\browser\lobby-membership.spec.ts:22:1 › same-cookie owner and member identities restore on reload and an independent tab (2.1s)
+  ok 38 tests\browser\lobby-membership.spec.ts:58:1 › a lost committed join reply resumes the exact target and seat after reload (1.3s)
+  ok 39 tests\browser\lobby-membership.spec.ts:91:1 › a copied locator with no cookie cannot silently issue a replacement or reclaim ownership (814ms)
+  ok 40 tests\browser\lobby-membership.spec.ts:114:1 › unknown references fail generically; native keyboard validation and narrow layout remain usable (601ms)
+  ok 41 tests\browser\lobby-membership.spec.ts:136:1 › joining another lobby preserves the original canonical creation and labels its retry separately (1.2s)
+  ok 42 tests\browser\lobby-membership.spec.ts:164:1 › an expired member with only a URL locator never receives a replacement credential on restore (1.3s)
+  ok 43 tests\browser\lobby-membership.spec.ts:191:1 › a successful creation clears an earlier invalid join field so restoration can submit (743ms)
+  ok 44 tests\browser\lobby-membership.spec.ts:212:1 › a full eight-seat lobby restores existing membership but rejects a ninth guest (5.1s)
+  ok 45 tests\browser\lobby-membership.spec.ts:250:1 › running-match fixture preserves existing browser membership and refuses new admission (1.9s)
+  ok 46 tests\browser\results.spec.ts:10:3 › explicit late engine/projector fixture: last-player result and retained prior winners (not UI-completed match) (6.9s)
+  ok 47 tests\browser\results.spec.ts:10:3 › explicit late engine/projector fixture: all-won result and retained prior winners (not UI-completed match) (6.3s)
+  ok 48 tests\browser\results.spec.ts:10:3 › explicit late engine/projector fixture: draw result and retained prior winners (not UI-completed match) (8.1s)
+  ok 49 tests\browser\results.spec.ts:65:1 › explicit projector wire fixture: failed/uncertain next start, exact retry after fork and historical ack state-only adoption (4.9s)
+  ok 50 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 1280px (3.7s)
+  ok 51 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 360px (4.2s)
+  ok 52 tests\browser\room-shell.spec.ts:157:1 › confirmed admission keeps an address-save warning visible outside collapsed lobby access (623ms)
+  ok 53 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 1280px (3.5s)
+  ok 54 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 360px (3.4s)
+  x  55 tests\browser\successor-real.spec.ts:6:1 › real HTTPS/PG successor: Node-seat finished precondition; UI consent/new member, denial, lost ack and exact retry (52.4s)
+  ok 56 tests\browser\successor-real.spec.ts:183:1 › real HTTPS/PG race: held UI next-start does not close rollback; authenticated rollback wins and stale finished head rejects without clearing consent (51.7s)
+  ok 57 tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps (4.6s)
+  ok 58 tests\browser\table-public.spec.ts:10:3 › 4-seat public faces stay hand-readable and their label identifies the pile, not local stumps (10.3s)
+  ok 59 tests\browser\table-public.spec.ts:10:3 › 8-seat public faces stay hand-readable and their label identifies the pile, not local stumps (22.5s)
+
+
+  1) tests\browser\successor-real.spec.ts:6:1 › real HTTPS/PG successor: Node-seat finished precondition; UI consent/new member, denial, lost ack and exact retry
+
+    Error: The owner observes the Node-driven precondition
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at successor-helpers.ts:92
+
+      90 |         observers.push(page);
+      91 |     }
+    > 92 |     expect(observers.includes(pages[0]!), 'The owner observes the Node-driven precondition').toBe(
+         |                                                                                              ^
+      93 |       true,
+      94 |     );
+      95 |     const first = peers.findIndex((p) => p.state!.view.transient.initialRecipientNotice);
+        at finishThroughSeats (C:\home\code\vibe\razgildiaj\tests\browser\successor-helpers.ts:92:94)
+        at C:\home\code\vibe\razgildiaj\tests\browser\successor-real.spec.ts:148:14
+
+    Error Context: test-results\successor-real-real-HTTPS--e6684-al-lost-ack-and-exact-retry\error-context.md
+
+  1 failed
+    tests\browser\successor-real.spec.ts:6:1 › real HTTPS/PG successor: Node-seat finished precondition; UI consent/new member, denial, lost ack and exact retry
+  58 passed (5.7m)

@@ -98,6 +98,14 @@ The locator is retained before join dispatch, so a lost committed reply can be r
 
 Native labeled required/max-length input preserves identifier case/spelling and validates on submission. Updating a locator clears prior custom validity as well as its accessible error state; a failed join cannot leave later creation/restoration browser-blocked. Controls keep visible focus and keyboard activation, with click-to-confirm/new-guest consent explicit.
 
+## Pre-game room presentation — Stage11
+
+Before membership confirmation, entry retains explicit create/join/restore forms; no request runs on mount. After a confirmed response, native **Lobby access** keeps those forms and canonical retry controls mounted but initially closed. Reopening it is presentation only: it cannot issue credentials, resend requests or clear room drafts. Changing confirmed membership still invalidates the prior widget. Admission focuses **Your lobby** on confirmed lobby/seat changes, not on background updates or panel switches. An address-save failure stays visible outside the closed disclosure and retains the correct share link; the URL is not treated as authority.
+
+The same mounted `GameConnectionView`/`GamePanels` default to Room before assignment, with Chat and other tools available through panel navigation rather than exposing inactive match forms. Connect/start controls are primary; technical retry explanation is a native disclosure. Agreement snapshots, explicit acceptance/connect/start, owner-only actions, busy locks, original retry identities and active native Controls behavior are unchanged. No automatic readiness, connection, lobby polling, socket or identity system is introduced.
+
+Pre-game shares the existing tabletop palette in a viewport workspace with native vertical scrolling. The confirmed room uses its own branded HUD instead of duplicate outer chrome. Layout/keyboard checks include320px and200% root text, actual scroll-container overflow and full control bounds—not merely document width. [Room-shell evidence](evidence/stage-11-shell-wip/room-shell/README.md) owns test-first corrections, review fixes and the qualified58/59 browser result followed by final2/2 real successor checks; it is not human usability or release acceptance.
+
 ## Agreements and acceptance — 9.3
 
 After confirming membership, **Refresh agreements** explicitly reads `/api/lobbies/state`; there is no mount request, polling, live lobby push, autosave or credential issuance. Current saved text, acceptance epoch and ordered durable-seat acceptance are allowlisted snapshots. The epoch is only a CAS input: a refresh installs changed acceptance flags even when its epoch is unchanged. It is not a whole-view ordering cursor.

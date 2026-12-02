@@ -1,0 +1,37 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 1280px (6.0s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 1280px
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('heading', { level: 1 })
+    Expected: 1
+    Received: 2
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('heading', { level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { level: 1 })
+        14 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      41 |     const beforeDisclosure = mutations.length;
+      42 |     await page.getByText('Lobby access', { exact: true }).press('Space');
+    > 43 |     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+         |                                                           ^
+      44 |     await expect(
+      45 |       page.getByRole('button', { name: 'Confirm lobby identity', exact: true }),
+      46 |     ).toBeVisible();
+        at C:\home\code\vibe\razgildiaj\tests\browser\room-shell.spec.ts:43:59
+
+    Error Context: test-results\room-shell-room-creation-j-bf836-ters-a-real-match-at-1280px\error-context.md
+
+  1 failed
+    tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 1280px
+  1 error was not a part of any test, see above for details

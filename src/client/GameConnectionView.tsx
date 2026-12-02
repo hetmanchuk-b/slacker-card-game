@@ -159,6 +159,7 @@ export function GameConnectionView({
   };
   const attached = connection.status === 'attached' || connection.status === 'observing';
   const view = connection.view;
+  const updating = active && connection.status === 'observing' && !view;
   const state = view?.state;
   const ordinary = state?.phase === 'round' || state?.phase === 'between-rounds';
   const moveEnabled =
@@ -242,6 +243,8 @@ export function GameConnectionView({
                       ? 'Match finished'
                       : 'Current game'}
           </span>
+        ) : updating ? (
+          <span data-testid="game-update-status">Updating game</span>
         ) : null}
         <nav aria-label={active ? 'Game panels' : 'Room panels'}>
           <button type="button" onClick={() => open('room')}>
@@ -273,7 +276,7 @@ export function GameConnectionView({
           {notes[connection.note]}
         </p>
       ) : null}
-      {active && !view ? (
+      {active && !view && !updating ? (
         <div className="shell-recovery">
           <h2>Current game unavailable</h2>
           <p>Reconnect for an authorized baseline. No action is replayed.</p>

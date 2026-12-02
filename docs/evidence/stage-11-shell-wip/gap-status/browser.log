@@ -1,0 +1,30 @@
+
+Running 19 tests using 1 worker
+
+  ok  1 tests\browser\game-connection.spec.ts:80:1 › real browser sockets attach, start, resync and show live suspension controls (5.0s)
+  ok  2 tests\browser\game-connection.spec.ts:197:1 › a committed lost first-start acknowledgment is explicitly retried with the same intent after reconnect (3.7s)
+  ok  3 tests\browser\game-connection.spec.ts:252:1 › suppressing real transport nonce receipts disconnects the browser rather than advancing delivery (3.1s)
+  ok  4 tests\browser\game-connection.spec.ts:274:1 › a not-ready first start never retries automatically when another member later accepts (2.0s)
+  ok  5 tests\browser\game-connection.spec.ts:313:1 › expired socket credentials clear the baseline and reconnect never issues a replacement guest (2.2s)
+13:57:28 [vite] ws proxy error:
+Error: socket hang up
+    at TLSSocket.socketOnEnd (node:_http_client:821:25)
+    at TLSSocket.emit (node:events:526:24)
+    at endReadableNT (node:internal/streams/readable:2147:12)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ok  6 tests\browser\game-connection.spec.ts:352:1 › the verified HTTPS and WSS proxy preserves exact Origin rejection (625ms)
+  ok  7 tests\browser\game-shell.spec.ts:8:1 › active match is a viewport game with stable composition and on-demand native panels (7.8s)
+  ok  8 tests\browser\game-shell.spec.ts:59:1 › physical hand pointer play dispatches once and narrow panels preserve D002 and modal focus (4.0s)
+  ok  9 tests\browser\game-shell.spec.ts:101:1 › large scene hand scrolls without commands; keyboard reveals offscreen sources; graphics loss exposes HTML controls (4.1s)
+  ok 10 tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves (3.8s)
+  ok 11 tests\browser\game-shell.spec.ts:198:1 › physical card edge cannot cover the opaque navy deck surface (2.6s)
+  ok 12 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 1280px (3.2s)
+  ok 13 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 360px (3.1s)
+  ok 14 tests\browser\table-continuity.spec.ts:34:5 › real draw preserves the neutral tabletop across a state gap without stale sources (1440) (5.5s)
+  ok 15 tests\browser\table-continuity.spec.ts:34:5 › real play preserves the neutral tabletop across a state gap without stale sources (1440) (25.5s)
+  ok 16 tests\browser\table-continuity.spec.ts:34:5 › real draw preserves the neutral tabletop across a state gap without stale sources (360) (4.9s)
+  ok 17 tests\browser\table-continuity.spec.ts:34:5 › real play preserves the neutral tabletop across a state gap without stale sources (360) (21.8s)
+  ok 18 tests\browser\table-continuity.spec.ts:34:5 › real draw preserves the neutral tabletop across a state gap without stale sources (1440 hidden) (5.1s)
+  ok 19 tests\browser\table-continuity.spec.ts:34:5 › real play preserves the neutral tabletop across a state gap without stale sources (1440 hidden) (22.6s)
+
+  19 passed (2.2m)

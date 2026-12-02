@@ -1,0 +1,35 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-continuity.spec.ts:34:5 › real draw preserves the neutral tabletop across a state gap without stale sources (1440) (8.2s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\browser\table-continuity.spec.ts:34:5 › real draw preserves the neutral tabletop across a state gap without stale sources (1440)
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('game-update-status')
+    Expected: "Updating game"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByTestId('game-update-status') with timeout 5000ms
+      - waiting for getByTestId('game-update-status')
+
+
+      130 |         }
+      131 |         await expect.poll(() => gate.release !== null).toBe(true);
+    > 132 |         await expect(actor.getByTestId('game-update-status')).toHaveText('Updating game');
+          |                                                               ^
+      133 |         await expect(actor.getByRole('heading', { name: 'Current game unavailable' })).toHaveCount(
+      134 |           0,
+      135 |         );
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-continuity.spec.ts:132:63
+
+    Error Context: test-results\table-continuity-real-draw-7cac0-without-stale-sources-1440-\error-context.md
+
+  1 failed
+    tests\browser\table-continuity.spec.ts:34:5 › real draw preserves the neutral tabletop across a state gap without stale sources (1440)
+  1 error was not a part of any test, see above for details

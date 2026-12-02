@@ -4,36 +4,31 @@
 
 Deliver the approved **playable, visually coherent online multiplayer MVP**, one bounded increment at a time. Follow `AGENTS.md`, the [roadmap](IMPLEMENTATION_PLAN.md), [Stage11](docs/stages/stage-11.md), [presentation contract](docs/table-presentation.md) and [completion gates](docs/stages/completion-gates.md).
 
-Started at clean `b1e2358`, tracking `origin/main`. Latest bounded implementation: **VF02 neutral-table continuity across action/state gaps**; publication is recorded in Git history. Keep `AGENTS.md`, `.pi/` and global configuration untouched.
-
-## Human feedback and new approvals
-
-[D014](docs/open-decisions.md#d014--playable-mvp-product-priority-and-release-boundary) records the latest user review:
-
-- Flicker persists with card interactions/every move. Card size is improved, but provisional faces do not match the intended design.
-- User explicitly accepts and authorizes **integration of the existing36 Variant A face SVGs only**, leaving backs/wood unchanged. This is next, not yet implemented; do not regenerate accepted art.
-- **Chat is excluded from the player-facing MVP.** Queue a separate UI-exclusion increment; existing implementation/tests/storage/privacy guarantees are not permission to delete backend capability or coverage.
-- **Penalty presentation/input:** dim the background slightly, show a contribution prompt, and let eligible donors click an own-hand card to submit the existing penalty response instead of ordinary play. Separate increment; preserve refusal, last-card/closed-stump restrictions, deadlines/reservations until server completion, privacy and all rules. No automatic donation or new game mechanics.
+Started at clean `016956c`, tracking `origin/main`. Latest bounded implementation: **VF02 observing-gap status correction**; publication is recorded in Git history. Keep `AGENTS.md`, `.pi/` and global configuration untouched.
 
 ## Latest verified increment
 
-[Continuity evidence](docs/evidence/stage-11-shell-wip/table-continuity/README.md) owns TDD logs,13 retained captures, review finding/fix, commands and qualifications.
+Human feedback: **the full-table flash is gone**, but the brief top-left Current game unavailable panel still looks like flicker. [Gap-status evidence](docs/evidence/stage-11-shell-wip/gap-status/README.md) owns TDD logs, six actual-browser captures, commands, review and qualifications.
 
-- Real held-state draw reproduced full table unmount between action and next state. `GameConnectionView.tsx` now retains `TablePresentation.tsx` only while observing a gap, keyed by existing reset revision. `table-scene.ts` immediately clears cards/face resources/targets; labels/hand/motion clear too. Only neutral wood/rim/background remain; no old view/hand cache, receipt delay or concealed unavailable/reset state.
-- Disconnect/uncertainty/failure and assigned-null baselines still unmount; epoch/route/reset revisions replace the scene. Native fallback/paint fences/idle and `TableMotion` remain unchanged.
-- **64 browser cases passed** after an earlier600s run was interrupted at60 reported passes (no surviving runner before rerun). The64-pass result predates the final hidden-frame correction.
-- Independent review found P1: hidden invalidation could skip the neutral repaint on visible return. True regression red reproduced9,447 stale own-face pixels. An unchanged null view now repaints on return, still skipping hidden GPU work. **Final focused30/30 passed**, including all6 continuity cases, synthetic hidden/return, existing motion/reset/idle/resource/keyboard/fallback cases. **No final all64 rerun claimed.** Independent follow-up found no remaining issues; read-only, no independent runners/provenance/environment verification.
-- Fresh `npm run check` passed format/lint/types, **572 Node passes/9 explicit DB skips**, both builds.967.03KB chunk warning remains. Test-only pixel-crop and held-action sequencing failures are retained and explained; no assertions/production credit limits were weakened.
+- `GameConnectionView.tsx` derives Updating game only for an assigned, observing connection with no current view. A passive HUD span replaces the false recovery overlay/Connect game action during this gap. No live-region spam, timer/debounce, old-view cache, automatic retry or receipt delay.
+- Genuine unavailable connection states still show recovery controls. An assigned baseline with null game state keeps its separate explanation, not Updating game. Renderer, stream, privacy, input/card/motion clearing and reset behavior are unchanged.
+- Observable real held-draw red preceded implementation. **19 focused Chromium cases passed**, including all six real draw/play desktop/narrow/synthetic-hidden continuity cases, actual disconnect recovery, real reconnect/exact retry/expired auth/receipt/Origin and assigned-null rollback checks, selected shell/accessibility fixtures. Original canvas/wood/own-face clearing assertions remain.
+- Fresh `npm run check` passed format/lint/types, **572 Node passes/9 explicit DB skips**, both builds.967.14KB chunk warning remains. Independent source/log review found no issues; read-only, no independent runners/provenance verification.
 
-This fixes a demonstrated renderer teardown cause, **not every possible whole-screen flash**. Cards still clear during state gaps, the unavailable warning remains, and human recheck is required. No asset, Chat or penalty implementation was combined with it. No engine/stream/protocol/persistence/security contract changes.
+Final human recheck remains necessary; no universal flicker or whole-shell acceptance claimed. The preceding [table-continuity evidence](docs/evidence/stage-11-shell-wip/table-continuity/README.md) retains its reviewed hidden-return privacy fix, interrupted60-reported-pass run, completed64-case pass before final correction and final30-case gate afterward. This19-case follow-up does not upgrade those boundaries. No full motion/browser/bootstrap/destructive standalone DB gate, completed match/successor, deployment or manual multiplayer session was run here; R4/R7/12 remain due.
 
-## Next increment / stop boundary
+## Next approved increment / queued requests
 
-**Next approved, dependency-ready implementation: existing36 Variant A faces only**, after this increment's publication. Use `docs/design/variant-a/ASSET-MANIFEST.md`, `REVIEW.md` and existing texture/material/authorized-face seams; keep back/wood unchanged. Test-first rendered design/privacy/failure/reset/resource coverage and focused independent review remain required. Do not start all queued requests together.
+**Next: integrate the existing36 Variant A face SVGs only**, leaving backs/wood unchanged. Explicit face-proof acceptance and bounded integration approval are recorded in [D014](docs/open-decisions.md#d014--playable-mvp-product-priority-and-release-boundary), `docs/design/variant-a/ASSET-MANIFEST.md` and `REVIEW.md`; do not regenerate approved artwork. Use existing authorized texture/material seams with rendered design/privacy/failure/reset/resource TDD and focused review.
 
-Obtain a human flicker recheck on the continuity fix. Broader wood/coherence/room/comfortable interaction and integrated visual acceptance remain open; backs/wood integration is not approved. Critical R4/R7/12 browser/real-DB/recovery/deployment/manual multiplayer gates remain due at their checkpoints. No whole-shell/stage-exit acceptance, final physical-device/AT/other-engine certification or deployment is claimed. Reuse retained [room-shell](docs/evidence/stage-11-shell-wip/room-shell/README.md) and [R3b](docs/evidence/stage-11-shell-wip/r3b-review/README.md) evidence with their original failed-run/fixture qualifications; do not reopen completed renderer/bootstrap/hand investigations absent contrary evidence.
+Separate approved increments remain queued:
 
-Keep guest auth and revision1.3 results; preserve privacy/rules/replay/durability/recovery. Stage11a/revision1.4, username/PIN, physical-device/LAN and expanded certification remain deferred. No stage advances automatically.
+- **Exclude Chat from the player-facing MVP.** Preserve existing implementation/tests/storage/privacy guarantees; do not silently delete backend capability or coverage.
+- **Penalty presentation/input:** slight background dimming, contribution prompt and eligible donor's own-hand click submitting the existing penalty response instead of ordinary play. Preserve refusal, last-card/closed-stump restrictions, deadlines, reservations until server completion, privacy and all rules. No automatic donation/new mechanics.
+
+Stop after this increment's verification/review/publication; do not start all requests together. Obtain a human flicker recheck. Wood/coherence/room/comfortable interaction and integrated visual acceptance remain open; back/wood integration is not approved. Reuse retained [room-shell](docs/evidence/stage-11-shell-wip/room-shell/README.md) and [R3b](docs/evidence/stage-11-shell-wip/r3b-review/README.md) evidence with original failed-run/fixture qualifications. Do not reopen completed renderer/bootstrap/hand investigations absent concrete contrary evidence.
+
+Keep guest auth and revision1.3 results; preserve privacy/rules/replay/durability/recovery. Stage11a/revision1.4, username/PIN, physical-device/LAN and expanded certification remain deferred. Critical release deployment/manual multiplayer gates are not waived; no stage advances automatically.
 
 ## Environment
 

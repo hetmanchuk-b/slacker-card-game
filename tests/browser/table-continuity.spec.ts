@@ -129,9 +129,13 @@ for (const viewport of [
           gate.action!();
         }
         await expect.poll(() => gate.release !== null).toBe(true);
-        await expect(
-          actor.getByRole('heading', { name: 'Current game unavailable' }),
-        ).toBeVisible();
+        await expect(actor.getByTestId('game-update-status')).toHaveText('Updating game');
+        await expect(actor.getByRole('heading', { name: 'Current game unavailable' })).toHaveCount(
+          0,
+        );
+        await expect(actor.getByRole('button', { name: 'Connect game', exact: true })).toHaveCount(
+          0,
+        );
         // No old gameplay information or sources during the real action/state gap.
         await expect(actor.getByTestId('table-private-hand').getByRole('button')).toHaveCount(0);
         await expect(actor.getByTestId('table-stump-source')).toHaveCount(0);
@@ -166,6 +170,7 @@ for (const viewport of [
           await expect(actor.getByTestId('public-table')).toContainText(label);
         }
         await expect(actor.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
+        await expect(actor.getByTestId('game-update-status')).toHaveCount(0);
         expect(await surface.evaluate((node) => node.isConnected)).toBe(true);
         await expect(actor.getByTestId('table-stump-source')).toHaveCount(
           action === 'draw' ? 1 : 2,
@@ -176,6 +181,13 @@ for (const viewport of [
           ),
         });
         await roomAction(actor, 'Disconnect game');
+        await expect(
+          actor.getByRole('heading', { name: 'Current game unavailable' }),
+        ).toBeVisible();
+        await expect(actor.getByTestId('game-update-status')).toHaveCount(0);
+        await expect(
+          actor.getByRole('button', { name: 'Connect game', exact: true }),
+        ).toBeEnabled();
         await expect(actor.getByTestId('table-presentation')).toHaveCount(0);
         expect(await surface.evaluate((node) => node.isConnected)).toBe(false);
       } finally {

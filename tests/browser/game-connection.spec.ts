@@ -172,6 +172,7 @@ test('real browser sockets attach, start, resync and show live suspension contro
       );
       expect(rollback.type).toBe('command-ack');
       await expect(page.getByTestId('game-null-state')).toBeVisible();
+      await expect(page.getByTestId('game-update-status')).toHaveCount(0);
       await expect(page.getByTestId('agreements-text')).toHaveCount(0);
       await expect(page.getByTestId('game-version')).toHaveText('0');
       const tab = await page.context().newPage();

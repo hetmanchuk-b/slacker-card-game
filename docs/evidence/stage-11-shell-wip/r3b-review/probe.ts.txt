@@ -1,0 +1,47 @@
+import { expect } from '@playwright/test';
+import { test } from './fixtures.ts';
+import { setupGraphical, deal } from './dealing-helpers.ts';
+
+// Bounded observation probe: real UI dealing and one ordinary play, not a full match.
+for (const count of [4, 8]) {
+  test(`R3b real ${count}-seat ordinary play review`, async ({ browser, origin, wall }, info) => {
+    test.setTimeout(120000);
+    const { pages, contexts } = await setupGraphical(browser, origin, wall, count);
+    try {
+      const { leader } = await deal(pages);
+      for (const page of pages)
+        await expect(page.getByTestId('game-phase')).toHaveText('between-rounds', {
+          timeout: 15000,
+        });
+      const actor = pages[leader]!;
+      await actor.emulateMedia({ reducedMotion: 'no-preference' });
+      await actor.setViewportSize({ width: 1440, height: 900 });
+      const hand = actor.getByTestId('table-private-hand').getByRole('button');
+      const before = await hand.count();
+      const label = (await hand.first().innerText()).replace(/^Play /, '');
+      await expect(actor.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
+      await hand.first().click();
+      await expect(actor.getByTestId('move-result')).toHaveText('Move accepted.');
+      await expect(hand).toHaveCount(before - 1);
+      for (const page of pages) await expect(page.getByTestId('public-table')).toContainText(label);
+      await expect(actor.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
+      // The browser clock alone does not establish Web Animations completion.
+      // Observe removal of the real overlay before taking the settled frame.
+      await expect(actor.getByTestId('table-play-card')).toHaveCount(0);
+      await actor.screenshot({ path: info.outputPath(`ordinary-${count}-1440.png`) });
+      const field = await actor.locator('.table-field canvas').boundingBox();
+      await actor.getByRole('button', { name: 'Chat', exact: true }).click();
+      await expect(actor.getByRole('heading', { name: 'Retained lobby chat', exact: true })).toBeVisible();
+      expect(await actor.locator('.table-field canvas').boundingBox()).toEqual(field);
+      await actor.screenshot({ path: info.outputPath(`ordinary-chat-${count}-1440.png`) });
+      await actor.getByRole('button', { name: 'Close panel', exact: true }).click();
+      await actor.emulateMedia({ reducedMotion: 'reduce' });
+      await actor.setViewportSize({ width: 360, height: 800 });
+      await expect(actor.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
+      await actor.screenshot({ path: info.outputPath(`ordinary-${count}-360.png`) });
+      expect(await actor.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    } finally {
+      await Promise.all(contexts.map((context) => context.close()));
+    }
+  });
+}

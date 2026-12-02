@@ -1,0 +1,4 @@
+npm notice run penky@0.1.0 format:check
+npm notice run prettier --check "src/**/*.{ts,tsx,css,html}" "tests/**/*.ts" "*.ts" "*.json" "*.mjs" "*.yml" ".github/**/*.yml"
+Checking formatting...
+All matched files use Prettier code style!

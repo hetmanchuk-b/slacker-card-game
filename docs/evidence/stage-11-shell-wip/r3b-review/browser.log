@@ -1,0 +1,13 @@
+
+Running 8 tests using 1 worker
+
+  ok 1 tests\browser\game-shell.spec.ts:101:1 › large scene hand scrolls without commands; keyboard reveals offscreen sources; graphics loss exposes HTML controls (4.9s)
+  ok 2 tests\browser\r3b-review.probe.spec.ts:7:3 › R3b real 4-seat ordinary play review (47.4s)
+  ok 3 tests\browser\r3b-review.probe.spec.ts:7:3 › R3b real 8-seat ordinary play review (1.2m)
+  ok 4 tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (wide) (31.1s)
+  ok 5 tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (narrow) (28.9s)
+  ok 6 tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps (4.3s)
+  ok 7 tests\browser\table-public.spec.ts:10:3 › 4-seat public faces stay hand-readable and their label identifies the pile, not local stumps (8.5s)
+  ok 8 tests\browser\table-public.spec.ts:10:3 › 8-seat public faces stay hand-readable and their label identifies the pile, not local stumps (20.9s)
+
+  8 passed (3.6m)

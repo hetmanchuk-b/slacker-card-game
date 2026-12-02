@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\browser\r3b-review.probe.spec.ts:7:3 › R3b real 4-seat ordinary play review (42.8s)
+  ok 2 tests\browser\r3b-review.probe.spec.ts:7:3 › R3b real 8-seat ordinary play review (1.2m)
+
+  2 passed (2.0m)

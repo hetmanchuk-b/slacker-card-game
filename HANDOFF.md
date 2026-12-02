@@ -2,33 +2,33 @@
 
 ## Objective and Git
 
-Deliver the approved **playable, visually coherent online multiplayer MVP**, one bounded increment at a time. Follow `AGENTS.md`, the [roadmap](IMPLEMENTATION_PLAN.md), [Stage11](docs/stages/stage-11.md), [presentation contract](docs/table-presentation.md), [shared completion gates](docs/stages/completion-gates.md) and [D014 approvals](docs/open-decisions.md#d014--playable-mvp-product-priority-and-release-boundary).
+Deliver the approved **playable, visually coherent online multiplayer MVP**, one bounded increment at a time. Follow `AGENTS.md`, the [roadmap](IMPLEMENTATION_PLAN.md), [Stage11](docs/stages/stage-11.md), [presentation contract](docs/table-presentation.md) and [shared completion gates](docs/stages/completion-gates.md).
 
-**Implementation checkpoint `5889711` is committed and pushed to `origin/main`.** `main` tracks that upstream; the working tree was clean before this handoff refresh. No unfinished implementation or pre-existing uncommitted work needs settling. Keep `AGENTS.md`, `.pi/` and global configuration untouched.
+Started this increment at clean `c035a6d`, tracking `origin/main`. Product source remains at `5889711`; this increment changes documentation/retained evidence only. Keep `AGENTS.md`, `.pi/` and global configuration untouched.
 
-## Verified progress
+## Latest bounded increment
 
-Latest increment: **VF03/VF06 pre-game room/create/join coherence**, technically verified within its bounded scope, not whole-shell acceptance.
+**R3b running-game wood/coherence observation**, not human visual acceptance or whole-shell closure. [Review evidence](docs/evidence/stage-11-shell-wip/r3b-review/README.md) owns exact commands,23 captures, final temporary probe source and qualifications.
 
-- `App.tsx` retains entry/restore/canonical-retry forms behind native Lobby access after confirmed admission. Focus follows confirmed lobby/seat changes; address-save warnings remain visible outside the disclosure.
-- `GameConnectionView.tsx` defaults to Room before assignment, with other tools on demand. The client/panels remain mounted. Agreement/chat drafts survive visibility changes; **agreement state still invalidates on game/branch adoption**, while chat retention across match entry is tested.
-- Pre-game uses the existing warm palette and a native-scroll viewport workspace. Narrow/enlarged-text controls fit and wrap between words. Explicit guest consent, ownership, busy locks, retries and active native Controls remain unchanged; no automatic requests or server/protocol/storage changes.
+- **8 selected Chromium cases passed**: real4/8 UI-dealt games with one ordinary graphical play, stable Chat canvas, existing real2 pending-play masks, projected2/4/8 public-face readability and35-card/fallback/recovery checks.
+- Initial screenshot inspection found one4-seat frame still mid-motion, despite clock advancement. The temporary probe now waits for actual overlay removal; **final settled pair2/2 passed**. No all8-case rerun after that probe-only correction is claimed. Executable probe removed; no product or permanent test changes, so no implementation/TDD red-green claim.
+- Fresh desktop/narrow ordinary-play captures still show repetitive smooth wavy grain: agent concern, **not human rejection/acceptance**. Public-card size/label and stable-panel checks pass within scope. No new production defect selected; do not invent a material fix or replace assets merely to produce code.
+- Format, staged diff and85 local link-target checks passed. Focused independent review found no issues (read-only; no independent runner/ancestry/provenance/Docker verification). Publication results belong to Git history. No new full repository, standalone destructive DB, full browser/motion/bootstrap, deployment or manual multiplayer gates claimed. R4/R7/12 remain due at their checkpoints.
 
-[Room-shell evidence](docs/evidence/stage-11-shell-wip/room-shell/README.md) owns commands,13 captures, failed-run qualifications and review fixes:
+Prior [room-shell evidence](docs/evidence/stage-11-shell-wip/room-shell/README.md) retains mounted room/disclosure/draft behavior and exact qualifications: latest broad58/59, final successor2/2 after test-only observation fencing; **not a clean59-case rerun**. Its repository check passed572 Node tests/9 DB skips and both builds;966.82KB chunk warning remains. Full browser/motion/bootstrap and standalone destructive PostgreSQL gates were not run. Excluded rollback-modal and real4/8 dealing/full-match cases remain qualified in that report. Do not repeat completed renderer/bootstrap/hand investigations without regression evidence.
 
-- Latest broad browser batch: **58 passed/1 failed of59**, including a complete two-seat native UI match. The successor-fixture failure exposed missing browser delivery fencing before initial Node resync clock advances.
-- The corrected **test-only** helper freezes current-game observers before Node activity, requires the owner, and awaits initial/move baselines without dropping later disconnected observers or relaxing production limits. Final real successor pair: **2/2 passed**. **No clean59-case rerun is claimed.** Successor finished preconditions are Node-seat driven, not UI-completed matches.
-- Fresh `npm run check` passed: format/lint/types, **572 Node passes/9 DB skips**, both builds;966.82KB chunk warning remains. Final equivalent test cleanup received type/check verification, not another browser run.
-- Confirmed review findings—hidden warning, clipped control, owner eligibility and coverage wording—were resolved. Final focused reviews found no remaining issues; read-only, without independent runners/provenance verification.196 documentation links/anchors and diff checks passed.
+## Next dependency / stop boundary
 
-Full browser/motion/bootstrap-diagnostic and standalone destructive PostgreSQL gates were not run. Excluded owner rollback-modal, real4/8 dealing-capture and complete4/8 native-match cases remain qualified. R4/R7/12 gates are not waived.
+**Obtain human running-game feedback**, using [fresh4-seat desktop](docs/evidence/stage-11-shell-wip/r3b-review/ordinary-4-1440.png), [8-seat narrow](docs/evidence/stage-11-shell-wip/r3b-review/ordinary-8-360.png), [8-seat Chat](docs/evidence/stage-11-shell-wip/r3b-review/ordinary-chat-8-1440.png) and retained room captures:
 
-## Remaining requirements and exact next step
+1. Is the wood natural-looking and the whole screen coherent enough for MVP? If not, what specifically distracts?
+2. Are public/own cards comfortable and room/create/join flows clear?
+3. Does whole-screen flicker persist? Record exact action, viewport, motion preference and open panel; obtain a credential/private-history-free frame sequence if it does.
 
-**Next: bounded R3b running-game wood/coherence review**, including human VF03/VF06 room usability, VF07 card comfort and VF02 whole-screen flicker confirmation. Start with retained room/public-card/triage captures and existing coverage; obtain concrete running-game observations before selecting one necessary correction. If flicker persists, record exact action, viewport, motion setting and panel state. Do not reopen renderer/bootstrap/hand investigations without contradictory evidence.
+Then select **one concrete necessary correction at an existing seam**, with observable TDD where applicable, or move to a separately bounded R4 closure only after required human obligations are satisfied. Do not rerun observations merely to fill a new session. Human VF02/VF03/VF06/VF07 and required visual-baseline acceptance remain open. Natural-looking wood/coherent/immersive presentation is mandatory; final-art replacement is optional and still separately proof/source/integration-gated. No final-asset, architecture, gameplay, protocol or persistence change is authorized by this checkpoint.
 
-Natural-looking wood, coherent styling, readable cards and immersive presentation remain mandatory; final-art replacement is optional. Separate proof/source/integration approval still applies if final assets are chosen. Preserve guest auth/revision1.3 results and all security/privacy/rules/replay/persistence/recovery guarantees. Stage11a/revision1.4 changes, username/PIN, devices/LAN and expanded certification remain deferred. Secure deployment and a real manual multiplayer playtest remain release requirements. Do not start optional polish or advance stages automatically.
+Keep guest auth and revision1.3 results; preserve privacy/rules/replay/durability/recovery. Stage11a/revision1.4, username/PIN, physical-device/LAN and expanded certification remain deferred. Secure deployment and real manual multiplayer release playtest remain required; no stage advances automatically.
 
 ## Environment
 
-Tests used disposable PostgreSQL18 `penky-shell-test`,127.0.0.1:55434, DB `penky_shell_test`, serial runners. Its inherited volume/tmpfs configuration means **stop must not be assumed to erase data**. At the last resumed check Docker was unavailable; container shutdown was **not reconfirmed**. No task app/test process remained. Before another runner, inspect container status and reconfirm [disposal safety](docs/postgres.md). Development remains loopback-only.
+Node26.13.1/npm12.2.2. Reconfirmed disposable PostgreSQL18 `penky-shell-test`,127.0.0.1:55434, DB `penky_shell_test`, fixture-only credentials and actual image/env/port/storage before serial browser runners. Initial recovery readiness rejection settled before tests. Inherited Docker volume plus `//var/lib/postgresql` tmpfs declaration persists: **stopping does not prove data erasure**. After runs, explicit `docker stop` succeeded and status was `Exited (0)`. Reconfirm [disposal safety](docs/postgres.md) before any future runner. Development remains loopback-only.

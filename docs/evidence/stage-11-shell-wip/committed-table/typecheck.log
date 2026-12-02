@@ -1,0 +1,2 @@
+npm notice run penky@0.1.0 typecheck
+npm notice run tsc --noEmit && tsc -p tsconfig.client.json

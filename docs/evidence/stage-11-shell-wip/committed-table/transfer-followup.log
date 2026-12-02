@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 tests\browser\table-transfer.spec.ts:146:3 › projected 8-seat transfer scales the authorized face at 360px and cancels on resize (15.4s)
+
+  1 passed (16.3s)

@@ -47,6 +47,7 @@ export type ConnectionState = Readonly<{
     | 'uncertain'
     | 'failed';
   actionIds: readonly string[];
+  actionHead: GameSnapshot['head'] | null;
   claimStatus: 'none' | 'pending' | 'accepted' | 'rejected' | 'uncertain';
   withdrawalStatus: 'none' | 'pending' | 'accepted' | 'rejected' | 'uncertain';
   replacementRejection: string | null;
@@ -139,6 +140,7 @@ export class GameConnection {
     rollbackRetry: false,
     history: new OwnerHistory().current,
     actionIds: [],
+    actionHead: null,
     claimStatus: 'none',
     withdrawalStatus: 'none',
     replacementStatus: 'none',
@@ -201,6 +203,7 @@ export class GameConnection {
       history: this.#history.current,
       chat: this.#chat.current,
       actionIds: this.#stream.actionIds,
+      actionHead: this.#stream.actionHead,
       playObservations: this.#stream.playObservations,
       peek: this.#stream.peek,
     };
@@ -1052,6 +1055,7 @@ export class GameConnection {
       )
         this.#finish();
       this.#publish({
+        view: this.#stream.snapshot,
         replacementStatus: 'none',
         replacementRejection: null,
         claimStatus: 'none',

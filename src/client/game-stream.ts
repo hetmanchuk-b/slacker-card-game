@@ -595,6 +595,7 @@ export class GameStream {
   #sequence = -1;
   #retired = new Set<string>();
   snapshot: GameSnapshot | null = null;
+  actionHead: GameSnapshot['head'] | null = null;
   draw: Draw | null = null;
   transfers: readonly Transfer[] = [];
   playObservations: readonly PlayObservation[] = [];
@@ -629,6 +630,7 @@ export class GameStream {
       this.#ballotTimer = null;
       this.#withdrawalTimer = null;
       this.actionIds = [];
+      this.actionHead = null;
       this.#revealKey = null;
       this.reset = true;
     }
@@ -668,6 +670,7 @@ export class GameStream {
       this.#ballotTimer = null;
       this.#withdrawalTimer = null;
       this.actionIds = [];
+      this.actionHead = null;
       this.reset = true;
       this.#revealKey = null;
     }
@@ -806,6 +809,7 @@ export class GameStream {
             };
           }
         }
+        this.actionHead = { ...v.head };
         this.actionIds = [...this.actionIds.filter((id) => id !== v.commandId), v.commandId].slice(
           -50,
         );
@@ -826,6 +830,7 @@ export class GameStream {
         this.#ballotTimer = null;
         this.#withdrawalTimer = null;
         this.actionIds = [];
+        this.actionHead = null;
         this.draw = null;
         this.reset = true;
         this.#revealKey = null;
@@ -946,6 +951,7 @@ export class GameStream {
       this.#revealKey = null;
     }
     this.snapshot = next;
+    this.actionHead = null;
     return 'state';
   }
 }

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameConnection } from './game-connection.ts';
 import { TableMotion } from './table-motion.ts';
+import { TableDisplay } from './table-display.ts';
 import type { GameSocket } from './game-connection.ts';
 class FakeSocket implements GameSocket {
   connected = false;
@@ -274,6 +275,74 @@ test('draw sends only the confirmed route, permits out-of-turn attempts and neve
   assert.equal(client.current.drawStatus, 'rejected');
   client.close();
 });
+test('committed display clears on every reset publication before a replacement baseline arrives', () => {
+  for (const reset of ['epoch', 'branch', 'game', 'rollback']) {
+    const { client, sockets } = fixture();
+    const display = new TableDisplay();
+    const currentFrame = () => display.current;
+    const frames: (number | null)[] = [];
+    client.subscribe((next) => {
+      display.receive(next);
+      frames.push(display.current?.head.version ?? null);
+    });
+    client.connect();
+    const socket = sockets[0]!;
+    socket.deliver(dealing());
+    assert.equal(display.current?.head.version, 0);
+    frames.length = 0;
+    if (reset === 'rollback')
+      socket.deliver({
+        protocolVersion: 1,
+        type: 'rollback-notice',
+        delivery: { epoch: 'rollback', sequence: 1 },
+        notice: {
+          actorId: 'own',
+          target: {
+            expected: { gameId: 'assigned-game', branch: 1, version: 10 },
+            beforeActionVersion: 1,
+          },
+          head: { gameId: 'assigned-game', branch: 2, version: 0 },
+        },
+      });
+    else
+      socket.deliver({
+        protocolVersion: 1,
+        type: 'action',
+        delivery: {
+          epoch: reset === 'epoch' ? 'replacement' : 'opaque',
+          sequence: reset === 'epoch' ? 1 : 2,
+        },
+        view: {
+          head: {
+            gameId: reset === 'game' ? 'next-game' : 'assigned-game',
+            branchId: reset === 'branch' ? 'next-branch' : 'branch',
+            version: 1,
+          },
+          commandId: 'action',
+          observations: [],
+        },
+      });
+    assert.equal(client.current.view, null);
+    assert.equal(display.current, null, `${reset} cannot retain the pre-reset table`);
+    assert.ok(frames.length > 0);
+    assert.ok(
+      frames.every((frame) => frame === null),
+      `${reset} cannot republish an old view under a fresh revision`,
+    );
+    const next = dealing(reset === 'epoch' || reset === 'rollback' ? 2 : 3);
+    next.delivery.epoch =
+      reset === 'epoch' ? 'replacement' : reset === 'rollback' ? 'rollback' : 'opaque';
+    next.view.head = {
+      gameId: reset === 'game' ? 'next-game' : 'assigned-game',
+      branchId: reset === 'branch' ? 'next-branch' : 'branch',
+      version: 1,
+    };
+    socket.deliver(next);
+    assert.equal(currentFrame()?.head.version, 1);
+    client.close();
+  }
+});
+
 test('dealing presentation consumes fresh connection observations once after their baseline, never receipts, retained feedback or resets', () => {
   const { client, sockets } = fixture();
   const motion = new TableMotion();

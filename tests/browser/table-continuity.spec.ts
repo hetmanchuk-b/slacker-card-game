@@ -26,12 +26,13 @@ async function cardStockPixels(
 }
 
 for (const viewport of [
-  { width: 1440, height: 900, background: false },
-  { width: 360, height: 800, background: false },
-  { width: 1440, height: 900, background: true },
+  { width: 1440, height: 900, background: false, resync: false },
+  { width: 360, height: 800, background: false, resync: false },
+  { width: 1440, height: 900, background: true, resync: false },
+  { width: 1440, height: 900, background: false, resync: true },
 ]) {
   for (const action of ['draw', 'play'] as const)
-    test(`real ${action} preserves the neutral tabletop across a state gap without stale sources (${viewport.width}${viewport.background ? ' hidden' : ''})`, async ({
+    test(`real ${action} preserves the committed table across an ordinary state gap with input blocked (${viewport.width}${viewport.background ? ' hidden' : ''}${viewport.resync ? ' resync' : ''})`, async ({
       browser,
       origin,
       wall,
@@ -39,7 +40,12 @@ for (const viewport of [
       test.setTimeout(90000);
       const gates = new Map<
         Page,
-        { armed: boolean; release: (() => void) | null; action: (() => void) | null }
+        {
+          armed: boolean;
+          release: (() => void) | null;
+          action: (() => void) | null;
+          commands: number;
+        }
       >();
       const { pages, contexts } = await setupGraphical(
         browser,
@@ -52,11 +58,24 @@ for (const viewport of [
             armed: false,
             release: null as (() => void) | null,
             action: null as (() => void) | null,
+            commands: 0,
           };
           gates.set(page, gate);
           await page.routeWebSocket('**/socket.io/**', (route) => {
             const server = route.connectToServer();
-            route.onMessage((frame) => server.send(frame));
+            route.onMessage((frame) => {
+              if (typeof frame === 'string' && frame.startsWith('42')) {
+                const tuple = JSON.parse(frame.slice(frame.indexOf('[')));
+                if (
+                  tuple[0] === 'client-message' &&
+                  ['draw-card', 'play-card', 'open-stump', 'take-bottom'].includes(
+                    tuple[1]?.intent?.type,
+                  )
+                )
+                  gate.commands++;
+              }
+              server.send(frame);
+            });
             server.onMessage((frame) => {
               if (typeof frame === 'string' && frame.startsWith('42')) {
                 const tuple = JSON.parse(frame.slice(frame.indexOf('[')));
@@ -110,11 +129,17 @@ for (const viewport of [
         const wood = await actor.screenshot({ clip: patch });
         const hand = actor.getByTestId('table-private-hand').getByRole('button');
         const beforeHand = await hand.count();
+        const stumps = actor.getByTestId('table-stump-source');
+        const beforeStumps = await stumps.count();
+        const seatText = await actor.getByTestId('table-seat').allTextContents();
         const handBox = action === 'play' ? (await hand.first().boundingBox())! : null;
+        const cardBox = handBox ?? (await actor.getByTestId('table-deck-source').boundingBox())!;
+        const cardPixels = await actor.screenshot({ clip: cardBox });
         if (handBox) expect(await cardStockPixels(actor, handBox)).toBeGreaterThan(100);
         const label =
           action === 'play' ? (await hand.first().innerText()).replace(/^Play /, '') : '';
         const gate = gates.get(actor)!;
+        const commands = gate.commands;
         gate.armed = true;
         if (action === 'draw')
           await actor.getByRole('button', { name: 'Draw card', exact: true }).click();
@@ -136,9 +161,13 @@ for (const viewport of [
         await expect(actor.getByRole('button', { name: 'Connect game', exact: true })).toHaveCount(
           0,
         );
-        // No old gameplay information or sources during the real action/state gap.
-        await expect(actor.getByTestId('table-private-hand').getByRole('button')).toHaveCount(0);
-        await expect(actor.getByTestId('table-stump-source')).toHaveCount(0);
+        // Last committed graphics are display-only, never a command baseline.
+        await expect(hand).toHaveCount(beforeHand);
+        for (const button of await hand.all()) await expect(button).toBeDisabled();
+        await expect(stumps).toHaveCount(beforeStumps);
+        for (const button of await stumps.all()) await expect(button).toBeDisabled();
+        await expect(actor.getByTestId('table-presentation')).toHaveAttribute('inert', '');
+        await expect(actor.getByTestId('table-seat')).toHaveText(seatText);
         await expect(actor.getByTestId('table-deck-source')).toHaveCount(0);
         await expect(actor.locator('.table-motion-card')).toHaveCount(0);
         await expect(canvas).toHaveCount(1);
@@ -155,14 +184,31 @@ for (const viewport of [
         ).toBe(true);
         await actor.screenshot({
           path: info.outputPath(
-            `gap-${action}-${viewport.width}${viewport.background ? '-hidden' : ''}.png`,
+            `gap-${action}-${viewport.width}${viewport.background ? '-hidden' : ''}${viewport.resync ? '-resync' : ''}.png`,
           ),
         });
-        if (handBox)
-          expect(
-            await cardStockPixels(actor, handBox),
-            'No old own face may remain in its gap-frame region',
-          ).toBe(0);
+        expect(
+          (await actor.screenshot({ clip: cardBox })).equals(cardPixels),
+          'Committed card pixels must not disappear in an ordinary gap',
+        ).toBe(true);
+        if (handBox) expect(await cardStockPixels(actor, handBox)).toBeGreaterThan(100);
+        await actor.mouse.click(cardBox.x + cardBox.width / 2, cardBox.y + cardBox.height / 2);
+        await actor.keyboard.press('Enter');
+        expect(gate.commands).toBe(commands + 1);
+        if (viewport.resync) {
+          // Abandon the old physical connection and hold its replacement baseline.
+          gate.release = null;
+          gate.armed = true;
+          await actor.getByRole('button', { name: 'Room', exact: true }).click();
+          await actor.getByRole('button', { name: 'Resync game', exact: true }).click();
+          await expect.poll(() => gate.release !== null).toBe(true);
+          await expect(actor.getByTestId('table-presentation')).toHaveCount(0);
+          expect(await surface.evaluate((node) => node.isConnected)).toBe(false);
+          if (handBox) expect(await cardStockPixels(actor, handBox)).toBe(0);
+          await actor.screenshot({
+            path: info.outputPath(`resync-${action}-${viewport.width}.png`),
+          });
+        }
         gate.release!();
         if (action === 'draw') await expect(actor.getByTestId('deck-count')).toHaveText('35');
         else {
@@ -171,13 +217,14 @@ for (const viewport of [
         }
         await expect(actor.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
         await expect(actor.getByTestId('game-update-status')).toHaveCount(0);
-        expect(await surface.evaluate((node) => node.isConnected)).toBe(true);
+        expect(await surface.evaluate((node) => node.isConnected)).toBe(!viewport.resync);
+        expect(gate.commands).toBe(commands + 1);
         await expect(actor.getByTestId('table-stump-source')).toHaveCount(
           action === 'draw' ? 1 : 2,
         );
         await actor.screenshot({
           path: info.outputPath(
-            `settled-${action}-${viewport.width}${viewport.background ? '-hidden' : ''}.png`,
+            `settled-${action}-${viewport.width}${viewport.background ? '-hidden' : ''}${viewport.resync ? '-resync' : ''}.png`,
           ),
         });
         await roomAction(actor, 'Disconnect game');

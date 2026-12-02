@@ -1,0 +1,75 @@
+✖ committed display clears on every reset publication before a replacement baseline arrives (4.7356ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.7003
+
+✖ failing tests:
+
+test at src\client\game-connection.test.ts:278:1
+✖ committed display clears on every reset publication before a replacement baseline arrives (4.7356ms)
+  AssertionError [ERR_ASSERTION]: epoch cannot retain the pre-reset table
+  + actual - expected
+
+  + {
+  +   ballot: null,
+  +   connections: [],
+  +   hasProcedure: false,
+  +   head: {
+  +     branchId: 'branch',
+  +     gameId: 'assigned-game',
+  +     version: 0
+  +   },
+  +   initialRecipientNotice: false,
+  +   paused: false,
+  +   penalty: null,
+  +   replacementVote: null,
+  +   reveal: null,
+  +   state: {
+  +     deckCount: 36,
+  +     discardCount: 0,
+  +     leaderId: null,
+  +     own: {
+  +       hand: [],
+  +       stumps: []
+  +     },
+  +     phase: 'dealing',
+  +     players: [
+  +       {
+  +         handCount: 0,
+  +         id: 'own',
+  +         status: 'active',
+  +         stumpCount: 0
+  +       },
+  +       {
+  +         handCount: 0,
+  +         id: 'other',
+  +         status: 'active',
+  +         stumpCount: 0
+  +       }
+  +     ],
+  +     result: null,
+  +     round: null,
+  +     table: [],
+  +     tableCount: 0
+  +   },
+  +   withdrawal: null
+  + }
+  - null
+
+      at TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/client/game-connection.test.ts:325:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { replacementVote: null, penalty: null, ballot: null, withdrawal: null, hasProcedure: false, initialRecipientNotice: false, reveal: null, head: { gameId: 'assigned-game', branchId: 'branch', version: 0 }, state: { table: [], leaderId: null, round: null, own: [Object], players: [Array], phase: 'dealing', result: null, deckCount: 36, tableCount: 0, discardCount: 0 }, paused: false, connections: [] },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

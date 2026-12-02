@@ -1,0 +1,19 @@
+
+Running 8 tests using 1 worker
+
+  ok 1 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440) (5.3s)
+14:22:50 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+14:22:50 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 2 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440) (21.5s)
+  ok 3 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (360) (5.0s)
+  ok 4 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (360) (20.2s)
+  ok 5 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440 hidden) (5.2s)
+  ok 6 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440 hidden) (21.8s)
+  ok 7 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440 resync) (5.5s)
+  ok 8 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440 resync) (21.2s)
+
+  8 passed (1.8m)

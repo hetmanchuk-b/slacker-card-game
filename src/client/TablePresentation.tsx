@@ -12,6 +12,7 @@ import type { TableMotion, TableMove, PickupMove } from './table-motion.ts';
 /** Authorized current-state view; mesh input reuses existing client commands. */
 export function TablePresentation({
   view,
+  updating,
   seatId,
   motion,
   drawEnabled,
@@ -26,6 +27,7 @@ export function TablePresentation({
   onUnavailable,
 }: Readonly<{
   view: GameSnapshot | null;
+  updating: boolean;
   seatId: string;
   motion: TableMotion;
   drawEnabled: boolean;
@@ -42,7 +44,7 @@ export function TablePresentation({
   const canvas = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const effects = useRef<HTMLDivElement>(null);
-  const latest = useRef({ view, seatId, drawEnabled, moveEnabled, onUnavailable });
+  const latest = useRef({ view, updating, seatId, drawEnabled, moveEnabled, onUnavailable });
   const [handTargets, setHandTargets] = useState<readonly HandTarget[]>([]);
   const [scrollable, setScrollable] = useState(false);
   const [tablePoint, setTablePoint] = useState({ x: 0, y: 0 });
@@ -284,10 +286,10 @@ export function TablePresentation({
     };
     const draw = () => {
       if (!active) return;
+      if (latest.current.updating) stopMotion();
       if (!latest.current.view) {
-        // An ordinary action/state gap invalidates cards and input, not the
-        // neutral tabletop. Clear synchronously: never retain a private frame
-        // while waiting for the next authorized baseline or a deferred draw.
+        // No safe committed display is available (reset or nonordinary source).
+        // Clear synchronously rather than retaining a private frame across it.
         if (pending !== null) clearTimeout(pending);
         pending = null;
         stopMotion();
@@ -335,8 +337,10 @@ export function TablePresentation({
           paintedWidth = box.width;
           paintedHeight = box.height;
           setStatus('Table ready');
-          motion.setAvailable(latest.current.view, true);
-          animateMove();
+          if (!latest.current.updating) {
+            motion.setAvailable(latest.current.view, true);
+            animateMove();
+          }
         } catch {
           unavailable();
         }
@@ -436,13 +440,14 @@ export function TablePresentation({
   useLayoutEffect(() => {
     latest.current = {
       view,
+      updating,
       seatId,
       drawEnabled,
       moveEnabled,
       onUnavailable: latest.current.onUnavailable,
     };
     refresh.current();
-  }, [view, seatId, drawEnabled, moveEnabled, generation]);
+  }, [view, updating, seatId, drawEnabled, moveEnabled, generation]);
   useLayoutEffect(() => {
     latest.current.onUnavailable = onUnavailable;
   }, [onUnavailable]);
@@ -454,7 +459,7 @@ export function TablePresentation({
       className="table-presentation"
       data-testid="table-presentation"
       aria-label="Table overview"
-      inert={blocked}
+      inert={blocked || updating}
     >
       <div ref={effects} className="table-motion-effects" aria-hidden="true" />
       <h4>At the table</h4>

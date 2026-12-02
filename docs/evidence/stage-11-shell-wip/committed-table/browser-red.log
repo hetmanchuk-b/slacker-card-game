@@ -1,0 +1,37 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-continuity.spec.ts:34:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440) (8.2s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\browser\table-continuity.spec.ts:34:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440)
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('table-presentation')
+    Expected: ""
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('table-presentation') with timeout 5000ms
+      - waiting for getByTestId('table-presentation')
+        7 × locator resolved to <section class="table-presentation" aria-label="Table overview" data-testid="table-presentation">…</section>
+          - unexpected value "null"
+
+
+      147 |         await expect(stumps).toHaveCount(beforeStumps);
+      148 |         for (const button of await stumps.all()) await expect(button).toBeDisabled();
+    > 149 |         await expect(actor.getByTestId('table-presentation')).toHaveAttribute('inert', '');
+          |                                                               ^
+      150 |         await expect(actor.getByTestId('table-seat')).toHaveText(seatText);
+      151 |         await expect(actor.getByTestId('table-deck-source')).toHaveCount(0);
+      152 |         await expect(actor.locator('.table-motion-card')).toHaveCount(0);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-continuity.spec.ts:149:63
+
+    Error Context: test-results\table-continuity-real-draw-acb09-ap-with-input-blocked-1440-\error-context.md
+
+  1 failed
+    tests\browser\table-continuity.spec.ts:34:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440)
+  1 error was not a part of any test, see above for details

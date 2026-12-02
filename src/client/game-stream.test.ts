@@ -76,6 +76,40 @@ const action = (sequence: number, observations: object[]) => ({
     observations,
   },
 });
+test('validated action heads identify only the current delivery gap without keeping an authoritative snapshot', () => {
+  const stream = new GameStream('own');
+  const currentSnapshot = () => stream.snapshot;
+  stream.receive(state('epoch', 1));
+  const message = action(2, []);
+  assert.equal(stream.receive(message), 'meta');
+  assert.equal(stream.snapshot, null);
+  assert.deepEqual(stream.actionHead, { gameId: 'game', branchId: 'branch', version: 1 });
+  message.view.head.version = 99;
+  assert.equal(
+    stream.actionHead?.version,
+    1,
+    'Action metadata is detached from the incoming payload',
+  );
+  assert.equal(stream.receive(state('epoch', 3, 1)), 'state');
+  assert.equal(stream.actionHead, null);
+  assert.equal(stream.receive(action(4, [])), 'meta');
+  assert.equal(
+    stream.receive({
+      protocolVersion: 1,
+      type: 'rollback-notice',
+      delivery: { epoch: 'new', sequence: 1 },
+      notice: {},
+    }),
+    'meta',
+  );
+  assert.equal(stream.reset, true);
+  assert.equal(stream.actionHead, null);
+  assert.equal(stream.snapshot, null);
+  assert.equal(stream.receive(state('new', 2, 0, false, true)), 'state');
+  assert.equal(stream.actionHead, null);
+  assert.equal(currentSnapshot()?.state, null);
+});
+
 test('own faces and closed handles are validated; fresh draw actors survive the following state but never resync', () => {
   const stream = new GameStream('own');
   const wire = state('epoch', 1);

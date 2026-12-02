@@ -1,5 +1,6 @@
 import { TablePresentation } from './TablePresentation.tsx';
 import { TableMotion } from './table-motion.ts';
+import { TableDisplay } from './table-display.ts';
 import { ResultsView } from './ResultsView.tsx';
 import { RollbackView } from './RollbackView.tsx';
 import { OwnerHistoryView } from './OwnerHistoryView.tsx';
@@ -92,6 +93,7 @@ export function GameConnectionView({
   );
   const [connection, setConnection] = useState(client.current);
   const [motion] = useState(() => new TableMotion());
+  const [tableDisplay] = useState(() => new TableDisplay());
   const cancelTable = useRef<() => void>(() => {});
   const recovery = useRef<() => void>(() => {});
   const [graphicsFailed, setGraphicsFailed] = useState(false);
@@ -108,6 +110,7 @@ export function GameConnectionView({
       drag.cancel();
       cancelTable.current();
       motion.receive(next);
+      tableDisplay.receive(next);
       if (document.hidden) motion.cancel();
       setConnection(next);
       onMatchChange(next.assigned);
@@ -124,7 +127,7 @@ export function GameConnectionView({
       client.close();
       onMatchChange(false);
     };
-  }, [client, drag.cancel, motion, onMatchChange]);
+  }, [client, drag.cancel, motion, onMatchChange, tableDisplay]);
   useEffect(() => {
     const media = matchMedia('(min-width: 1100px)');
     const resize = () => {
@@ -161,6 +164,7 @@ export function GameConnectionView({
   const view = connection.view;
   const updating = active && connection.status === 'observing' && !view;
   const state = view?.state;
+  const tableState = tableDisplay.current?.state;
   const ordinary = state?.phase === 'round' || state?.phase === 'between-rounds';
   const moveEnabled =
     !busy &&
@@ -296,7 +300,8 @@ export function GameConnectionView({
       {active && connection.status === 'observing' && (!view || state) ? (
         <TablePresentation
           key={connection.interactionRevision}
-          view={view}
+          view={tableDisplay.current}
+          updating={updating}
           seatId={membership.seatId}
           motion={motion}
           drawEnabled={drawEnabled && !native && !modal}
@@ -314,9 +319,9 @@ export function GameConnectionView({
           }}
         />
       ) : null}
-      {active && state && !native && !modal ? (
+      {active && tableState && !native && !modal ? (
         <div className="game-actions">
-          {state.phase === 'dealing' ? (
+          {tableState.phase === 'dealing' ? (
             <button
               type="button"
               disabled={!drawEnabled}
@@ -325,7 +330,7 @@ export function GameConnectionView({
               Draw card
             </button>
           ) : null}
-          {ordinary ? (
+          {tableState.phase === 'round' || tableState.phase === 'between-rounds' ? (
             <button type="button" disabled={!moveEnabled} onClick={() => client.takeBottom()}>
               Take bottom card
             </button>

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Card, GameSnapshot } from './game-stream.ts';
 import type { TableAction } from './table-click.ts';
+import { cardFaceArt } from './card-face-art.ts';
 export type TableHit = Readonly<{
   action: TableAction;
   left: number;
@@ -232,6 +233,33 @@ export function createTableScene(canvas: HTMLCanvasElement) {
           }),
         );
         faces.set(key, result);
+        const source = cardFaceArt(card);
+        if (source) {
+          const current = result;
+          const map = current.map as THREE.CanvasTexture;
+          const image = new Image();
+          const cancel = () => {
+            image.onload = null;
+            image.onerror = null;
+            current.removeEventListener('dispose', cancel);
+          };
+          // Eviction/reset/teardown cancels late decoding before it can redraw
+          // an obsolete authorized face or upload a disposed texture.
+          current.addEventListener('dispose', cancel);
+          image.onerror = cancel; // Keep the readable flat rank/suit fallback.
+          image.onload = () => {
+            cancel();
+            if (disposed || faces.get(key) !== current) return;
+            const canvas = map.image as HTMLCanvasElement;
+            const context = canvas.getContext('2d');
+            if (!context) return;
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            map.needsUpdate = true;
+            render(); // One on-demand paint; never an idle asset polling loop.
+          };
+          image.src = source;
+        }
       }
       return result;
     }

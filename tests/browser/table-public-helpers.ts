@@ -66,7 +66,14 @@ async function cardBounds(page: Page, pile: 'public' | 'discard') {
             visit(px, py - 1);
             visit(px, py + 1);
           }
-          if (right - left >= 8 && bottom - top >= 8)
+          // A public fan can expose only a few pixels of earlier stocks.
+          // Ignore small ivory islands inside the new court illustrations;
+          // require tall stock, leaving the actual >=78px assertion to callers.
+          if (
+            pile === 'public'
+              ? right - left >= 1 && bottom - top >= 60
+              : right - left >= 8 && bottom - top >= 8
+          )
             candidates.push({ left, top, width: right - left + 1, height: bottom - top + 1 });
         }
       }
@@ -76,7 +83,31 @@ async function cardBounds(page: Page, pile: 'public' | 'discard') {
           r.top + r.height / 2 - image.height / 2,
         );
       candidates.sort((a, b) => distance(a) - distance(b));
-      return { face: candidates[0] ?? null, width: image.width, height: image.height };
+      let face = candidates[0] ?? null;
+      if (pile === 'public' && face) {
+        // Approved SVG borders separate adjacent ivory stocks. Locate the whole
+        // visible fan, not whichever exposed strip happens to be nearest center.
+        // Retain the stock-pixel threshold; merge only contiguous aligned faces.
+        let expanded = true;
+        while (expanded) {
+          expanded = false;
+          for (const candidate of candidates) {
+            if (
+              Math.abs(candidate.top - face.top) > 4 ||
+              Math.abs(candidate.top + candidate.height - face.top - face.height) > 4 ||
+              candidate.left > face.left + face.width + 4 ||
+              face.left > candidate.left + candidate.width + 4
+            )
+              continue;
+            const left = Math.min(face.left, candidate.left);
+            const right = Math.max(face.left + face.width, candidate.left + candidate.width);
+            if (left === face.left && right === face.left + face.width) continue;
+            face = { ...face, left, width: right - left };
+            expanded = true;
+          }
+        }
+      }
+      return { face, width: image.width, height: image.height };
     },
     { base64: png.toString('base64'), pile },
   );

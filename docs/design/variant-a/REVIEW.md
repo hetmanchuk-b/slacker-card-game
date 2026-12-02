@@ -1,6 +1,6 @@
 # Variant A — complete asset proof for human approval
 
-**Status:36 existing face SVGs accepted and explicitly authorized for bounded integration; not yet integrated. Back/wood proof acceptance and integration remain pending.** The user approved Variant A and the bounded asset-production increment. This proof implements that scope only. [Presentation §10](../../table-presentation.md#10-approved-decisions-and-remaining-authorization-boundary) records the approval; [source/asset manifest](ASSET-MANIFEST.md) and [CC0-1.0 license text](LICENSE-CC0.txt) were recorded before artwork generation. Nothing in `src/`, dependencies, wire contracts or gameplay changed. Stage11a/12 remain excluded.
+**Status:36 existing face SVGs accepted and integrated with [bounded technical verification](../../evidence/stage-11-shell-wip/variant-a-faces/README.md). Human integrated-shell acceptance and back/wood proof acceptance/integration remain pending.** The user approved Variant A and the bounded asset-production increment. This proof implements that scope only. [Presentation §10](../../table-presentation.md#10-approved-decisions-and-remaining-authorization-boundary) records the approval; [source/asset manifest](ASSET-MANIFEST.md) and [CC0-1.0 license text](LICENSE-CC0.txt) were recorded before artwork generation. That original production increment changed nothing in `src/`, dependencies, wire contracts or gameplay. The subsequent face-only integration changes existing authorized face presentation only; Stage11a/12 remain excluded.
 
 ## Please review these proofs
 
@@ -8,7 +8,7 @@
 
 ![All 36 original Variant A faces, enlarged](faces-enlarged.png)
 
-[Scalable enlarged proof](faces-enlarged.svg). Rows: **hearts, diamonds, clubs, spades**. Columns: **6, 7, 8, 9, 10, J, Q, K, A**. Each card is 140×196 CSS units in this proof. [Individual SVG faces](faces/) are 240×336 with a common 100×140 vector view box. [Compact 9×4 atlas source](faces-atlas.svg) contains the same artwork; raster encoding/GPU sampling is intentionally deferred to integration.
+[Scalable enlarged proof](faces-enlarged.svg). Rows: **hearts, diamonds, clubs, spades**. Columns: **6, 7, 8, 9, 10, J, Q, K, A**. Each card is 140×196 CSS units in this proof. [Individual SVG faces](faces/) are 240×336 with a common 100×140 vector view box. [Compact 9×4 atlas source](faces-atlas.svg) contains the same artwork; runtime rasterization/GPU sampling is recorded in the manifest and integration evidence.
 
 ### Actual target hand size
 

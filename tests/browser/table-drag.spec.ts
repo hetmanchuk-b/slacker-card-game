@@ -168,6 +168,12 @@ test('table hand preview uses only the authorized face and disappears on every p
       await page.mouse.down();
       await page.mouse.move(start.x + 12, start.y);
       await expect(preview).toHaveText('6 of hearts');
+      await expect(preview.locator('img')).toHaveAttribute('src', /^data:image\/svg\+xml/);
+      await expect
+        .poll(() =>
+          preview.locator('img').evaluate((img) => (img as HTMLImageElement).naturalWidth),
+        )
+        .toBe(240);
       await expect(page.getByTestId('table-private-hand')).toContainText('6 of hearts');
       await expect(pages[1]!.getByTestId('card-drag-preview')).toHaveCount(0);
     }

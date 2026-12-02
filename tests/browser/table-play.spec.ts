@@ -76,6 +76,12 @@ test('projected legal play explains the fresh public face once without moving ow
       const overlay = page.getByTestId('table-play-card');
       await expect(page.getByTestId('public-table')).toContainText('6 of hearts');
       await expect(overlay).toHaveText('6 of hearts');
+      await expect(overlay.locator('img')).toHaveAttribute('src', /^data:image\/svg\+xml/);
+      await expect
+        .poll(() =>
+          overlay.locator('img').evaluate((img) => (img as HTMLImageElement).naturalWidth),
+        )
+        .toBe(240);
       await expect(overlay).toHaveAttribute('aria-hidden', 'true');
       await expect(overlay).toHaveCSS('pointer-events', 'none');
       const timing = await overlay.evaluate((el) => el.getAnimations()[0]!.effect!.getTiming());

@@ -6,6 +6,7 @@ import type { GameSnapshot } from './game-stream.ts';
 import { createTableScene } from './table-scene.ts';
 import type { TableSeat } from './table-scene.ts';
 import { cardLabel } from './DealingView.tsx';
+import { cardFaceArt } from './card-face-art.ts';
 import type { CardDragUI } from './use-card-drag.ts';
 import type { TableMotion, TableMove, PickupMove } from './table-motion.ts';
 
@@ -177,6 +178,20 @@ export function TablePresentation({
       else if (!back && move.card) {
         card.textContent = cardLabel(move.card);
         card.dataset.suit = move.card.face.suit;
+        const source = cardFaceArt(move.card);
+        if (source) {
+          const image = new Image();
+          image.className = 'card-face-art';
+          image.alt = '';
+          image.onload = () => {
+            image.style.opacity = '1';
+          };
+          image.onerror = () => {
+            image.style.opacity = '0';
+          };
+          image.src = source;
+          card.append(image);
+        }
       }
       if (path.seat !== null) card.dataset.seat = String(path.seat);
       card.setAttribute('aria-hidden', 'true');

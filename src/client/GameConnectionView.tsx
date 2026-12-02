@@ -12,6 +12,7 @@ import { io } from 'socket.io-client';
 import type { LobbyMembership } from '../protocol/lobby.ts';
 import { GameConnection } from './game-connection.ts';
 import { DealingView, cardLabel } from './DealingView.tsx';
+import { cardFaceArt } from './card-face-art.ts';
 import { PenaltyView } from './PenaltyView.tsx';
 import { PlayView } from './PlayView.tsx';
 import { LobbyChatView } from './LobbyChat.tsx';
@@ -357,6 +358,19 @@ export function GameConnectionView({
           style={{ left: drag.preview.x, top: drag.preview.y }}
         >
           {previewCard ? cardLabel(previewCard) : ''}
+          {previewCard && cardFaceArt(previewCard) ? (
+            <img
+              className="card-face-art"
+              src={cardFaceArt(previewCard)}
+              alt=""
+              onLoad={(event) => {
+                event.currentTarget.style.opacity = '1';
+              }}
+              onError={(event) => {
+                event.currentTarget.style.opacity = '0';
+              }}
+            />
+          ) : null}
         </div>
       ) : null}
       {drag.dragging ? (

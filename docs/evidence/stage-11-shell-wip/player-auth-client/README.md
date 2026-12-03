@@ -1,0 +1,46 @@
+# MVP-02c — name/PIN UI and public seat names
+
+Bounded technical implementation evidence, **not human usability/visual acceptance or Stage11 exit**. Builds on [MVP-02b server evidence](../player-auth-server/README.md); its storage/KDF/migration/concurrency/recovery results and qualifications remain applicable without repeating unchanged suites. No rules, engine/history/replay, schema, dependencies, account recovery or Chat restoration changes.
+
+## Delivered behavior
+
+- Native, shell-styled Player access disclosure before admission and in Room during a match: registration, login, PIN visibility toggle and explicit sign-out. Labeled required fields, password-manager autocomplete, numeric keyboard hint and keyboard submission/status focus. Names use shared NFC/1–32-code-point validation rather than a UTF-16 maxlength; casing remains intact. Any6–12 ASCII-digit PIN is accepted, including repeated/sequential values and leading zeros. PINs are text, never numbers, URLs, diagnostics or browser storage. Forgotten PINs cannot be recovered in the MVP; this is explicit in the form.
+- Existing cookie-only HTTPS routes and fixed error mapping; no token/session/account JSON or automatic mutation/retry/restore. Active different identities still require explicit sign-out; the server binds seats/ownership. Fresh guest-session refresh204 proves identity continuity before original creation/first-start references are retained through registration or same-identity login. Refresh401 invalidates those references before authentication can establish another identity; other refresh failures block authentication. Sign-out invalidates references, never durable seats. After authentication the player explicitly restores the seat using the retained nonsecret lobby link.
+- Before cookie-changing requests, old membership/widgets/sockets/private interactions are discarded. Each auth/create/join operation captures its own abort controller; synchronous generation checks fence late callbacks and busy cleanup. A random nonsecret `penky.identity-boundary.v1` marker in localStorage, mirrored in each tab's sessionStorage, clears obsolete retry references and private/form views in other tabs and on later mount. State-backed render generation resets uncontrolled fields on **every** boundary, even repeated idle notifications. No identity or secret is encoded in that marker.
+- Public name data is selected as seat/display-name pairs only, read before the publisher's fresh credential/roster authorization. `projectGame` composes validated optional `players[].name` only for actual projected participants; no credential/session rows or metadata enter deterministic state/history. Decoder rejects noncanonical names and unknown private fields. React renders plain text. Guest seats remain numbered; named seats keep their seat number/own marker. Long names ellipsize within fixed seat-label bounds; full text remains in Controls' seat list and the hover title. Local label placement avoids the reproduced own-hand overlap without changing camera/card placement.
+
+## Test-first and review corrections
+
+Observable reds preceded auth UI/module and name projection implementation. Client HTTP tests cover exact payloads/cookie-only fetch behavior, every valid PIN length and representative simple/zero values, input rejection and fixed failures without response diagnostics. Projection/decoder tests cover Unicode/casing, detached participant-only names, invalid names and credential-field exclusion.
+
+Independent read-only review found three confirmed identity-boundary defects: pending child work could lock controls; cookie-less registration could retarget an old creation reference; and an uncancelled pending login could install a cookie after another tab's sign-out. All were reproduced and fixed test-first. Follow-up found repeated idle boundaries could retain a newly entered PIN because a ref-only generation did not force rerender; that too received a failing browser regression and state-backed fix. Additional red→green coverage preserves valid same-identity login retry references. Reviewers ran no verification themselves.
+
+**Final changed-area review:** the resumed reviewer confirmed state-backed repeated-boundary clearing, same-identity preflight/reference preservation and the transport fixture barrier, with **no remaining confirmed findings**. This was read-only working-tree inspection; the reviewer did not execute or independently verify the reported gates.
+
+## Executed gates and qualifications
+
+Environment: Node26.13.1/npm12.2.2, isolated PostgreSQL18.7 `penky-shell-test` / `penky_shell_test`, loopback127.0.0.1:55434. Fixture credentials, disposable identity, binding and absence of competing DB clients were confirmed before runners; mutating workloads were serial. Anonymous volume retention means stopping is not erasure. No deployment/native-device evidence is implied.
+
+| Gate | Result / retained evidence |
+| --- | --- |
+| Final browser batch | **62/62 passed**,6.7minutes; [browser.log](browser.log). Suites: `player-auth`, `lobby-creation`, `lobby-membership`, `room-shell`, `game-shell`, `shell-accessibility`, `table-presentation`, `table-resources`, `table-continuity` |
+| Affected real HTTPS/PostgreSQL transport | **121/121 passed**,184.8seconds, no skips; [transport.log](transport.log). `node --test src/server/transport.postgres.test.ts` with the disposable DB environment |
+| Repository | `npm run check`: format/lint/types, **586 Node passes/18 DB skips**, server/client builds passed; [check.log](check.log). DB skips are not DB verification; real transport ran separately. Existing>500KB client-chunk warning remains (~1.073MB minified), not permission for optimization |
+
+The11 named-browser cases prove real registration, guest owner continuity, returning login to the same seat/owner, old live-socket/private-table clearing after new-browser login, reconnect, Unicode32-code-point input, leading/simple PINs, narrow200% text/keyboard, lost committed registration reply, pending creation/auth/child workflow boundaries and repeated draft clearing. The2/4/8-seat cases assert names from the **real DB/socket publisher before** installing the existing explicit wire scenario for deterministic card geometry. Those later layout/resync scenarios are **not persisted gameplay-server evidence**. Tests check320/360/768/1440px label bounds, pairwise label separation and deck/local-stump/own-hand hit-surface separation; they are not an exhaustive all-card/all-glyph certification. Existing named-server security coverage is reused, not replaced by browser fixtures.
+
+Earlier runs remain qualified:
+
+- Initial broad browser batch60/62: the storage fixture expected an enabled Create rather than immediate fail-closed disablement, and keyboard creation assumed Create preceded the newly added Player access stop. Fixtures retain no-request and keyboard-creation assertions, now matching the new UI. Final complete62/62 passed after corrections.
+- A measured local label/hand overlap was fixed; a later layout failure was a resize-observation race, corrected by waiting for actual canvas-buffer dimensions rather than CSS client width. No overlap assertion was weakened.
+- First full transport run timed out at360seconds: a fixture deliberately locked the host before earlier attachment-presence publications had drained, blocking the chat preparation it awaited. The fixture now waits for all connected views and settled capture handles before taking that lock; cancellation/privacy assertions are unchanged. A subsequent incorrectly filtered run executed the suite and was interrupted at90seconds; an earlier filter-only invocation executed no relevant cases and **does not count**. Children/DB clients were settled before competing runners. Final121/121 is the complete passing gate.
+- Intentional WebGL-failure tests emit renderer errors; normal proxy teardown can emit ECONNRESET/ended-socket diagnostics in browser logs. Neither is a failed case in the final batch. No log/fixture result certifies production TLS deployment or human acceptance.
+
+## Durable captures / remaining acceptance
+
+All captures are automated Chromium emulation with fixture names; no entered PIN is present. Name captures use the explicit late-card wire fixture after real named bootstrap. No new wood/face acceptance is inferred.
+
+- [Eight seats,1440px viewport](names-8-1440.png) and [360px viewport](names-8-360.png): table-element crops, long names constrained/ellipsized, guest-style numbering retained, own hand separate. Unsupported card-symbol glyphs may render as font fallback/tofu; full Unicode text is preserved in Controls.
+- [Player access,320px](player-access-320.png) and [320px with200% root text](player-access-320-text200.png): actual viewport captures after successful registration cleared fields, scrolled back to the disclosure. These show the upper visible portion, not a stitched full form. Existing scrollable workspace keeps lower fields/actions reachable; no physical-device or screen-reader certification is claimed.
+
+Human authentication usability, name-label presentation/coherence and whole-shell acceptance remain open. MVP-03–05, R4/R7 and release gates are separate; stop after publishing this increment.

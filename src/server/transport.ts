@@ -1335,6 +1335,10 @@ export class PenkyTransport {
               async (emit) => {
                 item.deadline.started();
                 if (item.generation !== peer.generation || !this.#live(peer)) return;
+                const names =
+                  index === actions.length + noticeCount
+                    ? await this.#options.access.seatNames(peer.lobbyId!)
+                    : [];
                 const binding = await this.#options.access.inspectSeat(
                   peer.token,
                   peer.lobbyId!,
@@ -1403,6 +1407,7 @@ export class PenkyTransport {
                           viewer,
                           nowMs,
                           delivery,
+                          names,
                         );
                         // A newer pause/procedure can suspend the reveal on this same
                         // branch while an older committed state waits for delivery.

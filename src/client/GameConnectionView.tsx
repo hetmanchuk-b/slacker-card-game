@@ -503,7 +503,8 @@ export function GameConnectionView({
               <ol aria-label="Game seat counts">
                 {state?.players.map((p, index) => (
                   <li key={p.id}>
-                    Seat {index + 1}
+                    {p.name ? <bdi>{p.name}</bdi> : null}
+                    {p.name ? ' — ' : ''}Seat {index + 1}
                     {p.id === membership.seatId ? ' (you)' : ''}: {p.handCount} hand cards,{' '}
                     {p.stumpCount} closed stumps; {p.status}.
                   </li>

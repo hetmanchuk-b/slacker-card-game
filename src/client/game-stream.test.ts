@@ -30,6 +30,33 @@ const state = (epoch: string, sequence: number, version = 0, paused = false, emp
     },
   },
 });
+test('public names retain casing/code points but reject noncanonical names and private row fields', () => {
+  const named = () => {
+    const message = state('epoch', 1);
+    Object.assign(message.view.state!.players[0]!, { name: 'Élodie' });
+    Object.assign(message.view.state!.players[1]!, { name: '🂡'.repeat(32) });
+    return message;
+  };
+  const stream = new GameStream('own');
+  assert.equal(stream.receive(named()), 'state');
+  assert.deepEqual(
+    stream.snapshot?.state?.players.map((p) => p.name),
+    ['Élodie', '🂡'.repeat(32)],
+  );
+  for (const extra of [
+    { name: 'x'.repeat(33) },
+    { name: ' e\u0301 ' },
+    { name: '\u0000' },
+    { name: null },
+    { sessionId: 'PRIVATE' },
+    { pin: '000000' },
+  ]) {
+    const message = named();
+    Object.assign(message.view.state!.players[0]!, extra);
+    assert.equal(new GameStream('own').receive(message), 'invalid');
+  }
+});
+
 test('delivery ordering accepts same-head controls, retires epochs and permits rollback to assigned null state', () => {
   const stream = new GameStream('own');
   const view = () => stream.snapshot;

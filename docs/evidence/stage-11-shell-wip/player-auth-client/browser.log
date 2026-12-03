@@ -1,0 +1,89 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/player-auth.spec.ts tests/browser/lobby-creation.spec.ts tests/browser/lobby-membership.spec.ts tests/browser/room-shell.spec.ts tests/browser/game-shell.spec.ts tests/browser/shell-accessibility.spec.ts tests/browser/table-presentation.spec.ts tests/browser/table-resources.spec.ts tests/browser/table-continuity.spec.ts
+
+Running 62 tests using 1 worker
+
+  ok  1 tests\browser\game-shell.spec.ts:8:1 › active match is a viewport game with stable composition and on-demand native panels (8.3s)
+  ok  2 tests\browser\game-shell.spec.ts:59:1 › physical hand pointer play dispatches once and narrow panels preserve D002 and modal focus (3.9s)
+  ok  3 tests\browser\game-shell.spec.ts:101:1 › large scene hand scrolls without commands; keyboard reveals offscreen sources; graphics loss exposes HTML controls (4.9s)
+  ok  4 tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves (4.1s)
+  ok  5 tests\browser\game-shell.spec.ts:198:1 › physical card edge cannot cover the opaque navy deck surface (2.8s)
+  ok  6 tests\browser\game-shell.spec.ts:251:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (native) (20.9s)
+  ok  7 tests\browser\game-shell.spec.ts:251:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (wide) (20.7s)
+  ok  8 tests\browser\game-shell.spec.ts:251:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (narrow) (20.4s)
+  ok  9 tests\browser\game-shell.spec.ts:335:3 › real 4-seat dealing to graphical shell, stable panels and browser visual evidence (13.1s)
+  ok 10 tests\browser\game-shell.spec.ts:335:3 › real 8-seat dealing to graphical shell, stable panels and browser visual evidence (24.0s)
+  ok 11 tests\browser\lobby-creation.spec.ts:5:1 › a real HTTPS browser creates a lobby and receives only its own identity (789ms)
+  ok 12 tests\browser\lobby-creation.spec.ts:33:1 › expired original sessions do not issue replacement credentials or replay creation (912ms)
+  ok 13 tests\browser\lobby-creation.spec.ts:61:1 › a lost committed response resumes the original lobby after reload (1.1s)
+  ok 14 tests\browser\lobby-creation.spec.ts:88:1 › independent browser contexts receive distinct cookies, lobbies and own seats (1.1s)
+  ok 15 tests\browser\lobby-creation.spec.ts:121:1 › an invalid retained named cookie is never silently overwritten (688ms)
+  ok 16 tests\browser\lobby-creation.spec.ts:147:1 › blocked tab storage prevents an unrepeatable lobby request (520ms)
+  ok 17 tests\browser\lobby-creation.spec.ts:167:1 › real rate-limit feedback retains the original creation reference (1.7s)
+The request id "C:\home\code\vibe\razgildiaj\src\server\guest-access.ts" is outside of Vite serving allow list.
+  ok 18 tests\browser\lobby-creation.spec.ts:189:1 › development proxy preserves Origin rejection and does not serve private server source (476ms)
+  ok 19 tests\browser\lobby-creation.spec.ts:207:1 › keyboard creation works at a narrow viewport without horizontal overflow (633ms)
+  ok 20 tests\browser\lobby-membership.spec.ts:22:1 › same-cookie owner and member identities restore on reload and an independent tab (1.8s)
+  ok 21 tests\browser\lobby-membership.spec.ts:58:1 › a lost committed join reply resumes the exact target and seat after reload (1.5s)
+  ok 22 tests\browser\lobby-membership.spec.ts:91:1 › a copied locator with no cookie cannot silently issue a replacement or reclaim ownership (913ms)
+  ok 23 tests\browser\lobby-membership.spec.ts:114:1 › unknown references fail generically; native keyboard validation and narrow layout remain usable (663ms)
+  ok 24 tests\browser\lobby-membership.spec.ts:136:1 › joining another lobby preserves the original canonical creation and labels its retry separately (1.3s)
+  ok 25 tests\browser\lobby-membership.spec.ts:164:1 › an expired member with only a URL locator never receives a replacement credential on restore (1.4s)
+  ok 26 tests\browser\lobby-membership.spec.ts:191:1 › a successful creation clears an earlier invalid join field so restoration can submit (758ms)
+  ok 27 tests\browser\lobby-membership.spec.ts:212:1 › a full eight-seat lobby restores existing membership but rejects a ninth guest (4.7s)
+  ok 28 tests\browser\lobby-membership.spec.ts:250:1 › running-match fixture preserves existing browser membership and refuses new admission (2.0s)
+  ok 29 tests\browser\player-auth.spec.ts:11:3 › 2-seat named table: public names, safe layout and reconnect (6.4s)
+  ok 30 tests\browser\player-auth.spec.ts:11:3 › 4-seat named table: public names, safe layout and reconnect (9.8s)
+  ok 31 tests\browser\player-auth.spec.ts:11:3 › 8-seat named table: public names, safe layout and reconnect (21.9s)
+  ok 32 tests\browser\player-auth.spec.ts:124:1 › named login from another browser restores the owner and revokes the old live private table (6.3s)
+  ok 33 tests\browser\player-auth.spec.ts:172:1 › auth fields support Unicode code points, numeric PIN text, keyboard submission and narrow reflow (1.7s)
+  ok 34 tests\browser\player-auth.spec.ts:210:1 › cross-tab sign-out fences a pending creation before it can continue under a new cookie (1.2s)
+  ok 35 tests\browser\player-auth.spec.ts:256:1 › a boundary releases a pending child workflow without reviving its old membership (1.2s)
+  ok 36 tests\browser\player-auth.spec.ts:291:1 › cookie-less registration invalidates a lost guest creation reference instead of retargeting it (1.2s)
+  ok 37 tests\browser\player-auth.spec.ts:319:1 › cross-tab sign-out aborts an obsolete pending login before it can install a cookie (1.5s)
+  ok 38 tests\browser\player-auth.spec.ts:366:1 › lost committed registration reply never auto-retries or restores private membership; explicit login recovers the same owner (2.0s)
+  ok 39 tests\browser\player-auth.spec.ts:404:1 › registration binds a guest owner and returning login restores the same seat without automatic mutations (3.6s)
+  ok 40 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 1280px (3.4s)
+  ok 41 tests\browser\room-shell.spec.ts:6:3 › room creation/join stays coherent, preserves drafts and enters a real match at 360px (3.9s)
+  ok 42 tests\browser\room-shell.spec.ts:157:1 › confirmed admission keeps an address-save warning visible outside collapsed lobby access (724ms)
+  ok 43 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 1280px (3.5s)
+  ok 44 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 360px (3.5s)
+  ok 45 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440) (5.5s)
+19:05:09 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+19:05:09 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 46 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440) (25.5s)
+  ok 47 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (360) (4.7s)
+19:05:34 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+19:05:34 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 48 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (360) (20.8s)
+  ok 49 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440 hidden) (5.1s)
+19:06:03 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+19:06:03 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 50 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440 hidden) (21.2s)
+  ok 51 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440 resync) (5.4s)
+  ok 52 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440 resync) (22.6s)
+  ok 53 tests\browser\table-presentation.spec.ts:8:1 › real two-seat table is idle, locally oriented and clears on disconnect (4.5s)
+  ok 54 tests\browser\table-presentation.spec.ts:71:3 › 3-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (5.5s)
+  ok 55 tests\browser\table-presentation.spec.ts:71:3 › 4-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (6.9s)
+  ok 56 tests\browser\table-presentation.spec.ts:71:3 › 5-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (8.7s)
+  ok 57 tests\browser\table-presentation.spec.ts:71:3 › 6-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (10.7s)
+  ok 58 tests\browser\table-presentation.spec.ts:71:3 › 7-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (11.8s)
+  ok 59 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (13.3s)
+  ok 60 tests\browser\table-presentation.spec.ts:174:1 › large private hands remain reachable and state-only resets rebuild without commands (5.0s)
+19:07:39 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+  ok 61 tests\browser\table-presentation.spec.ts:208:1 › WebGL initialization failure leaves real HTML drawing operational (2.4s)
+  ok 62 tests\browser\table-resources.spec.ts:5:1 › partial graphics initialization releases renderer listeners and leaves HTML usable (2.1s)
+
+  62 passed (6.7m)

@@ -482,6 +482,38 @@ dialog::backdrop {
   border: 2px solid #e9be70;
   border-radius: 0.2rem;
 }
+.player-access {
+  margin-block-end: 1rem;
+  padding: 1rem;
+  border: 1px solid #b79162;
+  border-radius: 0.5rem;
+  background: #29221d;
+  color: #fffcf3;
+}
+.player-access summary {
+  cursor: pointer;
+}
+.player-access form {
+  display: grid;
+  gap: 0.65rem;
+  max-inline-size: 30rem;
+}
+.player-access input {
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 48px;
+  font: inherit;
+}
+.player-access button {
+  min-block-size: 48px;
+}
+.player-access .quiet {
+  color: #e6d7be;
+}
+.player-access .notice {
+  background: #3c3025;
+  color: #fffcf3;
+}
 .table-seat-labels {
   pointer-events: none;
 }
@@ -498,8 +530,21 @@ dialog::backdrop {
   line-height: 1.35;
   padding: 0.2rem;
 }
-.table-seat span {
+.table-seat span,
+.table-seat-number {
   display: block;
+}
+.table-player-name {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  unicode-bidi: plaintext;
+}
+.table-seat[data-position='0'] {
+  top: auto !important;
+  bottom: 0;
+  transform: translateX(-50%);
 }
 .table-seat[data-indicator] {
   outline: 2px solid #e9be70;
@@ -647,6 +692,7 @@ dialog::backdrop {
   outline: 3px solid #e9be70;
   outline-offset: 3px;
 }
+.app:not(.at-table) input[type='password'],
 .app:not(.at-table) input[type='text'],
 .app:not(.at-table) textarea,
 .app:not(.at-table) select {

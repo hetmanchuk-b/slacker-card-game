@@ -15,7 +15,7 @@ import { projectAction } from '../../src/projections/actions.ts';
 export async function installScenario(
   pages: Page[],
   initial: GameState,
-  options: Readonly<{ rejectPlays?: boolean }> = {},
+  options: Readonly<{ rejectPlays?: boolean; playerNames?: readonly string[] }> = {},
 ) {
   const nativeViews = await Promise.all(
     pages.map((p) =>
@@ -74,6 +74,7 @@ export async function installScenario(
         },
         { type: 'seat', seatId: state.players[index]!.id },
         1000,
+        options.playerNames?.map((name, i) => ({ seatId: state.players[i]!.id, name })),
       ),
     });
   }

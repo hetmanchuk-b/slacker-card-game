@@ -1268,6 +1268,16 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
         },
       );
       for (const socket of sockets) await message(socket, resync(lobbyId));
+      // Each attachment can publish a presence frame to earlier viewers. Drain
+      // those real captures before deliberately blocking the shared host lane;
+      // otherwise chat preparation can sit behind a baseline waiting on this lock.
+      await until(
+        async () =>
+          context.captures.stats().handles === 1 &&
+          sockets.every((socket) =>
+            latestState.get(socket)?.view.control.connections.every((seat) => seat.connected),
+          ),
+      );
       let release!: () => void;
       let entered!: () => void;
       let queued!: () => void;

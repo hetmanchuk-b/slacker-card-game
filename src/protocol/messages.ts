@@ -4,7 +4,7 @@ import type { ChatMessage } from '../persistence/lobby-contracts.ts';
 import type { MatchStartOutcome } from '../persistence/lobby.ts';
 import { projectAction } from '../projections/actions.ts';
 import type { ActionProjectionInput } from '../projections/actions.ts';
-import type { GameViewer } from '../projections/game.ts';
+import type { SeatName, GameViewer } from '../projections/game.ts';
 import { projectOwnerHistory } from '../projections/history.ts';
 import type { HistoryHead, OwnerHistoryInput, RollbackNotice } from '../projections/history.ts';
 import { projectLiveGame } from '../projections/live.ts';
@@ -102,12 +102,13 @@ export function makeStateMessage(
   viewer: GameViewer,
   nowMs: number,
   delivery: Delivery,
+  names: readonly SeatName[] = [],
 ): StateMessage {
   return {
     protocolVersion: PROTOCOL_VERSION,
     type: 'state',
     delivery: deliveryView(delivery),
-    view: projectLiveGame(snapshot, viewer, nowMs),
+    view: projectLiveGame(snapshot, viewer, nowMs, names),
   };
 }
 export function makeActionMessage(

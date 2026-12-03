@@ -21,6 +21,7 @@ export type HandTarget = Readonly<{
 }>;
 export type TableSeat = Readonly<{
   number: number;
+  name?: string;
   position: number;
   own: boolean;
   x: number;
@@ -379,6 +380,7 @@ export function createTableScene(canvas: HTMLCanvasElement) {
                 : '';
         return {
           number: index + 1,
+          ...(p.name ? { name: p.name } : {}),
           handCount: p.handCount,
           position,
           own: p.id === seatId,

@@ -79,6 +79,23 @@ export class PostgresGuestAccess {
     return loginPlayer(this.#pool, token, name, pin, nowMs);
   }
 
+  /** Public display metadata only. Caller must freshly authorize lobby/game participation
+   * before publication; neither these names nor a lobby reference grants access. */
+  async seatNames(
+    lobbyId: LobbyId,
+  ): Promise<readonly Readonly<{ seatId: SeatId; name: string }>[]> {
+    try {
+      const result = await this.#pool.query<{ seat_id: SeatId; display_name: string }>(
+        `SELECT m.seat_id,p.display_name FROM penky_lobby_members m
+         JOIN penky_players p USING(session_id) WHERE m.lobby_id=$1 ORDER BY m.seat_index`,
+        [lobbyId],
+      );
+      return result.rows.map((row) => ({ seatId: row.seat_id, name: row.display_name }));
+    } catch {
+      throw new GuestAccessError('storage-unavailable');
+    }
+  }
+
   async issue(nowMs: number): Promise<GuestGrant> {
     const expiresAtMs = time(nowMs);
     const token = createGuestToken();

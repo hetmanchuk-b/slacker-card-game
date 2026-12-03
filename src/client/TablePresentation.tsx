@@ -580,10 +580,13 @@ export function TablePresentation({
               data-testid="table-seat"
               data-position={seat.position}
               data-indicator={seat.indicator || undefined}
-              title={seat.presence}
+              title={
+                seat.name ? `${seat.name} · Seat ${seat.number} · ${seat.presence}` : seat.presence
+              }
               style={{ left: `${seat.x}%`, top: `${seat.y}%` }}
             >
-              <strong>
+              {seat.name ? <strong className="table-player-name">{seat.name}</strong> : null}
+              <strong className="table-seat-number">
                 Seat {seat.number}
                 {seat.own ? ' (you)' : ''}
               </strong>

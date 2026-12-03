@@ -2,6 +2,7 @@ import type { CardId, ClaimId, ProcedureId, SeatId } from '../game/ids.ts';
 import type { Claim, GameState, Procedure, Timer, Vote } from '../game/model.ts';
 import type { RuntimeSnapshot } from '../runtime/runtime.ts';
 import { projectGame } from './game.ts';
+import type { SeatName } from './game.ts';
 import type { GameViewer, GameView, VisibleCard } from './game.ts';
 
 export type VisibleTimer = Readonly<{ id: ProcedureId; remainingMs: number; paused: boolean }>;
@@ -161,8 +162,9 @@ export function projectLiveGame(
   snapshot: RuntimeSnapshot,
   viewer: GameViewer,
   nowMs: number,
+  names: readonly SeatName[] = [],
 ): LiveGameView {
-  const base = projectGame(snapshot, viewer);
+  const base = projectGame(snapshot, viewer, names);
   const state = snapshot.state;
   if (!Number.isSafeInteger(nowMs) || nowMs < 0 || (state && nowMs < state.createdAtMs))
     throw new Error('Invalid projection time');

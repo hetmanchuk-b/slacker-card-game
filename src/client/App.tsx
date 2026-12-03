@@ -11,6 +11,20 @@ import {
 import type { MembershipResult } from './lobby-membership.ts';
 import { LobbyAgreements } from './LobbyAgreements.tsx';
 import { GameConnectionView } from './GameConnectionView.tsx';
+import { PlayerAccess } from './PlayerAccess.tsx';
+import type { AuthMode } from './PlayerAccess.tsx';
+import { PlayerAuth } from './player-auth.ts';
+
+const IDENTITY_BOUNDARY = 'penky.identity-boundary.v1';
+function syncIdentityRetries() {
+  const boundary = localStorage.getItem(IDENTITY_BOUNDARY);
+  if (sessionStorage.getItem(IDENTITY_BOUNDARY) === boundary) return;
+  for (const key of Object.keys(sessionStorage))
+    if (key === CREATION_REFERENCE || key.startsWith('penky.first-start.v1.'))
+      sessionStorage.removeItem(key);
+  if (boundary === null) sessionStorage.removeItem(IDENTITY_BOUNDARY);
+  else sessionStorage.setItem(IDENTITY_BOUNDARY, boundary);
+}
 
 const messages = {
   unavailable:
@@ -33,6 +47,32 @@ const messages = {
 } as const;
 
 export function App() {
+  const [identityStorageBlocked, setIdentityStorageBlocked] = useState(() => {
+    try {
+      syncIdentityRetries();
+      return false;
+    } catch {
+      return true;
+    }
+  });
+  const identityGeneration = useRef(0);
+  const [renderedGeneration, setRenderedGeneration] = useState(0);
+  const requestAbort = useRef(new AbortController());
+  function beginHttp(): typeof fetch {
+    const controller = new AbortController();
+    requestAbort.current = controller;
+    return (input, init) =>
+      fetch(input, {
+        ...init,
+        signal: AbortSignal.any([controller.signal, ...(init?.signal ? [init.signal] : [])]),
+      });
+  }
+  function finish(generation: number) {
+    if (generation !== identityGeneration.current) return;
+    setBusy(false);
+    inFlight.current = false;
+  }
+  const [authMessage, setAuthMessage] = useState('');
   const [locator, setLocator] = useState(() => readLobbyLocator(window.location.hash));
   const [joinTarget, setJoinTarget] = useState(() => readLobbyLocator(window.location.hash) ?? '');
   const [newGuest, setNewGuest] = useState(false);
@@ -47,25 +87,6 @@ export function App() {
     targetInput.current?.setCustomValidity('');
     setInvalidTarget(false);
   }
-  const [membershipClient] = useState(
-    () =>
-      new LobbyMembershipClient({
-        fetch: (input, init) => fetch(input, init),
-        locate,
-        hasCreationReference: () => window.sessionStorage.getItem(CREATION_REFERENCE) !== null,
-      }),
-  );
-  const [client] = useState(
-    () =>
-      new LobbyCreation({
-        fetch: (input, init) => fetch(input, init),
-        storage: {
-          getItem: (key) => window.sessionStorage.getItem(key),
-          setItem: (key, value) => window.sessionStorage.setItem(key, value),
-        },
-        requestId: () => crypto.randomUUID(),
-      }),
-  );
   const [hasReference, setHasReference] = useState(() => {
     try {
       return window.sessionStorage.getItem(CREATION_REFERENCE) !== null;
@@ -80,31 +101,47 @@ export function App() {
   const secure = window.isSecureContext && window.location.protocol === 'https:';
   async function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!secure || inFlight.current) return;
+    if (!secure || identityStorageBlocked || inFlight.current) return;
+    const generation = identityGeneration.current;
+    const client = new LobbyCreation({
+      fetch: beginHttp(),
+      storage: {
+        getItem: (key) => window.sessionStorage.getItem(key),
+        setItem: (key, value) => window.sessionStorage.setItem(key, value),
+      },
+      requestId: () => crypto.randomUUID(),
+    });
     inFlight.current = true;
     setBusy(true);
+    setAuthMessage('');
     setNavigationWarning(false);
     setResult(null);
     const next = await client.create();
-    if (next.type === 'created') {
+    if (next.type === 'created' && generation === identityGeneration.current) {
       try {
         locate(next.membership.lobbyId);
       } catch {
         setNavigationWarning(true);
       }
     }
+    if (generation !== identityGeneration.current) return;
     setResult(next);
     try {
       setHasReference(window.sessionStorage.getItem(CREATION_REFERENCE) !== null);
     } catch {
       /* Reported by client. */
     }
-    setBusy(false);
-    inFlight.current = false;
+    finish(generation);
   }
   async function join(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!secure || inFlight.current) return;
+    if (!secure || identityStorageBlocked || inFlight.current) return;
+    const generation = identityGeneration.current;
+    const membershipClient = new LobbyMembershipClient({
+      fetch: beginHttp(),
+      locate,
+      hasCreationReference: () => window.sessionStorage.getItem(CREATION_REFERENCE) !== null,
+    });
     if (!validLobbyLocator(joinTarget)) {
       targetInput.current?.setCustomValidity(messages['invalid-locator']);
       setInvalidTarget(true);
@@ -113,15 +150,145 @@ export function App() {
     }
     inFlight.current = true;
     setBusy(true);
+    setAuthMessage('');
     setResult(null);
     setNavigationWarning(false);
     const consent = newGuest;
     setNewGuest(false); // Consent is one explicit fresh-entry attempt, never restored/retried automatically.
     const next = await membershipClient.join(joinTarget, consent);
-    setResult(next);
-    setBusy(false);
-    inFlight.current = false;
+    if (generation === identityGeneration.current) setResult(next);
+    finish(generation);
   }
+  function clearIdentityView() {
+    requestAbort.current.abort();
+    identityGeneration.current++;
+    setRenderedGeneration(identityGeneration.current);
+    inFlight.current = false;
+    setBusy(false);
+    setResult(null);
+    setAtTable(false);
+    setNewGuest(false);
+    setNavigationWarning(false);
+    setHasReference(false);
+  }
+  useEffect(() => {
+    const changed = (event: StorageEvent) => {
+      if (
+        event.storageArea !== localStorage ||
+        (event.key !== IDENTITY_BOUNDARY && event.key !== null)
+      )
+        return;
+      clearIdentityView();
+      setAuthMessage(
+        'Player access changed in another tab. Log in or restore your seat explicitly.',
+      );
+      try {
+        syncIdentityRetries();
+        setIdentityStorageBlocked(false);
+      } catch {
+        setIdentityStorageBlocked(true);
+      }
+    };
+    window.addEventListener('storage', changed);
+    return () => window.removeEventListener('storage', changed);
+  }, []);
+  async function authenticate(mode: AuthMode, name: string, pin: string) {
+    if (!secure || inFlight.current) return;
+    // Fence old widgets/callbacks before any cookie-changing request, even a lost reply.
+    clearIdentityView();
+    const generation = identityGeneration.current;
+    const authFetch = beginHttp();
+    const authClient = new PlayerAuth({ fetch: authFetch });
+    setAuthMessage('');
+    inFlight.current = true;
+    setBusy(true);
+    try {
+      if (mode === 'signout') localStorage.setItem(IDENTITY_BOUNDARY, crypto.randomUUID());
+      syncIdentityRetries();
+      setHasReference(sessionStorage.getItem(CREATION_REFERENCE) !== null);
+      setIdentityStorageBlocked(false);
+    } catch {
+      setIdentityStorageBlocked(true);
+      setAuthMessage(
+        'Site storage is unavailable. No authentication request was sent. Allow storage and retry.',
+      );
+      setBusy(false);
+      inFlight.current = false;
+      return;
+    }
+    if (mode !== 'signout') {
+      // A fresh valid cookie proves registration keeps this identity and login
+      // may only rotate this same identity (the server rejects active switching).
+      // Otherwise invalidate retries before either route can establish an identity.
+      let status: number;
+      try {
+        status = (
+          await authFetch('/api/guest/session/refresh', {
+            method: 'POST',
+            credentials: 'same-origin',
+            redirect: 'error',
+            cache: 'no-store',
+            signal: AbortSignal.timeout(15000),
+          })
+        ).status;
+      } catch {
+        status = 503;
+      }
+      if (generation !== identityGeneration.current) return;
+      if (status === 401) {
+        try {
+          localStorage.setItem(IDENTITY_BOUNDARY, crypto.randomUUID());
+          syncIdentityRetries();
+          setHasReference(false);
+        } catch {
+          setIdentityStorageBlocked(true);
+          setAuthMessage(
+            'Site storage is unavailable. No player authentication request was sent. Allow storage and retry.',
+          );
+          finish(generation);
+          return;
+        }
+      } else if (status !== 204) {
+        setAuthMessage(
+          'The current session could not be confirmed. No player authentication request was sent. Retry explicitly.',
+        );
+        finish(generation);
+        return;
+      }
+    }
+    if (generation !== identityGeneration.current) return;
+    const next =
+      mode === 'signout' ? await authClient.signOut() : await authClient.submit(mode, name, pin);
+    if (generation === identityGeneration.current) {
+      setAuthMessage(
+        next.type === 'success'
+          ? mode === 'signout'
+            ? 'Signed out. Log in to restore a registered player’s seat.'
+            : mode === 'register'
+              ? 'Registered. Restore your seat or choose a lobby.'
+              : 'Logged in. Restore your seat or choose a lobby.'
+          : next.code === 'conflict'
+            ? 'Player access conflicts with this request. The name may be taken or this browser may need to sign out first.'
+            : next.code === 'invalid-credentials'
+              ? 'Name or PIN could not be verified.'
+              : next.code === 'invalid-input'
+                ? 'Use a name of 1–32 characters and any 6–12 digit PIN.'
+                : next.code === 'rate-limited'
+                  ? 'Too many attempts. Wait before trying again; repeated login failures may require 15 minutes.'
+                  : 'Player access could not be confirmed. No request will be retried automatically. Log in or sign out explicitly.',
+      );
+    }
+    finish(generation);
+  }
+  const playerAccess = (
+    <PlayerAccess
+      key={`player:${renderedGeneration}`}
+      busy={busy}
+      secure={secure}
+      message={authMessage}
+      onAuth={authenticate}
+    />
+  );
   const membership = result && result.type !== 'error' ? result.membership : null;
   const EntryTitle = membership ? 'h2' : 'h1';
   const placeTitle = useRef<HTMLHeadingElement>(null);
@@ -138,13 +305,20 @@ export function App() {
         <span>A place for your next game</span>
       </header>
       <main>
+        {!membership ? playerAccess : null}
+        {identityStorageBlocked ? (
+          <p role="alert" className="error">
+            Site storage cannot safely separate player retry references. Allow storage before
+            continuing.
+          </p>
+        ) : null}
         <details className="room-access" open={!membership} hidden={atTable}>
           <summary hidden={!membership}>Lobby access</summary>
           <section className="welcome" aria-labelledby="welcome-title">
             <EntryTitle id="welcome-title">Create a lobby</EntryTitle>
             <p className="intro">
-              Start with a place at the table. Your browser keeps your guest session; no account is
-              required.
+              Start with a place at the table. Register or log in above to keep a named identity, or
+              continue as a guest.
             </p>
             <form
               action="/api/lobbies"
@@ -156,7 +330,11 @@ export function App() {
                 Keep this browser’s site data. Losing your guest session loses access to your seat
                 and owner controls.
               </p>
-              <button type="submit" disabled={busy || !secure} aria-describedby="guest-warning">
+              <button
+                type="submit"
+                disabled={busy || !secure || identityStorageBlocked}
+                aria-describedby="guest-warning"
+              >
                 {busy
                   ? 'Confirming…'
                   : result?.type === 'created'
@@ -214,7 +392,7 @@ export function App() {
                   Allow a new guest if no session exists. This creates a new identity, not recovery
                   of a lost seat.
                 </label>
-                <button type="submit" disabled={busy || !secure}>
+                <button type="submit" disabled={busy || !secure || identityStorageBlocked}>
                   {newGuest
                     ? 'Join as a new guest'
                     : locator === joinTarget
@@ -258,11 +436,13 @@ export function App() {
               membership={membership}
               busy={busy}
               onBusy={(value) => {
+                if (renderedGeneration !== identityGeneration.current) return;
                 inFlight.current = value;
                 setBusy(value);
               }}
               room={
                 <>
+                  {playerAccess}
                   <div className="seat" aria-hidden="true">
                     {membership.position + 1}
                   </div>
@@ -296,6 +476,7 @@ export function App() {
                     membership={membership}
                     busy={busy}
                     onBusy={(value) => {
+                      if (renderedGeneration !== identityGeneration.current) return;
                       inFlight.current = value;
                       setBusy(value);
                     }}

@@ -1,3 +1,4 @@
+import { playerName } from '../protocol/player-auth.ts';
 import { validLobbyLocator as text } from './lobby-membership.ts';
 export type MatchResult =
   | Readonly<{ type: 'all-won' }>
@@ -105,6 +106,7 @@ export type GameSnapshot = Readonly<{
     discardCount: number;
     players: readonly Readonly<{
       id: string;
+      name?: string;
       status: string;
       handCount: number;
       stumpCount: number;
@@ -255,7 +257,14 @@ function snapshot(raw: unknown, seatId: string): GameSnapshot | null {
     const players: NonNullable<GameSnapshot['state']>['players'][number][] = [];
     for (const p of s.players) {
       if (
-        !exact(p, ['id', 'status', 'handCount', 'stumpCount']) ||
+        !exact(
+          p,
+          object(p) && Object.hasOwn(p, 'name')
+            ? ['id', 'name', 'status', 'handCount', 'stumpCount']
+            : ['id', 'status', 'handCount', 'stumpCount'],
+        ) ||
+        (Object.hasOwn(p, 'name') &&
+          (typeof p.name !== 'string' || playerName(p.name) !== p.name)) ||
         !text(p.id) ||
         typeof p.status !== 'string' ||
         !['active', 'won'].includes(p.status) ||
@@ -266,6 +275,7 @@ function snapshot(raw: unknown, seatId: string): GameSnapshot | null {
         return null;
       players.push({
         id: p.id,
+        ...(typeof p.name === 'string' ? { name: p.name } : {}),
         status: p.status,
         handCount: p.handCount,
         stumpCount: p.stumpCount,

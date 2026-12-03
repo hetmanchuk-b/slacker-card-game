@@ -50,6 +50,30 @@ for (const count of [2, 4, 8]) {
   });
 }
 
+test('seat names are a detached public allowlist, never identity or credential rows', () => {
+  const state = scenario({ hands: [[heart(10)], [heart(11)]] });
+  const names = [
+    { seatId: seat(0), name: 'Élodie', sessionId: 'PRIVATE', pin: '000000' },
+    { seatId: seat(1), name: '🂡'.repeat(32) },
+    { seatId: seat(7), name: 'Not a participant' },
+  ];
+  const view = projectGame({ head: head(state), state }, { type: 'seat', seatId: seat(0) }, names);
+  assert.deepEqual(
+    view.state!.players.map((p) => p.name),
+    ['Élodie', '🂡'.repeat(32)],
+  );
+  assert.equal(JSON.stringify(view).includes('PRIVATE'), false);
+  assert.equal(JSON.stringify(view).includes('000000'), false);
+  names[0]!.name = 'changed';
+  assert.equal(view.state!.players[0]!.name, 'Élodie');
+  const invalid = projectGame({ head: head(state), state }, { type: 'public' }, [
+    { seatId: seat(0), name: 'x'.repeat(33) },
+    { seatId: seat(1), name: ' x ' },
+  ]);
+  assert.equal(Object.hasOwn(invalid.state!.players[0]!, 'name'), false);
+  assert.equal(Object.hasOwn(invalid.state!.players[1]!, 'name'), false);
+});
+
 test('public table preserves bottom-to-top order and exposes only explicit card fields', () => {
   const state = scenario({
     hands: [[heart(10)], [heart(11)], [heart(12)]],

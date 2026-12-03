@@ -157,8 +157,10 @@ test('blocked tab storage prevents an unrepeatable lobby request', async ({ page
     if (new URL(request.url()).pathname.startsWith('/api/')) requests.push(request.url());
   });
   await page.goto(origin);
-  await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
-  await expect(page.getByRole('alert')).toContainText('cannot save its creation reference');
+  await expect(page.getByRole('button', { name: 'Create lobby', exact: true })).toBeDisabled();
+  await expect(page.getByRole('alert')).toContainText(
+    'cannot safely separate player retry references',
+  );
   expect(requests).toEqual([]);
 });
 
@@ -208,6 +210,8 @@ test('keyboard creation works at a narrow viewport without horizontal overflow',
 }, testInfo) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(origin);
+  await page.keyboard.press('Tab');
+  await expect(page.getByText('Player access', { exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Create lobby', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');

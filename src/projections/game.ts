@@ -1,3 +1,4 @@
+import { playerName } from '../protocol/player-auth.ts';
 import type { Card } from '../game/cards.ts';
 import type { BranchHead } from '../game/contracts.ts';
 import type { CardId, SeatId } from '../game/ids.ts';
@@ -5,6 +6,9 @@ import type { GameState, Phase } from '../game/model.ts';
 
 /** Trusted server binding, never a client-supplied authorization credential. */
 export type GameViewer = Readonly<{ type: 'seat'; seatId: SeatId }> | Readonly<{ type: 'public' }>;
+
+/** Live public display metadata, separate from deterministic game/history state. */
+export type SeatName = Readonly<{ seatId: SeatId; name: string }>;
 
 export type VisibleCard = Readonly<{ id: CardId; face: Card }>;
 export type VisibleResult =
@@ -25,6 +29,7 @@ export type CurrentGameView = Readonly<{
     | Readonly<{ type: 'spectator' }>;
   players: readonly Readonly<{
     id: SeatId;
+    name?: string;
     status: 'active' | 'won';
     handCount: number;
     stumpCount: number;
@@ -84,6 +89,7 @@ function phaseView(phase: Phase): VisiblePhase {
 export function projectGame(
   snapshot: Readonly<{ head: BranchHead; state: GameState | null }>,
   viewer: GameViewer,
+  names: readonly SeatName[] = [],
 ): GameView {
   const { state } = snapshot;
   const head: BranchHead = {
@@ -109,6 +115,10 @@ export function projectGame(
         : { type: 'spectator' },
       players: state.players.map((player) => ({
         id: player.id,
+        ...(() => {
+          const name = names.find((entry) => entry.seatId === player.id)?.name;
+          return name !== undefined && playerName(name) === name ? { name } : {};
+        })(),
         status: player.status,
         handCount: player.hand.length,
         stumpCount: player.stumps.length,

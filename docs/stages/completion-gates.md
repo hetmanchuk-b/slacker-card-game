@@ -27,6 +27,18 @@
 
 Supported2–8-seat engine/match evidence remains valid within its recorded boundaries;2/4/8 presentation checks do not shrink supported player counts. The checklist requires critical integration evidence, not a new exhaustive certification campaign.
 
+## Required Stage11 human findings — not yet accepted
+
+Latest review **rejects current shell acceptance**. These requirements supplement the checklist above and supersede the earlier name/PIN deferral and presentation-only penalty scope; see [Stage11](stage-11.md#required-human-acceptance-improvements--mvp-01mvp-05), [D014](../open-decisions.md#latest-human-acceptance-amendment--mvp-01mvp-05-planning-checkpoint) and [ordered increments](../../IMPLEMENTATION_PLAN.md#ordered-remaining-increments). This is a planning checkpoint, not evidence of implementation.
+
+- [ ] **MVP-01:** all connected participants enter automatically after successful authoritative host start, without manual resync/confirmation; recovery resync, assignment authorization, duplicate/failure and reconnect guarantees remain verified.
+- [ ] **MVP-02:** approved minimal name/PIN design is implemented with names of at most32 characters shown at seats, simple returning-player login to the same stable identity/seat/owner, secure salted PIN verifier, brute-force defenses and preserved cookie/session/reconnect security. Real-DB migration/concurrency/failure/recovery and real HTTPS/browser checks plus independent security review pass. No excluded account/social features.
+- [ ] **MVP-03:** only penalty decision timeout becomes60seconds; all required answers complete immediately. Centered offender seat/name/reason/instructions/countdown and applicable Reject remain prominent while hand contribution/private-peek dismissal stay accessible. Authoritative validation, hidden response privacy, reservations, timer suspension/remainders/disconnect/recovery and historical replay remain verified; unrelated timers/mechanics unchanged.
+- [ ] **MVP-04:** subtly varied public-card placement/rotation and modest readable size increase remain within the designated zone, stable across rerender/resize/reconnect, ordered and consistent with motion/input; no authoritative randomness/state/replay changes.
+- [ ] **MVP-05:** running-game human review accepts natural grain/tone, rim/depth, warm lighting/contact shadows and coherent wood presentation against existing approved references; source/integration gates and resource/fallback/readability guarantees remain met. No scene redesign, face/back replacement or photorealism requirement.
+
+Reuse valid unchanged evidence and retain qualifications; run fresh applicable repository/browser/real-PostgreSQL gates at increment/stage checkpoints. Human visual/usability acceptance cannot be replaced by automated passes. Previously accepted face appearance/reported flicker remain accepted absent regression evidence. Name/PIN is **no longer deferred**; Stage11a, physical devices/LAN and other nonessential post-MVP items remain deferred. Stage12/release do not start automatically.
+
 ## Preserved post-MVP obligations
 
 - Every approved future rule/scenario eventually receives executable coverage or a documented manual social-rule check. Existing core coverage remains mandatory; future revision1.4 rules are not MVP behavior.

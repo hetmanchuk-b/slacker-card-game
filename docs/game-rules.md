@@ -204,12 +204,15 @@
 
 ## 9. Покарання «по поганій»
 
+**Approved MVP-03 amendment (required, not yet implemented):** the penalty response window below is now60seconds, superseding10seconds for this procedure only. Existing shipped event application still uses10seconds at this planning checkpoint. Implement with replay/history compatibility and unchanged pause/remainder/disconnect/recovery semantics; do not reinterpret old accepted actions or reset existing timers. Claim, withdrawal, replacement and reveal limits are unchanged. See [Stage11](stages/stage-11.md#required-human-acceptance-improvements--mvp-01mvp-05) for execution gates.
+
 - Розіграш призупиняється на час процедури.
 - Кожен інший учасник обирає одну карту своєї руки або відмовляється.
 - Не можна віддати останню карту руки, навіть за наявності закритих «пеньків».
 - «Пеньки» не передаються. За порожньої руки передавати нічого.
 - Передану карту бачать лише відправник і порушник.
-- На відповідь — 10 секунд; не відповів — відмовився.
+- The penalty decision window is60seconds; an unanswered decision at authoritative expiry is a refusal.
+- Complete the procedure immediately when all required participants have submitted their decisions, without waiting for the remaining deadline. Existing eligible-donor rules and atomic reservation/transfer semantics are unchanged.
 - Якщо всі відмовилися або ніхто не міг передати карту, покарання однаково вважається виконаним.
 - Після процедури відновлюється той самий момент гри з урахуванням наслідків конкретної неправильної дії.
 - Відкладені покарання роздачі виконують перед першим колом.

@@ -51,7 +51,7 @@ Rules express approved product behavior, not automatic shipped status. The MVP e
 | [History](history.md) | Actions, branches, rollback/closure/audit, snapshots/replay and owner selectors | Persistence/recovery/history/rollback work | Active authoritative contract |
 | [PostgreSQL](postgres.md) | SQL/migrations/frames/recovery limits and disposable DB operations | Storage changes or actual DB commands; heed safety first | Active contract + operations |
 | [Lobby persistence](lobby-persistence.md) | Retained chat/context and atomic old/new-game handoff/receipts | Lobby/chat/successor storage | Active authoritative contract |
-| [Guest access](guest-access.md) | Credential/cookie/expiry, membership/owner binding and admission/acceptance transactions | Identity/lobby security, expiry/revocation | Active authoritative contract |
+| [Guest/named access](guest-access.md) | Guest/name-PIN credentials, cookie rotation/revocation/throttling, stable seat/owner binding and admission/acceptance transactions | Identity/lobby security, expiry/revocation | Active authoritative contract |
 | [Protocol](protocol.md) | Exact external DTOs, validators, safe envelopes, staleness/retry responsibilities | Wire input/output or client decoder | Active authoritative contract |
 | [Transport](transport.md) | HTTPS/socket authentication/origin, admission, ordered-or-reset delivery and bounds | Network, reconnect, auth/receipt/overflow behavior | Active authoritative contract |
 | [Browser client](browser-client.md) | Identity/workflow/card/drag/procedure/history/reset privacy and local HTTPS setup | UI/presentation integration; read relevant interaction headings | Active authoritative contract + operations |

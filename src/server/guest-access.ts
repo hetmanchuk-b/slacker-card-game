@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { registerPlayer, loginPlayer } from './player-auth.ts';
 import { isDeepStrictEqual } from 'node:util';
 import type { Pool, PoolClient } from 'pg';
 import { id } from '../game/ids.ts';
@@ -68,6 +69,14 @@ export class PostgresGuestAccess {
   readonly #pool: Pool;
   constructor(pool: Pool) {
     this.#pool = pool;
+  }
+
+  registerPlayer(token: unknown, name: unknown, pin: unknown, nowMs: number) {
+    return registerPlayer(this.#pool, token, name, pin, nowMs);
+  }
+
+  loginPlayer(token: unknown, name: unknown, pin: unknown, nowMs: number) {
+    return loginPlayer(this.#pool, token, name, pin, nowMs);
   }
 
   async issue(nowMs: number): Promise<GuestGrant> {

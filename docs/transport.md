@@ -22,13 +22,13 @@ await host.close();
 await pool.end();
 ```
 
-The listener is real HTTPS with TLS 1.2 minimum. No plain-HTTP mode, forwarded-header trust, TLS-terminating proxy mode, account system or credential recovery is added. Exact Origin checks apply to session endpoints, Engine.IO polling requests and WebSocket upgrades; CORS alone is not authorization. Session endpoints are intended for same-origin browser requests. `PenkyTransport` itself does not serve static assets or the Socket.IO client bundle. The separate loopback development front door serves client assets, certificate-verifying HTTPS `/api/` and (9.4) HTTPS/WSS `/socket.io/` proxying without changing transport trust, exact Origin or cookie binding; see `browser-client.md`.
+The listener is real HTTPS with TLS 1.2 minimum. No plain-HTTP mode, forwarded-header trust, TLS-terminating proxy mode or PIN-recovery/account-management system is added. MVP-02b adds only the minimal name/PIN endpoints below, reusing existing stable identity/cookie authorization. Exact Origin checks apply to session endpoints, Engine.IO polling requests and WebSocket upgrades; CORS alone is not authorization. Session endpoints are intended for same-origin browser requests. `PenkyTransport` itself does not serve static assets or the Socket.IO client bundle. The separate loopback development front door serves client assets, certificate-verifying HTTPS `/api/` and (9.4) HTTPS/WSS `/socket.io/` proxying without changing transport trust, exact Origin or cookie binding; see `browser-client.md`.
 
 `listen()` defaults to an ephemeral loopback listener and returns its HTTPS address. `close()` is idempotent: stop admission/watchers, invalidate peers, drain pending authentication/attachment and detach jobs, then finish listener shutdown. The caller owns and closes host/pool afterward. Configure DB timeouts: shutdown and revocation deliberately wait for admitted work to settle rather than abandoning its connection cleanup.
 
 ## Session endpoints
 
-All endpoints require an allowlisted HTTPS Origin and **empty bodies**. They return empty responses, never token/session/seat/grant JSON. Responses use `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`.
+All guest-session endpoints require an allowlisted HTTPS Origin and **empty bodies**. They return empty responses, never token/session/seat/grant JSON. Responses use `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`.
 
 | Endpoint | Success |
 | --- | --- |
@@ -38,7 +38,17 @@ All endpoints require an allowlisted HTTPS Origin and **empty bodies**. They ret
 
 Issuance refuses an existing named guest cookie, even malformed, with 409 rather than silently replacing identity. Refresh without a valid credential returns 401. Delete accepts a canonical already-expired/revoked token to clear it but rejects malformed/ambiguous cookies. Other failures are fixed empty responses: 400 invalid body, 403 origin, 404 unknown route, 405 method, 429 rate limit, 503 unavailable. No exception/SQL/token diagnostics are returned. No state-changing GET exists. Browser cookie persistence/renewal requires these HTTPS responses; Socket.IO messages cannot emit Set-Cookie.
 
-D004 is unchanged: 30-day sliding lifetime, revocation/expiry without seat release or owner transfer, no name/code recovery. Credentials are accepted only from `readGuestCookie`, not socket `auth`, URLs, request identity fields or stable session IDs.
+D004's30-day sliding lifetime and revocation/expiry without seat release or owner transfer remain. Unregistered guests still have no name/code recovery; D014/MVP-02b separately permits registered name/PIN proof to issue a fresh credential for the original identity, never revive an old bearer token. Credentials are accepted only from `readGuestCookie`, not socket `auth`, URLs, request identity fields or stable session IDs.
+
+## Named authentication endpoints — MVP-02b
+
+HTTPS POST `/api/player/register` and `/api/player/login` accept exactly `{name,pin}`, fatal-decoded UTF-8 `application/json` (optional UTF-8 charset), at most2048 raw bytes, no compression. They retain exact TLS/Origin, no-store/nosniff and shared60 HTTP requests/minute/direct-IP limits. Both share an additional **12 requests/minute/direct-IP** auth bucket (including invalid input). Anonymous registration also charges the existing **6/minute issuance** bucket. Forwarded headers are not trusted. Global process auth admission is2 complete jobs, excess immediately429; no unbounded KDF queue.
+
+Registration binds a valid current guest to its existing stable identity or, with no named cookie, atomically creates a fresh identity/name binding. A malformed/ambiguous named cookie fails401, not issuance. Expired/invalid guest cookies cannot adopt a lost identity through registration. Login accepts named PIN proof, including after cookie expiry/revocation; an active different identity requires explicit sign-out (409), never merge/adoption/implicit replacement. DB-generated case-insensitive Unicode keys enforce uniqueness; [guest/named access](guest-access.md#named-authentication--implemented-server-boundary) owns identity/KDF/counter semantics.
+
+Success is empty204 and only `Set-Cookie`, using the same host-only Secure/HttpOnly/SameSite cookie. Credential/name binding and token rotation commit **before** response or socket effects. Login invalidates all local old-token WebSockets/pending private work using the private previous-token verifier, drains already-admitted work/detaches and performs final non-refreshing authentication before cookie emission. A lost response does not undo a committed rotation; deliberate name/PIN login can restore access. No automatic retry, fresh guest on login failure, token JSON, generic account/session/credential DTO, public name projection, socket intent or gameplay change. Existing DELETE guest-session revocation also invalidates authenticated sockets as before; external/other-process changes retain existing scan latency rather than a new distributed registry.
+
+Failures are fixed empty400 (shape/name/PIN/media/byte validation),401 (wrong/unknown/cooled credentials or unusable cookie),403 (Origin rejection),405 (wrong method),409 (registration conflict/sign-out required),429 (request/IP/issuance/hash admission),503 (storage/KDF failure). Failures set no credential cookie and echo no input/SQL/diagnostics. Durable per-canonical-name five-failure/15-minute windows survive restart/concurrency; unknown names use fixed256 buckets and comparable dummy verifier work. UI/forms/table seat names and the clear no-forgotten-PIN-recovery notice remain MVP-02c; [server evidence](evidence/stage-11-shell-wip/player-auth-server/README.md) records real DB/HTTPS/compatibility gates and fixed time-edge review finding.
 
 ## Lobby endpoints — Stage 8.15
 

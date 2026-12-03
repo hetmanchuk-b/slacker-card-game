@@ -63,6 +63,7 @@ export async function migrate(pool: Pool): Promise<void> {
       '003_guest_access.sql',
       '004_lobby_creation_requests.sql',
       '005_lobby_acceptance.sql',
+      '006_player_auth.sql',
     ].map(async (name, index) => {
       const sql = await readFile(new URL(`../../migrations/${name}`, import.meta.url), 'utf8');
       return { version: index + 1, sql, checksum: createHash('sha256').update(sql).digest('hex') };

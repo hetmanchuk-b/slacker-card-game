@@ -4064,6 +4064,196 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
   );
 
   await t.test(
+    'name/PIN registration and login restore the same seat, rotate cookies and revoke live sockets',
+    async (t) => {
+      const context = await fixture(t, 2, 60000, undefined, false);
+      const owner = await context.connect();
+      const lobbyId = context.members[0]!.lobbyId;
+      await message(owner, resync(lobbyId));
+      const name = `Straße${randomUUID().slice(0, 8)}`;
+      const body = JSON.stringify({ name, pin: '000000' });
+      const json = { 'Content-Type': 'application/json' };
+      const cookie = `${GUEST_COOKIE_NAME}=${context.grants[0]!.token}`;
+      const registered = await http(
+        context.base,
+        '/api/player/register',
+        'POST',
+        cookie,
+        origin,
+        body,
+        json,
+      );
+      assert.equal(registered.status, 204);
+      assert.equal(registered.body, '');
+      const otherTab = await context.connect();
+      await message(otherTab, resync(lobbyId));
+      const disconnected = Promise.all([once(owner, 'disconnect'), once(otherTab, 'disconnect')]);
+      const login = await http(
+        context.base,
+        '/api/player/login',
+        'POST',
+        undefined,
+        origin,
+        JSON.stringify({ name: name.replace('Straße', 'STRASSE'), pin: '000000' }),
+        json,
+      );
+      assert.equal(login.status, 204);
+      assert.equal(login.body, '');
+      await disconnected;
+      const nextCookie = login.cookie!.split(';')[0]!;
+      assert.notEqual(nextCookie, cookie);
+      assert.match(login.cookie!, /Secure; HttpOnly; SameSite=Lax/);
+      const joined = await http(
+        context.base,
+        '/api/lobbies/join',
+        'POST',
+        nextCookie,
+        origin,
+        JSON.stringify({ lobbyId }),
+        json,
+      );
+      assert.equal(joined.status, 200);
+      assert.equal(JSON.parse(joined.body).seatId, context.members[0]!.seatId);
+      assert.equal(JSON.parse(joined.body).isOwner, true);
+      const returned = context.client(nextCookie.slice(nextCookie.indexOf('=') + 1));
+      await once(returned, 'connect');
+      await message(returned, resync(lobbyId));
+      const revoked = once(returned, 'disconnect');
+      assert.equal(
+        (await http(context.base, '/api/guest/session', 'DELETE', nextCookie)).status,
+        204,
+      );
+      await revoked;
+      const restored = await http(
+        context.base,
+        '/api/player/login',
+        'POST',
+        nextCookie,
+        origin,
+        body,
+        json,
+      );
+      assert.equal(restored.status, 204);
+      assert.notEqual(restored.cookie!.split(';')[0], nextCookie);
+    },
+  );
+
+  await t.test(
+    'fresh named registration creates one cookie identity without an extra guest issuance step',
+    async (t) => {
+      const context = await fixture(t, 2, 60000, undefined, false);
+      const json = { 'Content-Type': 'application/json' };
+      const body = JSON.stringify({
+        name: `Fresh${randomUUID().slice(0, 8)}`,
+        pin: '012345678901',
+      });
+      const reply = await http(
+        context.base,
+        '/api/player/register',
+        'POST',
+        undefined,
+        origin,
+        body,
+        json,
+      );
+      assert.equal(reply.status, 204);
+      assert.equal(reply.body, '');
+      const cookie = reply.cookie!.split(';')[0]!;
+      const refresh = await http(context.base, '/api/guest/session/refresh', 'POST', cookie);
+      assert.equal(refresh.status, 204);
+      const duplicate = await http(
+        context.base,
+        '/api/player/register',
+        'POST',
+        cookie,
+        origin,
+        body,
+        json,
+      );
+      assert.equal(duplicate.status, 409);
+      assert.equal(duplicate.cookie, undefined);
+      assert.equal(duplicate.body, '');
+      assert.equal(
+        (await http(context.base, '/api/guest/session/refresh', 'POST', cookie)).status,
+        204,
+      );
+    },
+  );
+
+  await t.test(
+    'name/PIN HTTP boundaries reject spoofing, malformed input and implicit identity switching with fixed responses',
+    async (t) => {
+      const context = await fixture(t, 2, 60000, undefined, false);
+      const path = '/api/player/register';
+      const json = { 'Content-Type': 'application/json' };
+      const cookie = `${GUEST_COOKIE_NAME}=${context.grants[0]!.token}`;
+      const name = `Auth${randomUUID().slice(0, 8)}`;
+      const body = JSON.stringify({ name, pin: '123456' });
+      for (const [method, source, data, headers, expected] of [
+        ['POST', 'https://evil.example', body, json, 403],
+        ['GET', origin, '', {}, 405],
+        ['POST', origin, body, {}, 400],
+        ['POST', origin, JSON.stringify({ name, pin: '123456', seatId: 'forged' }), json, 400],
+        ['POST', origin, JSON.stringify({ name, pin: '12345' }), json, 400],
+        ['POST', origin, 'x'.repeat(2049), json, 400],
+      ] as const) {
+        const reply = await http(context.base, path, method, cookie, source, data, headers);
+        assert.equal(reply.status, expected);
+        assert.equal(reply.body, '');
+        assert.equal(reply.cookie, undefined);
+      }
+      assert.equal(
+        (
+          await http(
+            context.base,
+            path,
+            'POST',
+            `${GUEST_COOKIE_NAME}=malformed`,
+            origin,
+            body,
+            json,
+          )
+        ).status,
+        401,
+      );
+      assert.equal(
+        (await http(context.base, path, 'POST', cookie, origin, body, json)).status,
+        204,
+      );
+      for (const [loginName, pin, loginCookie, expected] of [
+        [name, '000000', undefined, 401],
+        [`Unknown${randomUUID().slice(0, 8)}`, '000000', undefined, 401],
+        [name, '123456', `${GUEST_COOKIE_NAME}=${context.grants[1]!.token}`, 409],
+      ] as const) {
+        const reply = await http(
+          context.base,
+          '/api/player/login',
+          'POST',
+          loginCookie,
+          origin,
+          JSON.stringify({ name: loginName, pin }),
+          json,
+        );
+        assert.equal(reply.status, expected);
+        assert.equal(reply.body, '');
+        assert.equal(reply.cookie, undefined);
+      }
+      assert.ok(await context.access.inspect(context.grants[1]!.token, context.now()));
+      // Validation failures consume the same bounded direct-IP auth budget.
+      let limited = false;
+      for (let i = 0; i < 13; i++) {
+        const reply = await http(context.base, path, 'POST', cookie, origin, '{}', json);
+        if (reply.status === 429) {
+          limited = true;
+          assert.equal(reply.body, '');
+          break;
+        }
+      }
+      assert.equal(limited, true);
+    },
+  );
+
+  await t.test(
     'session issuance, refresh and revocation use TLS cookies only; origin and shape fail closed',
     async (t) => {
       const { base } = await fixture(t);

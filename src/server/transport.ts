@@ -1,4 +1,6 @@
 import { QueuedDeadline } from './queued-deadline.ts';
+import { PlayerAuthError } from './player-auth.ts';
+import { decodePlayerAuth } from '../protocol/player-auth.ts';
 import type { CaptureHandle } from './capture-store.ts';
 import { makeOwnerHistoryPage } from '../protocol/history-page.ts';
 import { projectOwnerHistory } from '../projections/history.ts';
@@ -406,6 +408,14 @@ export class PenkyTransport {
         fail(429);
         return;
       }
+      if (req.url === '/api/player/register' || req.url === '/api/player/login') {
+        if (req.method !== 'POST') {
+          fail(405);
+          return;
+        }
+        await this.#playerHttp(req, res);
+        return;
+      }
       const lobbyRoute = [
         '/api/lobbies',
         '/api/lobbies/join',
@@ -480,6 +490,107 @@ export class PenkyTransport {
       res.end();
     } catch {
       if (!res.writableEnded) fail(503);
+    }
+  }
+
+  async #playerHttp(req: IncomingMessage, res: ServerResponse): Promise<void> {
+    const fail = (status: number) => {
+      res.statusCode = status;
+      res.end();
+      req.resume();
+    };
+    if (!this.#rates.take(`player:${req.socket.remoteAddress}`, this.#now(), 12, 60000)) {
+      fail(429);
+      return;
+    }
+    const token = readGuestCookie(req.headers.cookie);
+    const namedCookie = req.headers.cookie
+      ?.split(';')
+      .some((part) => part.split('=', 1)[0]!.trim() === GUEST_COOKIE_NAME);
+    if (namedCookie && !token) {
+      fail(401);
+      return;
+    }
+    const length = req.headers['content-length'];
+    if (
+      !/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(req.headers['content-type'] ?? '') ||
+      (req.headers['content-encoding'] !== undefined &&
+        req.headers['content-encoding'] !== 'identity') ||
+      (length !== undefined && (!/^\d+$/.test(length) || Number(length) > 2048))
+    ) {
+      res.setHeader('Connection', 'close');
+      fail(400);
+      return;
+    }
+    const chunks: Buffer[] = [];
+    let size = 0;
+    for await (const chunk of req) {
+      size += chunk.length;
+      if (size > 2048) {
+        res.setHeader('Connection', 'close');
+        fail(400);
+        return;
+      }
+      chunks.push(chunk);
+    }
+    let fields: ReturnType<typeof decodePlayerAuth>;
+    try {
+      fields = decodePlayerAuth(
+        JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks))),
+      );
+    } catch {
+      fail(400);
+      return;
+    }
+    if (!fields) {
+      fail(400);
+      return;
+    }
+    const register = req.url === '/api/player/register';
+    if (
+      register &&
+      !token &&
+      !this.#rates.take(`issue:${req.socket.remoteAddress}`, this.#now(), 6, 60000)
+    ) {
+      fail(429);
+      return;
+    }
+    try {
+      const grant = register
+        ? await this.#options.access.registerPlayer(token, fields.name, fields.pin, this.#now())
+        : await this.#options.access.loginPlayer(token, fields.name, fields.pin, this.#now());
+      // Commit first, then invalidate old sockets even when the HTTP reply is lost.
+      if (grant.previousTokenHash) {
+        const affected = [...this.#peers].filter(
+          (peer) => guestTokenHash(peer.token) === grant.previousTokenHash,
+        );
+        for (const peer of affected) this.#stop(peer);
+        await Promise.all(affected.map((peer) => peer.pending));
+        await Promise.all(affected.map((peer) => peer.cleanup));
+      }
+      const valid = await this.#options.access.inspect(grant.token, this.#now());
+      if (!valid || valid.expiresAtMs <= this.#now()) {
+        fail(401);
+        return;
+      }
+      if (this.#closed || res.destroyed) return;
+      res.setHeader('Set-Cookie', guestCookie(grant.token));
+      res.statusCode = 204;
+      res.end();
+    } catch (error) {
+      fail(
+        error instanceof PlayerAuthError
+          ? error.code === 'invalid-input'
+            ? 400
+            : error.code === 'invalid-credentials'
+              ? 401
+              : error.code === 'conflict' || error.code === 'signout-required'
+                ? 409
+                : error.code === 'busy'
+                  ? 429
+                  : 503
+          : 503,
+      );
     }
   }
 

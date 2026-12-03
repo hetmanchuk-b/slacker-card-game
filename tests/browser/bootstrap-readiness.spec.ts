@@ -1,9 +1,9 @@
 import { expect } from '@playwright/test';
 import type { BrowserContext } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setupGraphical } from './dealing-helpers.ts';
+import { roomAction, setupGraphical } from './dealing-helpers.ts';
 
-test('eight-seat bootstrap lets existing viewers catch up between explicit resyncs under bounded receipt latency', async ({
+test('eight-seat automatic entry and recovery resyncs keep viewers current under bounded receipt latency', async ({
   browser,
   origin,
   wall,
@@ -64,6 +64,22 @@ test('eight-seat bootstrap lets existing viewers catch up between explicit resyn
       true,
     );
     contexts.push(...result.contexts);
+    // Only the host's successful start acknowledgment reconnects/resyncs.
+    // Members enter on their original lobby connections, without another intent.
+    expect(commands.map((sent) => sent.filter((type) => type === 'resync').length)).toEqual([
+      2, 1, 1, 1, 1, 1, 1, 1,
+    ]);
+    // Preserve the explicit recovery/receipt-latency regression separately from
+    // normal entry. Each reconnect's pause/resume must reach all other viewers.
+    for (const page of result.pages.slice(1)) {
+      await roomAction(page, 'Resync game');
+      await expect(page.getByTestId('game-paused')).toHaveText('Running');
+      const version = await page.getByTestId('game-version').innerText();
+      for (const observer of result.pages) {
+        await expect(observer.getByTestId('game-version')).toHaveText(version);
+        await expect(observer.getByTestId('game-paused')).toHaveText('Running');
+      }
+    }
     for (const page of result.pages) {
       await expect(page.getByTestId('connection-status')).toHaveText('observing');
       await expect(page.getByTestId('game-paused')).toHaveText('Running');

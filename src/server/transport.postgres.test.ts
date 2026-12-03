@@ -1149,7 +1149,7 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
 
   for (const count of [2, 4, 8])
     await t.test(
-      `${count} seats start once from owner intent, retry canonically and receive private state-only resync`,
+      `${count} connected seats enter automatically after owner start, retry canonically and retain private resync`,
       async (t) => {
         const context = await fixture(t, count, 60000, undefined, false);
         const sockets = await Promise.all(
@@ -1159,6 +1159,10 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
         for (const socket of sockets) await message(socket, resync(lobbyId));
         const extra = await context.connect();
         await message(extra, resync(lobbyId));
+        const automatic: ServerMessage[][] = sockets.map(() => []);
+        sockets.forEach((socket, index) => {
+          socket.on('server-message', (value: ServerMessage) => automatic[index]!.push(value));
+        });
         const request = {
           protocolVersion: 1,
           requestId: randomUUID(),
@@ -1176,10 +1180,21 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
         }
         assert.equal(new Set(gameIds).size, 1);
         assert.deepEqual(duplicates.sort(), [false, true]);
-        for (const socket of sockets) {
-          const baseline = await message(socket, resync(lobbyId));
-          if (baseline.type !== 'state') assert.fail();
+        await until(async () => sockets.every((socket) => latestState.has(socket)));
+        for (const [index, socket] of sockets.entries()) {
+          const baseline = latestState.get(socket)!;
           assert.equal(baseline.view.head.gameId, gameIds[0]);
+          assert.equal(baseline.view.state?.own?.seatId, context.members[index]!.seatId);
+          assert.equal(baseline.view.state?.viewer.type, 'participant');
+          assert.equal(baseline.view.state?.deckCount, 36);
+          assert.equal(
+            automatic[index]!.some((value) => value.type === 'action'),
+            false,
+          );
+          // Explicit recovery resync still replaces the automatic baseline.
+          const recovered = await message(socket, resync(lobbyId));
+          if (recovered.type !== 'state') assert.fail();
+          assert.equal(recovered.view.head.gameId, gameIds[0]);
         }
         assert.deepEqual(await message(sockets[1]!, request), {
           protocolVersion: 1,
@@ -1202,6 +1217,33 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
         assert.equal((await context.host.read(lobbyId))!.snapshot.state!.deck.length, 36);
       },
     );
+
+  await t.test(
+    'a revoked pre-match subscriber receives no automatic match baseline or private observations',
+    async (t) => {
+      const context = await fixture(t, 2, 60000, undefined, false);
+      const sockets = await Promise.all([context.connect(), context.connect(1)]);
+      const lobbyId = context.members[0]!.lobbyId;
+      for (const socket of sockets) await message(socket, resync(lobbyId));
+      const received: ServerMessage[] = [];
+      sockets[1]!.on('server-message', (value: ServerMessage) => received.push(value));
+      assert.equal(await context.access.revoke(context.grants[1]!.token, context.now()), true);
+      const disconnected = once(sockets[1]!, 'disconnect');
+      const reply = await message(sockets[0]!, {
+        protocolVersion: 1,
+        requestId: randomUUID(),
+        intent: { type: 'start-match', lobbyId, expected: null },
+      });
+      if (reply.type !== 'match-start-ack' || reply.result.type !== 'started') assert.fail();
+      await disconnected;
+      assert.equal(
+        received.some((value) => value.type === 'state' || value.type === 'action'),
+        false,
+      );
+      const returned = context.client(context.grants[1]!.token);
+      await once(returned, 'connect_error');
+    },
+  );
 
   await t.test(
     'resync discards prepared chat history waiting for the host without disconnecting the participant',

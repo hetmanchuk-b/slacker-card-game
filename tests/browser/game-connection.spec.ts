@@ -77,7 +77,7 @@ function starts(page: Page) {
   });
   return messages;
 }
-test('real browser sockets attach, start, resync and show live suspension controls', async ({
+test('connected browsers enter a host-started match automatically and retain resync and suspension recovery', async ({
   page,
   browser,
   origin,
@@ -123,8 +123,9 @@ test('real browser sockets attach, start, resync and show live suspension contro
     await expect(
       page.getByRole('button', { name: 'Accept current agreements', exact: true }),
     ).toBeDisabled();
-    await member.getByRole('button', { name: 'Resync game', exact: true }).click();
+    // The nonowner receives its own authorized baseline without another request.
     await expect(member.getByTestId('game-id')).toHaveText(gameId);
+    await expect(member.getByTestId('connection-status')).toHaveText('observing');
     await nativeControls(member);
     await expect(member.getByTestId('game-paused')).toHaveText('Running');
     const version = await member.getByTestId('game-version').innerText();
@@ -233,8 +234,12 @@ test('a committed lost first-start acknowledgment is explicitly retried with the
     await Promise.all([accept(page), accept(member)]);
     await page.getByRole('button', { name: 'Connect game', exact: true }).click();
     await expect(page.getByTestId('connection-status')).toHaveText('attached');
+    await member.getByRole('button', { name: 'Connect game', exact: true }).click();
+    await expect(member.getByTestId('connection-status')).toHaveText('attached');
     await page.getByRole('button', { name: 'Attempt first start', exact: true }).click();
     await expect(page.getByTestId('connection-status')).toHaveText('uncertain');
+    await expect(member.getByTestId('game-id')).toHaveText(committed);
+    await expect(member.getByTestId('connection-status')).toHaveText('observing');
     await expect(page.getByTestId('game-id')).toHaveCount(0);
     await page.getByRole('button', { name: 'Connect game', exact: true }).click();
     await expect(page.getByTestId('game-id')).toHaveText(committed);
@@ -290,6 +295,8 @@ test('a not-ready first start never retries automatically when another member la
     await member.getByRole('button', { name: 'Join as a new guest' }).click();
     await expect(member.getByTestId('seat-id')).toBeVisible();
     await accept(page);
+    await member.getByRole('button', { name: 'Connect game', exact: true }).click();
+    await expect(member.getByTestId('connection-status')).toHaveText('attached');
     await page.getByRole('button', { name: 'Connect game', exact: true }).click();
     await expect(page.getByTestId('connection-status')).toHaveText('attached');
     await page.getByRole('button', { name: 'Attempt first start', exact: true }).click();
@@ -300,11 +307,16 @@ test('a not-ready first start never retries automatically when another member la
     ).toBeVisible();
     await expect(page.getByTestId('game-id')).toHaveCount(0);
     await accept(member);
+    await expect(member.getByTestId('game-id')).toHaveCount(0);
+    await expect(member.getByTestId('connection-status')).toHaveText('attached');
     expect(messages).toHaveLength(1);
     await page.getByRole('button', { name: 'Retry original first start', exact: true }).click();
     await expect(page.getByTestId('game-phase')).toHaveText('dealing');
     expect(messages).toHaveLength(2);
     expect(messages[1]).toEqual(messages[0]);
+    await expect(member.getByTestId('game-id')).toHaveText(
+      await page.getByTestId('game-id').innerText(),
+    );
   } finally {
     await other.close();
   }

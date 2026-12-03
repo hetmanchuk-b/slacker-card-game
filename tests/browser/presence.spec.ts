@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import { test } from './fixtures.ts';
-import { setup, initialRecipient } from './dealing-helpers.ts';
+import { setup, initialRecipient, nativeControls } from './dealing-helpers.ts';
 
 // Real HTTPS/authenticated transport/PostgreSQL with the runtime's real monotonic clock.
 // Exact 30000/30001 boundary remains covered by src/runtime/replacement.test.ts.
@@ -19,6 +19,7 @@ test('real multiple tabs and absences; return cancels replacement while nested g
     await tab.getByRole('button', { name: 'Restore my seat', exact: true }).click();
     await tab.getByRole('button', { name: 'Connect game', exact: true }).click();
     await expect(tab.getByTestId('game-phase')).toHaveText('dealing');
+    await nativeControls(tab);
     await pages[3]!.getByRole('button', { name: 'Disconnect game', exact: true }).click();
     await expect(pages[0]!.getByTestId(`presence-${ids[3]}`)).toContainText('Connected');
     await expect(pages[0]!.getByTestId('game-paused')).toHaveText('Running');

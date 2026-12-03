@@ -1386,26 +1386,28 @@ export class PenkyTransport {
         peer.detach = detach;
         peer.lobbyId = lobbyId;
       }
-      if (!binding.currentGameId) {
+      if (binding.currentGameId) {
+        const participant = await this.#options.host.withCurrent(
+          lobbyId,
+          binding.currentGameId,
+          (runtime) =>
+            runtime.observe(async (snapshot) =>
+              snapshot.state
+                ? snapshot.state.players.some((seat) => seat.id === binding.seatId)
+                : snapshot.connections.some((seat) => seat.seatId === binding.seatId),
+            ),
+        );
+        if (!this.#live(peer) || watch !== peer.watch) return;
+        if (!participant) {
+          this.#error(peer, 'unauthorized');
+          return;
+        }
+      } else {
+        // Preserve the no-baseline reply before any later committed start state.
+        // The lobby watch can wait without a game; each publication reauthorizes.
         this.#error(peer, 'unavailable');
-        return;
       }
       if (!this.#live(peer) || watch !== peer.watch) return;
-      const participant = await this.#options.host.withCurrent(
-        lobbyId,
-        binding.currentGameId,
-        (runtime) =>
-          runtime.observe(async (snapshot) =>
-            snapshot.state
-              ? snapshot.state.players.some((seat) => seat.id === binding.seatId)
-              : snapshot.connections.some((seat) => seat.seatId === binding.seatId),
-          ),
-      );
-      if (!this.#live(peer) || watch !== peer.watch) return;
-      if (!participant) {
-        this.#error(peer, 'unauthorized');
-        return;
-      }
       peer.seatId = binding.seatId;
       const stop = await this.#options.host.subscribeCommittedCapture(
         lobbyId,
@@ -1413,7 +1415,7 @@ export class PenkyTransport {
           if (watch === peer.watch) this.#publication(peer, notice);
         },
         () => this.#stop(peer),
-        binding.currentGameId,
+        binding.currentGameId ?? undefined,
       );
       if (!this.#live(peer) || watch !== peer.watch) stop();
       else peer.stopWatch = stop;

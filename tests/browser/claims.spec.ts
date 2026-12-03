@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { test } from './fixtures.ts';
+import { legacyChatTest as test } from './fixtures.ts';
 import { setup, initialRecipient, deal } from './dealing-helpers.ts';
 
 async function claim(page: Page, accused: string, key: string) {

@@ -148,7 +148,7 @@ for (const viewport of [
       await expect(buttons).toHaveCount(36);
       // Seed focus once outside the hand; all HUD/hand transitions use native Tab.
       await page.getByRole('button', { name: 'Room', exact: true }).focus();
-      for (const [index, name] of ['Room', 'Chat', 'Procedures', 'Controls', 'History'].entries()) {
+      for (const [index, name] of ['Room', 'Procedures', 'Controls', 'History'].entries()) {
         if (index > 0) await page.keyboard.press('Tab');
         const button = page.getByRole('button', { name, exact: true });
         await expect(button).toBeFocused();

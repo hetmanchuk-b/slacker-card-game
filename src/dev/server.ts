@@ -19,6 +19,8 @@ type Options = Readonly<{
   port?: number;
   /** Existing server clock seam for deterministic browser tests, never a client input. */
   now?: () => number;
+  /** Isolated retained-chat browser coverage only; CLI/default/production never enable this UI. */
+  retainedChatTestUi?: boolean;
 }>;
 
 /** Loopback-only development/test composition, not a production proxy mode.
@@ -99,6 +101,9 @@ export async function startBrowserDevServer(options: Options) {
       configFile: false,
       logLevel: 'error',
       clearScreen: false,
+      ...(options.retainedChatTestUi === true
+        ? { define: { 'import.meta.env.PENKY_RETAINED_CHAT_TEST_UI': 'true' } }
+        : {}),
       server: {
         middlewareMode: { server: front },
         host: '127.0.0.1',

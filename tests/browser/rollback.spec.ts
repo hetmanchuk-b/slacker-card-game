@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { test } from './fixtures.ts';
+import { legacyChatTest as test } from './fixtures.ts';
 import { setup } from './dealing-helpers.ts';
 
 test('real UI rollback: native cancel/focus, lost acknowledgment exact retry, null state, retained chat/fork and participant notice', async ({

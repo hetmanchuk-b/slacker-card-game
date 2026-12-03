@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import type { ConnectionState, GameConnection } from './game-connection.ts';
 import type { Vote } from './game-stream.ts';
 import { RemainingTime, useRemainingTime } from './RemainingTime.tsx';
+import { retainedChatTestUi } from './retained-chat-test-ui.ts';
 
 const feedback = (kind: string, status: ConnectionState['claimStatus']) =>
   ({
@@ -75,7 +76,7 @@ function ClaimForm({ client, connection, seatId, busy }: Props) {
           }}
         >
           <option value="spoken">Spoken episode</option>
-          <option value="chat">Retained chat message</option>
+          {retainedChatTestUi ? <option value="chat">Retained chat message</option> : null}
           <option value="action">Observed action</option>
         </select>
         {kind === 'spoken' ? (

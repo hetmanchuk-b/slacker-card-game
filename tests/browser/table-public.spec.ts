@@ -70,10 +70,8 @@ for (const count of [2, 4, 8]) {
           true,
         );
         const canvas = (await page.locator('.table-field canvas').boundingBox())!;
-        await page.getByRole('button', { name: 'Chat', exact: true }).click();
-        await expect(
-          page.getByRole('heading', { name: 'Retained lobby chat', exact: true }),
-        ).toBeVisible();
+        await page.getByRole('button', { name: 'Procedures', exact: true }).click();
+        await expect(page.getByLabel('Evidence type', { exact: true })).toBeVisible();
         expect(await page.locator('.table-field canvas').boundingBox()).toEqual(canvas);
         await page.getByRole('button', { name: 'Close panel', exact: true }).click();
         expect(fixture.commands).toHaveLength(0);

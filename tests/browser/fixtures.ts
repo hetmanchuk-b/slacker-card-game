@@ -8,7 +8,13 @@ const tls = {
   key: readFileSync(new URL('../../src/server/testing/localhost-key.pem', import.meta.url)),
   cert: readFileSync(new URL('../../src/server/testing/localhost-cert.pem', import.meta.url)),
 };
-export const test = base.extend<{ pool: Pool; origin: string; wall: { now: number } }>({
+export const test = base.extend<{
+  pool: Pool;
+  origin: string;
+  wall: { now: number };
+  retainedChatTestUi: boolean;
+}>({
+  retainedChatTestUi: [false, { option: true }],
   wall: async ({ browserName: _browserName }, use) => {
     await use({ now: Date.now() });
   },
@@ -27,8 +33,14 @@ export const test = base.extend<{ pool: Pool; origin: string; wall: { now: numbe
       await pool.end();
     }
   },
-  origin: async ({ wall, pool }, use) => {
-    const server = await startBrowserDevServer({ pool, tls, port: 0, now: () => wall.now });
+  origin: async ({ wall, pool, retainedChatTestUi }, use) => {
+    const server = await startBrowserDevServer({
+      pool,
+      tls,
+      port: 0,
+      now: () => wall.now,
+      retainedChatTestUi,
+    });
     try {
       await use(server.origin);
     } finally {
@@ -36,3 +48,7 @@ export const test = base.extend<{ pool: Pool; origin: string; wall: { now: numbe
     }
   },
 });
+
+// Retain the original chat/storage/privacy and Chat-specific shell regressions.
+// These opt-in tests are not evidence that Chat is available in the player MVP.
+export const legacyChatTest = test.extend({ retainedChatTestUi: true });

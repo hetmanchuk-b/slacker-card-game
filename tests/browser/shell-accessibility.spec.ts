@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Locator } from '@playwright/test';
-import { test } from './fixtures.ts';
+import { legacyChatTest as test } from './fixtures.ts';
 import { setupGraphical, initialRecipient } from './dealing-helpers.ts';
 
 // Scope: opaque sRGB HTML text on the opaque panel, not canvas/gradient/composited colors.

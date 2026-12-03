@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures.ts';
+import { legacyChatTest as test } from './fixtures.ts';
 
 // Real HTTPS/guest/database flow, not projected game-state fixtures.
 for (const width of [1280, 360]) {

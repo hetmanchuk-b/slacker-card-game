@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from './fixtures.ts';
+import { legacyChatTest as test } from './fixtures.ts';
 import { setupGraphical as setup, setup as nativeSetup, deal } from './dealing-helpers.ts';
 import { installScenario } from './play-fixture.ts';
 import { scenario, heart, club, spade } from '../../src/game/testing/scenarios.ts';

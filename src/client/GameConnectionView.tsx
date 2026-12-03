@@ -16,6 +16,7 @@ import { cardFaceArt } from './card-face-art.ts';
 import { PenaltyView } from './PenaltyView.tsx';
 import { PlayView } from './PlayView.tsx';
 import { LobbyChatView } from './LobbyChat.tsx';
+import { retainedChatTestUi } from './retained-chat-test-ui.ts';
 import { useCardDrag } from './use-card-drag.ts';
 import { GameFeedback } from './GameFeedback.tsx';
 import { GamePanels } from './GamePanels.tsx';
@@ -255,9 +256,11 @@ export function GameConnectionView({
           <button type="button" onClick={() => open('room')}>
             Room
           </button>
-          <button type="button" onClick={() => open('chat')}>
-            Chat
-          </button>
+          {retainedChatTestUi ? (
+            <button type="button" onClick={() => open('chat')}>
+              Chat
+            </button>
+          ) : null}
           <button type="button" onClick={() => open('procedures')}>
             Procedures
           </button>
@@ -513,9 +516,11 @@ export function GameConnectionView({
             onRespond={(id) => client.respondToPenalty(id)}
           />
         </section>
-        <section hidden={!show('chat')}>
-          <LobbyChatView client={client} connection={connection} busy={busy} />
-        </section>
+        {retainedChatTestUi ? (
+          <section hidden={!show('chat')}>
+            <LobbyChatView client={client} connection={connection} busy={busy} />
+          </section>
+        ) : null}
         <section hidden={!show('history')}>
           {membership.isOwner ? (
             <>

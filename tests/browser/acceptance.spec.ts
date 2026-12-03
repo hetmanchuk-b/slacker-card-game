@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { isDeepStrictEqual } from 'node:util';
 import type { Page } from '@playwright/test';
 import type { ClientMessage, ServerMessage } from '../../src/protocol/contracts.ts';
-import { test } from './fixtures.ts';
+import { legacyChatTest as test } from './fixtures.ts';
 import { GameStream } from '../../src/client/game-stream.ts';
 import { setup, initialRecipient } from './dealing-helpers.ts';
 

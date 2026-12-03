@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { test } from './fixtures.ts';
+import { legacyChatTest as test } from './fixtures.ts';
 import { setup } from './dealing-helpers.ts';
 import { io } from 'socket.io-client';
 import { readFileSync } from 'node:fs';

@@ -73,9 +73,33 @@ export function App() {
     inFlight.current = false;
   }
   const [authMessage, setAuthMessage] = useState('');
+  const [authError, setAuthError] = useState(false);
+  const [authMode, setAuthMode] = useState<'register' | 'login'>('login');
+  const [registeredName, setRegisteredName] = useState<string | null>(null);
+  const [checkingPlayer, setCheckingPlayer] = useState(true);
+  useEffect(() => {
+    const generation = identityGeneration.current;
+    const controller = new AbortController();
+    const client = new PlayerAuth({
+      fetch: (input, init) =>
+        fetch(input, {
+          ...init,
+          signal: AbortSignal.any([controller.signal, ...(init?.signal ? [init.signal] : [])]),
+        }),
+    });
+    void client.session().then((session) => {
+      if (controller.signal.aborted || generation !== identityGeneration.current) return;
+      setRegisteredName(session.type === 'registered' ? session.name : null);
+      if (session.type === 'error') {
+        setAuthError(true);
+        setAuthMessage('Player access could not be checked. Sign in to continue.');
+      }
+      setCheckingPlayer(false);
+    });
+    return () => controller.abort();
+  }, []);
   const [locator, setLocator] = useState(() => readLobbyLocator(window.location.hash));
   const [joinTarget, setJoinTarget] = useState(() => readLobbyLocator(window.location.hash) ?? '');
-  const [newGuest, setNewGuest] = useState(false);
   const [invalidTarget, setInvalidTarget] = useState(false);
   const [navigationWarning, setNavigationWarning] = useState(false);
   const targetInput = useRef<HTMLInputElement>(null);
@@ -101,10 +125,11 @@ export function App() {
   const secure = window.isSecureContext && window.location.protocol === 'https:';
   async function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!secure || identityStorageBlocked || inFlight.current) return;
+    if (!secure || identityStorageBlocked || inFlight.current || !registeredName) return;
     const generation = identityGeneration.current;
     const client = new LobbyCreation({
       fetch: beginHttp(),
+      allowGuestIssuance: false,
       storage: {
         getItem: (key) => window.sessionStorage.getItem(key),
         setItem: (key, value) => window.sessionStorage.setItem(key, value),
@@ -125,6 +150,10 @@ export function App() {
       }
     }
     if (generation !== identityGeneration.current) return;
+    if (next.type === 'error' && next.code === 'session-unavailable') {
+      requireSignIn();
+      return;
+    }
     setResult(next);
     try {
       setHasReference(window.sessionStorage.getItem(CREATION_REFERENCE) !== null);
@@ -135,7 +164,7 @@ export function App() {
   }
   async function join(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!secure || identityStorageBlocked || inFlight.current) return;
+    if (!secure || identityStorageBlocked || inFlight.current || !registeredName) return;
     const generation = identityGeneration.current;
     const membershipClient = new LobbyMembershipClient({
       fetch: beginHttp(),
@@ -153,11 +182,23 @@ export function App() {
     setAuthMessage('');
     setResult(null);
     setNavigationWarning(false);
-    const consent = newGuest;
-    setNewGuest(false); // Consent is one explicit fresh-entry attempt, never restored/retried automatically.
-    const next = await membershipClient.join(joinTarget, consent);
-    if (generation === identityGeneration.current) setResult(next);
+    const next = await membershipClient.join(joinTarget, false);
+    if (generation === identityGeneration.current) {
+      if (next.type === 'error' && next.code === 'session-unavailable') {
+        requireSignIn();
+        return;
+      }
+      setResult(next);
+    }
     finish(generation);
+  }
+  function requireSignIn() {
+    clearIdentityView();
+    setAuthMode('login');
+    setAuthError(true);
+    setAuthMessage(
+      'Your session ended. Sign in again to restore your seat. No replacement guest was created.',
+    );
   }
   function clearIdentityView() {
     requestAbort.current.abort();
@@ -165,9 +206,10 @@ export function App() {
     setRenderedGeneration(identityGeneration.current);
     inFlight.current = false;
     setBusy(false);
+    setRegisteredName(null);
+    setCheckingPlayer(false);
     setResult(null);
     setAtTable(false);
-    setNewGuest(false);
     setNavigationWarning(false);
     setHasReference(false);
   }
@@ -179,6 +221,8 @@ export function App() {
       )
         return;
       clearIdentityView();
+      setAuthMode('login');
+      setAuthError(false);
       setAuthMessage(
         'Player access changed in another tab. Log in or restore your seat explicitly.',
       );
@@ -196,6 +240,8 @@ export function App() {
     if (!secure || inFlight.current) return;
     // Fence old widgets/callbacks before any cookie-changing request, even a lost reply.
     clearIdentityView();
+    setAuthMode(mode === 'signout' ? 'login' : mode);
+    setAuthError(true);
     const generation = identityGeneration.current;
     const authFetch = beginHttp();
     const authClient = new PlayerAuth({ fetch: authFetch });
@@ -259,7 +305,22 @@ export function App() {
     if (generation !== identityGeneration.current) return;
     const next =
       mode === 'signout' ? await authClient.signOut() : await authClient.submit(mode, name, pin);
+    if (
+      generation === identityGeneration.current &&
+      next.type === 'success' &&
+      mode !== 'signout'
+    ) {
+      const session = await authClient.session();
+      if (generation !== identityGeneration.current) return;
+      if (session.type === 'registered') setRegisteredName(session.name);
+      else {
+        setAuthMessage('Authentication could not be confirmed. Sign in to continue.');
+        finish(generation);
+        return;
+      }
+    }
     if (generation === identityGeneration.current) {
+      setAuthError(next.type === 'error');
       setAuthMessage(
         next.type === 'success'
           ? mode === 'signout'
@@ -283,9 +344,16 @@ export function App() {
   const playerAccess = (
     <PlayerAccess
       key={`player:${renderedGeneration}`}
-      busy={busy}
+      busy={busy || checkingPlayer}
       secure={secure}
       message={authMessage}
+      error={authError}
+      mode={authMode}
+      onModeChange={(mode) => {
+        setAuthMode(mode);
+        setAuthMessage('');
+        setAuthError(false);
+      }}
       onAuth={authenticate}
     />
   );
@@ -298,6 +366,31 @@ export function App() {
     // Admission is an explicit workflow change, not a background panel update.
     if (lobbyId && seatId) placeTitle.current?.focus();
   }, [lobbyId, seatId]);
+  useEffect(() => {
+    if (registeredName) document.getElementById('welcome-title')?.focus();
+  }, [registeredName]);
+  const playerSession = (
+    <div className="player-session">
+      <span data-testid="registered-player">{registeredName}</span>
+      <button type="button" disabled={busy} onClick={() => void authenticate('signout', '', '')}>
+        Sign out
+      </button>
+    </div>
+  );
+  if (!registeredName)
+    return (
+      <div className="auth-entry">
+        <main className="auth-screen">
+          {checkingPlayer ? (
+            <p className="auth-checking" role="status">
+              Checking your session…
+            </p>
+          ) : (
+            playerAccess
+          )}
+        </main>
+      </div>
+    );
   return (
     <div className={atTable ? 'app at-table' : membership ? 'app in-room' : 'app'}>
       <header className="masthead" hidden={atTable}>
@@ -305,7 +398,7 @@ export function App() {
         <span>A place for your next game</span>
       </header>
       <main>
-        {!membership ? playerAccess : null}
+        {!membership ? playerSession : null}
         {identityStorageBlocked ? (
           <p role="alert" className="error">
             Site storage cannot safely separate player retry references. Allow storage before
@@ -315,10 +408,11 @@ export function App() {
         <details className="room-access" open={!membership} hidden={atTable}>
           <summary hidden={!membership}>Lobby access</summary>
           <section className="welcome" aria-labelledby="welcome-title">
-            <EntryTitle id="welcome-title">Create a lobby</EntryTitle>
+            <EntryTitle id="welcome-title" tabIndex={-1}>
+              Create a lobby
+            </EntryTitle>
             <p className="intro">
-              Start with a place at the table. Register or log in above to keep a named identity, or
-              continue as a guest.
+              Create a room or join your friends. Your player name and PIN keep your place.
             </p>
             <form
               action="/api/lobbies"
@@ -327,8 +421,7 @@ export function App() {
               onSubmit={create}
             >
               <p id="guest-warning" className="notice">
-                Keep this browser’s site data. Losing your guest session loses access to your seat
-                and owner controls.
+                Keep your player name, PIN and lobby link to restore your seat and owner controls.
               </p>
               <button
                 type="submit"
@@ -381,23 +474,8 @@ export function App() {
                   Use the exact reference or open a lobby link. Confirm with your original browser
                   session to restore your seat. A link is not a recovery credential.
                 </p>
-                <label className="consent">
-                  <input
-                    type="checkbox"
-                    name="newGuest"
-                    checked={newGuest}
-                    disabled={busy}
-                    onChange={(event) => setNewGuest(event.target.checked)}
-                  />
-                  Allow a new guest if no session exists. This creates a new identity, not recovery
-                  of a lost seat.
-                </label>
                 <button type="submit" disabled={busy || !secure || identityStorageBlocked}>
-                  {newGuest
-                    ? 'Join as a new guest'
-                    : locator === joinTarget
-                      ? 'Restore my seat'
-                      : 'Join lobby'}
+                  {locator === joinTarget ? 'Restore my seat' : 'Join lobby'}
                 </button>
               </form>
             </section>
@@ -442,7 +520,7 @@ export function App() {
               }}
               room={
                 <>
-                  {playerAccess}
+                  {playerSession}
                   <div className="seat" aria-hidden="true">
                     {membership.position + 1}
                   </div>

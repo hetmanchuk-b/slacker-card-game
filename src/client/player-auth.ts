@@ -7,6 +7,11 @@ export type AuthResult =
       code: 'invalid-input' | 'invalid-credentials' | 'conflict' | 'rate-limited' | 'unavailable';
     }>;
 
+export type PlayerSession =
+  | Readonly<{ type: 'registered'; name: string }>
+  | Readonly<{ type: 'anonymous' }>
+  | Extract<AuthResult, { type: 'error' }>;
+
 /** Secrets live only in the caller's form and this bounded HTTPS request. */
 export class PlayerAuth {
   readonly #fetch: typeof fetch;
@@ -18,6 +23,35 @@ export class PlayerAuth {
     const normalized = playerName(name);
     if (!normalized || !playerPin(pin)) return { type: 'error', code: 'invalid-input' };
     return this.#request(`/api/player/${mode}`, 'POST', JSON.stringify({ name: normalized, pin }));
+  }
+
+  async session(): Promise<PlayerSession> {
+    try {
+      const response = await this.#fetch('/api/player/session', {
+        method: 'POST',
+        credentials: 'same-origin',
+        redirect: 'error',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(15000),
+      });
+      if (response.status === 401) return { type: 'anonymous' };
+      if (response.status === 200) {
+        const value: unknown = await response.json();
+        if (
+          value &&
+          typeof value === 'object' &&
+          !Array.isArray(value) &&
+          Object.keys(value).length === 1 &&
+          'name' in value &&
+          typeof value.name === 'string' &&
+          playerName(value.name) === value.name
+        )
+          return { type: 'registered', name: value.name };
+      }
+    } catch {
+      /* Never reflect response/input diagnostics. */
+    }
+    return { type: 'error', code: 'unavailable' };
   }
 
   signOut(): Promise<AuthResult> {

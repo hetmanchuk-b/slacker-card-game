@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { ensureRegistered, openLobbyEntry, expectOnlySessionChecks } from './player-helpers.ts';
 import { fileURLToPath } from 'node:url';
 import { test } from './fixtures.ts';
 
@@ -7,7 +8,7 @@ test('a real HTTPS browser creates a lobby and receives only its own identity', 
   context,
   origin,
 }, testInfo) => {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await expect(page.getByRole('heading', { name: 'Create a lobby' })).toBeVisible();
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Your lobby' })).toBeVisible();
@@ -36,7 +37,7 @@ test('expired original sessions do not issue replacement credentials or replay c
   origin,
   wall,
 }) => {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Your lobby' })).toBeVisible();
   const original = (await context.cookies(origin)).find(
@@ -48,9 +49,10 @@ test('expired original sessions do not issue replacement credentials or replay c
     if (request.method() === 'POST') mutations.push(new URL(request.url()).pathname);
   });
   await page.reload();
-  await page.getByRole('button', { name: 'Resume lobby creation' }).click();
-  await expect(page.getByRole('alert')).toContainText('original guest session is unavailable');
-  expect(mutations).toEqual(['/api/guest/session/refresh']);
+  await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Resume lobby creation' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Create lobby', exact: true })).toHaveCount(0);
+  expectOnlySessionChecks(mutations);
   expect(
     (await context.cookies(origin)).find((cookie) => cookie.name === '__Host-penky_guest')
       ?.value === original.value,
@@ -75,7 +77,7 @@ test('a lost committed response resumes the original lobby after reload', async 
       await route.abort('failed');
     } else await route.continue();
   });
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('could not be confirmed');
   await page.reload();
@@ -91,7 +93,7 @@ test('independent browser contexts receive distinct cookies, lobbies and own sea
   browser,
   origin,
 }) => {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('lobby-id')).toBeVisible();
   const first = await page.getByTestId('lobby-id').innerText();
@@ -101,7 +103,7 @@ test('independent browser contexts receive distinct cookies, lobbies and own sea
   const other = await browser.newContext({ ignoreHTTPSErrors: true });
   try {
     const second = await other.newPage();
-    await second.goto(origin);
+    await openLobbyEntry(second, origin);
     await second.getByRole('button', { name: 'Create lobby', exact: true }).click();
     await expect(second.getByTestId('lobby-id')).toBeVisible();
     expect(await second.getByTestId('lobby-id').innerText()).not.toBe(first);
@@ -134,9 +136,15 @@ test('an invalid retained named cookie is never silently overwritten', async ({
       sameSite: 'Lax',
     },
   ]);
+  const posts: string[] = [];
+  page.on('request', (request) => {
+    if (request.method() === 'POST') posts.push(new URL(request.url()).pathname);
+  });
   await page.goto(origin);
-  await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
-  await expect(page.getByRole('alert')).toContainText('have not replaced it');
+  await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Create lobby', exact: true })).toHaveCount(0);
+  await expect(page.getByTestId('registered-player')).toHaveCount(0);
+  expectOnlySessionChecks(posts);
   expect(
     (await context.cookies(origin)).find((cookie) => cookie.name === '__Host-penky_guest')
       ?.value === invalid,
@@ -145,6 +153,7 @@ test('an invalid retained named cookie is never silently overwritten', async ({
 });
 
 test('blocked tab storage prevents an unrepeatable lobby request', async ({ page, origin }) => {
+  await ensureRegistered(page, origin);
   await page.addInitScript(() => {
     Object.defineProperty(window, 'sessionStorage', {
       get() {
@@ -154,21 +163,23 @@ test('blocked tab storage prevents an unrepeatable lobby request', async ({ page
   });
   const requests: string[] = [];
   page.on('request', (request) => {
-    if (new URL(request.url()).pathname.startsWith('/api/')) requests.push(request.url());
+    if (new URL(request.url()).pathname.startsWith('/api/'))
+      requests.push(new URL(request.url()).pathname);
   });
   await page.goto(origin);
   await expect(page.getByRole('button', { name: 'Create lobby', exact: true })).toBeDisabled();
   await expect(page.getByRole('alert')).toContainText(
     'cannot safely separate player retry references',
   );
-  expect(requests).toEqual([]);
+  // Cookie-only proof is read-only; no creation, auth mutation or guest issuance is safe here.
+  expectOnlySessionChecks(requests);
 });
 
 test('real rate-limit feedback retains the original creation reference', async ({
   page,
   origin,
 }) => {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('lobby-id')).toBeVisible();
   const original = await page.getByTestId('lobby-id').innerText();
@@ -209,9 +220,10 @@ test('keyboard creation works at a narrow viewport without horizontal overflow',
   origin,
 }, testInfo) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto(origin);
-  await page.keyboard.press('Tab');
-  await expect(page.getByText('Player access', { exact: true })).toBeFocused();
+  await openLobbyEntry(page, origin);
+  // Start at the first signed-in control, independently of admission heading autofocus.
+  await page.getByRole('button', { name: 'Sign out', exact: true }).focus();
+  await expect(page.getByRole('button', { name: 'Sign out', exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Create lobby', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');

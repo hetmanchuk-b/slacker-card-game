@@ -1,11 +1,41 @@
 import { expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import { test } from './fixtures.ts';
 import { setupGraphical, roomAction } from './dealing-helpers.ts';
+import { openLobbyEntry, registerInUi, signIn } from './player-helpers.ts';
 import { installScenario } from './play-fixture.ts';
 import { scenario, heart, spade, club } from '../../src/game/testing/scenarios.ts';
 
 const uniqueName = () => `Player-${randomUUID().slice(0, 16)}`;
+const submit = (page: Page, mode: 'register' | 'login') =>
+  page
+    .getByRole('form', { name: mode === 'register' ? 'Create your account' : 'Welcome back' })
+    .getByRole('button', { name: mode === 'register' ? 'Create account' : 'Sign in', exact: true })
+    .click();
+
+/** Existing guest/public HTTP contracts model an old installation's retained seat;
+ * no private identity row or trusted membership is injected into the new UI. */
+async function legacyGuestLobby(page: Page, origin: string) {
+  const issued = await page.request.post(`${origin}/api/guest/session`, {
+    headers: { Origin: origin },
+  });
+  expect(issued.status()).toBe(204);
+  const requestId = randomUUID();
+  const response = await page.request.post(`${origin}/api/lobbies`, {
+    headers: { Origin: origin },
+    data: { requestId },
+  });
+  expect(response.status()).toBe(200);
+  const member = (await response.json()) as { lobbyId: string; seatId: string };
+  await page.goto(`${origin}/#lobby=${encodeURIComponent(member.lobbyId)}`);
+  const reference = JSON.stringify({ version: 1, requestId });
+  await page.evaluate(
+    (value) => sessionStorage.setItem('penky.lobby-creation.v1', value),
+    reference,
+  );
+  return { ...member, reference };
+}
 
 for (const count of [2, 4, 8]) {
   test(`${count}-seat named table: public names, safe layout and reconnect`, async ({
@@ -16,12 +46,8 @@ for (const count of [2, 4, 8]) {
     test.setTimeout(180000);
     const suffix = randomUUID().slice(0, 8);
     const names = Array.from({ length: count }, (_, i) =>
-      `${i === 0 ? '<b>Élodie</b>' : i === 1 ? '🂡'.repeat(12) : 'W'.repeat(12)}-${i}-${suffix}`.padEnd(
-        32,
-        'W',
-      ),
+      `${i === 0 ? '<b>Élodie</b>' : 'W'.repeat(12)}-${i}-${suffix}`.padEnd(32, 'W'),
     );
-    // Emoji use two UTF-16 units but one code point; every name is exactly 32 code points.
     names[1] = '🂡'.repeat(21) + `-${suffix}-1`;
     let index = 0;
     const { pages, contexts } = await setupGraphical(
@@ -31,24 +57,18 @@ for (const count of [2, 4, 8]) {
       count,
       async (page) => {
         await page.goto(origin);
-        await page.getByText('Player access', { exact: true }).click();
-        await page.getByRole('button', { name: 'Register instead', exact: true }).click();
-        await page.getByLabel('Player name (required)').fill(names[index++]!);
-        await page.getByLabel('PIN (required)').fill(index % 2 ? '123456' : '012345678901');
-        await page.getByRole('button', { name: 'Register player', exact: true }).click();
-        await expect(page.getByTestId('auth-status')).toContainText('Registered');
+        const player = names[index++]!;
+        await registerInUi(page, player, index % 2 ? '123456' : '012345678901');
       },
       true,
     );
     try {
       const page = pages[0]!;
-      // Real HTTPS/DB/socket projection first; later card geometry uses the existing explicit wire fixture.
-      for (const p of pages) {
+      for (const p of pages)
         for (let i = 0; i < count; i++)
           await expect(p.getByTestId('table-seat').nth(i).locator('.table-player-name')).toHaveText(
             names[i]!,
           );
-      }
       const ranks = [6, 7, 8, 9, 10, 11, 12, 13] as const;
       await installScenario(
         pages,
@@ -129,12 +149,7 @@ test('named login from another browser restores the owner and revokes the old li
   const name = uniqueName();
   const { pages, contexts } = await setupGraphical(browser, origin, wall, 2, async (page) => {
     await page.goto(origin);
-    await page.getByText('Player access', { exact: true }).click();
-    await page.getByRole('button', { name: 'Register instead', exact: true }).click();
-    await page.getByLabel('Player name (required)').fill(name);
-    await page.getByLabel('PIN (required)').fill('111111');
-    await page.getByRole('button', { name: 'Register player', exact: true }).click();
-    await expect(page.getByTestId('auth-status')).toContainText('Registered');
+    await registerInUi(page, name, '111111');
   });
   const returning = await browser.newContext({ ignoreHTTPSErrors: true });
   try {
@@ -144,11 +159,7 @@ test('named login from another browser restores the owner and revokes the old li
     const game = await owner.getByTestId('game-id').innerText();
     const page = await returning.newPage();
     await page.goto(`${origin}/#lobby=${encodeURIComponent(lobby)}`);
-    await page.getByText('Player access', { exact: true }).click();
-    await page.getByLabel('Player name (required)').fill(name.toUpperCase());
-    await page.getByLabel('PIN (required)').fill('111111');
-    await page.getByRole('button', { name: 'Log in', exact: true }).click();
-    await expect(page.getByTestId('auth-status')).toContainText('Logged in');
+    await signIn(page, name.toUpperCase(), '111111');
     await expect(owner.getByTestId('table-seat')).toHaveCount(0);
     await expect(owner.getByTestId('table-private-hand')).toHaveCount(0);
     await page.getByRole('button', { name: 'Restore my seat', exact: true }).click();
@@ -178,32 +189,31 @@ test('auth fields support Unicode code points, numeric PIN text, keyboard submis
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '200%';
   });
-  await page.getByText('Player access', { exact: true }).press('Space');
-  await page.getByRole('button', { name: 'Register instead', exact: true }).click();
+  await page.getByRole('button', { name: 'Create account', exact: true }).click();
   const name = page.getByLabel('Player name (required)');
-  const pin = page.getByLabel('PIN (required)');
+  const pin = page.getByLabel('PIN (required)', { exact: true });
   await name.fill('🂡'.repeat(33));
   await pin.fill('000000');
-  await page.getByRole('button', { name: 'Register player', exact: true }).click();
+  await page.getByLabel('Confirm PIN (required)').fill('000000');
+  await submit(page, 'register');
   await expect(name).toBeFocused();
   await expect(name).toHaveAttribute('aria-invalid', 'true');
   await name.fill('🂡'.repeat(23) + randomUUID().slice(0, 9));
-  await expect(name).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(name).toHaveAttribute('aria-invalid', 'false');
   await pin.fill('00000');
-  await page.getByRole('button', { name: 'Register player', exact: true }).click();
+  await submit(page, 'register');
   await expect(pin).toBeFocused();
   await pin.fill('0000000');
+  await page.getByLabel('Confirm PIN (required)').fill('0000000');
   await pin.press('Enter');
-  await expect(page.getByTestId('auth-status')).toContainText('Registered');
-  await expect(page.getByTestId('auth-status')).toBeFocused();
-  await expect(pin).toHaveValue('');
+  await expect(page.getByTestId('registered-player')).toBeVisible();
+  await expect(page.getByLabel('PIN (required)', { exact: true })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.getByText('Player access', { exact: true }).scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await page.screenshot({ path: info.outputPath('player-access-320-text200.png') });
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '100%';
   });
-  await page.getByText('Player access', { exact: true }).scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath('player-access-320.png') });
 });
 
@@ -212,11 +222,12 @@ test('cross-tab sign-out fences a pending creation before it can continue under 
   context,
   origin,
 }) => {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('seat-id')).toBeVisible();
   const other = await context.newPage();
   await other.goto(origin);
+  await expect(other.getByTestId('registered-player')).toBeVisible();
   let release!: () => void;
   const held = new Promise<void>((resolve) => {
     release = resolve;
@@ -237,20 +248,22 @@ test('cross-tab sign-out fences a pending creation before it can continue under 
   });
   await other.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await started;
-  await page.getByText('Player access', { exact: true }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page.getByTestId('auth-status')).toContainText('Signed out');
   await expect(other.getByTestId('auth-status')).toContainText('another tab');
   release();
-  await expect(other.getByRole('button', { name: 'Create lobby', exact: true })).toBeEnabled();
+  await expect(
+    other
+      .getByRole('form', { name: 'Welcome back' })
+      .getByRole('button', { name: 'Sign in', exact: true }),
+  ).toBeEnabled();
   expect(posts).toEqual(['/api/guest/session/refresh']);
   await expect(other.getByTestId('seat-id')).toHaveCount(0);
   expect(await other.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1'))).toBeNull();
-  // An idle tab must reset drafts on every boundary, not just its first notification.
-  await other.getByLabel('PIN (required)').fill('999999');
-  await page.getByRole('button', { name: 'Sign out', exact: true }).click();
-  await expect(page.getByTestId('auth-status')).toContainText('Signed out');
-  await expect(other.getByLabel('PIN (required)')).toHaveValue('');
+  await other.getByLabel('PIN (required)', { exact: true }).fill('999999');
+  // An idle tab must clear new drafts on a repeated sign-out boundary too.
+  await page.getByRole('button', { name: 'Sign out of this browser', exact: true }).click();
+  await expect(other.getByLabel('PIN (required)', { exact: true })).toHaveValue('');
 });
 
 test('a boundary releases a pending child workflow without reviving its old membership', async ({
@@ -258,7 +271,7 @@ test('a boundary releases a pending child workflow without reviving its old memb
   context,
   origin,
 }) => {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('seat-id')).toBeVisible();
   let release!: () => void;
@@ -279,13 +292,17 @@ test('a boundary releases a pending child workflow without reviving its old memb
   await started;
   const other = await context.newPage();
   await other.goto(origin);
-  await other.getByText('Player access', { exact: true }).click();
+  await expect(other.getByTestId('registered-player')).toBeVisible();
   await other.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(other.getByTestId('auth-status')).toContainText('Signed out');
   release();
-  await expect(page.getByRole('button', { name: 'Log in', exact: true })).toBeEnabled();
+  await expect(
+    page
+      .getByRole('form', { name: 'Welcome back' })
+      .getByRole('button', { name: 'Sign in', exact: true }),
+  ).toBeEnabled();
   await expect(page.getByTestId('seat-id')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Create lobby', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Create lobby', exact: true })).toHaveCount(0);
 });
 
 test('cookie-less registration invalidates a lost guest creation reference instead of retargeting it', async ({
@@ -293,25 +310,19 @@ test('cookie-less registration invalidates a lost guest creation reference inste
   context,
   origin,
 }) => {
-  await page.goto(origin);
-  await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
-  const original = await page.getByTestId('lobby-id').innerText();
+  const original = await legacyGuestLobby(page, origin);
   expect(
     await page.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1')),
   ).not.toBeNull();
   await context.clearCookies();
-  await page.getByText('Player access', { exact: true }).click();
-  await page.getByRole('button', { name: 'Register instead', exact: true }).click();
-  await page.getByLabel('Player name (required)').fill(uniqueName());
-  await page.getByLabel('PIN (required)').fill('000000');
-  await page.getByRole('button', { name: 'Register player', exact: true }).click();
-  await expect(page.getByTestId('auth-status')).toContainText('Registered');
+  await page.reload();
+  await registerInUi(page, uniqueName(), '000000');
   expect(await page.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1'))).toBeNull();
   await expect(
     page.getByRole('button', { name: 'Resume lobby creation', exact: true }),
   ).toHaveCount(0);
   await page.getByRole('button', { name: 'Restore my seat', exact: true }).click();
-  await expect(page.getByTestId('lobby-id')).toHaveText(original);
+  await expect(page.getByTestId('lobby-id')).toHaveText(original.lobbyId);
   await expect(page.getByTestId('seat-role')).toHaveText('Member');
   await expect(page.getByTestId('seat-number')).toHaveText('2');
 });
@@ -322,19 +333,13 @@ test('cross-tab sign-out aborts an obsolete pending login before it can install 
   origin,
 }) => {
   await page.goto(origin);
-  await page.getByText('Player access', { exact: true }).click();
-  await page.getByRole('button', { name: 'Register instead', exact: true }).click();
   const name = uniqueName();
-  await page.getByLabel('Player name (required)').fill(name);
-  await page.getByLabel('PIN (required)').fill('000000');
-  await page.getByRole('button', { name: 'Register player', exact: true }).click();
-  await expect(page.getByTestId('auth-status')).toContainText('Registered');
+  await registerInUi(page, name, '000000');
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page.getByTestId('auth-status')).toContainText('Signed out');
   const other = await context.newPage();
   await other.goto(origin);
-  await other.getByText('Player access', { exact: true }).click();
-  await other.getByLabel('PIN (required)').fill('999999');
+  await other.getByLabel('PIN (required)', { exact: true }).fill('999999');
   let release!: () => void;
   const held = new Promise<void>((resolve) => {
     release = resolve;
@@ -349,17 +354,19 @@ test('cross-tab sign-out aborts an obsolete pending login before it can install 
     await route.continue().catch(() => {});
   });
   await page.getByLabel('Player name (required)').fill(name);
-  await page.getByLabel('PIN (required)').fill('000000');
-  await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  await page.getByLabel('PIN (required)', { exact: true }).fill('000000');
+  await submit(page, 'login');
   await started;
-  await expect(other.getByLabel('PIN (required)')).toHaveValue('');
-  if (!(await other.getByRole('button', { name: 'Sign out', exact: true }).isVisible()))
-    await other.getByText('Player access', { exact: true }).click();
-  await other.getByRole('button', { name: 'Sign out', exact: true }).click();
+  await expect(other.getByLabel('PIN (required)', { exact: true })).toHaveValue('');
+  await other.getByRole('button', { name: 'Sign out of this browser', exact: true }).click();
   await expect(other.getByTestId('auth-status')).toContainText('Signed out');
   release();
   await expect(page.getByTestId('auth-status')).toContainText('another tab');
-  await expect(page.getByRole('button', { name: 'Log in', exact: true })).toBeEnabled();
+  await expect(
+    page
+      .getByRole('form', { name: 'Welcome back' })
+      .getByRole('button', { name: 'Sign in', exact: true }),
+  ).toBeEnabled();
   expect((await context.cookies()).length).toBe(0);
 });
 
@@ -367,14 +374,12 @@ test('lost committed registration reply never auto-retries or restores private m
   page,
   origin,
 }) => {
-  await page.goto(origin);
-  await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
-  const seat = await page.getByTestId('seat-id').innerText();
-  await page.getByText('Player access', { exact: true }).click();
-  await page.getByRole('button', { name: 'Register instead', exact: true }).click();
+  const original = await legacyGuestLobby(page, origin);
   const name = uniqueName();
+  await page.getByRole('button', { name: 'Create account', exact: true }).click();
   await page.getByLabel('Player name (required)').fill(name);
-  await page.getByLabel('PIN (required)').fill('123456789012');
+  await page.getByLabel('PIN (required)', { exact: true }).fill('123456789012');
+  await page.getByLabel('Confirm PIN (required)').fill('123456789012');
   let requests = 0;
   await page.route('**/api/player/register', async (route) => {
     requests++;
@@ -382,22 +387,20 @@ test('lost committed registration reply never auto-retries or restores private m
     expect(response.status()).toBe(204);
     await route.abort('failed');
   });
-  await page.getByRole('button', { name: 'Register player', exact: true }).click();
+  await submit(page, 'register');
   await expect(page.getByTestId('auth-status')).toContainText('could not be confirmed');
   await expect(page.getByTestId('seat-id')).toHaveCount(0);
-  await expect(page.getByLabel('PIN (required)')).toHaveValue('');
+  await expect(page.getByLabel('PIN (required)', { exact: true })).toHaveValue('');
   expect(requests).toBe(1);
   const stored = await page.evaluate(() =>
     JSON.stringify([Object.entries(sessionStorage), Object.entries(localStorage)]),
   );
   expect(stored).not.toContain('123456789012');
   expect(stored).not.toContain(name);
-  await page.getByLabel('Player name (required)').fill(name);
-  await page.getByLabel('PIN (required)').fill('123456789012');
-  await page.getByRole('button', { name: 'Log in', exact: true }).click();
-  await expect(page.getByTestId('auth-status')).toContainText('Logged in');
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await signIn(page, name, '123456789012');
   await page.getByRole('button', { name: 'Restore my seat', exact: true }).click();
-  await expect(page.getByTestId('seat-id')).toHaveText(seat);
+  await expect(page.getByTestId('seat-id')).toHaveText(original.seatId);
   await expect(page.getByTestId('seat-role')).toHaveText('Owner');
 });
 
@@ -406,54 +409,48 @@ test('registration binds a guest owner and returning login restores the same sea
   context,
   origin,
 }) => {
-  await page.goto(origin);
-  await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
-  const seat = await page.getByTestId('seat-id').innerText();
-  const lobby = await page.getByTestId('lobby-id').innerText();
-  const reference = await page.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1'));
-  await page.getByText('Player access', { exact: true }).click();
-  await page.getByRole('button', { name: 'Register instead', exact: true }).click();
+  const original = await legacyGuestLobby(page, origin);
   const name = uniqueName();
-  await page.getByLabel('Player name (required)').fill(name);
-  await page.getByLabel('PIN (required)').fill('000000');
-  await expect(page.getByLabel('PIN (required)')).toHaveAttribute('autocomplete', 'new-password');
+  await page.getByRole('button', { name: 'Create account', exact: true }).click();
+  await expect(page.getByLabel('PIN (required)', { exact: true })).toHaveAttribute(
+    'autocomplete',
+    'new-password',
+  );
   await expect(
     page.getByText('Forgotten PINs cannot be recovered in the MVP.', { exact: true }),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Register player', exact: true }).click();
-  await expect(page.getByTestId('auth-status')).toContainText('Registered');
-  await expect(page.getByLabel('PIN (required)')).toHaveValue('');
+  await page.getByLabel('Player name (required)').fill(name);
+  await page.getByLabel('PIN (required)', { exact: true }).fill('000000');
+  await page.getByLabel('Confirm PIN (required)').fill('000000');
+  await submit(page, 'register');
+  await expect(page.getByTestId('registered-player')).toHaveText(name);
   await expect(page.getByTestId('seat-id')).toHaveCount(0);
   expect(await page.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1'))).toBe(
-    reference,
+    original.reference,
   );
-  await page.getByLabel('Player name (required)').fill(name);
-  await page.getByLabel('PIN (required)').fill('000000');
-  await page.getByRole('button', { name: 'Log in', exact: true }).click();
-  await expect(page.getByTestId('auth-status')).toContainText('Logged in');
+  // Reload proves a registered session, not a mount-time create/join retry.
+  await page.reload();
+  await expect(page.getByTestId('registered-player')).toHaveText(name);
+  await expect(page.getByTestId('seat-id')).toHaveCount(0);
   expect(await page.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1'))).toBe(
-    reference,
+    original.reference,
   );
   await page.getByRole('button', { name: 'Restore my seat', exact: true }).click();
-  await expect(page.getByTestId('seat-id')).toHaveText(seat);
+  await expect(page.getByTestId('seat-id')).toHaveText(original.seatId);
   await expect(page.getByTestId('seat-role')).toHaveText('Owner');
-  await page.getByText('Player access', { exact: true }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page.getByTestId('auth-status')).toContainText('Signed out');
   await expect(page.getByTestId('seat-id')).toHaveCount(0);
   expect((await context.cookies()).length).toBe(0);
   expect(await page.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1'))).toBeNull();
-  await page.getByLabel('Player name (required)').fill(name.toLowerCase());
-  await page.getByLabel('PIN (required)').fill('000000');
-  await expect(page.getByLabel('PIN (required)')).toHaveAttribute(
+  await expect(page.getByLabel('PIN (required)', { exact: true })).toHaveAttribute(
     'autocomplete',
     'current-password',
   );
-  await page.getByRole('button', { name: 'Log in', exact: true }).click();
-  await expect(page.getByTestId('auth-status')).toContainText('Logged in');
+  await signIn(page, name.toLowerCase(), '000000');
   await expect(page.getByTestId('seat-id')).toHaveCount(0);
   await page.getByRole('button', { name: 'Restore my seat', exact: true }).click();
-  await expect(page.getByTestId('lobby-id')).toHaveText(lobby);
-  await expect(page.getByTestId('seat-id')).toHaveText(seat);
+  await expect(page.getByTestId('lobby-id')).toHaveText(original.lobbyId);
+  await expect(page.getByTestId('seat-id')).toHaveText(original.seatId);
   await expect(page.getByTestId('seat-role')).toHaveText('Owner');
 });

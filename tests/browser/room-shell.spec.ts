@@ -1,7 +1,8 @@
 import { expect } from '@playwright/test';
+import { ensureRegistered, openLobbyEntry } from './player-helpers.ts';
 import { legacyChatTest as test } from './fixtures.ts';
 
-// Real HTTPS/guest/database flow, not projected game-state fixtures.
+// Real HTTPS/registered-player/database flow, not projected game-state fixtures.
 for (const width of [1280, 360]) {
   test(`room creation/join stays coherent, preserves drafts and enters a real match at ${width}px`, async ({
     page,
@@ -14,7 +15,7 @@ for (const width of [1280, 360]) {
     page.on('request', (request) => {
       if (request.method() === 'POST') mutations.push(new URL(request.url()).pathname);
     });
-    await page.goto(origin);
+    await openLobbyEntry(page, origin);
     await page.screenshot({ path: info.outputPath(`entry-${width}.png`) });
     await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
     await expect(page.getByTestId('lobby-id')).toBeVisible();
@@ -106,9 +107,10 @@ for (const width of [1280, 360]) {
     });
     try {
       const friend = await friendContext.newPage();
+      await ensureRegistered(friend, origin);
       await friend.goto(`${origin}#lobby=${encodeURIComponent(lobbyId)}`);
-      await friend.getByRole('checkbox').check();
-      await friend.getByRole('button', { name: 'Join as a new guest', exact: true }).click();
+      await expect(friend.getByTestId('registered-player')).toBeVisible();
+      await friend.getByRole('button', { name: 'Restore my seat', exact: true }).click();
       await expect(friend.getByTestId('seat-role')).toHaveText('Member');
       await expect(friend.getByRole('heading', { name: 'Your lobby', exact: true })).toBeFocused();
       await expect(
@@ -163,7 +165,7 @@ test('confirmed admission keeps an address-save warning visible outside collapse
       throw new DOMException('Fixture address write denied', 'SecurityError');
     };
   });
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('lobby-id')).toBeVisible();
   await expect(page.getByRole('alert')).toContainText('address could not be saved');

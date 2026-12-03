@@ -79,6 +79,10 @@ for (const count of [3, 4, 5, 6, 7, 8]) {
       const page = pages[0]!;
       await expect(page.getByTestId('table-seat').filter({ hasText: 'Turn' })).toHaveCount(0);
       const ranks = [6, 7, 8, 9, 10, 11, 12, 13] as const;
+      // Registered bootstrap plus the fixture's per-seat reload/restore can exhaust
+      // the real direct-IP HTTP window at six seats. Advance the injected auth wall
+      // before that separate fixture phase; never enlarge production limits or skip restores.
+      wall.now += 60001;
       const fixture = await installScenario(
         pages,
         scenario({

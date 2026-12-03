@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { openLobbyEntry } from './player-helpers.ts';
 import { test } from './fixtures.ts';
 import { setup } from './dealing-helpers.ts';
 import { finishThroughSeats } from './successor-helpers.ts';
@@ -80,12 +81,11 @@ test('real HTTPS/PG successor: Node-seat finished precondition; UI consent/new m
     contexts.push(context);
     const newcomer = await context.newPage();
     pages.push(newcomer);
-    await newcomer.goto(origin);
+    await openLobbyEntry(newcomer, origin);
     await newcomer
       .getByLabel('Lobby reference (required)')
       .fill(await owner.getByTestId('lobby-id').innerText());
-    await newcomer.getByRole('checkbox').check();
-    await newcomer.getByRole('button', { name: 'Join as a new guest' }).click();
+    await newcomer.getByRole('button', { name: 'Join lobby' }).click();
     await expect(newcomer.getByTestId('seat-id')).toBeVisible();
     await refresh();
     const joinedEpoch = await owner.getByTestId('agreements-epoch').innerText();

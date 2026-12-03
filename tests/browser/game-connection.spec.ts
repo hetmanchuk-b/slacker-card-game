@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { openLobbyEntry } from './player-helpers.ts';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
 import { nativeControls } from './dealing-helpers.ts';
@@ -84,17 +85,16 @@ test('connected browsers enter a host-started match automatically and retain res
 }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const messages = starts(page);
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('lobby-id')).toBeVisible();
   const lobbyId = await page.getByTestId('lobby-id').innerText();
   const other = await browser.newContext({ ignoreHTTPSErrors: true });
   try {
     const member = await other.newPage();
-    await member.goto(origin);
+    await openLobbyEntry(member, origin);
     await member.getByLabel('Lobby reference (required)').fill(lobbyId);
-    await member.getByRole('checkbox').check();
-    await member.getByRole('button', { name: 'Join as a new guest' }).click();
+    await member.getByRole('button', { name: 'Join lobby' }).click();
     await expect(member.getByTestId('seat-role')).toHaveText('Member');
     await Promise.all([accept(page), accept(member)]);
     await page.getByRole('button', { name: 'Connect game', exact: true }).click();
@@ -219,17 +219,16 @@ test('a committed lost first-start acknowledgment is explicitly retried with the
     });
   });
   const messages = starts(page);
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('lobby-id')).toBeVisible();
   const lobbyId = await page.getByTestId('lobby-id').innerText();
   const other = await browser.newContext({ ignoreHTTPSErrors: true });
   try {
     const member = await other.newPage();
-    await member.goto(origin);
+    await openLobbyEntry(member, origin);
     await member.getByLabel('Lobby reference (required)').fill(lobbyId);
-    await member.getByRole('checkbox').check();
-    await member.getByRole('button', { name: 'Join as a new guest' }).click();
+    await member.getByRole('button', { name: 'Join lobby' }).click();
     await expect(member.getByTestId('seat-id')).toBeVisible();
     await Promise.all([accept(page), accept(member)]);
     await page.getByRole('button', { name: 'Connect game', exact: true }).click();
@@ -266,7 +265,7 @@ test('suppressing real transport nonce receipts disconnects the browser rather t
       else server.send(frame);
     });
   });
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('seat-id')).toBeVisible();
   await page.getByRole('button', { name: 'Connect game', exact: true }).click();
@@ -282,17 +281,16 @@ test('a not-ready first start never retries automatically when another member la
   origin,
 }) => {
   const messages = starts(page);
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('lobby-id')).toBeVisible();
   const lobbyId = await page.getByTestId('lobby-id').innerText();
   const other = await browser.newContext({ ignoreHTTPSErrors: true });
   try {
     const member = await other.newPage();
-    await member.goto(origin);
+    await openLobbyEntry(member, origin);
     await member.getByLabel('Lobby reference (required)').fill(lobbyId);
-    await member.getByRole('checkbox').check();
-    await member.getByRole('button', { name: 'Join as a new guest' }).click();
+    await member.getByRole('button', { name: 'Join lobby' }).click();
     await expect(member.getByTestId('seat-id')).toBeVisible();
     await accept(page);
     await member.getByRole('button', { name: 'Connect game', exact: true }).click();
@@ -328,17 +326,16 @@ test('expired socket credentials clear the baseline and reconnect never issues a
   origin,
   wall,
 }) => {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('lobby-id')).toBeVisible();
   const lobbyId = await page.getByTestId('lobby-id').innerText();
   const other = await browser.newContext({ ignoreHTTPSErrors: true });
   try {
     const member = await other.newPage();
-    await member.goto(origin);
+    await openLobbyEntry(member, origin);
     await member.getByLabel('Lobby reference (required)').fill(lobbyId);
-    await member.getByRole('checkbox').check();
-    await member.getByRole('button', { name: 'Join as a new guest' }).click();
+    await member.getByRole('button', { name: 'Join lobby' }).click();
     await expect(member.getByTestId('seat-id')).toBeVisible();
     await Promise.all([accept(page), accept(member)]);
     await page.getByRole('button', { name: 'Connect game', exact: true }).click();
@@ -365,7 +362,7 @@ test('the verified HTTPS and WSS proxy preserves exact Origin rejection', async 
   page,
   origin,
 }) => {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('seat-id')).toBeVisible();
   const guest = (await page.context().cookies(origin)).find(

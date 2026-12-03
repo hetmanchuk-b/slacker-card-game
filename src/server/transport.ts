@@ -434,8 +434,13 @@ export class PenkyTransport {
       const issue = req.url === '/api/guest/session' && req.method === 'POST';
       const refresh = req.url === '/api/guest/session/refresh' && req.method === 'POST';
       const revoke = req.url === '/api/guest/session' && req.method === 'DELETE';
-      if (!issue && !refresh && !revoke) {
-        fail(req.url?.startsWith('/api/guest/session') ? 405 : 404);
+      const playerSession = req.url === '/api/player/session' && req.method === 'POST';
+      if (!issue && !refresh && !revoke && !playerSession) {
+        fail(
+          req.url?.startsWith('/api/guest/session') || req.url === '/api/player/session'
+            ? 405
+            : 404,
+        );
         return;
       }
       // These endpoints accept no fields. Never deserialize arbitrary JSON or
@@ -453,6 +458,16 @@ export class PenkyTransport {
         }
       }
       const token = readGuestCookie(req.headers.cookie);
+      if (playerSession) {
+        const player = await this.#options.access.registeredPlayer(token, this.#now());
+        if (!player) {
+          fail(401);
+          return;
+        }
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify({ name: player.name }));
+        return;
+      }
       if (issue) {
         if (
           req.headers.cookie

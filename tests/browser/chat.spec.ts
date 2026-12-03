@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { openLobbyEntry } from './player-helpers.ts';
 import type { Page } from '@playwright/test';
 import { legacyChatTest as test } from './fixtures.ts';
 import { setup } from './dealing-helpers.ts';
@@ -7,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import type { ServerMessage } from '../../src/protocol/contracts.ts';
 async function create(page: Page, origin: string) {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('lobby-id')).toBeVisible();
   await page.getByRole('button', { name: 'Connect game', exact: true }).click();

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
+import { openLobbyEntry } from './player-helpers.ts';
 import { watchBootstrap } from './bootstrap-diagnostics.ts';
 import type { Browser, BrowserContext, Page } from '@playwright/test';
 
@@ -26,15 +27,14 @@ export async function setup(
       diagnostics.push(watchBootstrap(page));
       await page.clock.install();
       if (index === 0 || prepareEach) await prepare?.(page);
-      await page.goto(origin);
+      await openLobbyEntry(page, origin);
       if (index === 0) {
         await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
         await expect(page.getByTestId('lobby-id')).toBeVisible();
         lobbyId = await page.getByTestId('lobby-id').innerText();
       } else {
         await page.getByLabel('Lobby reference (required)').fill(lobbyId);
-        await page.getByRole('checkbox').check();
-        await page.getByRole('button', { name: 'Join as a new guest' }).click();
+        await page.getByRole('button', { name: 'Join lobby', exact: true }).click();
         await expect(page.getByTestId('seat-id')).toBeVisible();
       }
     }

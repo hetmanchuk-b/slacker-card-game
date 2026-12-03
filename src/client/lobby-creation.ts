@@ -17,6 +17,8 @@ type Dependencies = Readonly<{
   fetch: typeof fetch;
   storage: Pick<Storage, 'getItem' | 'setItem'>;
   requestId: () => string;
+  /** Internal guest flows default to true; registered entry must never substitute a guest. */
+  allowGuestIssuance?: boolean;
 }>;
 const text = (value: unknown): value is string =>
   typeof value === 'string' &&
@@ -95,7 +97,8 @@ export class LobbyCreation {
       if (refresh.status === 401) {
         // A previously dispatched creation belongs to its original guest. Never
         // issue a replacement identity just to replay that reference.
-        if (requestId !== undefined) return error('session-unavailable');
+        if (requestId !== undefined || this.#dependencies.allowGuestIssuance === false)
+          return error('session-unavailable');
         const issued = await this.#post('/api/guest/session');
         if (issued.status === 409 || issued.status === 401) return error('session-unavailable');
         if (issued.status !== 204)

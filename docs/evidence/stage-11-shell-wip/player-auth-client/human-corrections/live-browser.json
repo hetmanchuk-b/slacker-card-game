@@ -1,0 +1,59 @@
+{
+  "origin": "https://127.0.0.1:5173",
+  "realClock": true,
+  "routeMocking": false,
+  "registration": true,
+  "login": true,
+  "sameSeatAndOwner": true,
+  "lobbyConnection": true,
+  "requests": [
+    {
+      "path": "/api/player/session",
+      "status": 401
+    },
+    {
+      "path": "/api/guest/session/refresh",
+      "status": 401
+    },
+    {
+      "path": "/api/player/register",
+      "status": 204
+    },
+    {
+      "path": "/api/player/session",
+      "status": 200
+    },
+    {
+      "path": "/api/guest/session/refresh",
+      "status": 204
+    },
+    {
+      "path": "/api/lobbies",
+      "status": 200
+    },
+    {
+      "path": "/api/guest/session",
+      "status": 204
+    },
+    {
+      "path": "/api/guest/session/refresh",
+      "status": 401
+    },
+    {
+      "path": "/api/player/login",
+      "status": 204
+    },
+    {
+      "path": "/api/player/session",
+      "status": 200
+    },
+    {
+      "path": "/api/guest/session/refresh",
+      "status": 204
+    },
+    {
+      "path": "/api/lobbies/join",
+      "status": 200
+    }
+  ]
+}

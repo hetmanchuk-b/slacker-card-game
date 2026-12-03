@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { ensureRegistered, openLobbyEntry, expectOnlySessionChecks } from './player-helpers.ts';
 import type { Page, BrowserContext } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import { id } from '../../src/game/ids.ts';
@@ -7,16 +8,15 @@ import { PostgresGameHost } from '../../src/server/game-host.ts';
 import { test } from './fixtures.ts';
 
 async function create(page: Page, origin: string) {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
   await expect(page.getByTestId('lobby-id')).toBeVisible();
   return page.getByTestId('lobby-id').innerText();
 }
 async function freshJoin(page: Page, origin: string, lobbyId: string) {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   await page.getByLabel('Lobby reference (required)').fill(lobbyId);
-  await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: 'Join as a new guest' }).click();
+  await page.getByRole('button', { name: 'Join lobby' }).click();
 }
 
 test('same-cookie owner and member identities restore on reload and an independent tab', async ({
@@ -44,7 +44,8 @@ test('same-cookie owner and member identities restore on reload and an independe
     const seat = await member.getByTestId('seat-id').innerText();
     expect(seat).not.toBe(ownerSeat);
     await member.getByText('Lobby access', { exact: true }).press('Space');
-    await expect(member.getByRole('checkbox')).not.toBeChecked();
+    await expect(member.getByRole('checkbox')).toHaveCount(0);
+    await expect(member.getByRole('button', { name: 'Join as a new guest' })).toHaveCount(0);
     await member.reload();
     await expect(member.getByTestId('seat-id')).toHaveCount(0);
     await member.getByRole('button', { name: 'Restore my seat' }).click();
@@ -93,22 +94,47 @@ test('a copied locator with no cookie cannot silently issue a replacement or rec
   context,
   origin,
 }) => {
+  const credentials = await ensureRegistered(page, origin);
   await create(page, origin);
+  const originalSeat = await page.getByTestId('seat-id').innerText();
+  const originalReference = await page.evaluate(() =>
+    sessionStorage.getItem('penky.lobby-creation.v1'),
+  );
   await context.clearCookies();
   const posts: string[] = [];
   page.on('request', (request) => {
     if (request.method() === 'POST') posts.push(new URL(request.url()).pathname);
   });
   await page.reload();
-  await page.getByRole('button', { name: 'Restore my seat' }).click();
-  await expect(page.getByRole('alert')).toContainText('have not replaced it');
-  expect(posts).toEqual(['/api/guest/session/refresh']);
+  await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Restore my seat' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Join as a new guest' })).toHaveCount(0);
   await expect(page.getByTestId('seat-id')).toHaveCount(0);
-  // Even explicit fresh-entry consent must not rebind this tab's saved creation key.
-  await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: 'Join as a new guest' }).click();
-  await expect(page.getByRole('alert')).toContainText('have not replaced it');
-  expect(posts).toEqual(['/api/guest/session/refresh', '/api/guest/session/refresh']);
+  expectOnlySessionChecks(posts);
+  expect(await context.cookies(origin)).toEqual([]);
+  expect(await page.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1'))).toBe(
+    originalReference,
+  );
+  // Choosing registration is not consent to replace identity or replay a saved owner request.
+  await page.getByRole('button', { name: 'Create account', exact: true }).click();
+  await expect(page.getByLabel('Confirm PIN (required)', { exact: true })).toBeVisible();
+  expectOnlySessionChecks(posts);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await page.getByLabel('Player name (required)', { exact: true }).fill(credentials.name);
+  await page.getByLabel('PIN (required)', { exact: true }).fill(credentials.pin);
+  await page
+    .getByRole('form', { name: 'Welcome back' })
+    .getByRole('button', { name: 'Sign in', exact: true })
+    .click();
+  await expect(page.getByTestId('registered-player')).toHaveText(credentials.name);
+  await expect(page.getByTestId('seat-id')).toHaveCount(0);
+  // Reauthentication after cookie loss fences the obsolete creation key, even for the same owner.
+  expect(await page.evaluate(() => sessionStorage.getItem('penky.lobby-creation.v1'))).toBeNull();
+  await page.getByRole('button', { name: 'Restore my seat' }).click();
+  await expect(page.getByTestId('seat-id')).toHaveText(originalSeat);
+  await expect(page.getByTestId('seat-role')).toHaveText('Owner');
+  expect(posts).not.toContain('/api/guest/session');
+  expect(posts).not.toContain('/api/lobbies');
 });
 
 test('unknown references fail generically; native keyboard validation and narrow layout remain usable', async ({
@@ -116,13 +142,12 @@ test('unknown references fail generically; native keyboard validation and narrow
   origin,
 }, testInfo) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   const input = page.getByLabel('Lobby reference (required)');
   await page.getByRole('button', { name: 'Join lobby', exact: true }).click();
   await expect(input).toBeFocused();
   await expect(input).toHaveAttribute('aria-invalid', 'true');
   await input.fill('does-not-exist');
-  await page.getByRole('checkbox').check();
   await input.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('alert')).toContainText('could not be confirmed');
@@ -179,9 +204,10 @@ test('an expired member with only a URL locator never receives a replacement cre
       if (request.method() === 'POST') posts.push(new URL(request.url()).pathname);
     });
     await member.reload();
-    await member.getByRole('button', { name: 'Restore my seat' }).click();
-    await expect(member.getByRole('alert')).toContainText('have not replaced it');
-    expect(posts).toEqual(['/api/guest/session/refresh']);
+    await expect(member.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+    await expect(member.getByRole('button', { name: 'Restore my seat' })).toHaveCount(0);
+    await expect(member.getByRole('button', { name: 'Join as a new guest' })).toHaveCount(0);
+    expectOnlySessionChecks(posts);
     await expect(member.getByTestId('seat-id')).toHaveCount(0);
   } finally {
     await other.close();
@@ -192,7 +218,7 @@ test('a successful creation clears an earlier invalid join field so restoration 
   page,
   origin,
 }) => {
-  await page.goto(origin);
+  await openLobbyEntry(page, origin);
   const input = page.getByLabel('Lobby reference (required)');
   await input.fill('   ');
   await page.getByRole('button', { name: 'Join lobby', exact: true }).click();
@@ -209,7 +235,7 @@ test('a successful creation clears an earlier invalid join field so restoration 
   await expect(page.getByTestId('seat-role')).toHaveText('Owner');
 });
 
-test('a full eight-seat lobby restores existing membership but rejects a ninth guest', async ({
+test('a full eight-seat lobby restores existing membership but rejects a ninth player', async ({
   page,
   browser,
   origin,

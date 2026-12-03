@@ -34,6 +34,26 @@ test('cookie-only authentication preserves all allowed PINs and normalizes only 
   assert.equal(calls.at(-1)!.init.body, undefined);
 });
 
+test('registered session inspection accepts only a canonical name and never trusts guest refresh', async () => {
+  for (const [body, type] of [
+    [{ name: 'Élodie' }, 'registered'],
+    [{ name: ' x ' }, 'error'],
+    [{ name: 'x', sessionId: 'PRIVATE' }, 'error'],
+  ] as const) {
+    const client = new PlayerAuth({
+      fetch: async (path, init) => {
+        assert.equal(path, '/api/player/session');
+        assert.equal(init?.method, 'POST');
+        assert.equal(init?.credentials, 'same-origin');
+        return Response.json(body);
+      },
+    });
+    assert.equal((await client.session()).type, type);
+  }
+  const guest = new PlayerAuth({ fetch: async () => new Response(null, { status: 401 }) });
+  assert.deepEqual(await guest.session(), { type: 'anonymous' });
+});
+
 test('invalid inputs dispatch nothing and errors never reflect diagnostics or response bodies', async () => {
   const client = new PlayerAuth({ fetch: async () => assert.fail('No request') });
   for (const [name, pin] of [

@@ -1,5 +1,7 @@
 # MVP-02c — name/PIN UI and public seat names
 
+**Initial delivery record:** subsequent manual review rejected this authentication experience. The [bounded human-acceptance follow-up](human-corrections/README.md) supersedes the disclosure/guest-first presentation and records the current screens, registered-session proof, PIN confirmation, live-browser investigation and new gates. This report preserves its original scope/results/qualifications, not current UI acceptance.
+
 Bounded technical implementation evidence, **not human usability/visual acceptance or Stage11 exit**. Builds on [MVP-02b server evidence](../player-auth-server/README.md); its storage/KDF/migration/concurrency/recovery results and qualifications remain applicable without repeating unchanged suites. No rules, engine/history/replay, schema, dependencies, account recovery or Chat restoration changes.
 
 ## Delivered behavior

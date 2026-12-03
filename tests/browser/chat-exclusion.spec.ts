@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { openLobbyEntry } from './player-helpers.ts';
 import type { Page } from '@playwright/test';
 import { test } from './fixtures.ts';
 import { setupGraphical } from './dealing-helpers.ts';
@@ -24,7 +25,7 @@ for (const width of [1440, 360]) {
     try {
       const page = await context.newPage();
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(origin);
+      await openLobbyEntry(page, origin);
       await noChat(page);
       await page.getByRole('button', { name: 'Create lobby', exact: true }).click();
       await expect(page.getByTestId('lobby-id')).toBeVisible();

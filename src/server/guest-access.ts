@@ -79,6 +79,23 @@ export class PostgresGuestAccess {
     return loginPlayer(this.#pool, token, name, pin, nowMs);
   }
 
+  /** Non-refreshing registered-session proof; exposes only the bound public name. */
+  async registeredPlayer(token: unknown, nowMs: number): Promise<{ name: string } | null> {
+    time(nowMs);
+    const hash = guestTokenHash(token);
+    if (!hash) return null;
+    try {
+      const result = await this.#pool.query<{ display_name: string }>(
+        `SELECT p.display_name FROM penky_guest_sessions s JOIN penky_players p USING(session_id)
+         WHERE s.token_hash=$1 AND s.revoked_at_ms IS NULL AND s.created_at_ms <= $2 AND s.expires_at_ms > $2`,
+        [hash, nowMs],
+      );
+      return result.rows[0] ? { name: result.rows[0].display_name } : null;
+    } catch {
+      throw new GuestAccessError('storage-unavailable');
+    }
+  }
+
   /** Public display metadata only. Caller must freshly authorize lobby/game participation
    * before publication; neither these names nor a lobby reference grants access. */
   async seatNames(

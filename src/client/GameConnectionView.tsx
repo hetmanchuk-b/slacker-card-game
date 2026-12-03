@@ -190,6 +190,30 @@ export function GameConnectionView({
     view?.replacementVote?.timer ??
     null;
   const remaining = useRemainingTime(timer);
+  const penaltyRemaining = useRemainingTime(view?.penalty?.timer ?? null);
+  const penalty = view?.penalty;
+  const contributionEnabled =
+    !busy &&
+    connection.status === 'observing' &&
+    !!state &&
+    !view?.paused &&
+    !!penalty &&
+    !penalty.timer.paused &&
+    penaltyRemaining > 0 &&
+    penalty.eligibleSeatIds.includes(membership.seatId) &&
+    penalty.ownResponse === null &&
+    state.own.hand.length >= 2;
+  const penaltyPrompt = active && !!penalty && selected === null && !rollbackDialog;
+  const penaltyView = (
+    <PenaltyView
+      connection={connection}
+      seatId={membership.seatId}
+      busy={busy}
+      handInput={penaltyPrompt}
+      onSelect={(id) => client.selectPenaltyCard(id)}
+      onRespond={(id) => client.respondToPenalty(id)}
+    />
+  );
   const intent = drag.dragging;
   const previewCard =
     intent?.type === 'play-card' ? state?.own.hand.find((card) => card.id === intent.cardId) : null;
@@ -215,6 +239,7 @@ export function GameConnectionView({
       data-testid="game-shell"
       data-active={active}
       data-native={native}
+      data-penalty={penaltyPrompt}
     >
       <header className="game-hud">
         <span className="game-brand">Penky</span>
@@ -310,9 +335,11 @@ export function GameConnectionView({
           motion={motion}
           drawEnabled={drawEnabled && !native && !modal}
           moveEnabled={moveEnabled && !native && !modal}
+          handEnabled={(moveEnabled || contributionEnabled) && !native && !modal}
+          handContribution={!!penalty}
           onDraw={() => client.drawCard()}
           onStump={(id) => client.openStump(id)}
-          onPlay={(id) => client.playCard(id)}
+          onPlay={(id) => (penalty ? client.respondToPenalty(id) : client.playCard(id))}
           drag={drag}
           cancelRef={cancelTable}
           blocked={native || modal}
@@ -322,6 +349,17 @@ export function GameConnectionView({
             open('controls');
           }}
         />
+      ) : null}
+      {penaltyPrompt ? (
+        <div
+          className="penalty-prompt"
+          data-testid="penalty-prompt"
+          role="region"
+          aria-label="Penalty contribution prompt"
+        >
+          {feedback}
+          {penaltyView}
+        </div>
       ) : null}
       {active && tableState && !native && !modal ? (
         <div className="game-actions">
@@ -344,7 +382,7 @@ export function GameConnectionView({
           </button>
         </div>
       ) : null}
-      {!rollbackDialog && !feedbackInPanel ? feedback : null}
+      {!rollbackDialog && !feedbackInPanel && !penaltyPrompt ? feedback : null}
       <p className="drag-feedback" role="status" data-testid="drag-status">
         {drag.dragging
           ? drag.dragging.type === 'draw-card'
@@ -508,13 +546,7 @@ export function GameConnectionView({
             busy={busy}
             seatId={membership.seatId}
           />
-          <PenaltyView
-            connection={connection}
-            seatId={membership.seatId}
-            busy={busy}
-            onSelect={(id) => client.selectPenaltyCard(id)}
-            onRespond={(id) => client.respondToPenalty(id)}
-          />
+          {!penaltyPrompt ? penaltyView : null}
         </section>
         {retainedChatTestUi ? (
           <section hidden={!show('chat')}>

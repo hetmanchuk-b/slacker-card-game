@@ -236,17 +236,20 @@ test('a reserved card survives pause privately and transfers only after the real
     await new Promise((resolve) => setTimeout(resolve, 2500));
     const absent = [1, 2, 3].find((i) => i !== recipient)!;
     await pages[absent]!.getByRole('button', { name: 'Disconnect game', exact: true }).click();
-    await expect(donor.getByTestId('procedure-time')).toContainText('Paused');
-    const frozen = await donor.getByTestId('procedure-time').innerText();
+    // The attention surface and native penalty details both show timers.
+    // Assert this procedure's timer, not an ambiguous page-wide status.
+    const penaltyTime = donor.getByTestId('penalty-procedure').getByTestId('procedure-time');
+    await expect(penaltyTime).toContainText('Paused');
+    const frozen = await penaltyTime.innerText();
     await donor.clock.fastForward(1000);
-    await expect(donor.getByTestId('procedure-time')).toHaveText(frozen);
+    await expect(penaltyTime).toHaveText(frozen);
     await pages[absent]!.getByRole('button', { name: 'Connect game', exact: true }).click();
     await expect(donor.getByTestId('game-paused')).toHaveText('Running');
     await expect(donor.getByTestId('own-reservation')).toContainText(chosen.label);
     await expect(pages[absent]!.getByTestId('penalty-transfers')).toBeEmpty();
     // Local zero does not submit a refusal, transfer a card or complete the penalty.
     await donor.clock.fastForward(10001);
-    await expect(donor.getByTestId('procedure-time')).toContainText('Awaiting server completion');
+    await expect(penaltyTime).toContainText('Awaiting server completion');
     await expect(donor.getByTestId('penalty-procedure')).toBeVisible();
     await expect(donor.getByTestId('penalty-transfers')).toBeEmpty();
     await expect(donor.getByTestId('penalty-procedure')).toHaveCount(0, { timeout: 12000 });

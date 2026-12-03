@@ -18,6 +18,8 @@ export function TablePresentation({
   motion,
   drawEnabled,
   moveEnabled,
+  handEnabled = moveEnabled,
+  handContribution = false,
   onDraw,
   onStump,
   onPlay,
@@ -33,6 +35,8 @@ export function TablePresentation({
   motion: TableMotion;
   drawEnabled: boolean;
   moveEnabled: boolean;
+  handEnabled?: boolean;
+  handContribution?: boolean;
   onDraw: () => void;
   onStump: (id: string) => void;
   onPlay: (id: string) => void;
@@ -45,7 +49,15 @@ export function TablePresentation({
   const canvas = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const effects = useRef<HTMLDivElement>(null);
-  const latest = useRef({ view, updating, seatId, drawEnabled, moveEnabled, onUnavailable });
+  const latest = useRef({
+    view,
+    updating,
+    seatId,
+    drawEnabled,
+    moveEnabled,
+    handEnabled,
+    onUnavailable,
+  });
   const [handTargets, setHandTargets] = useState<readonly HandTarget[]>([]);
   const [scrollable, setScrollable] = useState(false);
   const [tablePoint, setTablePoint] = useState({ x: 0, y: 0 });
@@ -369,7 +381,7 @@ export function TablePresentation({
         document.hidden ||
         painted !== latest.current.view ||
         !current ||
-        !latest.current.moveEnabled
+        !latest.current.handEnabled
       )
         return false;
       const box = element.getBoundingClientRect();
@@ -459,10 +471,11 @@ export function TablePresentation({
       seatId,
       drawEnabled,
       moveEnabled,
+      handEnabled,
       onUnavailable: latest.current.onUnavailable,
     };
     refresh.current();
-  }, [view, updating, seatId, drawEnabled, moveEnabled, generation]);
+  }, [view, updating, seatId, drawEnabled, moveEnabled, handEnabled, generation]);
   useLayoutEffect(() => {
     latest.current.onUnavailable = onUnavailable;
   }, [onUnavailable]);
@@ -619,7 +632,7 @@ export function TablePresentation({
           >
             {state.own.hand.map((card, index) => {
               const target = handTargets.find((t) => t.id === card.id);
-              const disabled = !moveEnabled || paintedView !== view || !target;
+              const disabled = !handEnabled || paintedView !== view || !target;
               const source = drag.source({ type: 'play-card', cardId: card.id }, disabled, () =>
                 onPlay(card.id),
               );
@@ -636,14 +649,14 @@ export function TablePresentation({
                     zIndex: index + 1,
                   }}
                 >
-                  {ordinary ? (
+                  {ordinary || handContribution ? (
                     <button
                       {...source}
                       type="button"
-                      aria-label={`Play ${cardLabel(card)} from table hand`}
+                      aria-label={`${handContribution ? 'Contribute' : 'Play'} ${cardLabel(card)} from table hand`}
                       // A paint-only fence must not evict native keyboard focus.
                       // CardDrag still rejects all dispatch while aria-disabled.
-                      disabled={!moveEnabled || !target}
+                      disabled={!handEnabled || !target}
                       aria-disabled={disabled || undefined}
                       style={{ clipPath: target?.clip }}
                       onFocus={() => scrollHand.current(0, index)}
@@ -663,7 +676,7 @@ export function TablePresentation({
                         source.onClick?.(event);
                       }}
                     >
-                      Play {cardLabel(card)}
+                      {handContribution ? 'Contribute' : 'Play'} {cardLabel(card)}
                     </button>
                   ) : (
                     <span className="screen-reader-only">{cardLabel(card)}</span>

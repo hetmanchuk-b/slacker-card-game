@@ -17,12 +17,14 @@ export function PenaltyView({
   connection,
   seatId,
   busy,
+  handInput = false,
   onSelect,
   onRespond,
 }: Readonly<{
   connection: ConnectionState;
   seatId: string;
   busy: boolean;
+  handInput?: boolean;
   onSelect: (cardId: string | null) => void;
   onRespond: (cardId: string | null) => void;
 }>) {
@@ -54,8 +56,13 @@ export function PenaltyView({
           </p>
           <RemainingTime remainingMs={remaining} paused={penalty.timer.paused} />
           <p className="quiet">
-            Choose one hand card or refuse. A choice reserves the card; transfers happen only when
-            the server completes the procedure. Silence becomes refusal at the server deadline.
+            {handInput
+              ? eligible && penalty.ownResponse === null
+                ? 'Click a card in your hand or refuse.'
+                : 'Wait for the server to complete this procedure.'
+              : 'Choose one hand card or refuse.'}{' '}
+            A choice reserves the card; transfers happen only when the server completes the
+            procedure. Silence becomes refusal at the server deadline.
           </p>
           <p data-testid="own-reservation">
             {penalty.ownResponse?.type === 'card'
@@ -66,36 +73,38 @@ export function PenaltyView({
           </p>
           {eligible && penalty.ownResponse === null ? (
             <>
-              <form
-                method="post"
-                aria-labelledby={labelId}
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  if (connection.selectedCardId !== null) onRespond(connection.selectedCardId);
-                }}
-              >
-                <fieldset disabled={disabled || hand.length < 2}>
-                  <legend>Reserve one of your hand cards</legend>
-                  <label htmlFor={selectId}>Card to reserve (required)</label>
-                  <select
-                    id={selectId}
-                    name="cardId"
-                    required
-                    value={connection.selectedCardId ?? ''}
-                    onChange={(event) => onSelect(event.currentTarget.value || null)}
-                  >
-                    <option value="">Choose a hand card</option>
-                    {hand.length >= 2
-                      ? hand.map((card) => (
-                          <option key={card.id} value={card.id}>
-                            {cardLabel(card)}
-                          </option>
-                        ))
-                      : null}
-                  </select>
-                  <button type="submit">Reserve selected card</button>
-                </fieldset>
-              </form>
+              {!handInput ? (
+                <form
+                  method="post"
+                  aria-labelledby={labelId}
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    if (connection.selectedCardId !== null) onRespond(connection.selectedCardId);
+                  }}
+                >
+                  <fieldset disabled={disabled || hand.length < 2}>
+                    <legend>Reserve one of your hand cards</legend>
+                    <label htmlFor={selectId}>Card to reserve (required)</label>
+                    <select
+                      id={selectId}
+                      name="cardId"
+                      required
+                      value={connection.selectedCardId ?? ''}
+                      onChange={(event) => onSelect(event.currentTarget.value || null)}
+                    >
+                      <option value="">Choose a hand card</option>
+                      {hand.length >= 2
+                        ? hand.map((card) => (
+                            <option key={card.id} value={card.id}>
+                              {cardLabel(card)}
+                            </option>
+                          ))
+                        : null}
+                    </select>
+                    <button type="submit">Reserve selected card</button>
+                  </fieldset>
+                </form>
+              ) : null}
               {hand.length < 2 ? (
                 <p>Your last hand card cannot be donated. Closed stumps cannot be donated.</p>
               ) : null}

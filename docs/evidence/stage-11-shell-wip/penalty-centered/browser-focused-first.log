@@ -1,0 +1,46 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/penalty-hand.spec.ts
+
+Running 9 tests using 1 worker
+
+  ok 1 tests\browser\penalty-hand.spec.ts:35:3 › graphical penalty hand click reserves once without play or early transfer at 1440px (9.8s)
+  ok 2 tests\browser\penalty-hand.spec.ts:35:3 › graphical penalty hand click reserves once without play or early transfer at 360px (9.0s)
+  ok 3 tests\browser\penalty-hand.spec.ts:162:3 › centered 2-seat penalty wraps a full name and Reject sends one private refusal (4.6s)
+  ok 4 tests\browser\penalty-hand.spec.ts:162:3 › centered 8-seat penalty wraps a full name and Reject sends one private refusal (16.1s)
+  ok 5 tests\browser\penalty-hand.spec.ts:210:1 › penalty hand restrictions, held reset/pause and local expiry never send a play or settle the procedure (9.0s)
+  ok 6 tests\browser\penalty-hand.spec.ts:272:1 › penalty hand keyboard activation uses one existing response; Procedures retains native selection and refusal (8.5s)
+  ok 7 tests\browser\penalty-hand.spec.ts:305:1 › fresh narrow illegal peek stays unobscured and dismissible with the penalty prompt (8.7s)
+  ok 8 tests\browser\penalty-hand.spec.ts:349:1 › real HTTPS/PostgreSQL penalty hand reserves an own card before completion and never sends ordinary play (28.5s)
+  x  9 tests\browser\penalty-hand.spec.ts:404:1 › short penalty prompt keeps hand and explicit refusal reachable without hiding focus (12.9s)
+
+
+  1) tests\browser\penalty-hand.spec.ts:404:1 › short penalty prompt keeps hand and explicit refusal reachable without hiding focus 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByRole('button', { name: 'Reject', exact: true })
+    Expected: in viewport
+    Received: viewport ratio 0.9595170617103577
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeInViewport" getByRole('button', { name: 'Reject', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Reject', exact: true })
+        14 × locator resolved to <button type="button" class="penalty-reject" aria-describedby="_r_9_">Reject</button>
+           - unexpected value "viewport ratio 0.9595170617103577"
+
+
+      434 |       const refuse = page.getByRole('button', { name: 'Reject', exact: true });
+      435 |       await refuse.focus();
+    > 436 |       await expect(refuse).toBeInViewport({ ratio: 1 });
+          |                            ^
+      437 |       await page.screenshot({ path: info.outputPath(`penalty-short-${viewport.width}.png`) });
+      438 |     }
+      439 |     expect(fixture.intents).toEqual([]);
+        at C:\home\code\vibe\razgildiaj\tests\browser\penalty-hand.spec.ts:436:28
+
+    Error Context: test-results\penalty-hand-short-penalty-b4b54-chable-without-hiding-focus\error-context.md
+
+  1 failed
+    tests\browser\penalty-hand.spec.ts:404:1 › short penalty prompt keeps hand and explicit refusal reachable without hiding focus 
+  8 passed (1.8m)

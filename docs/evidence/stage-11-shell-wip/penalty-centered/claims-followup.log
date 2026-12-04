@@ -1,0 +1,8 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/claims.spec.ts -g real 8-seat manual
+
+Running 1 test using 1 worker
+
+  ok 1 tests\browser\claims.spec.ts:13:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention (18.0s)
+
+  1 passed (19.0s)

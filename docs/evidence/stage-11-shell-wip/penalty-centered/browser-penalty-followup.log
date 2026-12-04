@@ -1,0 +1,16 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/penalty-hand.spec.ts
+
+Running 9 tests using 1 worker
+
+  ok 1 tests\browser\penalty-hand.spec.ts:35:3 › graphical penalty hand click reserves once without play or early transfer at 1440px (10.3s)
+  ok 2 tests\browser\penalty-hand.spec.ts:35:3 › graphical penalty hand click reserves once without play or early transfer at 360px (7.8s)
+  ok 3 tests\browser\penalty-hand.spec.ts:162:3 › centered 2-seat penalty wraps a full name and Reject sends one private refusal (5.2s)
+  ok 4 tests\browser\penalty-hand.spec.ts:162:3 › centered 8-seat penalty wraps a full name and Reject sends one private refusal (18.6s)
+  ok 5 tests\browser\penalty-hand.spec.ts:210:1 › penalty hand restrictions, held reset/pause and local expiry never send a play or settle the procedure (8.9s)
+  ok 6 tests\browser\penalty-hand.spec.ts:272:1 › penalty hand keyboard activation uses one existing response; Procedures retains native selection and refusal (8.2s)
+  ok 7 tests\browser\penalty-hand.spec.ts:305:1 › fresh narrow illegal peek stays unobscured and dismissible with the penalty prompt (8.8s)
+  ok 8 tests\browser\penalty-hand.spec.ts:349:1 › real HTTPS/PostgreSQL penalty hand reserves an own card before completion and never sends ordinary play (27.9s)
+  ok 9 tests\browser\penalty-hand.spec.ts:415:1 › short penalty prompt keeps hand and explicit refusal reachable without hiding focus (7.8s)
+
+  9 passed (1.7m)

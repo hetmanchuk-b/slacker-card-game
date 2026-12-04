@@ -1,0 +1,84 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/penalty-hand.spec.ts -g graphical penalty hand click
+
+Running 2 tests using 1 worker
+
+16:35:18 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+16:35:18 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+16:35:18 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+16:35:18 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+16:35:18 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+16:35:18 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  x  1 tests\browser\penalty-hand.spec.ts:33:3 › graphical penalty hand click reserves once without play or early transfer at 1440px (13.7s)
+  x  2 tests\browser\penalty-hand.spec.ts:33:3 › graphical penalty hand click reserves once without play or early transfer at 360px (12.8s)
+
+
+  1) tests\browser\penalty-hand.spec.ts:33:3 › graphical penalty hand click reserves once without play or early transfer at 1440px 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('penalty-prompt').getByTestId('penalty-recipient')
+    Expected substring: "Seat 1 — Alex <host>"
+    Received string:    "Seat 1 receives a penalty: peek."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('penalty-prompt').getByTestId('penalty-recipient') with timeout 5000ms
+      - waiting for getByTestId('penalty-prompt').getByTestId('penalty-recipient')
+        14 × locator resolved to <p data-testid="penalty-recipient">Seat 1 receives a penalty: peek.</p>
+           - unexpected value "Seat 1 receives a penalty: peek."
+
+
+      54 |       await expect(prompt).toBeVisible();
+      55 |       await donor.screenshot({ path: info.outputPath('penalty-before.png') });
+    > 56 |       await expect(prompt.getByTestId('penalty-recipient')).toContainText('Seat 1 — Alex <host>');
+         |                                                             ^
+      57 |       await expect(prompt).toContainText('Click a card in your hand');
+      58 |       await expect(prompt).toContainText('undesirable');
+      59 |       await expect(prompt.getByRole('button', { name: 'Reject', exact: true })).toBeEnabled();
+        at C:\home\code\vibe\razgildiaj\tests\browser\penalty-hand.spec.ts:56:61
+
+    Error Context: test-results\penalty-hand-graphical-pen-ed2e6-or-early-transfer-at-1440px\error-context.md
+
+  2) tests\browser\penalty-hand.spec.ts:33:3 › graphical penalty hand click reserves once without play or early transfer at 360px 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('penalty-prompt').getByTestId('penalty-recipient')
+    Expected substring: "Seat 1 — Alex <host>"
+    Received string:    "Seat 1 receives a penalty: peek."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('penalty-prompt').getByTestId('penalty-recipient') with timeout 5000ms
+      - waiting for getByTestId('penalty-prompt').getByTestId('penalty-recipient')
+        14 × locator resolved to <p data-testid="penalty-recipient">Seat 1 receives a penalty: peek.</p>
+           - unexpected value "Seat 1 receives a penalty: peek."
+
+
+      54 |       await expect(prompt).toBeVisible();
+      55 |       await donor.screenshot({ path: info.outputPath('penalty-before.png') });
+    > 56 |       await expect(prompt.getByTestId('penalty-recipient')).toContainText('Seat 1 — Alex <host>');
+         |                                                             ^
+      57 |       await expect(prompt).toContainText('Click a card in your hand');
+      58 |       await expect(prompt).toContainText('undesirable');
+      59 |       await expect(prompt.getByRole('button', { name: 'Reject', exact: true })).toBeEnabled();
+        at C:\home\code\vibe\razgildiaj\tests\browser\penalty-hand.spec.ts:56:61
+
+    Error Context: test-results\penalty-hand-graphical-pen-5bf4b--or-early-transfer-at-360px\error-context.md
+
+  2 failed
+    tests\browser\penalty-hand.spec.ts:33:3 › graphical penalty hand click reserves once without play or early transfer at 1440px 
+    tests\browser\penalty-hand.spec.ts:33:3 › graphical penalty hand click reserves once without play or early transfer at 360px 

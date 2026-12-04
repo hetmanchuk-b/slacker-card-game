@@ -1,0 +1,8 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/penalty-hand.spec.ts -g short penalty
+
+Running 1 test using 1 worker
+
+  ok 1 tests\browser\penalty-hand.spec.ts:404:1 › short penalty prompt keeps hand and explicit refusal reachable without hiding focus (9.7s)
+
+  1 passed (10.8s)

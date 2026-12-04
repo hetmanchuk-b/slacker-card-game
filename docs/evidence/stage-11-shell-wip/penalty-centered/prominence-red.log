@@ -1,0 +1,37 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/penalty-hand.spec.ts -g real HTTPS/PostgreSQL penalty hand
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\penalty-hand.spec.ts:349:1 › real HTTPS/PostgreSQL penalty hand reserves an own card before completion and never sends ordinary play (31.6s)
+
+
+  1) tests\browser\penalty-hand.spec.ts:349:1 › real HTTPS/PostgreSQL penalty hand reserves an own card before completion and never sends ordinary play 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator:  getByTestId('penalty-prompt').getByRole('button', { name: 'Reject', exact: true })
+    Expected: in viewport
+    Received: viewport ratio 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeInViewport" getByTestId('penalty-prompt').getByRole('button', { name: 'Reject', exact: true }) with timeout 5000ms
+      - waiting for getByTestId('penalty-prompt').getByRole('button', { name: 'Reject', exact: true })
+        14 × locator resolved to <button type="button" class="penalty-reject" aria-describedby="_r_2q_">Reject</button>
+           - unexpected value "viewport ratio 0"
+
+
+      384 |     const reject = prompt.getByRole('button', { name: 'Reject', exact: true });
+      385 |     await expect(reject).toBeEnabled();
+    > 386 |     await expect(reject).toBeInViewport({ ratio: 1 });
+          |                          ^
+      387 |     await expect(prompt.getByTestId('procedure-time')).toBeInViewport({ ratio: 1 });
+      388 |     await donor.screenshot({ path: info.outputPath('real-centered-penalty.png') });
+      389 |     const hand = donor.getByTestId('table-private-hand');
+        at C:\home\code\vibe\razgildiaj\tests\browser\penalty-hand.spec.ts:386:26
+
+    Error Context: test-results\penalty-hand-real-HTTPS-Po-e8cbf-d-never-sends-ordinary-play\error-context.md
+
+  1 failed
+    tests\browser\penalty-hand.spec.ts:349:1 › real HTTPS/PostgreSQL penalty hand reserves an own card before completion and never sends ordinary play 

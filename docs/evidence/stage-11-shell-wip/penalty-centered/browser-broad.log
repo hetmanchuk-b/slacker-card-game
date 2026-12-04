@@ -1,0 +1,122 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/penalty-hand.spec.ts tests/browser/penalty.spec.ts tests/browser/table-transfer.spec.ts tests/browser/claims.spec.ts tests/browser/withdrawal.spec.ts tests/browser/rollback.spec.ts tests/browser/presence.spec.ts tests/browser/game-shell.spec.ts tests/browser/shell-accessibility.spec.ts tests/browser/table-resources.spec.ts
+
+Running 50 tests using 1 worker
+
+  ok  1 tests\browser\claims.spec.ts:13:3 › real 2-seat manual spoken claims, sequential own-only ballots and abstention (4.4s)
+  ok  2 tests\browser\claims.spec.ts:13:3 › real 4-seat manual spoken claims, sequential own-only ballots and abstention (8.3s)
+  x   3 tests\browser\claims.spec.ts:13:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention (18.2s)
+  ok  4 tests\browser\claims.spec.ts:125:1 › real chat and fresh action evidence use visible exact IDs, not text or card IDs (4.2s)
+  ok  5 tests\browser\claims.spec.ts:173:1 › real silence deadline abstains without a locally invented verdict (14.0s)
+  ok  6 tests\browser\claims.spec.ts:192:1 › real social verdicts identify accused/claimant punishment, ties punish nobody, and closed dealing action evidence rejects (27.4s)
+  ok  7 tests\browser\claims.spec.ts:282:3 › real controlled boundary scheduling: claim-first and stale ballot isolation (39.6s)
+  ok  8 tests\browser\claims.spec.ts:282:3 › real controlled boundary scheduling: play-first and stale ballot isolation (39.8s)
+16:51:36 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+16:51:36 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok  9 tests\browser\game-shell.spec.ts:8:1 › active match is a viewport game with stable composition and on-demand native panels (9.5s)
+  ok 10 tests\browser\game-shell.spec.ts:59:1 › physical hand pointer play dispatches once and narrow panels preserve D002 and modal focus (4.8s)
+  ok 11 tests\browser\game-shell.spec.ts:101:1 › large scene hand scrolls without commands; keyboard reveals offscreen sources; graphics loss exposes HTML controls (5.6s)
+  ok 12 tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves (4.3s)
+  ok 13 tests\browser\game-shell.spec.ts:198:1 › physical card edge cannot cover the opaque navy deck surface (3.5s)
+  ok 14 tests\browser\game-shell.spec.ts:251:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (native) (21.7s)
+  ok 15 tests\browser\game-shell.spec.ts:251:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (wide) (21.8s)
+  ok 16 tests\browser\game-shell.spec.ts:251:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (narrow) (21.9s)
+  ok 17 tests\browser\game-shell.spec.ts:335:3 › real 4-seat dealing to graphical shell, stable panels and browser visual evidence (14.3s)
+  ok 18 tests\browser\game-shell.spec.ts:335:3 › real 8-seat dealing to graphical shell, stable panels and browser visual evidence (24.0s)
+  ok 19 tests\browser\penalty-hand.spec.ts:35:3 › graphical penalty hand click reserves once without play or early transfer at 1440px (8.2s)
+  ok 20 tests\browser\penalty-hand.spec.ts:35:3 › graphical penalty hand click reserves once without play or early transfer at 360px (9.6s)
+  ok 21 tests\browser\penalty-hand.spec.ts:162:3 › centered 2-seat penalty wraps a full name and Reject sends one private refusal (4.9s)
+  ok 22 tests\browser\penalty-hand.spec.ts:162:3 › centered 8-seat penalty wraps a full name and Reject sends one private refusal (15.8s)
+  ok 23 tests\browser\penalty-hand.spec.ts:210:1 › penalty hand restrictions, held reset/pause and local expiry never send a play or settle the procedure (8.9s)
+  ok 24 tests\browser\penalty-hand.spec.ts:272:1 › penalty hand keyboard activation uses one existing response; Procedures retains native selection and refusal (7.9s)
+  ok 25 tests\browser\penalty-hand.spec.ts:305:1 › fresh narrow illegal peek stays unobscured and dismissible with the penalty prompt (7.8s)
+  ok 26 tests\browser\penalty-hand.spec.ts:349:1 › real HTTPS/PostgreSQL penalty hand reserves an own card before completion and never sends ordinary play (29.1s)
+  ok 27 tests\browser\penalty-hand.spec.ts:412:1 › short penalty prompt keeps hand and explicit refusal reachable without hiding focus (8.7s)
+  ok 28 tests\browser\penalty.spec.ts:94:1 › browser reservations remain private until completion; queued and later penalties restore the server phase (36.1s)
+  ok 29 tests\browser\penalty.spec.ts:224:1 › a reserved card survives pause privately and transfers only after the real remaining timeout (1.4m)
+  ok 30 tests\browser\penalty.spec.ts:274:1 › lost penalty acknowledgment clears the draft; resync confirms the reservation without retry (27.2s)
+  ok 31 tests\browser\presence.spec.ts:7:1 › real multiple tabs and absences; return cancels replacement while nested gameplay stays frozen (37.8s)
+  ok 32 tests\browser\presence.spec.ts:78:1 › real replacement timeout during pause, no-human suspension, automatic human handback with state-only reconnect (44.1s)
+  ok 33 tests\browser\presence.spec.ts:133:1 › real replacement runner draws from remembered dealing order and yields to returning human (34.2s)
+  ok 34 tests\browser\rollback.spec.ts:6:1 › real UI rollback: native cancel/focus, lost acknowledgment exact retry, null state, retained chat/fork and participant notice (5.3s)
+  ok 35 tests\browser\rollback.spec.ts:87:1 › real UI rollback confirmation rejects stale snapshot without automatic retarget and clears uncontrolled evidence (3.5s)
+  ok 36 tests\browser\rollback.spec.ts:137:1 › explicit engine/projector wire fixture scenario 17: rollback restores table order, private hands, N and turn (9.0s)
+  ok 37 tests\browser\rollback.spec.ts:203:1 › explicit runtime/projector wire fixture scenario 18: finished restore six-second ballot with current absent participant stays paused (5.3s)
+  ok 38 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 1280px (3.5s)
+  ok 39 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 360px (3.6s)
+  ok 40 tests\browser\table-resources.spec.ts:5:1 › partial graphics initialization releases renderer listeners and leaves HTML usable (2.7s)
+  ok 41 tests\browser\table-transfer.spec.ts:59:1 › projected completed donations animate only to donor and recipient after reservations commit, with immediate ownership and no replay (9.8s)
+  ok 42 tests\browser\table-transfer.spec.ts:104:1 › reduced motion and already-unavailable graphics skip completed transfers without revealing them on recovery (10.5s)
+  ok 43 tests\browser\table-transfer.spec.ts:146:3 › projected 4-seat transfer scales the authorized face at 1280px and cancels on resize (9.0s)
+  ok 44 tests\browser\table-transfer.spec.ts:146:3 › projected 8-seat transfer scales the authorized face at 360px and cancels on resize (16.5s)
+17:01:45 [vite] ws proxy error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+17:01:45 [vite] ws proxy socket error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+  ok 45 tests\browser\table-transfer.spec.ts:200:1 › real HTTPS/PostgreSQL reservations stay private and still until grouped completion, then disconnect/resync removes faces without replay (39.5s)
+  ok 46 tests\browser\withdrawal.spec.ts:14:3 › real withdrawal approval preserves own ballot and separate deadlines (9.8s)
+17:02:05 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+17:02:05 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 47 tests\browser\withdrawal.spec.ts:14:3 › real withdrawal denial preserves own ballot and separate deadlines (9.6s)
+  ok 48 tests\browser\withdrawal.spec.ts:14:3 › real withdrawal silence preserves own ballot and separate deadlines (18.4s)
+  ok 49 tests\browser\withdrawal.spec.ts:112:1 › real nested disconnect freezes consent and suspended ballot separately; denial resumes original ballot (7.7s)
+  ok 50 tests\browser\withdrawal.spec.ts:148:1 › real delayed withdrawal request cannot cancel punishment after the cutoff (30.6s)
+
+
+  1) tests\browser\claims.spec.ts:13:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention 
+
+    Error: expect(locator).not.toHaveText(expected) failed
+
+    Locator: getByTestId('claim-ballot').locator('p').first()
+    Expected: not "Claim f7fedd6c-5806-4720-92cc-a3cac70e8e61:claim: 6f1625e4-1529-47b8-b344-c2fbd75a4781 accuses 014b3025-c4a2-420e-b73b-29bffbc38b2e: <spoken social allegation>"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "not toHaveText" getByTestId('claim-ballot').locator('p').first() with timeout 5000ms
+      - waiting for getByTestId('claim-ballot').locator('p').first()
+        3 × locator resolved to <p>…</p>
+          - unexpected value "Claim f7fedd6c-5806-4720-92cc-a3cac70e8e61:claim: 6f1625e4-1529-47b8-b344-c2fbd75a4781 accuses 014b3025-c4a2-420e-b73b-29bffbc38b2e: <spoken social allegation>"
+
+
+      90 |         pages.map(async (page) => {
+      91 |           await expect(page.getByTestId('claim-ballot')).toContainText('spoken social allegation');
+    > 92 |           await expect(page.getByTestId('claim-ballot').locator('p').first()).not.toHaveText(
+         |                                                                                   ^
+      93 |             firstClaim,
+      94 |           );
+      95 |         }),
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:92:83
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:89:7
+
+    Error Context: test-results\claims-real-8-seat-manual--6f995-only-ballots-and-abstention\error-context.md
+
+  1 failed
+    tests\browser\claims.spec.ts:13:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention 
+  49 passed (14.2m)

@@ -220,7 +220,7 @@ export function GameConnectionView({
   const feedback = (
     <>
       <GameFeedback connection={connection} dismissPeek={() => client.dismissPeek()} />
-      {timer ? (
+      {timer && !penaltyPrompt ? (
         <div className="procedure-attention" role="status">
           <button type="button" onClick={() => open('procedures')}>
             Respond to procedure
@@ -357,8 +357,8 @@ export function GameConnectionView({
           role="region"
           aria-label="Penalty contribution prompt"
         >
-          {feedback}
           {penaltyView}
+          {feedback}
         </div>
       ) : null}
       {active && tableState && !native && !modal ? (

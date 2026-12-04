@@ -243,9 +243,10 @@ test('real social verdicts identify accused/claimant punishment, ties punish nob
         .click();
       for (const page of pages) await expect(page.getByTestId('claim-ballot')).toHaveCount(0);
       if (recipient !== null) {
+        const name = await pages[recipient]!.getByTestId('registered-player').textContent();
         for (const page of pages)
           await expect(page.getByTestId('penalty-recipient')).toHaveText(
-            `Seat ${recipient + 1} receives a penalty: claim.`,
+            `Seat ${recipient + 1} — ${name} receives a penalty. Reason: claim.`,
           );
         await pages[1 - recipient]!.getByRole('button', {
           name: 'Refuse contribution',

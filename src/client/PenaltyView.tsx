@@ -33,8 +33,13 @@ export function PenaltyView({
   const remaining = useRemainingTime(penalty?.timer ?? null);
   const labelId = useId();
   const selectId = useId();
+  const instructionId = useId();
   const players = view?.state?.players;
-  const seat = (id: string) => `Seat ${(players?.findIndex((p) => p.id === id) ?? -1) + 1}`;
+  const seat = (id: string) => {
+    const index = players?.findIndex((p) => p.id === id) ?? -1;
+    const name = players?.[index]?.name;
+    return `Seat ${index + 1}${name ? ` — ${name}` : ''}`;
+  };
   const eligible = !!penalty?.eligibleSeatIds.includes(seatId);
   const disabled =
     busy ||
@@ -51,16 +56,21 @@ export function PenaltyView({
       </p>
       {penalty ? (
         <div data-testid="penalty-procedure">
-          <p data-testid="penalty-recipient">
-            {seat(penalty.recipientId)} receives a penalty: {penalty.reason}.
+          <p className="penalty-recipient" data-testid="penalty-recipient">
+            <strong>{seat(penalty.recipientId)} receives a penalty.</strong>{' '}
+            <span>Reason: {penalty.reason.replaceAll('-', ' ')}.</span>
           </p>
           <RemainingTime remainingMs={remaining} paused={penalty.timer.paused} />
-          <p className="quiet">
-            {handInput
-              ? eligible && penalty.ownResponse === null
-                ? 'Click a card in your hand or refuse.'
-                : 'Wait for the server to complete this procedure.'
-              : 'Choose one hand card or refuse.'}{' '}
+          <p className="quiet" id={instructionId}>
+            {eligible && penalty.ownResponse === null
+              ? hand.length < 2
+                ? handInput
+                  ? 'You cannot donate a card. Choose Reject to refuse.'
+                  : 'You cannot donate a card. Refuse below.'
+                : handInput
+                  ? 'Click a card in your hand to contribute an undesirable card, or Reject to refuse.'
+                  : 'Choose an undesirable hand card or refuse.'
+              : 'Wait for the server to complete this procedure.'}{' '}
             A choice reserves the card; transfers happen only when the server completes the
             procedure. Silence becomes refusal at the server deadline.
           </p>
@@ -106,17 +116,32 @@ export function PenaltyView({
                 </form>
               ) : null}
               {hand.length < 2 ? (
-                <p>Your last hand card cannot be donated. Closed stumps cannot be donated.</p>
+                <p>
+                  {hand.length === 0
+                    ? 'Your hand is empty.'
+                    : 'Your last hand card cannot be donated.'}{' '}
+                  Closed stumps cannot be donated. You can still refuse.
+                </p>
               ) : null}
-              <button type="button" disabled={disabled} onClick={() => onRespond(null)}>
-                Refuse contribution
-              </button>
+              <div className={handInput ? 'penalty-actions' : undefined}>
+                <button
+                  type="button"
+                  className={handInput ? 'penalty-reject' : undefined}
+                  aria-describedby={instructionId}
+                  disabled={disabled}
+                  onClick={() => onRespond(null)}
+                >
+                  {handInput ? 'Reject' : 'Refuse contribution'}
+                </button>
+              </div>
             </>
           ) : (
             <p>
               {eligible
                 ? 'Your response is recorded; wait for completion.'
-                : 'You do not respond to this penalty.'}
+                : penalty.recipientId === seatId
+                  ? 'You receive this penalty. Waiting for other participants to respond.'
+                  : 'You do not respond to this penalty.'}
             </p>
           )}
         </div>

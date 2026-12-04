@@ -1,6 +1,6 @@
 # MVP-03b — centered penalty notification and response
 
-**Bounded implementation/review, not human or Stage11 acceptance.** The [Stage11 requirement](../../../stages/stage-11.md#mvp-03--penalty-timer-then-centered-response) and [presentation contract](../../../table-presentation.md#current-required-mvp-presentation-amendment-planned) own scope. MVP-03a's60000ms rule and archive v2 are unchanged; no server, protocol, persistence, gameplay, dependency or asset changes.
+**MVP-03b visual/usability human-accepted at `3b0db58`; not Stage11 acceptance or a clean browser gate.** The [Stage11 requirement](../../../stages/stage-11.md#mvp-03--penalty-timer-then-centered-response) and [presentation contract](../../../table-presentation.md#current-required-mvp-presentation-amendment-planned) own scope. MVP-03a's60000ms rule and archive v2 are unchanged; no server, protocol, persistence, gameplay, dependency or asset changes.
 
 ## Behavior
 
@@ -38,7 +38,7 @@ Runs used a freshly created isolated PostgreSQL18 container `penky-mvp03b-test`,
 
 Initial focused read-only review found no issues. A bounded follow-up reviewed only the primary-content ordering, sticky action row, short-strip behavior and real visibility regression after the screenshot finding; no issues were found. Reviewers ran no tests. Main-agent final verification owns the qualified results above. Documentation links/diff checks passed.
 
-Human running-game penalty usability/appearance remains **pending**. Review the default desktop/narrow notification, donor/recipient/responded states, hand contribution/Reject/native fallback and short-height scrolling before accepting MVP-03. Known broad-gate failure and R4/R7 whole-shell requirements remain open. Stop here; MVP-04 is a separate continuation, not started.
+The user explicitly approved **MVP-03b human visual and usability acceptance** at `3b0db58`. This does not upgrade either49/50 browser result to a pass. The unresolved eight-seat claim disconnect is a **potential MVP blocker requiring targeted investigation before final R4/R7 acceptance**. Do not reopen the accepted penalty implementation without regression evidence or begin a broad transport redesign. The user authorized continuing the approved increment order; MVP-04 is next. Whole-shell acceptance remains open.
 
 ## Durable captures
 

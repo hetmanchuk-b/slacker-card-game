@@ -323,8 +323,10 @@ test('rollback before a penalty gift restores cards and the donor response windo
   assert.deepEqual(restored.players, before.players);
   assert.deepEqual(restored.pendingPenalties, before.pendingPenalties);
   assert.equal(restored.procedure?.type, 'penalty');
-  assert.equal(restored.procedure?.timer.remainingMs, 8000);
-  await clock.advanceBy(8000);
+  assert.equal(restored.procedure?.timer.remainingMs, 58000);
+  await clock.advanceBy(57999);
+  assert.equal(runtime.read().state?.procedure?.type, 'penalty');
+  await clock.advanceBy(1);
   assert.equal(runtime.read().state?.procedure, null);
   await runtime.dispose();
 });

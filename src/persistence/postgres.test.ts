@@ -440,7 +440,7 @@ test('PostgreSQL durable runtime', { skip: !url }, async (t) => {
   );
 
   await t.test(
-    'recorded random dealing outcomes recover without rerunning randomness',
+    'penalty remainder and recorded dealing recover by snapshot and replay without rerolling',
     async (t) => {
       const gameId = id('game', randomUUID());
       const source = fixture('penalty', 2, gameId);
@@ -462,21 +462,39 @@ test('PostgreSQL durable runtime', { skip: !url }, async (t) => {
       const reopened = await PostgresSession.open(pool, gameId, id('branch', 'main'));
       t.after(() => reopened.close());
       assert.deepEqual(reopened.history.read(), before);
+      await reopened.close();
+      const replayed = await PostgresSession.open(pool, gameId, id('branch', 'main'), {
+        recovery: 'replay',
+      });
+      assert.deepEqual(replayed.history.read(), before);
+      await replayed.close();
+      const current = await PostgresSession.open(pool, gameId, id('branch', 'main'));
+      t.after(() => current.close());
       const recovered = await GameRuntime.restore(
         {
           ...source.options,
-          history: reopened.history,
-          commit: reopened.commit,
+          history: current.history,
+          commit: current.commit,
           randomInt: () => {
             throw new Error('Unexpected reroll');
           },
         },
-        reopened.checkpoint!,
+        current.checkpoint!,
       );
       t.after(() => recovered.dispose());
       assert.deepEqual(recovered.read().state?.players, before.state?.players);
       assert.equal(recovered.read().state?.procedure?.type, 'penalty');
-      assert.equal(recovered.read().state?.procedure?.timer.remainingMs, 6000);
+      assert.equal(recovered.read().state?.procedure?.timer.remainingMs, 56000);
+      for (const [index, seatId] of source.seats.entries())
+        await recovered.dispatch({
+          type: 'reconnect',
+          id: id('command', `return-${index}`),
+          seatId,
+        });
+      await source.clock.advanceBy(55999);
+      assert.equal(recovered.read().state?.procedure?.type, 'penalty');
+      await source.clock.advanceBy(1);
+      assert.equal(recovered.read().state?.procedure, null);
     },
   );
 

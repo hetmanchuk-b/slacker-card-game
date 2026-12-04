@@ -131,7 +131,7 @@ export function applyPenaltyEvent(state: GameState, event: PenaltyEvent, nowMs: 
           .filter((player) => player.status === 'active' && player.id !== penalty.recipientId)
           .map((player) => player.id),
         responses: {},
-        timer: { id: event.procedureId, remainingMs: 10000, startedAtMs: nowMs },
+        timer: { id: event.procedureId, remainingMs: 60000, startedAtMs: nowMs },
       },
     };
   }

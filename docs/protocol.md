@@ -60,6 +60,8 @@ All keys are exact, own data properties; nested extra keys, accessors, inherited
 | `chat-history` | `lobbyId`, `afterSequence` string, `limit` |
 | `start-match` | `lobbyId`, `expected` (null for first match, otherwise exact `{ gameId, branchId, version }` of the observed prior result) |
 
+MVP-03a keeps the existing penalty intent/view shapes and protocol version. Penalty timer projections may contain a remaining duration of0–60000ms; unrelated timer limits are unchanged. Local countdown expiry is display-only, never authority to complete/refuse/transfer.
+
 Procedure replies return the exact visible `timer.id` as `procedureId`; withdrawal requests use the visible claim ID. The decoder never silently retargets a stale procedure. Rollback `branch` is a positive **display ordinal**, not a runtime branch ID; `beforeActionVersion` selects a completed action to roll back before, must be positive and cannot exceed the displayed expected version. A false warning acknowledgment is well-shaped input but does not authorize rollback.
 
 Evidence is one of `{ type: 'spoken', key }`, `{ type: 'chat', messageId }`, `{ type: 'action', commandId }`. Action references can name opaque IDs from authorized fresh action views; this does not add a generic player history or guarantee reference availability. Neither evidence authorship/provenance nor current scope is established by decoding. Client `scope`, `scopeNumber`, incident keys and author fields are forbidden. Stage 8.11's queued resolver establishes original author/actor, accused consistency, lobby/game, original scope and active-branch provenance from server-owned history. Spoken episode identity retains the existing explicit-key/social rules.

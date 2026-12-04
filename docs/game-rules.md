@@ -204,7 +204,7 @@
 
 ## 9. Покарання «по поганій»
 
-**Approved MVP-03 amendment (required, not yet implemented):** the penalty response window below is now60seconds, superseding10seconds for this procedure only. Existing shipped event application still uses10seconds at this planning checkpoint. Implement with replay/history compatibility and unchanged pause/remainder/disconnect/recovery semantics; do not reinterpret old accepted actions or reset existing timers. Claim, withdrawal, replacement and reveal limits are unchanged. See [Stage11](stages/stage-11.md#required-human-acceptance-improvements--mvp-01mvp-05) for execution gates.
+**MVP-03a:** the penalty response window is60000ms, for this procedure only, with unchanged pause/remainder/disconnect/recovery semantics and immediate all-answer completion. The operator explicitly waived compatibility with obsolete unreleased10-second development histories; the current archive contract rejects them rather than migrating them. Claim, withdrawal, replacement and reveal limits remain unchanged. See [Stage11](stages/stage-11.md#mvp-03--penalty-timer-then-centered-response) for scope and gates.
 
 - Розіграш призупиняється на час процедури.
 - Кожен інший учасник обирає одну карту своєї руки або відмовляється.

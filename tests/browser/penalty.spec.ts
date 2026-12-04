@@ -226,11 +226,13 @@ test('a reserved card survives pause privately and transfers only after the real
   origin,
   wall,
 }) => {
-  test.setTimeout(60000);
+  test.setTimeout(120000);
   const { contexts, pages } = await setup(browser, origin, wall, 4);
   try {
     const { recipient } = await beginPenalty(pages);
     const donor = pages[0]!;
+    const penaltyTime = donor.getByTestId('penalty-procedure').getByTestId('procedure-time');
+    await expect(penaltyTime).toContainText(/: (?:5\d|60)s/);
     const chosen = await reserve(donor);
     await expect(donor.getByTestId('own-reservation')).toContainText(chosen.label);
     await new Promise((resolve) => setTimeout(resolve, 2500));
@@ -238,7 +240,6 @@ test('a reserved card survives pause privately and transfers only after the real
     await pages[absent]!.getByRole('button', { name: 'Disconnect game', exact: true }).click();
     // The attention surface and native penalty details both show timers.
     // Assert this procedure's timer, not an ambiguous page-wide status.
-    const penaltyTime = donor.getByTestId('penalty-procedure').getByTestId('procedure-time');
     await expect(penaltyTime).toContainText('Paused');
     const frozen = await penaltyTime.innerText();
     await donor.clock.fastForward(1000);
@@ -248,11 +249,17 @@ test('a reserved card survives pause privately and transfers only after the real
     await expect(donor.getByTestId('own-reservation')).toContainText(chosen.label);
     await expect(pages[absent]!.getByTestId('penalty-transfers')).toBeEmpty();
     // Local zero does not submit a refusal, transfer a card or complete the penalty.
-    await donor.clock.fastForward(10001);
+    // Advance only the display's monotonic clock: fast-forwarding all timers
+    // by a minute would also invent a Socket.IO heartbeat timeout.
+    await donor.evaluate(() => {
+      const now = performance.now.bind(performance);
+      performance.now = () => now() + 60001;
+    });
+    await donor.clock.runFor(250);
     await expect(penaltyTime).toContainText('Awaiting server completion');
     await expect(donor.getByTestId('penalty-procedure')).toBeVisible();
     await expect(donor.getByTestId('penalty-transfers')).toBeEmpty();
-    await expect(donor.getByTestId('penalty-procedure')).toHaveCount(0, { timeout: 12000 });
+    await expect(donor.getByTestId('penalty-procedure')).toHaveCount(0, { timeout: 65000 });
     for (const page of [donor, pages[recipient]!])
       await expect(page.getByTestId('penalty-transfers')).toContainText(chosen.label);
     await expect(pages[absent]!.getByTestId('penalty-transfers')).toBeEmpty();

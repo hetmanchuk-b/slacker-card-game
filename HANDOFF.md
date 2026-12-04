@@ -2,30 +2,30 @@
 
 ## Objective and boundary
 
-Stage11 remains active; MVP-02c is accepted within its bounded scope, not whole-shell acceptance. The latest user continuation authorized the next dependency-ready increment. Its **MVP-03a compatibility prerequisite is assessed; implementation is blocked by required approval of event/history evolution**, not by the former general execution pause. Do not change the timer constant, start MVP-03b or advance stages while this decision is pending.
+**MVP-03a is technically verified/reviewed; stop before MVP-03b.** The user authorized60000ms penalties and explicitly waived compatibility with obsolete unreleased10-second development histories. The former compatibility approval blocker is resolved, not a reason to add legacy readers or repeat that investigation.
 
-Start with the [roadmap](IMPLEMENTATION_PLAN.md#ordered-remaining-increments), [concise Stage11 requirements](docs/stages/stage-11.md), [shared gates](docs/stages/completion-gates.md) and [compatibility assessment](docs/evidence/stage-11-shell-wip/penalty-timer-compatibility/README.md). The assessment owns findings, the proposed decision and future verification, not an approved implementation contract.
+The [roadmap](IMPLEMENTATION_PLAN.md#ordered-remaining-increments) owns order/status, [Stage11](docs/stages/stage-11.md) owns concise requirements and [shared gates](docs/stages/completion-gates.md) owns acceptance. [MVP-03a evidence](docs/evidence/stage-11-shell-wip/penalty-60s/README.md) owns current behavior, TDD/review, failed runs and data incompatibility. Whole-shell/Stage11 acceptance remains open.
 
-## Current checkpoint
+## Current implementation and preserved work
 
-At task start, `main` matched `origin/main` at `e2675be` with a clean working tree. No unrelated `.pi/` work was present or touched. This checkpoint changes documentation only; no application, gameplay, SQL, stored data or runtime timer was changed.
+Task began on clean `main` at `6d555a3`, matching upstream. No unrelated `.pi/` work was present or touched. This increment changes the penalty start duration to60000ms, the client penalty-only timer bound, the current history archive version and affected tests/contracts. No UI-overlay implementation, new event field, configuration framework, dependency, SQL or outer frame/state/cache/checkpoint format change.
 
-MVP-01 automatic entry and MVP-02 stable name/PIN identity remain implemented. Corrected MVP-02c authentication/presentation at `613a474` was explicitly accepted; [human-correction evidence](docs/evidence/stage-11-shell-wip/player-auth-client/human-corrections/README.md) owns launcher flows, screenshots, review and failed-run qualifications. Existing name/PIN policy, cookie proof, explicit membership restore/consent/start, stable seat/owner/retry/reconnect and cross-tab privacy remain authoritative. Face appearance/reported flicker acceptance remains bounded; wood/coherence/whole-shell acceptance is open.
+**History archive v2 is the only supported version; v1 is rejected by both recovery paths.** No legacy reader, compatibility migration or saved-data conversion exists. Existing development v1 matches cannot recover and may require a separately approved match/lobby-data reset or fresh games/lobbies. No existing accounts, databases, lobbies or matches were deleted/reset. Preserve this warning before any future destructive operation.
 
-MVP-06 central visual final-card reveal is planned as a separate presentation increment before final Stage11 acceptance; reuse assets/scene/animation and preserve accessible text, D002 and authoritative lifetime. It is not permission to skip the ordered dependencies.
+Current-format replay and snapshot recovery agree. Immediate all-answer completion, last-card/stump/refusal restrictions, private stationary reservations until atomic transfer, exact authoritative expiry, nested timer suspension, disconnect/restart/reconnect, rollback and branch fences remain. Claim/withdrawal/replacement/reveal timers are unchanged; browser countdown remains display-only.
 
-## Verified findings and checks
+MVP-01 automatic entry and accepted MVP-02c name/PIN flows remain intact. [Auth human-correction evidence](docs/evidence/stage-11-shell-wip/player-auth-client/human-corrections/README.md) owns prior launcher/identity/privacy qualifications; face/flicker acceptance remains bounded, not wood/coherence/whole-shell acceptance.
 
-`penalty-started` stores no duration; `applyPenaltyEvent` creates10000ms timers during both live application and replay. Full replay and materialized snapshot recovery must agree, so a constant-only60000ms change would reinterpret historical events and could reject historical expiries.
+## Executed verification
 
-Recommended pending decision: explicitly record60000ms for new penalty starts, keep missing-duration legacy events at10000ms, and evolve the history-archive version with backward-compatible readers and fail-closed older-binary behavior. Existing active/suspended penalties retain their original window/remainder; no stored-history rewrite or global timer refactor. Details/acceptance obligations are in the assessment.
+- Test-first: engine3 red failures →6/6 pass; archive-version regression1 red →10/10 pass; client60000ms fixture3 red failures →green.
+- Final `npm run check`:589 Node passes/18 explicit DB skips; format/lint/types and both builds passed. Existing>500KB bundle warning remains.
+- Full real PostgreSQL/HTTPS suites:232 passes/2 optional skips. The initial tool caller timed out while its runner continued; the process was awaited to completed results before the next mutating workload.
+- Final relevant browser gate:35/35 passed across penalty/native/graphical/private-transfer, claims, withdrawal, rollback and presence with real/projected distinctions retained. Earlier32/35 and focused2/3 failures are preserved in the evidence. Two local-clock test assumptions were corrected; the eight-seat claim disconnect has no independently diagnosed production cause despite a passing probe and final full gate. Do not claim a universal transport fix.
+- Independent read-only review found no issues; reviewer ran no tests. Documentation link/diff checks passed. No full-stage/human visual acceptance is claimed.
 
-Fresh unchanged-code baseline: **39/39** focused penalty/archive/runtime/rollback Node tests passed, no skips. Documentation links/diff checks passed; independent read-only review found no issues and ran no tests. No new60-second behavior is implemented or verified. Full repository/browser/real PostgreSQL/transport gates were not rerun for this assessment. Earlier MVP-02c gates remain historical:95/95 browser,121/121 real transport and repository587 passes/18 DB skips/builds; retain their evidence qualifications, not fresh acceptance claims.
+## Environment and exact next step
 
-## Exact next step
+A fresh isolated PostgreSQL18 container `penky-mvp03a-test`, database `penky_mvp03a_test`, loopback127.0.0.1:55435 supplied verification. It is now stopped (`Exited(0)`); its anonymous volume remains. Existing stopped `penky-shell-test` and unrelated containers/storage were not started or changed. No test/app/dev writer remains. Reconfirm [disposable DB safety](docs/postgres.md) before future mutating tests and serialize workloads; stopping is not erasure.
 
-Request approval of the bounded event/history compatibility extension. After explicit approval, implement MVP-03a test-first and run its required engine/replay/recovery/real-DB/transport/browser gates plus independent implementation review. If further format/architecture evolution is necessary, stop for approval again.
-
-Remaining order:03a timer →03b centered penalty responses →04 public-card placement/readability →05 wood →06 final-card reveal →R4/R7 current-tree/human acceptance. Stage11a/revision1.4 results, Chat restoration/account recovery, physical-device/private-LAN HTTPS and expanded certification remain deferred/excluded. Stage12 does not start automatically.
-
-No DB/container/browser environment was started or revalidated. Reconfirm [disposable DB safety](docs/postgres.md) before future mutating runners; serialize workloads.
+Wait for separate authorization of **MVP-03b centered penalty responses**, using existing60000ms timer/commands and approved names. Then MVP-04 public-card placement/readability →05 wood →06 central final-dealt-card reveal →R4/R7 current-tree/human acceptance. Preserve D002/lifetime/privacy and accessible alternatives for06. No automatic Stage11a/release, Chat restoration, account recovery, physical-device/private-LAN HTTPS or expanded certification work.

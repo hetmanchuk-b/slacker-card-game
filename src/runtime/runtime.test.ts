@@ -52,7 +52,7 @@ test('runtime deadlines resolve abstentions, penalty refusals and nested withdra
   for (const phase of ['vote', 'penalty', 'withdrawal'] as const) {
     const { options, clock } = fixture(phase);
     const runtime = await GameRuntime.create(options);
-    await clock.advanceBy(phase === 'withdrawal' ? 16000 : 10000);
+    await clock.advanceBy(phase === 'withdrawal' ? 16000 : phase === 'penalty' ? 60000 : 10000);
     const state = runtime.read().state!;
     assert.equal(state.procedure, null);
     if (phase === 'penalty') assert.equal(state.phase.type, 'between-rounds');

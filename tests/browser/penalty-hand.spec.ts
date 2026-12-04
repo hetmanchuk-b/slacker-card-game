@@ -189,7 +189,12 @@ test('penalty hand restrictions, held reset/pause and local expiry never send a 
     state = step(state, { type: 'resume-clock', id: id('command', 'resume') });
     fixture.replaceState(state);
     await expect(card).toBeEnabled();
-    await page.clock.runFor(10001);
+    // Expire the display without fast-forwarding the transport heartbeat.
+    await page.evaluate(() => {
+      const now = performance.now.bind(performance);
+      performance.now = () => now() + 60001;
+    });
+    await page.clock.runFor(250);
     await expect(card).toBeDisabled();
     await expect(
       page.getByRole('button', { name: 'Refuse contribution', exact: true }),

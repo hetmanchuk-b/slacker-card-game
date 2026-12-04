@@ -141,6 +141,18 @@ test('an empty-state snapshot keeps original owner and administrative command re
   );
 });
 
+test('obsolete development histories are rejected by both recovery paths', () => {
+  const { history } = fixture('penalty');
+  const archive = history.archive();
+  assert.equal(archive.schemaVersion, 2);
+  const obsolete = { ...archive, schemaVersion: 1 } as unknown as typeof archive;
+  assert.throws(() => MemoryHistory.restore(obsolete), /Unsupported/);
+  assert.throws(() => MemoryHistory.restoreSnapshot(obsolete, history.snapshot()), /Unsupported/);
+  const replayed = MemoryHistory.restore(JSON.parse(JSON.stringify(archive)));
+  assert.equal(replayed.read().state?.procedure?.timer.remainingMs, 60000);
+  assert.deepEqual(replayed.read(), history.read());
+});
+
 test('unknown archive versions, operation kinds and duplicated operations fail recovery', () => {
   const { history } = fixture('vote');
   const archive = history.archive();

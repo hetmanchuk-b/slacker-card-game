@@ -31,7 +31,7 @@ export type HistoryCache = Readonly<{
 /** Internal cache validation; the public seams are MemoryHistory and PostgresSession. */
 export function validateCache(archive: HistoryArchive, cache: HistoryCache): CachedHistory {
   if (
-    archive.schemaVersion !== 1 ||
+    archive.schemaVersion !== 2 ||
     cache.schemaVersion !== 1 ||
     !Array.isArray(archive.operations) ||
     !Number.isSafeInteger(cache.operationCount) ||

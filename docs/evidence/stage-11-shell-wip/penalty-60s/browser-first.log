@@ -1,0 +1,127 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/penalty.spec.ts tests/browser/penalty-hand.spec.ts tests/browser/table-transfer.spec.ts tests/browser/claims.spec.ts tests/browser/withdrawal.spec.ts tests/browser/rollback.spec.ts tests/browser/presence.spec.ts
+
+Running 35 tests using 1 worker
+
+  ok  1 tests\browser\claims.spec.ts:13:3 › real 2-seat manual spoken claims, sequential own-only ballots and abstention (4.3s)
+  ok  2 tests\browser\claims.spec.ts:13:3 › real 4-seat manual spoken claims, sequential own-only ballots and abstention (7.7s)
+  x   3 tests\browser\claims.spec.ts:13:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention (17.6s)
+  ok  4 tests\browser\claims.spec.ts:125:1 › real chat and fresh action evidence use visible exact IDs, not text or card IDs (4.3s)
+  ok  5 tests\browser\claims.spec.ts:173:1 › real silence deadline abstains without a locally invented verdict (13.3s)
+  ok  6 tests\browser\claims.spec.ts:192:1 › real social verdicts identify accused/claimant punishment, ties punish nobody, and closed dealing action evidence rejects (25.8s)
+  ok  7 tests\browser\claims.spec.ts:281:3 › real controlled boundary scheduling: claim-first and stale ballot isolation (37.8s)
+  ok  8 tests\browser\claims.spec.ts:281:3 › real controlled boundary scheduling: play-first and stale ballot isolation (38.1s)
+  ok  9 tests\browser\penalty-hand.spec.ts:33:3 › graphical penalty hand click reserves once without play or early transfer at 1440px (8.3s)
+  ok 10 tests\browser\penalty-hand.spec.ts:33:3 › graphical penalty hand click reserves once without play or early transfer at 360px (7.8s)
+  x  11 tests\browser\penalty-hand.spec.ts:144:1 › penalty hand restrictions, held reset/pause and local expiry never send a play or settle the procedure (13.8s)
+  ok 12 tests\browser\penalty-hand.spec.ts:204:1 › penalty hand keyboard activation uses one existing response; Procedures retains native selection and refusal (7.9s)
+  ok 13 tests\browser\penalty-hand.spec.ts:237:1 › fresh narrow illegal peek stays unobscured and dismissible with the penalty prompt (7.9s)
+  ok 14 tests\browser\penalty-hand.spec.ts:281:1 › real HTTPS/PostgreSQL penalty hand reserves an own card before completion and never sends ordinary play (27.3s)
+  ok 15 tests\browser\penalty-hand.spec.ts:338:1 › short penalty prompt keeps hand and explicit refusal reachable without hiding focus (8.0s)
+  ok 16 tests\browser\penalty.spec.ts:94:1 › browser reservations remain private until completion; queued and later penalties restore the server phase (35.5s)
+  x  17 tests\browser\penalty.spec.ts:224:1 › a reserved card survives pause privately and transfers only after the real remaining timeout (35.1s)
+  ok 18 tests\browser\penalty.spec.ts:268:1 › lost penalty acknowledgment clears the draft; resync confirms the reservation without retry (30.2s)
+  ok 19 tests\browser\presence.spec.ts:7:1 › real multiple tabs and absences; return cancels replacement while nested gameplay stays frozen (38.2s)
+  ok 20 tests\browser\presence.spec.ts:78:1 › real replacement timeout during pause, no-human suspension, automatic human handback with state-only reconnect (44.7s)
+  ok 21 tests\browser\presence.spec.ts:133:1 › real replacement runner draws from remembered dealing order and yields to returning human (34.2s)
+  ok 22 tests\browser\rollback.spec.ts:6:1 › real UI rollback: native cancel/focus, lost acknowledgment exact retry, null state, retained chat/fork and participant notice (5.3s)
+  ok 23 tests\browser\rollback.spec.ts:87:1 › real UI rollback confirmation rejects stale snapshot without automatic retarget and clears uncontrolled evidence (3.6s)
+  ok 24 tests\browser\rollback.spec.ts:137:1 › explicit engine/projector wire fixture scenario 17: rollback restores table order, private hands, N and turn (10.2s)
+  ok 25 tests\browser\rollback.spec.ts:203:1 › explicit runtime/projector wire fixture scenario 18: finished restore six-second ballot with current absent participant stays paused (5.2s)
+  ok 26 tests\browser\table-transfer.spec.ts:59:1 › projected completed donations animate only to donor and recipient after reservations commit, with immediate ownership and no replay (10.2s)
+  ok 27 tests\browser\table-transfer.spec.ts:104:1 › reduced motion and already-unavailable graphics skip completed transfers without revealing them on recovery (10.1s)
+  ok 28 tests\browser\table-transfer.spec.ts:146:3 › projected 4-seat transfer scales the authorized face at 1280px and cancels on resize (9.0s)
+  ok 29 tests\browser\table-transfer.spec.ts:146:3 › projected 8-seat transfer scales the authorized face at 360px and cancels on resize (16.4s)
+  ok 30 tests\browser\table-transfer.spec.ts:200:1 › real HTTPS/PostgreSQL reservations stay private and still until grouped completion, then disconnect/resync removes faces without replay (34.9s)
+  ok 31 tests\browser\withdrawal.spec.ts:14:3 › real withdrawal approval preserves own ballot and separate deadlines (8.7s)
+  ok 32 tests\browser\withdrawal.spec.ts:14:3 › real withdrawal denial preserves own ballot and separate deadlines (8.0s)
+  ok 33 tests\browser\withdrawal.spec.ts:14:3 › real withdrawal silence preserves own ballot and separate deadlines (18.0s)
+  ok 34 tests\browser\withdrawal.spec.ts:112:1 › real nested disconnect freezes consent and suspended ballot separately; denial resumes original ballot (7.1s)
+  ok 35 tests\browser\withdrawal.spec.ts:148:1 › real delayed withdrawal request cannot cancel punishment after the cutoff (28.7s)
+
+
+  1) tests\browser\claims.spec.ts:13:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention 
+
+    Error: expect(locator).not.toHaveText(expected) failed
+
+    Locator: getByTestId('claim-ballot').locator('p').first()
+    Expected: not "Claim 27415edc-7759-449e-99e7-305c04aa6b07:claim: f1fd7559-e99f-47f3-8618-24a189c8bdc6 accuses 356da3b2-8c87-477d-8671-d5e2854da26b: <spoken social allegation>"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "not toHaveText" getByTestId('claim-ballot').locator('p').first() with timeout 5000ms
+      - waiting for getByTestId('claim-ballot').locator('p').first()
+        4 × locator resolved to <p>…</p>
+          - unexpected value "Claim 27415edc-7759-449e-99e7-305c04aa6b07:claim: f1fd7559-e99f-47f3-8618-24a189c8bdc6 accuses 356da3b2-8c87-477d-8671-d5e2854da26b: <spoken social allegation>"
+
+
+      90 |         pages.map(async (page) => {
+      91 |           await expect(page.getByTestId('claim-ballot')).toContainText('spoken social allegation');
+    > 92 |           await expect(page.getByTestId('claim-ballot').locator('p').first()).not.toHaveText(
+         |                                                                                   ^
+      93 |             firstClaim,
+      94 |           );
+      95 |         }),
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:92:83
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:89:7
+
+    Error Context: test-results\claims-real-8-seat-manual--6f995-only-ballots-and-abstention\error-context.md
+
+  2) tests\browser\penalty-hand.spec.ts:144:1 › penalty hand restrictions, held reset/pause and local expiry never send a play or settle the procedure 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('button', { name: 'Contribute 9 of hearts from table hand', exact: true })
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('button', { name: 'Contribute 9 of hearts from table hand', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Contribute 9 of hearts from table hand', exact: true })
+        14 × locator resolved to <button type="button" draggable="false" class="card-drag-source" aria-label="Contribute 9 of hearts from table hand">Contribute 9 of hearts</button>
+           - unexpected value "enabled"
+
+
+      191 |     await expect(card).toBeEnabled();
+      192 |     await page.clock.runFor(10001);
+    > 193 |     await expect(card).toBeDisabled();
+          |                        ^
+      194 |     await expect(
+      195 |       page.getByRole('button', { name: 'Refuse contribution', exact: true }),
+      196 |     ).toBeDisabled();
+        at C:\home\code\vibe\razgildiaj\tests\browser\penalty-hand.spec.ts:193:24
+
+    Error Context: test-results\penalty-hand-penalty-hand--4b190-lay-or-settle-the-procedure\error-context.md
+
+  3) tests\browser\penalty.spec.ts:224:1 › a reserved card survives pause privately and transfers only after the real remaining timeout 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('penalty-procedure').getByTestId('procedure-time')
+    Expected substring: "Awaiting server completion"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByTestId('penalty-procedure').getByTestId('procedure-time') with timeout 5000ms
+      - waiting for getByTestId('penalty-procedure').getByTestId('procedure-time')
+
+
+      251 |     // Local zero does not submit a refusal, transfer a card or complete the penalty.
+      252 |     await donor.clock.fastForward(60001);
+    > 253 |     await expect(penaltyTime).toContainText('Awaiting server completion');
+          |                               ^
+      254 |     await expect(donor.getByTestId('penalty-procedure')).toBeVisible();
+      255 |     await expect(donor.getByTestId('penalty-transfers')).toBeEmpty();
+      256 |     await expect(donor.getByTestId('penalty-procedure')).toHaveCount(0, { timeout: 65000 });
+        at C:\home\code\vibe\razgildiaj\tests\browser\penalty.spec.ts:253:31
+
+    Error Context: test-results\penalty-a-reserved-card-su-c8454--the-real-remaining-timeout\error-context.md
+
+  3 failed
+    tests\browser\claims.spec.ts:13:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention 
+    tests\browser\penalty-hand.spec.ts:144:1 › penalty hand restrictions, held reset/pause and local expiry never send a play or settle the procedure 
+    tests\browser\penalty.spec.ts:224:1 › a reserved card survives pause privately and transfers only after the real remaining timeout 
+  32 passed (10.5m)

@@ -1,6 +1,8 @@
 # MVP-03a — penalty timer compatibility prerequisite
 
-**Status:** compatibility assessment only; implementation blocked pending approval of event/archive evolution. The current continuation authorizes this prerequisite, not an unapproved persistence contract change. No application code, rules, SQL, saved records or timers were changed. [Stage11](../../../stages/stage-11.md#mvp-03--penalty-timer-then-centered-response) owns requirements; the [roadmap](../../../../IMPLEMENTATION_PLAN.md#ordered-remaining-increments) owns order.
+**Historical assessment — superseded:** the operator subsequently confirmed there is no released/production match data and explicitly waived compatibility with obsolete10-second development histories. [MVP-03a implementation](../penalty-60s/README.md) uses one current archive version, not the dual-format proposal below. This file retains the original assessment/evidence, not an active blocker or implementation instruction.
+
+**Original status:** compatibility assessment only; implementation blocked pending approval of event/archive evolution. The current continuation authorizes this prerequisite, not an unapproved persistence contract change. No application code, rules, SQL, saved records or timers were changed. [Stage11](../../../stages/stage-11.md#mvp-03--penalty-timer-then-centered-response) owns requirements; the [roadmap](../../../../IMPLEMENTATION_PLAN.md#ordered-remaining-increments) owns order.
 
 ## Confirmed boundary
 

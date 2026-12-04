@@ -349,7 +349,7 @@ test('penalty timeout transfers prior reservations but never emits a transfer fo
   const input = actionFrom(
     state,
     { type: 'expire-penalty', id: id('command', 'timeout'), timerId: procedure.timer.id },
-    21000,
+    71000,
   );
   assert.equal(
     projectAction(input, { type: 'seat', seatId: seats[0]! }).observations.filter(
@@ -361,7 +361,7 @@ test('penalty timeout transfers prior reservations but never emits a transfer fo
   const empty = actionFrom(
     history.read().state!,
     { type: 'expire-penalty', id: id('command', 'empty-timeout'), timerId: procedure.timer.id },
-    21000,
+    71000,
   );
   assert.deepEqual(projectAction(empty, { type: 'seat', seatId: seats[0]! }).observations, []);
 });

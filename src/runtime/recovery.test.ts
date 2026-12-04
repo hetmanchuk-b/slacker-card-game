@@ -5,6 +5,29 @@ import { GameRuntime } from './runtime.ts';
 import type { RuntimeCheckpoint } from './runtime.ts';
 import { fixture } from './testing/fixtures.ts';
 
+test('a penalty preserves its 56-second remainder through disconnect, restart and reconnect', async () => {
+  const { options, clock, seats } = fixture('penalty', 4);
+  const runtime = await GameRuntime.create(options);
+  await clock.advanceBy(4000);
+  await runtime.dispatch({ type: 'disconnect', id: id('command', 'leave'), seatId: seats[1]! });
+  const checkpoint = JSON.parse(JSON.stringify(await runtime.checkpoint())) as RuntimeCheckpoint;
+  await runtime.dispose();
+  await clock.advanceBy(100000);
+  const restored = await GameRuntime.restore(options, checkpoint);
+  try {
+    assert.equal(restored.read().state?.procedure?.timer.remainingMs, 56000);
+    assert.equal(restored.read().state?.procedure?.timer.startedAtMs, null);
+    for (const [index, seatId] of seats.entries())
+      await restored.dispatch({ type: 'reconnect', id: id('command', `return-${index}`), seatId });
+    await clock.advanceBy(55999);
+    assert.equal(restored.read().state?.procedure?.type, 'penalty');
+    await clock.advanceBy(1);
+    assert.equal(restored.read().state?.procedure, null);
+  } finally {
+    await restored.dispose();
+  }
+});
+
 test('a stale recovery checkpoint cannot overwrite a newer history head', async () => {
   const { options, history, seats } = fixture('vote');
   const runtime = await GameRuntime.create(options);

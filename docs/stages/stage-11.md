@@ -24,7 +24,7 @@ Whole-shell acceptance is open; authentication/face/flicker acceptance is bounde
 
 ## Required MVP improvements
 
-Preserve MVP-01/02. Remaining order: **03a → 03b → 04 → 05 → 06 → R4/R7**; roadmap owns scheduling.
+Preserve completed behavior. Dependency order: **03a → 03b → 04 → 05 → 06 → R4/R7**; roadmap owns scheduling.
 
 ### MVP-01 — automatic authoritative match entry
 
@@ -40,7 +40,7 @@ Retain centered registered-first Sign in/Create account, cookie proof before lob
 
 ### MVP-03 — penalty timer, then centered response
 
-**03a:** prove historical 10-second event/frame compatibility before the approved **60-second penalty limit**. Hard-coded event application makes a constant-only change unsafe: approve necessary event/version/persistence evolution first. Never reinterpret history/reset timers; update affected rules/configuration/tests, not global timer configuration or claim/withdrawal/replacement/reveal limits.
+**03a:** the penalty decision limit is **60000ms**. The operator explicitly waived backward compatibility with obsolete unreleased10-second development histories. Use one current history archive version (v2), rejecting v1 rather than migrating or providing legacy readers. Do not reset/delete existing match/account/database data without approval. Preserve deterministic replay and snapshot/runtime recovery for current histories; claim/withdrawal/replacement/reveal limits and global timer configuration remain unchanged.
 
 Preserve immediate all-answer completion, eligible refusal/timeout refusal, reservations until atomic completion, no early transfers, last-card/empty-hand/stump restrictions and hidden-response privacy. Test timeout edges, nested suspension/remainders, disconnect/restart/rollback/replay/countdown.
 

@@ -544,7 +544,7 @@ function snapshot(raw: unknown, seatId: string): GameSnapshot | null {
         ) ||
         !exact(p.timer, ['id', 'remainingMs', 'paused']) ||
         !text(p.timer.id) ||
-        !count(p.timer.remainingMs, 10000) ||
+        !count(p.timer.remainingMs, 60000) ||
         typeof p.timer.paused !== 'boolean' ||
         (raw.control.paused && !p.timer.paused)
       )

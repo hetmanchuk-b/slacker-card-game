@@ -44,7 +44,7 @@ for (const count of [2, 4, 8]) {
         : pair(
             reservation.after.state,
             { type: 'expire-penalty', id: id('command', 'expire'), timerId: procedure.timer.id },
-            21000,
+            71000,
           );
     for (const seat of seats) {
       const observations = observeBotAction(transfer, seat).observations;

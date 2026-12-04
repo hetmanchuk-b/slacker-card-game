@@ -23,7 +23,7 @@ export type HistoryOperation =
   | Readonly<{ type: 'fork'; expected: BranchHead; request: ForkRequest }>
   | Readonly<{ type: 'close-rollback' }>;
 export type HistoryArchive = Readonly<{
-  schemaVersion: 1;
+  schemaVersion: 2;
   gameId: GameId;
   rootBranchId: BranchId;
   operations: readonly HistoryOperation[];
@@ -51,7 +51,7 @@ export class MemoryHistory implements History {
 
   archive(): HistoryArchive {
     return structuredClone({
-      schemaVersion: 1,
+      schemaVersion: 2,
       gameId: this.#head.gameId,
       rootBranchId: this.#rootBranchId,
       operations: this.#operations,
@@ -59,7 +59,7 @@ export class MemoryHistory implements History {
   }
 
   static restore(archive: HistoryArchive): MemoryHistory {
-    if (archive.schemaVersion !== 1 || !Array.isArray(archive.operations))
+    if (archive.schemaVersion !== 2 || !Array.isArray(archive.operations))
       throw new Error('Unsupported history archive');
     const history = new MemoryHistory(
       id('game', archive.gameId),

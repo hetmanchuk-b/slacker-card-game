@@ -4,7 +4,7 @@ import { GameStream, remainingTime } from './game-stream.ts';
 
 const ownCard = { id: 'own-card', face: { suit: 'hearts', rank: 9 } };
 const secondCard = { id: 'second-card', face: { suit: 'clubs', rank: 7 } };
-function wire(sequence = 1, remainingMs = 10000, paused = false) {
+function wire(sequence = 1, remainingMs = 60000, paused = false) {
   return {
     protocolVersion: 1,
     type: 'state',
@@ -56,7 +56,7 @@ test('penalty projection keeps only own reservation without moving the hand; ref
   assert.equal(stream.receive(view), 'state');
   assert.deepEqual(stream.snapshot?.penalty?.ownResponse, { type: 'card', card: ownCard });
   assert.equal(stream.snapshot?.state?.own.hand.length, 2);
-  assert.equal(stream.snapshot?.penalty?.timer.expiresAt, 10100);
+  assert.equal(stream.snapshot?.penalty?.timer.expiresAt, 60100);
   const refusal = wire(2, 0);
   refusal.view.procedure.ownResponse = { type: 'refuse' };
   assert.equal(stream.receive(refusal), 'state');
@@ -68,8 +68,8 @@ test('penalty timer updates shorten, freeze on pause and resume only projected r
   const stream = new GameStream('own', () => now);
   stream.receive(wire());
   now = 3000;
-  stream.receive(wire(2, 10000));
-  assert.equal(remainingTime(stream.snapshot!.penalty!.timer, now), 7100);
+  stream.receive(wire(2, 60000));
+  assert.equal(remainingTime(stream.snapshot!.penalty!.timer, now), 57100);
   stream.receive(wire(3, 7000, true));
   now = 50000;
   assert.equal(remainingTime(stream.snapshot!.penalty!.timer, now), 7000);
@@ -104,7 +104,7 @@ test('foreign or extra reservation data, invalid timer/reason/eligibility and la
       v.view.procedure.timer.remainingMs = -1;
     },
     (v: ReturnType<typeof wire>) => {
-      v.view.procedure.timer.remainingMs = 10001;
+      v.view.procedure.timer.remainingMs = 60001;
     },
     (v: ReturnType<typeof wire>) => {
       Object.assign(v.view.procedure.timer, { paused: ['false'] });

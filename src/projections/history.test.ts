@@ -283,7 +283,7 @@ test('penalty choices and transferred cards never appear even in the owner timel
   append(
     history,
     { type: 'expire-penalty', id: id('command', 'timeout'), timerId: procedure.timer.id },
-    21000,
+    71000,
   );
   const view = projectOwnerHistory(history.snapshot().value, { type: 'seat', seatId: seats[0]! });
   assert.deepEqual(view.branches[0]!.actions.at(-2)!.summaries, [
@@ -375,7 +375,7 @@ test('publicly played cards and private peek data stay absent from abandoned and
   append(
     history,
     { type: 'expire-penalty', id: id('command', 'penalty-done'), timerId: penalty.timer.id },
-    21000,
+    71000,
   );
   const state = history.read().state!;
   const phase = state.phase;
@@ -385,16 +385,16 @@ test('publicly played cards and private peek data stay absent from abandoned and
   append(
     history,
     { type: 'play-card', id: playId, actorId: phase.leaderId, cardId: played },
-    21000,
+    71000,
   );
   const round = history.read().state!.phase;
   if (round.type !== 'round') assert.fail();
   append(
     history,
     { type: 'take-bottom', id: id('command', 'take'), actorId: round.turnSeatId },
-    21000,
+    71000,
   );
-  fork(history, playId, `SECRET-BRANCH-${stump}`, 22000);
+  fork(history, playId, `SECRET-BRANCH-${stump}`, 72000);
   const view = projectOwnerHistory(history.snapshot().value, { type: 'seat', seatId: seats[0]! });
   const summaries = view.branches.flatMap((branch) =>
     branch.actions.flatMap((row) => row.summaries),

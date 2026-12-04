@@ -35,7 +35,7 @@ test('an invalid beat starts an immediate penalty without moving the card or con
   assert.equal(state.procedure?.type, 'penalty');
   if (state.procedure?.type !== 'penalty') return;
   assert.equal(state.procedure.penalty.reason, 'invalid-beat');
-  assert.equal(state.procedure.timer.remainingMs, 10000);
+  assert.equal(state.procedure.timer.remainingMs, 60000);
   assert.deepEqual(state.procedure.eligibleSeatIds, [seat(1), seat(2), seat(3)]);
   assert.deepEqual(state.table, [cardId(state, spade(8))]);
   assert.ok(state.players[0]!.hand.includes(cardId(state, club(10))));
@@ -161,7 +161,9 @@ test('penalty responses reject stale, ineligible, repeated and out-of-window inp
     type: 'rejected',
     code: 'invalid-time',
   });
-  assert.deepEqual(decide(state, command, { ...context, nowMs: 11000 }), {
+  assert.equal(decide(state, command, { ...context, nowMs: 11000 }).type, 'accepted');
+  assert.equal(decide(state, command, { ...context, nowMs: 60999 }).type, 'accepted');
+  assert.deepEqual(decide(state, command, { ...context, nowMs: 61000 }), {
     type: 'rejected',
     code: 'timer-expired',
   });
@@ -221,11 +223,11 @@ test('penalty timeout defaults to refusals and zero received cards still complet
     id: id('command', 'penalty-timeout'),
     timerId: state.procedure.timer.id,
   };
-  assert.deepEqual(decide(state, command, { nowMs: 10999, randomInt: () => 0 }), {
+  assert.deepEqual(decide(state, command, { nowMs: 60999, randomInt: () => 0 }), {
     type: 'rejected',
     code: 'timer-not-due',
   });
-  const next = step(state, command, 11000);
+  const next = step(state, command, 61000);
   assert.equal(next.procedure, null);
   assert.deepEqual(next.players, state.players);
   assert.deepEqual(next.table, state.table);

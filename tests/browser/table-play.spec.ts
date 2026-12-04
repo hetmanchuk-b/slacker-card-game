@@ -261,7 +261,7 @@ test('projected play faces survive an atomic discard only as fresh feedback, the
     for (const page of pages)
       await expect(page.getByTestId('table-play-card')).toHaveText('9 of hearts');
     await play(pages[1]!, '6 of clubs');
-    await expect(pages[1]!.getByTestId('penalty-recipient')).toContainText('invalid-beat');
+    await expect(pages[1]!.getByTestId('penalty-recipient')).toContainText('Reason: invalid beat.');
     for (const page of pages) {
       await expect(page.getByTestId('table-play-card')).toHaveCount(0);
       await expect(page.getByTestId('table-return-card')).toHaveCount(0);
@@ -298,7 +298,11 @@ for (const [count, width, height] of [
       const ranks = [6, 7, 8, 9, 10, 11, 12, 13] as const;
       await installScenario(
         pages,
-        scenario({ hands: ranks.slice(0, count).map((rank) => [heart(rank), club(rank)]) }),
+        scenario({
+          hands: ranks.slice(0, count).map((rank) => [heart(rank), club(rank)]),
+          table: [heart(14)],
+          turn: 0,
+        }),
       );
       const page = pages[0]!;
       await ready(page);
@@ -310,6 +314,21 @@ for (const [count, width, height] of [
           (el) => el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth,
         ),
       ).toBe(true);
+      await overlay.evaluate(async (el) => {
+        const animation = el.getAnimations()[0]!;
+        await animation.ready;
+        animation.currentTime = 219;
+      });
+      await expect
+        .poll(
+          () =>
+            overlay.evaluate((el) => {
+              const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+              return Math.abs(matrix.b) + Math.abs(matrix.c);
+            }),
+          { message: 'Committed play ends at the rotated public-card pose' },
+        )
+        .toBeGreaterThan(0.02);
       await overlay.evaluate((el) => {
         el.getAnimations()[0]!.currentTime = 110;
       });
@@ -332,7 +351,7 @@ test('real HTTPS/PostgreSQL play animates its authorized public face once, with 
   browser,
   origin,
   wall,
-}) => {
+}, info) => {
   test.setTimeout(90000);
   const sent: string[] = [];
   const { pages, contexts } = await setup(
@@ -373,6 +392,7 @@ test('real HTTPS/PostgreSQL play animates its authorized public face once, with 
     await expect(actor.getByTestId('game-phase')).toHaveText('round');
     await expect(actor.getByTestId('public-table')).toContainText(label);
     expect(sent.filter((type) => type === 'play-card')).toHaveLength(1);
+    await actor.screenshot({ path: info.outputPath('real-public-play.png') });
   } finally {
     await Promise.all(contexts.map((context) => context.close()));
   }

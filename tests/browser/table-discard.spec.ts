@@ -229,6 +229,9 @@ test('real HTTPS/PostgreSQL native play reaches a committed discard with immedia
     true,
   );
   try {
+    // Localize a stalled pointer/navigation action before whole-test teardown
+    // erases its call log; production and assertion deadlines stay unchanged.
+    for (const page of pages) page.setDefaultTimeout(10000);
     await deal(pages);
     const revealed = face(await pages[0]!.getByTestId('final-reveal').innerText());
     const trump = revealed.suit === 'spades' ? null : revealed.suit;

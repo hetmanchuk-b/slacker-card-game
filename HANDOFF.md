@@ -1,30 +1,27 @@
-# Penky — fresh-session handoff
+# Penky — current checkpoint
 
 ## Objective and boundary
 
-**MVP-03b visual/usability human acceptance is approved at `3b0db58`. MVP-04 is authorized next; stop before MVP-05.** The49/50 broad browser gate is not passed. The eight-seat claim disconnect remains a **potential MVP blocker requiring targeted investigation before final R4/R7 acceptance**. Do not reopen accepted penalties without regression evidence or begin broad transport redesign.
+**MVP-04 is technically verified/reviewed; human visual acceptance is pending. Stop before MVP-05.** [Roadmap](IMPLEMENTATION_PLAN.md) owns order/status, [Stage11](docs/stages/stage-11.md) requirements and [completion gates](docs/stages/completion-gates.md) acceptance. [MVP-04 evidence/captures](docs/evidence/stage-11-shell-wip/public-placement/README.md) owns actual checks, failures and real-versus-fixture boundaries.
 
-[Roadmap](IMPLEMENTATION_PLAN.md#ordered-remaining-increments) owns order/status; [Stage11](docs/stages/stage-11.md) requirements; [shared gates](docs/stages/completion-gates.md) acceptance; [03b evidence/captures](docs/evidence/stage-11-shell-wip/penalty-centered/README.md) failed runs, screenshots, review and real-versus-wire-fixture boundaries.
+MVP-03b visual/usability acceptance at `3b0db58` is committed/pushed in `d0466cc`. Its49/50 browser gate is **not passed**. The unresolved eight-seat claim disconnect remains a **potential MVP blocker requiring targeted investigation before final R4/R7 acceptance**. Do not reopen accepted penalties absent regression evidence or begin broad transport redesign. The passing table-only gate below does not resolve that separate blocker.
 
-## Current implementation
+## Current increment
 
-Task started on clean `main` at `b916694`, matching upstream. No unrelated `.pi/` work was touched. Only `PenaltyView.tsx`, `GameConnectionView.tsx`, `style.css`, affected browser tests and documentation changed; no rules/server/protocol/persistence/timer/asset/dependency changes.
+Work is based on `d0466cc`; no unrelated `.pi/` work was present/touched. `table-public-layout.ts` derives small bounded offsets/rotations solely from public index/count and viewport-derived scale, tapering dense piles. Public width targets78–90 CSSpx with a world-zone cap; own-hand sizing/camera/assets are unchanged. Meshes, projected rotated bounds/labels and affine DOM motion share placement, preserving public order, drop anchor and input/reset/resource/reduced-motion semantics. No face/hidden-ID/time/random seed, persisted cosmetics, rules/server/protocol/persistence or dependency change.
 
-The nonblocking notification is centered in the free tabletop area: authorized public offender seat/name/reason, full-name wrapping, one countdown, undesirable-card instructions and eligible **Reject** using the existing null-card refusal. Recipient/responded feedback remains own-only. No modal/focus trap/automatic focus move or new command path.
+Existing browser cases were extended for readability, repeated baselines/epochs, resize-back, large-hand/panel access and actual rotated-play endpoints. An obsolete assertion was aligned with already accepted03b reason wording; penalty code was not reopened. A test-local locator deadline preserves native-discard call logs without changing production/assertion limits or the pointer flow.
 
-Hand input remains exposed. Primary content precedes the same feedback/peek lifecycle; normal-height scroll retains a visible response row. Heights≤500px use a horizontally centered scroll strip below the hand; compact padding/nonsticky responses preserve focused controls. Native Procedures retains card selection/**Refuse contribution**. D002 clearing/no replay, busy/pause/expiry/reset fences, reservations and atomic all-answer completion remain unchanged.
+## Verified evidence and qualifications
 
-MVP-03a still uses60000ms penalties and sole archive v2; v1 development matches remain intentionally unsupported. Any old match/lobby-data reset requires separate approval. No existing accounts/databases/data were reset/deleted. Accepted MVP-02c authentication and face/flicker remain bounded, not whole-shell acceptance.
+- Final `npm run check`:591 Node passes/18 DB skips; format/lint/types and both builds passed. Existing>500KB bundle warning remains.
+- Corrected complete table gate: **79/79 passed**, including real HTTPS/PostgreSQL UI dealing/play/pickup/discard and projected2/4/8 public/input/motion/privacy/reset/fallback/resource cases. Capture-only real-play follow-up1/1 passed after adding a screenshot to the existing resync assertions. No standalone destructive PostgreSQL/transport-only certification was repeated for client-only04; DB skips are not DB verification.
+- TDD actual framebuffer width failed82px versus86px before implementation; two layout tests pass. Before/after desktop/narrow, full public piles, large-hand and real-play captures are retained.
+- Earlier20/22 and6/7 runs retain two native-discard timeouts with disconnected terminal snapshots and no cause established. Later diagnostic/full passes are not a universal fix. First full table gate78/79 exposed premature computed-transform sampling; the new assertion now waits for `Animation.ready` and polls the unchanged>0.02 geometry threshold. Corrected79/79 does not erase failed-run evidence.
+- Independent read-only review and changed-area test follow-up found no issues; reviewers ran no tests. Documentation links/diff checks passed. No human04/whole-shell acceptance claim.
 
-## Verification and open qualification
+## Environment and exact next step
 
-- Final `npm run check`:589 Node passes/18 explicit DB skips, format/lint/types and both builds passed. Existing>500KB bundle warning remains.
-- All9 penalty browser cases passed after fixes and again within the final broad run:2/4/8/full/literal names, eligible refusal/privacy, native fallback, restrictions/pause/reset/expiry, keyboard/narrow touch, peek dismissal, short-height focus and real UI-dealt HTTPS/PostgreSQL completion. TDD/visual checks fixed short-strip clipping and default720px action visibility; details/failures belong to the evidence report.
-- **Final broad browser gate49/50, not clean.** The previously recorded eight-seat queued-claim case lost its baseline during FIFO-ballot checks. First broad49/50 plus focused1/1 does not erase recurrence on the final tree. No production cause or universal fix is claimed. Keep this open for current-tree/R4/R7 reconciliation; do not weaken limits/assertions or repeat bare runs instead of evidence-based diagnosis.
-- Independent read-only review and changed-area follow-up found no issues; reviewers ran no tests. Documentation link/diff checks passed. No standalone PostgreSQL/transport-only suite was repeated for client-only03b; real HTTPS/PostgreSQL browser flows are distinct from Node DB skips. The subsequent user approval accepts MVP-03b visual/usability only, not the49/50 gate or Stage11.
+Own disposable PostgreSQL18 `penky-mvp04-test` / `penky_mvp04_test`, loopback55437, supplied verification. Docker was unavailable at resume; no task writer remained, this container was restarted and SQL identity reconfirmed. It is now stopped (`Exited(0)`), volume retained. Existing storage/accounts were not reset/deleted; no task app/browser-test/DB writer remains. Reconfirm [DB safety](docs/postgres.md) before mutating runners and serialize workloads.
 
-## Environment and next step
-
-Fresh disposable PostgreSQL18 `penky-mvp03b-test` / `penky_mvp03b_test`, loopback55436, was SQL-identity confirmed before tests. It is stopped (`Exited(0)`), anonymous volume retained. Existing storage/accounts were untouched by this task; no task app/browser-test/DB writer remains. Reconfirm [DB safety](docs/postgres.md) before mutating runners; serialize workloads.
-
-Do not repeat penalty implementation/review absent regression evidence; its human visual/usability acceptance is recorded. Preserve the potential claim blocker for bounded pre-R4/R7 investigation, not broad redesign or bare successful repeats. Current next implementation: **MVP-04 public-card placement/readability**, authorized by the latest ordered continuation; stop after that increment. Then05 wood →06 central final-card reveal →R4/R7. No automatic Stage11a/revision1.4, release, Chat restoration, account recovery, physical-device/LAN or expanded certification work.
+Present04 captures for human visual review; resolve concrete feedback if supplied. Next planned increment is **MVP-05 wood**, only on separate authorization and its existing proof/source/integration gates; do not start it now. Then06 final-card visual reveal and targeted claim-blocker investigation before final R4/R7 acceptance. Keep03b acceptance intact and preserve all other Stage11/release obligations; no automatic Stage11a, release, LAN/device, Chat restoration or account-recovery work.

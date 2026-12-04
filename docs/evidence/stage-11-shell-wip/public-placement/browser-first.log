@@ -1,0 +1,66 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-public.spec.ts tests/browser/table-pickup.spec.ts tests/browser/table-play.spec.ts tests/browser/table-discard.spec.ts
+
+Running 22 tests using 1 worker
+
+  ok  1 tests\browser\table-discard.spec.ts:51:1 › projected discard is one back-only committed stack cue alongside the fresh played face, never delaying input or replaying (4.9s)
+  ok  2 tests\browser\table-discard.spec.ts:101:1 › projected pickup-empty boundary never becomes discard motion, including automatic pickup chains (9.2s)
+  ok  3 tests\browser\table-discard.spec.ts:131:3 › projected 4-seat discard retains fixed N through exits and a back-only path at 1280px (9.5s)
+  ok  4 tests\browser\table-discard.spec.ts:131:3 › projected 8-seat discard retains fixed N through exits and a back-only path at 360px (17.4s)
+  x   5 tests\browser\table-discard.spec.ts:207:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay (2.0m)
+  ok  6 tests\browser\table-discard.spec.ts:314:1 › projected final discard survives match completion only as a fresh cue and clears on reduced motion and graphics recovery (5.2s)
+  ok  7 tests\browser\table-pickup.spec.ts:34:1 › projected manual bottom pickup commits ownership before motion, with only the recipient face and no replay (4.8s)
+  ok  8 tests\browser\table-pickup.spec.ts:84:1 › projected play and two automatic pickups share one atomic lifetime across the empty-table round boundary (9.6s)
+  ok  9 tests\browser\table-pickup.spec.ts:119:1 › new pickup supersedes the old group; reduced motion cancels and never replays skipped travel (9.0s)
+  ok 10 tests\browser\table-pickup.spec.ts:166:3 › projected 4-seat pickup uses the old bottom position and scales its face at 1280px (9.0s)
+  ok 11 tests\browser\table-pickup.spec.ts:166:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px (15.0s)
+  ok 12 tests\browser\table-pickup.spec.ts:230:1 › real HTTPS/PostgreSQL bottom pickup uses one native command, immediate receipts and state-only resync without replay (22.7s)
+  ok 13 tests\browser\table-play.spec.ts:56:1 › projected legal play explains the fresh public face once without moving ownership optimistically or delaying receipts (4.5s)
+  ok 14 tests\browser\table-play.spec.ts:108:1 › explicit technical-refusal fixture settles only the attempted own slot, never a public or opponent face (4.5s)
+  ok 15 tests\browser\table-play.spec.ts:156:1 › local rejection faces cancel on preference, resize, graphics failure and epoch reset, without replaying skipped attempts (4.7s)
+  x  16 tests\browser\table-play.spec.ts:219:1 › projected play faces survive an atomic discard only as fresh feedback, then cancel on epoch reset and procedure suspension (11.0s)
+  ok 17 tests\browser\table-play.spec.ts:280:3 › projected 4-seat play face stays within its scaled card at 1280px (10.0s)
+  ok 18 tests\browser\table-play.spec.ts:280:3 › projected 8-seat play face stays within its scaled card at 360px (15.3s)
+  ok 19 tests\browser\table-play.spec.ts:331:1 › real HTTPS/PostgreSQL play animates its authorized public face once, with native input and receipt independent of motion (23.7s)
+  ok 20 tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps (5.2s)
+  ok 21 tests\browser\table-public.spec.ts:10:3 › 4-seat public faces stay hand-readable and their label identifies the pile, not local stumps (9.9s)
+  ok 22 tests\browser\table-public.spec.ts:10:3 › 8-seat public faces stay hand-readable and their label identifies the pile, not local stumps (19.8s)
+
+
+  1) tests\browser\table-discard.spec.ts:207:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay 
+
+    Test timeout of 120000ms exceeded.
+
+    Error Context: test-results\table-discard-real-HTTPS-P-f4739--only-resync-without-replay\error-context.md
+
+  2) tests\browser\table-play.spec.ts:219:1 › projected play faces survive an atomic discard only as fresh feedback, then cancel on epoch reset and procedure suspension 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('penalty-recipient')
+    Expected substring: "invalid-beat"
+    Received string:    "Seat 2 receives a penalty. Reason: invalid beat."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('penalty-recipient') with timeout 5000ms
+      - waiting for getByTestId('penalty-recipient')
+        14 × locator resolved to <p class="penalty-recipient" data-testid="penalty-recipient">…</p>
+           - unexpected value "Seat 2 receives a penalty. Reason: invalid beat."
+
+
+      262 |       await expect(page.getByTestId('table-play-card')).toHaveText('9 of hearts');
+      263 |     await play(pages[1]!, '6 of clubs');
+    > 264 |     await expect(pages[1]!.getByTestId('penalty-recipient')).toContainText('invalid-beat');
+          |                                                              ^
+      265 |     for (const page of pages) {
+      266 |       await expect(page.getByTestId('table-play-card')).toHaveCount(0);
+      267 |       await expect(page.getByTestId('table-return-card')).toHaveCount(0);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-play.spec.ts:264:62
+
+    Error Context: test-results\table-play-projected-play--d7aeb-et-and-procedure-suspension\error-context.md
+
+  2 failed
+    tests\browser\table-discard.spec.ts:207:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay 
+    tests\browser\table-play.spec.ts:219:1 › projected play faces survive an atomic discard only as fresh feedback, then cancel on epoch reset and procedure suspension 
+  20 passed (5.8m)

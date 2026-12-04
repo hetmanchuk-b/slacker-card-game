@@ -218,6 +218,8 @@ export function TablePresentation({
       }
       if (typeof card.animate !== 'function') return;
       layer.append(card);
+      const fromTransform = 'fromTransform' in path ? path.fromTransform : '';
+      const toTransform = 'toTransform' in path ? path.toTransform : '';
       const animation = card.animate(
         move.type === 'return'
           ? [
@@ -226,9 +228,9 @@ export function TablePresentation({
               { transform: 'translate(-50%, -50%)' },
             ]
           : [
-              { transform: 'translate(-50%, -50%)' },
+              { transform: `translate(-50%, -50%) ${fromTransform}` },
               {
-                transform: `translate(calc(-50% + ${to.x - from.x}px), calc(-50% + ${to.y - from.y}px))`,
+                transform: `translate(calc(-50% + ${to.x - from.x}px), calc(-50% + ${to.y - from.y}px)) ${toTransform}`,
               },
             ],
         {

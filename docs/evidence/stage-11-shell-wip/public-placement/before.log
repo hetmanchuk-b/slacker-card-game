@@ -1,0 +1,8 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-public.spec.ts -g 2-seat public
+
+Running 1 test using 1 worker
+
+  ok 1 tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps (6.0s)
+
+  1 passed (7.1s)

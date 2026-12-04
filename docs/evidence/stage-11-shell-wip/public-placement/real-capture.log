@@ -1,0 +1,8 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-play.spec.ts -g real HTTPS/PostgreSQL play animates
+
+Running 1 test using 1 worker
+
+  ok 1 tests\browser\table-play.spec.ts:350:1 › real HTTPS/PostgreSQL play animates its authorized public face once, with native input and receipt independent of motion (24.8s)
+
+  1 passed (26.0s)

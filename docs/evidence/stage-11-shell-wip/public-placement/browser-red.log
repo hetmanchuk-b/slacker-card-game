@@ -1,0 +1,30 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-public.spec.ts -g 2-seat public
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps (4.6s)
+
+
+  1) tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps 
+
+    Error: Rendered public face width
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 86
+    Received:    82
+
+      38 |         // Full-size own-card readability floor, allowing rasterized edges.
+      39 |         // Height prevents a wide fan of tiny cards from satisfying the width check.
+    > 40 |         expect(face.width, 'Rendered public face width').toBeGreaterThanOrEqual(
+         |                                                          ^
+      41 |           viewport.width >= 1000 ? 86 : 76,
+      42 |         );
+      43 |         expect(face.height, 'Rendered public face height').toBeGreaterThanOrEqual(84);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-public.spec.ts:40:58
+
+    Error Context: test-results\table-public-2-seat-public-d24e1-s-the-pile-not-local-stumps\error-context.md
+
+  1 failed
+    tests\browser\table-public.spec.ts:10:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps 

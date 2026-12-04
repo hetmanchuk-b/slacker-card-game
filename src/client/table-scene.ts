@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Card, GameSnapshot } from './game-stream.ts';
 import type { TableAction } from './table-click.ts';
 import { cardFaceArt } from './card-face-art.ts';
+import { publicCardLayout } from './table-public-layout.ts';
 export type TableHit = Readonly<{
   action: TableAction;
   left: number;
@@ -276,29 +277,41 @@ export function createTableScene(canvas: HTMLCanvasElement) {
       surfaces.push(mesh);
       return mesh;
     }
-    // Keep public indices comparable to the full-size local hand, without
-    // changing the camera, other piles or deck/stump sources. Bound the fan
-    // between the deck/discard zones; every card remains in the HTML list.
+    // One public-only placement drives meshes, motion, labels and drop geometry.
     function tableCard(index: number, count: number) {
-      const scale = (Math.min(84, Math.max(72, width / 5)) * (camera.right - camera.left)) / width;
-      const step =
-        count > 1 ? Math.min(scale * 0.32, Math.max(0, 6.6 - scale - 0.4) / (count - 1)) : 0;
-      // A little space toward the far side keeps enlarged faces clear of the
-      // existing full-size local stump targets even at 320px width.
-      return { x: (index - (count - 1) / 2) * step, y: 0.6, z: 0.08 + index * 0.02, scale };
+      const scale = (Math.min(90, Math.max(78, width / 5)) * (camera.right - camera.left)) / width;
+      return publicCardLayout(index, count, scale);
     }
     function tableProjection(index: number, count: number) {
-      const { x, y, z, scale } = tableCard(index, count);
-      const center = new THREE.Vector3(x, y, z).project(camera);
-      const top = new THREE.Vector3(x - scale / 2, y + scale * 0.7, z).project(camera);
-      const bottom = new THREE.Vector3(x + scale / 2, y - scale * 0.7, z).project(camera);
+      const { x, y, z, scale, rotation } = tableCard(index, count);
+      const project = (dx: number, dy: number) => {
+        const p = new THREE.Vector3(x + dx, y + dy, z).project(camera);
+        return { x: ((p.x + 1) * width) / 2, y: ((1 - p.y) * height) / 2 };
+      };
+      const center = project(0, 0);
+      const w = (project(scale / 2, 0).x - center.x) * 2;
+      const h = (project(0, -scale * 0.7).y - center.y) * 2;
+      const rotate = (dx: number, dy: number) =>
+        project(
+          dx * Math.cos(rotation) - dy * Math.sin(rotation),
+          dx * Math.sin(rotation) + dy * Math.cos(rotation),
+        );
+      const right = rotate(scale / 2, 0);
+      const down = rotate(0, -scale * 0.7);
+      const corners = [-1, 1].flatMap((a) =>
+        [-1, 1].map((b) => rotate((a * scale) / 2, b * scale * 0.7)),
+      );
+      // Orthographic projection is affine: preserve tabletop tilt/rotation in
+      // the existing DOM travel overlay rather than ending at an upright card.
+      const transform = `matrix(${((right.x - center.x) * 2) / w}, ${((right.y - center.y) * 2) / w}, ${((down.x - center.x) * 2) / h}, ${((down.y - center.y) * 2) / h}, 0, 0)`;
       return {
-        x: ((center.x + 1) * width) / 2,
-        y: ((1 - center.y) * height) / 2,
-        left: ((top.x + 1) * width) / 2,
-        top: ((1 - top.y) * height) / 2,
-        width: ((bottom.x - top.x) * width) / 2,
-        height: ((top.y - bottom.y) * height) / 2,
+        ...center,
+        width: w,
+        height: h,
+        transform,
+        left: Math.min(...corners.map((p) => p.x)),
+        right: Math.max(...corners.map((p) => p.x)),
+        top: Math.min(...corners.map((p) => p.y)),
       };
     }
     function handBounds(id: string): HandTarget | null {
@@ -493,8 +506,8 @@ export function createTableScene(canvas: HTMLCanvasElement) {
           }
           if (state.discardCount) cardAt(3.8, 0, 0.06);
           state.table.forEach((c, i) => {
-            const { x, y, z, scale } = tableCard(i, state.table.length);
-            cardAt(x, y, z, 0, c).scale.setScalar(scale);
+            const { x, y, z, scale, rotation } = tableCard(i, state.table.length);
+            cardAt(x, y, z, rotation, c).scale.setScalar(scale);
           });
           layoutHand();
         }
@@ -558,6 +571,7 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         return {
           from: hand.to,
           to: { x: point.x, y: point.y },
+          toTransform: point.transform,
           width: point.width,
           height: point.height,
           seat: hand.seat,
@@ -571,6 +585,7 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         const point = tableProjection(0, tableSize);
         return {
           from: { x: point.x, y: point.y },
+          fromTransform: point.transform,
           to: hand.to,
           width: point.width,
           height: point.height,
@@ -629,6 +644,7 @@ export function createTableScene(canvas: HTMLCanvasElement) {
         const card = tableProjection(0, 1);
         return {
           from: { x: card.x, y: card.y },
+          fromTransform: card.transform,
           to: project(3.8, 0, 0.06),
           width: card.width,
           height: card.height,
@@ -668,11 +684,10 @@ export function createTableScene(canvas: HTMLCanvasElement) {
       },
       tableLabel() {
         const count = Math.max(1, snapshot?.state?.table.length ?? 0);
-        const first = tableProjection(0, count);
-        const last = tableProjection(count - 1, count);
+        const cards = Array.from({ length: count }, (_, i) => tableProjection(i, count));
         return {
-          x: (first.left + last.left + last.width) / 2,
-          y: Math.min(first.top, last.top) - 6,
+          x: (Math.min(...cards.map((p) => p.left)) + Math.max(...cards.map((p) => p.right))) / 2,
+          y: Math.min(...cards.map((p) => p.top)) - 6,
         };
       },
       tableAnchor() {

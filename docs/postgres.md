@@ -32,6 +32,8 @@ The256-entry FIFO bounds knowledge checkpoints independently of retained history
 
 ## Migrations
 
+Stage12.1a's local launcher uses `verifyMigrations(pool)` only as a **read-only** startup/readiness check: PostgreSQL18 minimum and the exact versions/checksums from the same manifest used by `migrate`. It rejects absent, mismatched or extra migration records and never runs DDL, resets data or repairs a schema. Keep the root `migrations/` directory with emitted server code. [Production operations](deployment.md) distinguish separate deployment storage from disposable test databases; Compose/backup/restore tooling remains a later increment.
+
 Run migrations explicitly before opening a durable session:
 
 ```sh

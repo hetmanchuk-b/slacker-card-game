@@ -4,9 +4,9 @@ A multiplayer card game for 2–8 players. The server owns rules, randomness, ti
 
 ## Status and stack
 
-Stages1–10 are complete within their documented scope: deterministic engine, durable recovery/history/rollback, authenticated multiplayer transport, functional browser UI and constrained bots. **Stage11 is formally closed for the approved MVP after explicit human whole-shell acceptance of candidate `847fa53`.** The accepted shell includes minimal name/PIN authentication/forms/table names, stable guest-session continuity and revision1.3 results. [Stage11/R4/R7 evidence](docs/evidence/stage-11-shell-wip/r4-r7/README.md) retains failed-run, composite-test, skip and fixture qualifications. Stage11a (entire minigame and associated revision1.4 results) is deferred post-MVP and is not a release prerequisite. Stage12 separates essential secure deployment, critical integration/recovery gates and a real manual multiplayer playtest from deferred production hardening. The [Stage12 plan](docs/stages/stage-12.md) is prepared; implementation, provisioning and deployment are not authorized. Do not deploy without explicit approval. See the [roadmap](IMPLEMENTATION_PLAN.md) for remaining gates; future rules are not silently active.
+Stages1–10 are complete within their documented scope: deterministic engine, durable recovery/history/rollback, authenticated multiplayer transport, functional browser UI and constrained bots. **Stage11 is formally closed for the approved MVP after explicit human whole-shell acceptance of candidate `847fa53`.** The accepted shell includes minimal name/PIN authentication/forms/table names, stable guest-session continuity and revision1.3 results. [Stage11/R4/R7 evidence](docs/evidence/stage-11-shell-wip/r4-r7/README.md) retains failed-run, composite-test, skip and fixture qualifications. Stage11a (entire minigame and associated revision1.4 results) is deferred post-MVP and is not a release prerequisite. Stage12 separates essential secure deployment, critical integration/recovery gates and a real manual multiplayer playtest from deferred production hardening. Stage12 preparation is approved for the operator's Windows PC/Cloudflare Quick Tunnel target. The first bounded increment supplies a local-only production launcher; Compose/storage/backup and tunnel/client-IP trust remain subsequent work. Do not deploy without explicit approval. See the [roadmap](IMPLEMENTATION_PLAN.md) for remaining gates; future rules are not silently active.
 
-Implemented stack: TypeScript, Node.js, React/Vite, Socket.IO, PostgreSQL through `pg`/SQL, Node test runner and Playwright. Direct Three.js supplies the table overview and deck/own-stump raycasts through existing client commands, with equivalent deck dragging, cosmetic deck/own-hand previews and committed dealing/play/bottom-pickup/legal-stump-opening/penalty-transfer/discard motion with local rejection settling; it is not gameplay authority. [11.10 acceptance](docs/stage-11-10-acceptance.md) records its scope and checks. There are no external authentication/matchmaking services or production game-server launcher. Automated Chromium acceptance is not native-device/manual usability or production certification; see [Stage10 acceptance](docs/stage-10-acceptance.md) for verified scope and operational limits.
+Implemented stack: TypeScript, Node.js, React/Vite, Socket.IO, PostgreSQL through `pg`/SQL, Node test runner and Playwright. Direct Three.js supplies the table overview and deck/own-stump raycasts through existing client commands, with equivalent deck dragging, cosmetic deck/own-hand previews and committed dealing/play/bottom-pickup/legal-stump-opening/penalty-transfer/discard motion with local rejection settling; it is not gameplay authority. [11.10 acceptance](docs/stage-11-10-acceptance.md) records its scope and checks. There are no external authentication/matchmaking services. [Local production startup](docs/deployment.md) serves built assets and the existing backend over one loopback HTTPS listener; it is not public deployment approval. Automated Chromium acceptance is not native-device/manual usability or production certification; see [Stage10 acceptance](docs/stage-10-acceptance.md) for verified scope and operational limits.
 
 ## Local development
 
@@ -23,7 +23,7 @@ The functional browser development launcher requires an intended development dat
 npm run dev
 ```
 
-It runs the real HTTPS/WSS frontend/backend from source. Do not disable global TLS verification or expose development/test fixtures publicly. `npm run build` emits server libraries/migration tooling and `dist/client/` assets, not a production deployment configuration.
+It runs the real HTTPS/WSS frontend/backend from source. Do not disable global TLS verification or expose development/test fixtures publicly. `npm run build` also emits the production CLI; it does not provision a database, Compose deployment or tunnel. For the local production path, follow [Windows operations](docs/deployment.md), then `npm start` with explicit TLS/origin/database configuration. Do not run destructive tests against that separate deployment database.
 
 ## Checks and verification
 
@@ -45,6 +45,7 @@ npm run db:test:up
 export PENKY_TEST_DATABASE_URL='postgresql://postgres:penky-local-test@127.0.0.1:55432/penky_test'
 npm run test:postgres
 npx playwright install chromium
+npm run build  # the production smoke test uses actual built assets, not Vite
 npm run test:browser
 npm run db:test:down
 ```

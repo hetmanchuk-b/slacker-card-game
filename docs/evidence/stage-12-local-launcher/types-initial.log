@@ -1,0 +1,5 @@
+npm notice run penky@0.1.0 typecheck
+npm notice run tsc --noEmit && tsc -p tsconfig.client.json
+src/production/server.postgres.test.ts(56,25): error TS18048: 'app' is possibly 'undefined'.
+src/production/server.postgres.test.ts(119,9): error TS2322: Type 'NonSharedBuffer' is not assignable to type 'string | string[] | undefined'.
+  Type 'Buffer<ArrayBuffer>' is missing the following properties from type 'string[]': pop, push, concat, shift, and 6 more.

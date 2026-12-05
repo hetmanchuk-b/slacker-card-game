@@ -1,0 +1,20 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/production.spec.ts tests/browser/game-connection.spec.ts tests/browser/player-auth.spec.ts
+
+Running 18 tests using 1 worker
+
+  ok  1 tests\browser\game-connection.spec.ts:81:1 › connected browsers enter a host-started match automatically and retain resync and suspension recovery (5.4s)
+  ok  2 tests\browser\game-connection.spec.ts:198:1 › a committed lost first-start acknowledgment is explicitly retried with the same intent after reconnect (4.3s)
+  ok  3 tests\browser\game-connection.spec.ts:256:1 › suppressing real transport nonce receipts disconnects the browser rather than advancing delivery (3.4s)
+  ok  4 tests\browser\game-connection.spec.ts:278:1 › a not-ready first start never retries automatically when another member later accepts (2.8s)
+  ok  5 tests\browser\game-connection.spec.ts:323:1 › expired socket credentials clear the baseline and reconnect never issues a replacement guest (3.3s)
+22:23:50 [vite] ws proxy error:
+Error: socket hang up
+    at TLSSocket.socketOnEnd (node:_http_client:821:25)
+    at TLSSocket.emit (node:events:526:24)
+    at endReadableNT (node:internal/streams/readable:2147:12)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ok  6 tests\browser\game-connection.spec.ts:361:1 › the verified HTTPS and WSS proxy preserves exact Origin rejection (913ms)
+  ok  7 tests\browser\player-auth.spec.ts:41:3 › 2-seat named table: public names, safe layout and reconnect (5.8s)
+  ok  8 tests\browser\player-auth.spec.ts:41:3 › 4-seat named table: public names, safe layout and reconnect (9.7s)
+  ok  9 tests\browser\player-auth.spec.ts:41:3 › 8-seat named table: public names, safe layout and reconnect (19.2s)

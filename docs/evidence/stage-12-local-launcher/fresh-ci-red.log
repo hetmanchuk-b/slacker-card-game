@@ -1,0 +1,26 @@
+✖ production listener requires explicit migrations, serves built assets and preserves TLS/auth/socket/rate boundaries (196.3848ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 511.7644
+
+✖ failing tests:
+
+test at src\production\server.postgres.test.ts:20:1
+✖ production listener requires explicit migrations, serves built assets and preserves TLS/auth/socket/rate boundaries (196.3848ms)
+  Error: ENOENT: no such file or directory, lstat 'C:\home\code\vibe\razgildiaj\dist\client\index.html'
+      at async lstat (node:internal/fs/promises:1887:18)
+      at async productionHttp (file:///C:/home/code/vibe/razgildiaj/src/production/http.ts:29:9)
+      at async startProductionServer (file:///C:/home/code/vibe/razgildiaj/src/production/server.ts:28:22)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/production/server.postgres.test.ts:87:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: 'C:\\home\\code\\vibe\\razgildiaj\\dist\\client\\index.html'
+  }

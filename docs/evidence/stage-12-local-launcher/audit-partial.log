@@ -1,0 +1,19 @@
+# npm audit report
+
+ws  8.0.0 - 8.22.2
+Severity: high
+ws: Memory exhaustion DoS via unbounded automatic pong responses - https://github.com/advisories/GHSA-37g9-w4hg-h9qr
+fix available via `npm audit fix --force`
+Will install socket.io-client@4.2.0, which is a breaking change
+node_modules/ws
+  engine.io-client  0.7.0 || 0.7.8 - 0.7.9 || >=6.0.0
+  Depends on vulnerable versions of ws
+  node_modules/engine.io-client
+    socket.io-client  >=4.3.0
+    Depends on vulnerable versions of engine.io-client
+    node_modules/socket.io-client
+
+3 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force

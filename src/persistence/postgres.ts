@@ -54,9 +54,8 @@ async function writeFrame(
   return next;
 }
 
-/** Explicit, transactional, checksum-checked migrations; requires DDL permission. */
-export async function migrate(pool: Pool): Promise<void> {
-  const migrations = await Promise.all(
+async function loadMigrations() {
+  return Promise.all(
     [
       '001_runtime.sql',
       '002_lobbies.sql',
@@ -69,6 +68,32 @@ export async function migrate(pool: Pool): Promise<void> {
       return { version: index + 1, sql, checksum: createHash('sha256').update(sql).digest('hex') };
     }),
   );
+}
+
+/** Read-only startup/readiness check; never creates or changes a schema. */
+export async function verifyMigrations(pool: Pool): Promise<void> {
+  const expected = await loadMigrations();
+  const version = await pool.query<{ version: string }>(
+    "SELECT current_setting('server_version_num') AS version",
+  );
+  const actual = await pool.query<{ version: number; checksum: string }>(
+    'SELECT version, checksum FROM penky_schema_migrations ORDER BY version',
+  );
+  if (
+    Number(version.rows[0]?.version) < 180000 ||
+    actual.rows.length !== expected.length ||
+    !expected.every(
+      (item, index) =>
+        actual.rows[index]?.version === item.version &&
+        actual.rows[index]?.checksum === item.checksum,
+    )
+  )
+    throw new Error('Database migrations unavailable');
+}
+
+/** Explicit, transactional, checksum-checked migrations; requires DDL permission. */
+export async function migrate(pool: Pool): Promise<void> {
+  const migrations = await loadMigrations();
   const client = await pool.connect();
   let broken = false;
   const onError = () => {

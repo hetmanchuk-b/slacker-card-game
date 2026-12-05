@@ -176,6 +176,8 @@ export type TransportOptions = Readonly<{
   origins: readonly string[];
   access: PostgresGuestAccess;
   host: PostgresGameHost;
+  /** Opt-in built assets/health only; never handles /api or /socket.io. */
+  publicHttp?: (req: IncomingMessage, res: ServerResponse) => Promise<void>;
   now?: () => number;
   /** Non-refreshing durable credential check cadence, not a gameplay timer. */
   authPollMs?: number;
@@ -398,6 +400,17 @@ export class PenkyTransport {
     try {
       if (this.#closed) {
         fail(503);
+        return;
+      }
+      const path = req.url?.split('?', 1)[0] ?? '';
+      if (
+        this.#options.publicHttp &&
+        path !== '/api' &&
+        !path.startsWith('/api/') &&
+        path !== '/socket.io' &&
+        !path.startsWith('/socket.io/')
+      ) {
+        await this.#options.publicHttp(req, res);
         return;
       }
       if (!this.#origin(req)) {

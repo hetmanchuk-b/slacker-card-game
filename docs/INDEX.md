@@ -28,7 +28,7 @@
 | [Stage11](stages/stage-11.md) | Accepted/closed MVP shell requirements and retained regression/evidence boundaries | Concrete regression or acceptance provenance; do not reopen completed increments by default | Authoritative; approved MVP closed |
 | [Table presentation](table-presentation.md) | Stage11 approved visual/interaction specification, P1–P6 decisions, cosmetic tuning latitude and drag-preview guarantees | An explicitly authorized Stage11 increment; design approval is not implementation permission | Authoritative approved presentation specification; 11.1 complete |
 | [Stage11a](stages/stage-11a.md) | Preserved post-MVP result/minigame requirements, approved parameters and unresolved gates; not an MVP dependency | Only relevant post-game planning/decision work | Authoritative post-MVP, partially decision-gated |
-| [Stage12](stages/stage-12.md) | Ordered target/startup/verification/deployment/real-playtest plan and approval gates | Current planning; implementation/deployment require explicit approval | Authoritative planned; execution not authorized |
+| [Stage12](stages/stage-12.md) | Ordered preparation/deployment/real-playtest plan and approval gates | Local launcher preparation approved; stop between increments; no public deployment | Authoritative; preparation active |
 | [Completion gates](stages/completion-gates.md) | MVP milestones and concise release checklist; preserved post-MVP obligations | Scope/exit review for a remaining stage | Authoritative cross-stage |
 
 ## Gameplay and decisions
@@ -55,6 +55,7 @@ Rules express approved product behavior, not automatic shipped status. The MVP e
 | [Protocol](protocol.md) | Exact external DTOs, validators, safe envelopes, staleness/retry responsibilities | Wire input/output or client decoder | Active authoritative contract |
 | [Transport](transport.md) | HTTPS/socket authentication/origin, admission, ordered-or-reset delivery and bounds | Network, reconnect, auth/receipt/overflow behavior | Active authoritative contract |
 | [Browser client](browser-client.md) | Identity/workflow/card/drag/procedure/history/reset privacy and local HTTPS setup | UI/presentation integration; read relevant interaction headings | Active authoritative contract + operations |
+| [Production operations](deployment.md) | Local built-assets HTTPS launcher/configuration, Windows lifecycle and pending Compose/tunnel trust | Production preparation only; no public exposure before approval | Active operations; first bounded increment |
 
 Do not shorten these contracts merely to fit a context budget. A module's non-goal means another implemented module owns it; it does not imply the whole system lacks the feature. Component origin-stage labels are provenance. Preserve behavior and use section-based reads.
 

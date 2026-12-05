@@ -8,6 +8,7 @@
     "test:postgres": "node src/persistence/testing/run-postgres.ts",
     "test:browser": "playwright test",
     "dev": "node src/dev/cli.ts",
+    "start": "node dist/production/cli.js",
     "db:test:up": "docker compose -f compose.test.yml up -d --wait",
     "db:test:down": "docker compose -f compose.test.yml down --volumes",
     "db:migrate": "node src/persistence/cli/migrate.ts",
@@ -20,6 +21,11 @@
   },
   "engines": {
     "node": ">=24"
+  },
+  "overrides": {
+    "engine.io-client": {
+      "ws": "^8.23.1"
+    }
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

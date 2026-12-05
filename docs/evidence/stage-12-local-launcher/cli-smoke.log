@@ -1,0 +1,2 @@
+Built CLI startup/root/health/readiness/private-path smoke passed over verified loopback TLS on disposable test DB.
+Task-owned smoke child reaped: {"code":null,"signal":"SIGINT"}. Native Windows console graceful-signal behavior is not asserted by this cleanup probe.

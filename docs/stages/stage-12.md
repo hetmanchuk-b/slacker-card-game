@@ -1,6 +1,6 @@
 # Stage 12 — MVP deployment and real multiplayer acceptance plan
 
-**Owner:** release requirements, execution sequence and exit criteria. [Roadmap](../../IMPLEMENTATION_PLAN.md) owns status/order; [D014](../open-decisions.md#stage11-whole-shell-acceptance-and-stage12-planning) records approval. **Stage11 is closed for the approved MVP at `847fa53`. This request authorizes Stage12 planning only—not implementation, provisioning, migration of an intended deployment, deployment or release.**
+**Owner:** release requirements, execution sequence and exit criteria. [Roadmap](../../IMPLEMENTATION_PLAN.md) owns status/order; [D014](../open-decisions.md#stage11-whole-shell-acceptance-and-stage12-planning) records approval. **Stage11 is closed for the approved MVP at `847fa53`.** The subsequent [Windows Quick Tunnel preparation approval](../open-decisions.md#stage12-windows-quick-tunnel-preparation) authorizes one bounded preparation increment at a time. **12.1a** supplies the local loopback HTTPS launcher/assets/health foundation; public deployment/tunnel activation and release remain unapproved.
 
 ## Fixed scope and existing baseline
 
@@ -8,17 +8,17 @@ Release the accepted shell with name/PIN and stable guest-session/seat/owner con
 
 Reuse the [Stage11 R4/R7 evidence](../evidence/stage-11-shell-wip/r4-r7/README.md), including failed runs, composite browser coverage, skips and fixture limits. Human shell approval is not deployed multiplayer acceptance, security certification or a claim that previously unreported per-row observations occurred. Do not reopen accepted increments without concrete regression evidence.
 
-Read-only seam inspection for this plan established:
+Initial seam inspection and the first implementation boundary:
 
-- `npm run build` emits server libraries/migration tooling and `dist/client/`, **not a production launcher**. `tsconfig.build.json` excludes `src/dev`.
+- `npm run build` now also emits `dist/production/cli.js`; [local production operations](../deployment.md) describe `npm start`, strict configuration, built-assets routing, read-only migration readiness and shutdown. `src/dev` remains excluded; this is not Compose/tunnel/deployed-release completion.
 - `src/dev/cli.ts` / `src/dev/server.ts` are loopback-only development composition using Vite and local TLS. Do not publish the development server, fixture certificates, test routes or retained-Chat test mode.
-- `PostgresGameHost`, `PostgresGuestAccess` and `PenkyTransport` are existing composition seams. Transport requires actual TLS and exact allowed origins; it has no insecure/proxy-trust mode. Do not assume TLS termination alone makes a plaintext upstream compatible or change that contract.
+- `PostgresGameHost`, `PostgresGuestAccess` and `PenkyTransport` are existing composition seams. Transport retains actual TLS/exact origins and no insecure/proxy-trust mode. An opt-in non-API/non-socket built-assets/health handler supplies the same-origin production listener; authoritative endpoint protections are unchanged. Do not assume TLS termination alone makes a plaintext upstream compatible.
 - Shutdown ownership already requires transport close before host checkpoint/close and pool close. PostgreSQL migrations are an explicit operator action, not automatic startup DDL. Name uniqueness requires PostgreSQL18's existing Unicode case-folding contract.
-- Existing CI runs repository checks, PostgreSQL/browser gates and `npm audit --omit=dev`; it is evidence only when the candidate's actual jobs pass. This planning increment runs no release gates or deployment commands.
+- Existing CI runs repository checks, PostgreSQL/browser gates and `npm audit --omit=dev`; it is evidence only when the candidate's actual jobs pass. The first launcher increment uses local/disposable verification only; it runs no public deployment commands and does not establish release acceptance.
 
 ## Ordered bounded increments and approval gates
 
-Execute one approved increment at a time. The table is a plan, not permission to execute all rows.
+Execute one approved increment at a time. The approved Windows/Quick Tunnel target resolves the initial hosting choice; **12.1a local launcher** is the current bounded delivery. Compose persistent storage/backup/isolated restore and restricted tunnel trust remain subsequent increments; do not automatically execute them or open a public tunnel.
 
 | Increment                                                | Smallest sufficient work                                                                                                                                                                                                                                                                                                                                                                                                                                        | Required evidence / stop                                                                                                                                                                                                                                                                                                                                                                          |
 | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -30,9 +30,9 @@ Execute one approved increment at a time. The table is a plan, not permission to
 
 ### Decisions needed before implementation or deployment
 
-No hosting provider, domain, public URL, database, budget, certificate issuer, backup schedule or secret value has been selected by this request. Ask the operator for these choices/access when the next increment is proposed; never infer authorization from locally available credentials. Do not store secrets in Git, reports, URLs in logs or screenshots. Inventory existing data compatibility before any migration/reset; obsolete development histories are not blanket permission to delete accounts, lobbies or matches.
+The operator selected their Windows PC and Cloudflare Quick Tunnel with no paid host/VPS/domain. The exact temporary public URL, operator TLS/CA files, separate deployment DB/volume, credentials/access, backup retention/restore ownership and rollout/playtest window remain unset. Confirm the outstanding choices when proposing the next increment; never infer authorization from available credentials. Do not store secrets in Git, reports, URLs in logs or screenshots. Inventory existing data compatibility before any migration/reset; obsolete development histories are not blanket permission to delete accounts, lobbies or matches.
 
-The production composition must be the smallest one compatible with existing TLS/identity/static-client contracts. A need for proxy trust, a new public protocol, persistence evolution, multi-instance coordination or a major dependency is a stop/approval boundary, not an implicit part of startup work.
+The production composition must be the smallest one compatible with existing TLS/identity/static-client contracts. Restricted tunnel trust is an approved requirement, but exact Docker/cloudflared peer identities and header policy still require a concrete verified/reviewed proposal before implementation. A new public protocol, persistence evolution, multi-instance coordination or major dependency remains a stop/approval boundary.
 
 ## Candidate verification checklist
 
@@ -73,4 +73,4 @@ Automation, Stage11 product acceptance and screenshots cannot be relabelled as t
 
 Not required: cosmetic perfection, replacement art, Stage11a/revision1.4 minigame/results, new account/recovery/social features, architectural changes, new exhaustive scenario/fuzz campaigns, extra8-seat/fleet stress, speculative performance work, orchestration/observability services beyond minimal health/redacted logs/backups/recovery, physical-device/private-LAN development HTTPS, comprehensive cross-browser or expanded accessibility certification. Preserve existing tests/limits and supported behavior; investigate resources only on concrete playability evidence. Public-deployment TLS is essential and is not the deferred private-LAN development setup.
 
-**Current stop:** Stage11 closure and this plan only. Await target decisions and explicit bounded implementation approval; deployment and release each require their own explicit approval.
+**Current stop:** after verification/review/publication of12.1a's local launcher. Preserve Stage11 closure. Next is a separately authorized Compose/storage/backup preparation increment and exact tunnel-trust decision, not public exposure. Deployment and release each require explicit approval; [operations](../deployment.md) list the pending work and hostname/interruption constraints.

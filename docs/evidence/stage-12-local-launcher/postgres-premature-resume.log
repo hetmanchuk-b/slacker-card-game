@@ -1,0 +1,513 @@
+npm notice run penky@0.1.0 test:postgres
+npm notice run node src/persistence/testing/run-postgres.ts
+✖ PostgreSQL lobby persistence (76.4299ms)
+✖ PostgreSQL durable runtime (108.3036ms)
+✖ production listener requires explicit migrations, serves a static fixture and preserves TLS/auth/socket/rate boundaries (29.8364ms)
+✖ external complete matches from authenticated lobby APIs (31.0171ms)
+✖ PostgreSQL single-runtime game host (64.624ms)
+✖ PostgreSQL guest authentication and membership (90.1616ms)
+✖ authenticated lobby agreement acceptance workflow (32.6213ms)
+✖ named authentication preserves guest seat and owner through Unicode login and durable cooldown (14.2632ms)
+✖ database Unicode uniqueness rejects concurrent equivalent names and preserves display casing (26.7297ms)
+✖ Unicode sigma folds consistently, dotless i remains distinct, and simple PINs including leading zeros all work (12.3161ms)
+✖ two concurrent logins leave one active token and cannot switch or reclaim another active guest identity (6.8173ms)
+✖ hashing admission refuses excess jobs without queueing; unknown names retain only fixed bucket rows (7.3989ms)
+✖ registration and login storage failure roll back credentials and expose only fixed errors (5.2273ms)
+✖ concurrent failed logins cannot bypass or overrun the durable five-decision budget (4.3ms)
+✖ a pre-creation login timestamp cannot rotate or strand the original credential (5.1028ms)
+✖ fresh processes retain canonical-name cooldown and restore the same durable owner after expiry (4.9449ms)
+✖ HTTPS and Socket.IO authenticated resync (11.7849ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 0
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 977.4362
+
+✖ failing tests:
+
+test at src\persistence\lobby.postgres.test.ts:17:1
+✖ PostgreSQL lobby persistence (76.4299ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/persistence/lobby.postgres.test.ts:22:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\persistence\postgres.test.ts:18:1
+✖ PostgreSQL durable runtime (108.3036ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.test.ts:23:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\production\server.postgres.test.ts:21:1
+✖ production listener requires explicit migrations, serves a static fixture and preserves TLS/auth/socket/rate boundaries (29.8364ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/production/server.postgres.test.ts:28:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\external-match.postgres.test.ts:414:1
+✖ external complete matches from authenticated lobby APIs (31.0171ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/external-match.postgres.test.ts:427:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\game-host.postgres.test.ts:23:1
+✖ PostgreSQL single-runtime game host (64.624ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/game-host.postgres.test.ts:28:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\guest-access.postgres.test.ts:18:1
+✖ PostgreSQL guest authentication and membership (90.1616ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/guest-access.postgres.test.ts:29:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\lobby-workflow.postgres.test.ts:23:1
+✖ authenticated lobby agreement acceptance workflow (32.6213ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/lobby-workflow.postgres.test.ts:36:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\player-auth.postgres.test.ts:28:1
+✖ named authentication preserves guest seat and owner through Unicode login and durable cooldown (14.2632ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async fixture (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:24:3)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:32:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\player-auth.postgres.test.ts:70:1
+✖ database Unicode uniqueness rejects concurrent equivalent names and preserves display casing (26.7297ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async fixture (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:24:3)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:74:36)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\player-auth.postgres.test.ts:107:1
+✖ Unicode sigma folds consistently, dotless i remains distinct, and simple PINs including leading zeros all work (12.3161ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async fixture (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:24:3)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:111:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\player-auth.postgres.test.ts:132:1
+✖ two concurrent logins leave one active token and cannot switch or reclaim another active guest identity (6.8173ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async fixture (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:24:3)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:136:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\player-auth.postgres.test.ts:173:1
+✖ hashing admission refuses excess jobs without queueing; unknown names retain only fixed bucket rows (7.3989ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async fixture (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:24:3)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:177:36)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\player-auth.postgres.test.ts:199:1
+✖ registration and login storage failure roll back credentials and expose only fixed errors (5.2273ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async fixture (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:24:3)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:203:36)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\player-auth.postgres.test.ts:246:1
+✖ concurrent failed logins cannot bypass or overrun the durable five-decision budget (4.3ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async fixture (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:24:3)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:250:36)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\player-auth.postgres.test.ts:270:1
+✖ a pre-creation login timestamp cannot rotate or strand the original credential (5.1028ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async fixture (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:24:3)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:274:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\player-auth.postgres.test.ts:316:1
+✖ fresh processes retain canonical-name cooldown and restore the same durable owner after expiry (4.9449ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async fixture (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:24:3)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/player-auth.postgres.test.ts:320:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }
+
+test at src\server\transport.postgres.test.ts:157:1
+✖ HTTPS and Socket.IO authenticated resync (11.7849ms)
+  error: the database system is not yet accepting connections
+      at C:\home\code\vibe\razgildiaj\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async migrate (file:///C:/home/code/vibe/razgildiaj/src/persistence/postgres.ts:97:18)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.postgres.test.ts:167:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    length: 176,
+    severity: 'FATAL',
+    code: '57P03',
+    detail: 'Consistent recovery state has not been yet reached.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'backend_startup.c',
+    line: '340',
+    routine: 'BackendInitialize'
+  }

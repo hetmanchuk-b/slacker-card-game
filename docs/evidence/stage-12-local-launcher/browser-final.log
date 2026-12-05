@@ -1,0 +1,53 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/production.spec.ts tests/browser/game-connection.spec.ts tests/browser/player-auth.spec.ts
+
+Running 18 tests using 1 worker
+
+  ok  1 tests\browser\game-connection.spec.ts:81:1 › connected browsers enter a host-started match automatically and retain resync and suspension recovery (5.7s)
+  ok  2 tests\browser\game-connection.spec.ts:198:1 › a committed lost first-start acknowledgment is explicitly retried with the same intent after reconnect (4.3s)
+  ok  3 tests\browser\game-connection.spec.ts:256:1 › suppressing real transport nonce receipts disconnects the browser rather than advancing delivery (4.1s)
+  ok  4 tests\browser\game-connection.spec.ts:278:1 › a not-ready first start never retries automatically when another member later accepts (4.1s)
+  ok  5 tests\browser\game-connection.spec.ts:323:1 › expired socket credentials clear the baseline and reconnect never issues a replacement guest (3.3s)
+22:28:58 [vite] ws proxy error:
+Error: socket hang up
+    at TLSSocket.socketOnEnd (node:_http_client:821:25)
+    at TLSSocket.emit (node:events:526:24)
+    at endReadableNT (node:internal/streams/readable:2147:12)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ok  6 tests\browser\game-connection.spec.ts:361:1 › the verified HTTPS and WSS proxy preserves exact Origin rejection (1.1s)
+22:29:04 [vite] ws proxy error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+22:29:04 [vite] ws proxy socket error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+  ok  7 tests\browser\player-auth.spec.ts:41:3 › 2-seat named table: public names, safe layout and reconnect (6.4s)
+  ok  8 tests\browser\player-auth.spec.ts:41:3 › 4-seat named table: public names, safe layout and reconnect (11.4s)
+  ok  9 tests\browser\player-auth.spec.ts:41:3 › 8-seat named table: public names, safe layout and reconnect (25.7s)
+  ok 10 tests\browser\player-auth.spec.ts:144:1 › named login from another browser restores the owner and revokes the old live private table (7.9s)
+  ok 11 tests\browser\player-auth.spec.ts:183:1 › auth fields support Unicode code points, numeric PIN text, keyboard submission and narrow reflow (1.2s)
+  ok 12 tests\browser\player-auth.spec.ts:220:1 › cross-tab sign-out fences a pending creation before it can continue under a new cookie (1.6s)
+  ok 13 tests\browser\player-auth.spec.ts:269:1 › a boundary releases a pending child workflow without reviving its old membership (1.4s)
+  ok 14 tests\browser\player-auth.spec.ts:308:1 › cookie-less registration invalidates a lost guest creation reference instead of retargeting it (1.7s)
+  ok 15 tests\browser\player-auth.spec.ts:330:1 › cross-tab sign-out aborts an obsolete pending login before it can install a cookie (2.1s)
+  ok 16 tests\browser\player-auth.spec.ts:373:1 › lost committed registration reply never auto-retries or restores private membership; explicit login recovers the same owner (2.6s)
+  ok 17 tests\browser\player-auth.spec.ts:407:1 › registration binds a guest owner and returning login restores the same seat without automatic mutations (2.3s)
+  ok 18 tests\browser\production.spec.ts:49:1 › built production UI creates and joins, starts, draws once and restores the same seats and match after graceful restart (3.9s)
+
+  18 passed (1.5m)

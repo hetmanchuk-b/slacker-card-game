@@ -122,8 +122,14 @@ test('real hand drag to the table strip uses one authenticated play intent and c
     const actor = pages[leader]!;
     await actor.setViewportSize({ width: 390, height: 844 });
     const source = actor.getByTestId('own-hand').getByRole('button').first();
-    const label = (await source.innerText()).slice(5);
-    const count = await actor.getByTestId('own-hand').getByRole('listitem').count();
+    await expect(source).toBeEnabled();
+    // Resync/resize may replace the native subtree between separate reads.
+    // Capture the source label and its hand size from one attached DOM frame.
+    const { label, count } = await source.evaluate((element) => ({
+      label: element.textContent!.slice(5),
+      count: element.closest('[data-testid="own-hand"]')!.querySelectorAll('li').length,
+    }));
+    expect(count).toBeGreaterThan(0);
     await begin(actor, source);
     await drop(actor, actor.getByTestId('gesture-drop-target'));
     await expect(actor.getByTestId('own-hand').getByRole('listitem')).toHaveCount(count - 1);
@@ -288,13 +294,20 @@ test('Chromium touch pipeline: touch drag/cancel, native keyboard alternative an
     await expect(page.getByTestId('gesture-drop-target')).toHaveCount(0);
     expect(fixture.commands).toHaveLength(1);
     await remaining.press('Space');
-    await expect(page.getByTestId('penalty-recipient')).toContainText('play-out-of-turn');
+    await expect(page.getByTestId('penalty-recipient')).toContainText('Reason: play out of turn.');
     expect(fixture.commands).toHaveLength(2);
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await touch('touchStart', 8, 650);
-    await touch('touchMove', 8, 250);
+    // The fullscreen shell scrolls native Controls, not the document. Swipe
+    // inside its padding, outside card/drag sources, using current panel bounds.
+    const panel = page.locator('.game-panels[open]');
+    await panel.evaluate((element) => {
+      element.scrollTop = 0;
+    });
+    const bounds = (await panel.boundingBox())!;
+    await touch('touchStart', bounds.x + 6, bounds.y + bounds.height - 32);
+    await touch('touchMove', bounds.x + 6, bounds.y + 64);
     await touch('touchEnd');
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    await expect.poll(() => panel.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );

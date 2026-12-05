@@ -1,0 +1,45 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/drag.spec.ts --output=C:/Users/Павел/AppData/Local/Temp/penky-r4r7/drag-final-artifacts
+
+Running 6 tests using 1 worker
+
+  ok 1 tests\browser\drag.spec.ts:46:1 › real deck drag is one draw, including stump passes and deliberate out-of-turn attempts; cancellation never clicks through (5.3s)
+  x  2 tests\browser\drag.spec.ts:104:1 › real hand drag to the table strip uses one authenticated play intent and committed movement (28.5s)
+  ok 3 tests\browser\drag.spec.ts:138:1 › explicit wire fixture: mouse hand drag to table drop strip sends exactly one existing play command (5.7s)
+  ok 4 tests\browser\drag.spec.ts:167:1 › explicit wire fixture: capture loss, resync, same-head epoch and source removal invalidate held gestures (6.1s)
+  ok 5 tests\browser\drag.spec.ts:208:1 › mixed primary pointer event ordering cannot take over or click through a cancelled mouse gesture (4.8s)
+  ok 6 tests\browser\drag.spec.ts:249:1 › Chromium touch pipeline: touch drag/cancel, native keyboard alternative and scrolling outside sources (5.1s)
+
+
+  1) tests\browser\drag.spec.ts:104:1 › real hand drag to the table strip uses one authenticated play intent and committed movement
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('own-hand').getByRole('listitem')
+    Expected: -1
+    Received: 15
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('own-hand').getByRole('listitem') with timeout 5000ms
+      - waiting for getByTestId('own-hand').getByRole('listitem')
+        2 × locator resolved to 16 elements
+          - unexpected value "16"
+        12 × locator resolved to 15 elements
+           - unexpected value "15"
+
+
+      127 |     await begin(actor, source);
+      128 |     await drop(actor, actor.getByTestId('gesture-drop-target'));
+    > 129 |     await expect(actor.getByTestId('own-hand').getByRole('listitem')).toHaveCount(count - 1);
+          |                                                                       ^
+      130 |     for (const page of pages) await expect(page.getByTestId('public-table')).toContainText(label);
+      131 |     expect(commands[leader]!.filter((type) => type === 'play-card')).toHaveLength(1);
+      132 |     expect(commands[1 - leader]!.filter((type) => type === 'play-card')).toHaveLength(0);
+        at C:\home\code\vibe\razgildiaj\tests\browser\drag.spec.ts:129:71
+
+    Error Context: ..\..\..\..\Users\Павел\AppData\Local\Temp\penky-r4r7\drag-final-artifacts\drag-real-hand-drag-to-the-ee4cf-tent-and-committed-movement\error-context.md
+
+  1 failed
+    tests\browser\drag.spec.ts:104:1 › real hand drag to the table strip uses one authenticated play intent and committed movement
+  5 passed (57.4s)

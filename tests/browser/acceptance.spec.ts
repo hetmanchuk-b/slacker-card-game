@@ -192,9 +192,20 @@ for (const count of [2, 4, 8]) {
           /Last player|All players won|Draw/,
         );
       }
+      const participantNames = new Map(
+        await Promise.all(
+          pages.map(
+            async (page) =>
+              [
+                await page.getByTestId('seat-id').innerText(),
+                await page.getByTestId('registered-player').innerText(),
+              ] as const,
+          ),
+        ),
+      );
       for (let i = 0; i < count; i++) {
         const seat = await pages[i]!.getByTestId('seat-id').innerText();
-        privacy(messages[i]!, seat, requests, pages[i]!, requestPages);
+        privacy(messages[i]!, seat, requests, pages[i]!, requestPages, participantNames);
         await expect(pages[i]!.getByTestId('own-stumps')).not.toContainText(
           /of (clubs|diamonds|hearts|spades)/,
         );
@@ -210,7 +221,7 @@ for (const count of [2, 4, 8]) {
         await expect(pages[i]!.getByTestId('penalty-transfers')).toBeEmpty();
         await expect(pages[i]!.getByTestId('fresh-peek')).toHaveCount(0);
         expect(messages[i]!.filter((m) => m.type === 'action')).toHaveLength(before);
-        privacy(messages[i]!, seat, requests, pages[i]!, requestPages);
+        privacy(messages[i]!, seat, requests, pages[i]!, requestPages, participantNames);
       }
       if (count === 2)
         expect(requests.filter((r) => r.intent.type === 'draw-card')).toHaveLength(36);
@@ -374,6 +385,7 @@ function privacy(
   requests: ClientMessage[],
   receiver: Page,
   requestPages: Map<string, Page>,
+  participantNames: ReadonlyMap<string, string>,
 ) {
   const allowed = (value: object, keys: string[]) =>
     assert.deepEqual(Object.keys(value).sort(), keys.sort());
@@ -403,8 +415,11 @@ function privacy(
       if (!v.state) continue;
       allowed(v.state, ['viewer', 'players', 'own', 'deckCount', 'table', 'discardCount', 'phase']);
       assert.equal(v.state.own?.seatId, seat);
-      for (const player of v.state.players)
-        allowed(player, ['id', 'status', 'handCount', 'stumpCount']);
+      for (const player of v.state.players) {
+        allowed(player, ['id', 'name', 'status', 'handCount', 'stumpCount']);
+        assert.ok(participantNames.has(player.id));
+        assert.equal(player.name, participantNames.get(player.id));
+      }
       allowed(v.state.own!, ['seatId', 'hand', 'stumps']);
       assert.ok(v.state.own!.stumps.every((id) => typeof id === 'string'));
       if (v.procedure?.type === 'penalty' && v.procedure.ownResponse?.type === 'card') {

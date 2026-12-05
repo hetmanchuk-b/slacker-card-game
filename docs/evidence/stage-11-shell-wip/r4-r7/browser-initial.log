@@ -1,0 +1,520 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test
+
+Running 228 tests using 1 worker
+
+{"seats":2,"step":0,"totals":{"play":0,"take":0,"open":0}}
+  x    1 tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 2-seat match (31.5s)
+{"seats":4,"step":0,"totals":{"play":0,"take":0,"open":0}}
+  x    2 tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 4-seat match (1.3m)
+{"seats":8,"step":0,"totals":{"play":0,"take":0,"open":0}}
+{"seats":8,"step":50,"totals":{"play":24,"take":23,"open":3}}
+{"seats":8,"step":100,"totals":{"play":49,"take":46,"open":5}}
+{"seats":8,"step":150,"totals":{"play":75,"take":69,"open":6}}
+{"seats":8,"step":200,"totals":{"play":103,"take":88,"open":9}}
+{"seats":8,"step":250,"totals":{"play":128,"take":112,"open":10}}
+{"seats":8,"step":300,"totals":{"play":157,"take":130,"open":13}}
+  x    3 tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 8-seat match (5.1m)
+  ok   4 tests\browser\bootstrap-diagnostics.spec.ts:7:1 › bootstrap diagnostics correlate sockets and retain only bounded public lifecycle metadata (6ms)
+  ok   5 tests\browser\bootstrap-diagnostics.spec.ts:46:1 › bootstrap failure attaches current metadata before closing every context and preserves the error (1.3s)
+  ok   6 tests\browser\bootstrap-diagnostics.spec.ts:79:1 › bootstrap watcher records actual authenticated state without faces or receipt data (3.3s)
+  ok   7 tests\browser\bootstrap-diagnostics.spec.ts:126:1 › bootstrap diagnostics retain start rejection metadata without request identity or arbitrary codes (1ms)
+  ok   8 tests\browser\bootstrap-diagnostics.spec.ts:149:1 › bootstrap diagnostics ignore credentials, receipt frames, private observations and malformed packets (1ms)
+  ok   9 tests\browser\bootstrap-readiness.spec.ts:6:1 › eight-seat automatic entry and recovery resyncs keep viewers current under bounded receipt latency (24.4s)
+  ok  10 tests\browser\chat-exclusion.spec.ts:20:3 › default room excludes Chat and retains explicit entry controls at 1440px (1.0s)
+  ok  11 tests\browser\chat-exclusion.spec.ts:42:3 › default match excludes Chat in graphical, procedure, native and disconnected views at 1440px (3.3s)
+  ok  12 tests\browser\chat-exclusion.spec.ts:20:3 › default room excludes Chat and retains explicit entry controls at 360px (1.1s)
+  ok  13 tests\browser\chat-exclusion.spec.ts:42:3 › default match excludes Chat in graphical, procedure, native and disconnected views at 360px (3.4s)
+  ok  14 tests\browser\chat.spec.ts:25:1 › real no-game chat preserves plain text and pages byte-bounded prefixes without treating short pages as complete (3.1s)
+  ok  15 tests\browser\chat.spec.ts:59:1 › explicit game-denial reply fixture leaves real membership chat usable without a game baseline (1.3s)
+  ok  16 tests\browser\chat.spec.ts:89:1 › real committed lost chat reply retries the original message ID/text after reconnect without duplicate insertion (3.3s)
+  ok  17 tests\browser\chat.spec.ts:136:1 › real retained chat keeps its original game context after owner rollback to null and state-only reconnect (3.8s)
+  ok  18 tests\browser\claims.spec.ts:15:3 › real 2-seat manual spoken claims, sequential own-only ballots and abstention (4.4s)
+  ok  19 tests\browser\claims.spec.ts:15:3 › real 4-seat manual spoken claims, sequential own-only ballots and abstention (8.6s)
+  ok  20 tests\browser\claims.spec.ts:15:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention (22.0s)
+  ok  21 tests\browser\claims.spec.ts:145:1 › real chat and fresh action evidence use visible exact IDs, not text or card IDs (4.1s)
+  ok  22 tests\browser\claims.spec.ts:193:1 › real silence deadline abstains without a locally invented verdict (13.5s)
+  ok  23 tests\browser\claims.spec.ts:212:1 › real social verdicts identify accused/claimant punishment, ties punish nobody, and closed dealing action evidence rejects (27.3s)
+  ok  24 tests\browser\claims.spec.ts:302:3 › real controlled boundary scheduling: claim-first and stale ballot isolation (39.5s)
+  ok  25 tests\browser\claims.spec.ts:302:3 › real controlled boundary scheduling: play-first and stale ballot isolation (39.7s)
+  ok  26 tests\browser\dealing.spec.ts:5:1 › a lost draw acknowledgment clears disclosures and resync never replays the attempt (5.1s)
+  ok  27 tests\browser\dealing.spec.ts:53:3 › 2 independent browser seats manually deal with private cards, observed actors and bounded D002 reveals (22.6s)
+  ok  28 tests\browser\dealing.spec.ts:53:3 › 4 independent browser seats manually deal with private cards, observed actors and bounded D002 reveals (28.4s)
+  ok  29 tests\browser\dealing.spec.ts:53:3 › 8 independent browser seats manually deal with private cards, observed actors and bounded D002 reveals (39.5s)
+  ok  30 tests\browser\drag.spec.ts:46:1 › real deck drag is one draw, including stump passes and deliberate out-of-turn attempts; cancellation never clicks through (5.1s)
+  ok  31 tests\browser\drag.spec.ts:104:1 › real hand drag to the table strip uses one authenticated play intent and committed movement (23.2s)
+  ok  32 tests\browser\drag.spec.ts:138:1 › explicit wire fixture: mouse hand drag to table drop strip sends exactly one existing play command (5.1s)
+  ok  33 tests\browser\drag.spec.ts:167:1 › explicit wire fixture: capture loss, resync, same-head epoch and source removal invalidate held gestures (5.8s)
+  ok  34 tests\browser\drag.spec.ts:208:1 › mixed primary pointer event ordering cannot take over or click through a cancelled mouse gesture (4.6s)
+  x   35 tests\browser\drag.spec.ts:249:1 › Chromium touch pipeline: touch drag/cancel, native keyboard alternative and scrolling outside sources (9.9s)
+  ok  36 tests\browser\game-connection.spec.ts:81:1 › connected browsers enter a host-started match automatically and retain resync and suspension recovery (5.7s)
+  ok  37 tests\browser\game-connection.spec.ts:198:1 › a committed lost first-start acknowledgment is explicitly retried with the same intent after reconnect (4.3s)
+  ok  38 tests\browser\game-connection.spec.ts:256:1 › suppressing real transport nonce receipts disconnects the browser rather than advancing delivery (3.5s)
+  ok  39 tests\browser\game-connection.spec.ts:278:1 › a not-ready first start never retries automatically when another member later accepts (4.8s)
+  ok  40 tests\browser\game-connection.spec.ts:323:1 › expired socket credentials clear the baseline and reconnect never issues a replacement guest (3.5s)
+14:45:59 [vite] ws proxy error:
+Error: socket hang up
+    at TLSSocket.socketOnEnd (node:_http_client:821:25)
+    at TLSSocket.emit (node:events:526:24)
+    at endReadableNT (node:internal/streams/readable:2147:12)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ok  41 tests\browser\game-connection.spec.ts:361:1 › the verified HTTPS and WSS proxy preserves exact Origin rejection (1.1s)
+  ok  42 tests\browser\game-shell.spec.ts:8:1 › active match is a viewport game with stable composition and on-demand native panels (8.0s)
+  ok  43 tests\browser\game-shell.spec.ts:59:1 › physical hand pointer play dispatches once and narrow panels preserve D002 and modal focus (4.7s)
+  ok  44 tests\browser\game-shell.spec.ts:101:1 › large scene hand scrolls without commands; keyboard reveals offscreen sources; graphics loss exposes HTML controls (6.2s)
+  ok  45 tests\browser\game-shell.spec.ts:147:1 › short compact chat panel keeps native keyboard traversal modal and restores its trigger without moves (4.5s)
+  ok  46 tests\browser\game-shell.spec.ts:198:1 › physical card edge cannot cover the opaque navy deck surface (3.3s)
+  ok  47 tests\browser\game-shell.spec.ts:251:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (native) (21.0s)
+  ok  48 tests\browser\game-shell.spec.ts:251:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (wide) (21.0s)
+  ok  49 tests\browser\game-shell.spec.ts:251:3 › owner rollback modal keeps the current private notice reachable without extending or replaying it (narrow) (21.3s)
+  ok  50 tests\browser\game-shell.spec.ts:335:3 › real 4-seat dealing to graphical shell, stable panels and browser visual evidence (13.8s)
+  ok  51 tests\browser\game-shell.spec.ts:335:3 › real 8-seat dealing to graphical shell, stable panels and browser visual evidence (25.0s)
+  ok  52 tests\browser\lobby-agreements.spec.ts:39:1 › owner edits literal text, accepts agreements, preserves an identical save and resets on change (1.3s)
+  ok  53 tests\browser\lobby-agreements.spec.ts:65:1 › different members confirm one epoch concurrently, withdraw only their own consent and reset on a new member (2.9s)
+  ok  54 tests\browser\lobby-agreements.spec.ts:104:1 › stale edits and acceptance require explicit refresh without retargeting a draft or decision (1.8s)
+  ok  55 tests\browser\lobby-agreements.spec.ts:146:1 › lost committed edit and acceptance replies stay uncertain until an explicit fresh read (1.4s)
+  ok  56 tests\browser\lobby-agreements.spec.ts:177:1 › UTF-8 validation permits empty text, refresh clears validation, and in-flight requests lock all lobby controls (1.3s)
+  ok  57 tests\browser\lobby-agreements.spec.ts:220:1 › failed and successful trusted start preconditions preserve/reset UI consent and expose locked original match terms (2.8s)
+  ok  58 tests\browser\lobby-agreements.spec.ts:298:1 › refresh and an unedited save preserve existing CRLF text exactly (1.1s)
+  ok  59 tests\browser\lobby-agreements.spec.ts:322:1 › original match text is a separate read-only panel even when current terms differ (1.1s)
+  ok  60 tests\browser\lobby-agreements.spec.ts:357:1 › switching confirmed lobbies discards old drafts, snapshots and owner controls (2.1s)
+  ok  61 tests\browser\lobby-agreements.spec.ts:385:1 › a malformed committed mutation response keeps the local draft copyable but disables stale authority (1.2s)
+  ok  62 tests\browser\lobby-agreements.spec.ts:415:1 › malformed/private workflow responses clear authority and never echo diagnostics or issue credentials (1.3s)
+  ok  63 tests\browser\lobby-creation.spec.ts:6:1 › a real HTTPS browser creates a lobby and receives only its own identity (1.0s)
+  ok  64 tests\browser\lobby-creation.spec.ts:34:1 › expired original sessions do not issue replacement credentials or replay creation (1.2s)
+  ok  65 tests\browser\lobby-creation.spec.ts:63:1 › a lost committed response resumes the original lobby after reload (1.3s)
+  ok  66 tests\browser\lobby-creation.spec.ts:90:1 › independent browser contexts receive distinct cookies, lobbies and own seats (1.8s)
+  ok  67 tests\browser\lobby-creation.spec.ts:123:1 › an invalid retained named cookie is never silently overwritten (589ms)
+  ok  68 tests\browser\lobby-creation.spec.ts:155:1 › blocked tab storage prevents an unrepeatable lobby request (1.1s)
+  ok  69 tests\browser\lobby-creation.spec.ts:178:1 › real rate-limit feedback retains the original creation reference (2.2s)
+The request id "C:\home\code\vibe\razgildiaj\src\server\guest-access.ts" is outside of Vite serving allow list.
+  ok  70 tests\browser\lobby-creation.spec.ts:200:1 › development proxy preserves Origin rejection and does not serve private server source (503ms)
+  ok  71 tests\browser\lobby-creation.spec.ts:218:1 › keyboard creation works at a narrow viewport without horizontal overflow (966ms)
+  ok  72 tests\browser\lobby-membership.spec.ts:22:1 › same-cookie owner and member identities restore on reload and an independent tab (2.6s)
+  ok  73 tests\browser\lobby-membership.spec.ts:59:1 › a lost committed join reply resumes the exact target and seat after reload (2.1s)
+  ok  74 tests\browser\lobby-membership.spec.ts:92:1 › a copied locator with no cookie cannot silently issue a replacement or reclaim ownership (2.2s)
+  ok  75 tests\browser\lobby-membership.spec.ts:140:1 › unknown references fail generically; native keyboard validation and narrow layout remain usable (1.0s)
+  ok  76 tests\browser\lobby-membership.spec.ts:161:1 › joining another lobby preserves the original canonical creation and labels its retry separately (2.0s)
+  ok  77 tests\browser\lobby-membership.spec.ts:189:1 › an expired member with only a URL locator never receives a replacement credential on restore (2.2s)
+  ok  78 tests\browser\lobby-membership.spec.ts:217:1 › a successful creation clears an earlier invalid join field so restoration can submit (1.1s)
+  ok  79 tests\browser\lobby-membership.spec.ts:238:1 › a full eight-seat lobby restores existing membership but rejects a ninth player (7.5s)
+  ok  80 tests\browser\lobby-membership.spec.ts:276:1 › running-match fixture preserves existing browser membership and refuses new admission (3.0s)
+  ok  81 tests\browser\owner-history.spec.ts:51:1 › real owner reads; nonowner server denial; authenticated Node rollback precondition preserves null-state owner history (3.4s)
+HISTORY_MEASUREMENT {"finished":false,"pages":33,"bytes":156764,"renderMs":3401,"rows":646,"nodes":3277,"width":302,"scrollWidth":302,"pageWidth":360,"viewport":360}
+  ok  82 tests\browser\owner-history.spec.ts:115:3 › explicit trusted engine wire fixture: >97KB retained fork paging, narrow DOM keyboard targets, stale and closure (9.7s)
+HISTORY_MEASUREMENT {"finished":true,"pages":5,"bytes":32369,"renderMs":536,"rows":99,"nodes":698,"width":302,"scrollWidth":302,"pageWidth":360,"viewport":360}
+  ok  83 tests\browser\owner-history.spec.ts:115:3 › explicit trusted engine wire fixture: finished owner paging, narrow DOM keyboard targets, stale and closure (4.7s)
+  ok  84 tests\browser\penalty-hand.spec.ts:35:3 › graphical penalty hand click reserves once without play or early transfer at 1440px (9.0s)
+  ok  85 tests\browser\penalty-hand.spec.ts:35:3 › graphical penalty hand click reserves once without play or early transfer at 360px (8.0s)
+  ok  86 tests\browser\penalty-hand.spec.ts:162:3 › centered 2-seat penalty wraps a full name and Reject sends one private refusal (4.4s)
+  ok  87 tests\browser\penalty-hand.spec.ts:162:3 › centered 8-seat penalty wraps a full name and Reject sends one private refusal (15.1s)
+  ok  88 tests\browser\penalty-hand.spec.ts:210:1 › penalty hand restrictions, held reset/pause and local expiry never send a play or settle the procedure (8.9s)
+  ok  89 tests\browser\penalty-hand.spec.ts:272:1 › penalty hand keyboard activation uses one existing response; Procedures retains native selection and refusal (7.8s)
+  ok  90 tests\browser\penalty-hand.spec.ts:305:1 › fresh narrow illegal peek stays unobscured and dismissible with the penalty prompt (8.3s)
+14:50:49 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+14:50:49 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok  91 tests\browser\penalty-hand.spec.ts:349:1 › real HTTPS/PostgreSQL penalty hand reserves an own card before completion and never sends ordinary play (28.3s)
+  ok  92 tests\browser\penalty-hand.spec.ts:415:1 › short penalty prompt keeps hand and explicit refusal reachable without hiding focus (8.4s)
+  ok  93 tests\browser\penalty.spec.ts:94:1 › browser reservations remain private until completion; queued and later penalties restore the server phase (36.5s)
+  ok  94 tests\browser\penalty.spec.ts:224:1 › a reserved card survives pause privately and transfers only after the real remaining timeout (1.5m)
+  ok  95 tests\browser\penalty.spec.ts:274:1 › lost penalty acknowledgment clears the draft; resync confirms the reservation without retry (30.6s)
+  x   96 tests\browser\play.spec.ts:48:1 › real two-seat browser lead, bottom pickup and wrong-turn attempt use committed state (26.2s)
+  ok  97 tests\browser\play.spec.ts:91:1 › real four-seat own-stump peek is actor-only, dismissible, penalty-bound and never replayed (47.3s)
+  ok  98 tests\browser\play.spec.ts:152:1 › explicit engine/projector wire scenarios 2–3: discard, temporary empty hand and final bottom pickup (6.5s)
+  x   99 tests\browser\play.spec.ts:192:1 › explicit engine/projector wire scenarios 4 and 10: ordered multi-card bottom, six over ace and invalid beat (14.0s)
+  ok 100 tests\browser\play.spec.ts:257:1 › explicit engine/projector wire scenarios 5 and 8: empty active hand peeks without movement and automatically takes bottom (10.0s)
+  x  101 tests\browser\play.spec.ts:295:1 › explicit engine/projector wire scenarios 7 and 9: off-turn legal opening and penalty-updated mandatory opening (16.5s)
+  ok 102 tests\browser\play.spec.ts:352:1 › explicit engine/projector wire scenario 6: eight-seat frozen target and simultaneous boundary exits (20.9s)
+  ok 103 tests\browser\player-auth.spec.ts:41:3 › 2-seat named table: public names, safe layout and reconnect (7.6s)
+  ok 104 tests\browser\player-auth.spec.ts:41:3 › 4-seat named table: public names, safe layout and reconnect (12.9s)
+  ok 105 tests\browser\player-auth.spec.ts:41:3 › 8-seat named table: public names, safe layout and reconnect (24.1s)
+  ok 106 tests\browser\player-auth.spec.ts:144:1 › named login from another browser restores the owner and revokes the old live private table (6.8s)
+  ok 107 tests\browser\player-auth.spec.ts:183:1 › auth fields support Unicode code points, numeric PIN text, keyboard submission and narrow reflow (1.8s)
+  ok 108 tests\browser\player-auth.spec.ts:220:1 › cross-tab sign-out fences a pending creation before it can continue under a new cookie (1.6s)
+  ok 109 tests\browser\player-auth.spec.ts:269:1 › a boundary releases a pending child workflow without reviving its old membership (1.5s)
+  ok 110 tests\browser\player-auth.spec.ts:308:1 › cookie-less registration invalidates a lost guest creation reference instead of retargeting it (1.8s)
+  ok 111 tests\browser\player-auth.spec.ts:330:1 › cross-tab sign-out aborts an obsolete pending login before it can install a cookie (2.4s)
+  ok 112 tests\browser\player-auth.spec.ts:373:1 › lost committed registration reply never auto-retries or restores private membership; explicit login recovers the same owner (2.5s)
+  ok 113 tests\browser\player-auth.spec.ts:407:1 › registration binds a guest owner and returning login restores the same seat without automatic mutations (2.9s)
+  ok 114 tests\browser\player-entry.spec.ts:7:1 › registration confirms the PIN, keeps leading zeros and enters the lobby automatically (2.7s)
+  ok 115 tests\browser\player-entry.spec.ts:44:1 › a revoked registered session cannot silently create a new guest through lobby creation (1.2s)
+  ok 116 tests\browser\player-entry.spec.ts:66:1 › session proof is name-only, cookie-bound and enforces Origin, method and empty-body limits (542ms)
+  ok 117 tests\browser\player-entry.spec.ts:100:1 › trailing visibility controls are keyboard-operable and do not submit or change PIN values (1.1s)
+  ok 118 tests\browser\player-entry.spec.ts:129:1 › late initial session proof cannot revive a view after another tab signs out (1.8s)
+  ok 119 tests\browser\player-entry.spec.ts:169:1 › a retained registered cookie restores the lobby screen instead of offering identity rebinding (1.2s)
+  ok 120 tests\browser\presence.spec.ts:7:1 › real multiple tabs and absences; return cancels replacement while nested gameplay stays frozen (39.2s)
+  ok 121 tests\browser\presence.spec.ts:78:1 › real replacement timeout during pause, no-human suspension, automatic human handback with state-only reconnect (44.9s)
+  ok 122 tests\browser\presence.spec.ts:133:1 › real replacement runner draws from remembered dealing order and yields to returning human (34.4s)
+  ok 123 tests\browser\results.spec.ts:10:3 › explicit late engine/projector fixture: last-player result and retained prior winners (not UI-completed match) (6.3s)
+  ok 124 tests\browser\results.spec.ts:10:3 › explicit late engine/projector fixture: all-won result and retained prior winners (not UI-completed match) (6.2s)
+  ok 125 tests\browser\results.spec.ts:10:3 › explicit late engine/projector fixture: draw result and retained prior winners (not UI-completed match) (6.4s)
+  ok 126 tests\browser\results.spec.ts:65:1 › explicit projector wire fixture: failed/uncertain next start, exact retry after fork and historical ack state-only adoption (4.8s)
+  ok 127 tests\browser\rollback.spec.ts:6:1 › real UI rollback: native cancel/focus, lost acknowledgment exact retry, null state, retained chat/fork and participant notice (5.6s)
+  ok 128 tests\browser\rollback.spec.ts:87:1 › real UI rollback confirmation rejects stale snapshot without automatic retarget and clears uncontrolled evidence (3.6s)
+  ok 129 tests\browser\rollback.spec.ts:137:1 › explicit engine/projector wire fixture scenario 17: rollback restores table order, private hands, N and turn (9.6s)
+  ok 130 tests\browser\rollback.spec.ts:203:1 › explicit runtime/projector wire fixture scenario 18: finished restore six-second ballot with current absent participant stays paused (5.5s)
+  ok 131 tests\browser\room-shell.spec.ts:7:3 › room creation/join stays coherent, preserves drafts and enters a real match at 1280px (4.2s)
+  ok 132 tests\browser\room-shell.spec.ts:7:3 › room creation/join stays coherent, preserves drafts and enters a real match at 360px (4.1s)
+  ok 133 tests\browser\room-shell.spec.ts:159:1 › confirmed admission keeps an address-save warning visible outside collapsed lobby access (1.1s)
+  ok 134 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 1280px (3.8s)
+  ok 135 tests\browser\shell-accessibility.spec.ts:47:3 › active panel error contrast and 200-percent text keyboard access at 360px (3.8s)
+  ok 136 tests\browser\successor-real.spec.ts:7:1 › real HTTPS/PG successor: Node-seat finished precondition; UI consent/new member, denial, lost ack and exact retry (1.0m)
+  ok 137 tests\browser\successor-real.spec.ts:183:1 › real HTTPS/PG race: held UI next-start does not close rollback; authenticated rollback wins and stale finished head rejects without clearing consent (28.3s)
+  ok 138 tests\browser\table-click.spec.ts:29:1 › real raycast deck clicks send one existing draw, including a deliberate wrong-turn attempt (3.5s)
+  ok 139 tests\browser\table-click.spec.ts:69:1 › real own-stump ray click is one deliberate punishable private peek, not a confirmation (28.2s)
+  ok 140 tests\browser\table-click.spec.ts:109:1 › projected legal stump opening and native table-hand Space reuse open/play commands once (4.4s)
+  ok 141 tests\browser\table-click.spec.ts:142:1 › held mesh presses cancel on movement, Escape, competing contacts, publications, resize and graphics loss (5.8s)
+  ok 142 tests\browser\table-click.spec.ts:235:1 › real touch deck taps send once at wide and narrow safe targets; native alternatives remain available (3.7s)
+  ok 143 tests\browser\table-click.spec.ts:293:1 › mixed canvas and native-hand primary contacts cancel the whole cohort before fresh input (4.5s)
+  ok 144 tests\browser\table-click.spec.ts:346:1 › table-hand clicks permit punishable out-of-turn play without optimistic movement (4.0s)
+15:02:44 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+15:02:44 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 145 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440) (5.7s)
+  ok 146 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440) (25.7s)
+15:03:16 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+15:03:16 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 147 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (360) (5.7s)
+  ok 148 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (360) (22.1s)
+15:03:44 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+15:03:44 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 149 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440 hidden) (5.9s)
+  ok 150 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440 hidden) (22.8s)
+  ok 151 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440 resync) (6.2s)
+  ok 152 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440 resync) (25.0s)
+  ok 153 tests\browser\table-dealing.spec.ts:28:1 › real committed dealing moves only a back to the observed actor, without locking input or replay on resync (4.1s)
+  ok 154 tests\browser\table-dealing.spec.ts:100:1 › real dealing overlays snap on resize, graphics loss, hidden state and reduced motion; rejected draws never move a card (5.0s)
+  ok 155 tests\browser\table-dealing.spec.ts:212:1 › draws received while already offscreen or graphics-unavailable are not replayed on return or recovery (3.8s)
+  ok 156 tests\browser\table-dealing.spec.ts:259:3 › real 4-seat dealing uses a scaled back at 1280px without changing the local orientation (6.3s)
+  ok 157 tests\browser\table-dealing.spec.ts:259:3 › real 8-seat dealing uses a scaled back at 360px without changing the local orientation (11.4s)
+  ok 158 tests\browser\table-dealing.spec.ts:309:1 › real final deal still explains the last committed hand draw when the deck mesh disappears (10.9s)
+  ok 159 tests\browser\table-discard.spec.ts:51:1 › projected discard is one back-only committed stack cue alongside the fresh played face, never delaying input or replaying (4.6s)
+  ok 160 tests\browser\table-discard.spec.ts:101:1 › projected pickup-empty boundary never becomes discard motion, including automatic pickup chains (8.6s)
+  ok 161 tests\browser\table-discard.spec.ts:131:3 › projected 4-seat discard retains fixed N through exits and a back-only path at 1280px (10.1s)
+  ok 162 tests\browser\table-discard.spec.ts:131:3 › projected 8-seat discard retains fixed N through exits and a back-only path at 360px (17.9s)
+  ok 163 tests\browser\table-discard.spec.ts:207:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay (25.1s)
+  ok 164 tests\browser\table-discard.spec.ts:317:1 › projected final discard survives match completion only as a fresh cue and clears on reduced motion and graphics recovery (4.8s)
+  ok 165 tests\browser\table-drag.spec.ts:22:1 › real mesh deck drag previews only a back, leaves ownership unchanged and draws once on release (4.7s)
+  ok 166 tests\browser\table-drag.spec.ts:139:1 › table hand preview uses only the authorized face and disappears on every publication, Escape and invalid drop (6.0s)
+  ok 167 tests\browser\table-face-art.spec.ts:17:1 › all 36 authorized hand faces render the accepted Variant A artwork without face asset requests (8.2s)
+15:06:55 [vite] ws proxy error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+15:06:55 [vite] ws proxy socket error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+  ok 168 tests\browser\table-face-art.spec.ts:103:3 › face asset failure preserves fallback or releases stale decoding without GPU resurrection (3.9s)
+  ok 169 tests\browser\table-face-art.spec.ts:103:3 › face asset late preserves fallback or releases stale decoding without GPU resurrection (4.7s)
+  ok 170 tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (wide) (23.1s)
+  ok 171 tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (narrow) (19.7s)
+  ok 172 tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle (4.7s)
+  ok 173 tests\browser\table-hand.spec.ts:66:1 › all 36 full-size hand sources remain reachable on narrow touch layout without scroll or focus commands (6.0s)
+  ok 174 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 360x800 (7.5s)
+  ok 175 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 800x360 (7.7s)
+  ok 176 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 360x320 (7.0s)
+  ok 177 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 320x640 (7.4s)
+  ok 178 tests\browser\table-hand.spec.ts:213:1 › same-count state-only hand replacement and reorder repaint current faces, cancel held input and release obsolete textures without idle redraws (4.9s)
+  ok 179 tests\browser\table-hand.spec.ts:306:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates (4.3s)
+  ok 180 tests\browser\table-pickup.spec.ts:34:1 › projected manual bottom pickup commits ownership before motion, with only the recipient face and no replay (4.6s)
+  ok 181 tests\browser\table-pickup.spec.ts:84:1 › projected play and two automatic pickups share one atomic lifetime across the empty-table round boundary (9.6s)
+  ok 182 tests\browser\table-pickup.spec.ts:119:1 › new pickup supersedes the old group; reduced motion cancels and never replays skipped travel (9.2s)
+  ok 183 tests\browser\table-pickup.spec.ts:166:3 › projected 4-seat pickup uses the old bottom position and scales its face at 1280px (9.3s)
+  ok 184 tests\browser\table-pickup.spec.ts:166:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px (16.5s)
+  ok 185 tests\browser\table-pickup.spec.ts:230:1 › real HTTPS/PostgreSQL bottom pickup uses one native command, immediate receipts and state-only resync without replay (24.2s)
+  ok 186 tests\browser\table-play.spec.ts:56:1 › projected legal play explains the fresh public face once without moving ownership optimistically or delaying receipts (4.6s)
+  ok 187 tests\browser\table-play.spec.ts:108:1 › explicit technical-refusal fixture settles only the attempted own slot, never a public or opponent face (4.6s)
+  ok 188 tests\browser\table-play.spec.ts:156:1 › local rejection faces cancel on preference, resize, graphics failure and epoch reset, without replaying skipped attempts (5.3s)
+  ok 189 tests\browser\table-play.spec.ts:219:1 › projected play faces survive an atomic discard only as fresh feedback, then cancel on epoch reset and procedure suspension (6.7s)
+Public play pose probe: {"playState":"paused","currentTime":219,"keyframes":[{"transform":"translate(-50%, -50%)","offset":null},{"transform":"translate(calc(-50% + 15.75px), calc(-50% - 665.524px)) matrix(0.999608, 0.02324, -0.0337261, 0.999608, 0, 0)","offset":null}],"transform":"matrix(0.999608, 0.0232391, -0.0337248, 0.999608, -29.2506, -717.787)","table":"Ace of hearts — bottom6 of hearts — top","observations":"Seat 1 played 6 of hearts."}
+  ok 190 tests\browser\table-play.spec.ts:280:3 › projected 4-seat play face stays within its scaled card at 1280px (9.5s)
+Public play pose probe: {"playState":"paused","currentTime":219,"keyframes":[{"transform":"translate(-50%, -50%)","offset":null},{"transform":"translate(calc(-50% + 8.66095px), calc(-50% - 200.047px)) matrix(0.999608, 0.02324, -0.0337261, 0.999608, 0, 0)","offset":null}],"transform":"matrix(0.999608, 0.0232391, -0.0337248, 0.999608, -30.3394, -245.359)","table":"Ace of hearts — bottom6 of hearts — top","observations":"Seat 1 played 6 of hearts."}
+  ok 191 tests\browser\table-play.spec.ts:280:3 › projected 8-seat play face stays within its scaled card at 360px (16.6s)
+  ok 192 tests\browser\table-play.spec.ts:367:1 › real HTTPS/PostgreSQL play animates its authorized public face once, with native input and receipt independent of motion (24.8s)
+  ok 193 tests\browser\table-presentation.spec.ts:8:1 › real two-seat table is idle, locally oriented and clears on disconnect (3.5s)
+  ok 194 tests\browser\table-presentation.spec.ts:71:3 › 3-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (7.1s)
+  ok 195 tests\browser\table-presentation.spec.ts:71:3 › 4-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (9.4s)
+  ok 196 tests\browser\table-presentation.spec.ts:71:3 › 5-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (10.8s)
+  ok 197 tests\browser\table-presentation.spec.ts:71:3 › 6-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (13.3s)
+  ok 198 tests\browser\table-presentation.spec.ts:71:3 › 7-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (15.1s)
+  ok 199 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.6s)
+  ok 200 tests\browser\table-presentation.spec.ts:178:1 › large private hands remain reachable and state-only resets rebuild without commands (6.1s)
+15:12:24 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+  ok 201 tests\browser\table-presentation.spec.ts:212:1 › WebGL initialization failure leaves real HTML drawing operational (3.6s)
+  ok 202 tests\browser\table-public.spec.ts:9:1 › large-hand focus scrolling and panels preserve the public pile without commands (6.7s)
+  ok 203 tests\browser\table-public.spec.ts:51:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps (7.8s)
+  ok 204 tests\browser\table-public.spec.ts:51:3 › 4-seat public faces stay hand-readable and their label identifies the pile, not local stumps (14.4s)
+  ok 205 tests\browser\table-public.spec.ts:51:3 › 8-seat public faces stay hand-readable and their label identifies the pile, not local stumps (28.5s)
+  ok 206 tests\browser\table-resources.spec.ts:5:1 › partial graphics initialization releases renderer listeners and leaves HTML usable (2.7s)
+  ok 207 tests\browser\table-reveal.spec.ts:38:3 › real 2-seat final deal presents one readable central face to every seat without extending disclosure (9.8s)
+  ok 208 tests\browser\table-reveal.spec.ts:38:3 › real 4-seat final deal presents one readable central face to every seat without extending disclosure (13.3s)
+  ok 209 tests\browser\table-reveal.spec.ts:38:3 › real 8-seat final deal presents one readable central face to every seat without extending disclosure (24.5s)
+  ok 210 tests\browser\table-reveal.spec.ts:111:1 › projected reveal duplicates, epoch resets, suspension and expiry cancel faces even during dismissal (5.7s)
+  ok 211 tests\browser\table-reveal.spec.ts:176:1 › projected reveal stays static with reduced motion or missing animation API, and art failure retains text (4.3s)
+  ok 212 tests\browser\table-reveal.spec.ts:226:1 › projected reveal survives non-layout resize and hidden return but clears on graphics loss and expired resync (5.5s)
+  ok 213 tests\browser\table-stump.spec.ts:29:1 › projected off-turn legal opening uses the chosen old own slot, only owner face and immediate committed hand without replay (4.6s)
+  ok 214 tests\browser\table-stump.spec.ts:90:1 › opening travel cancels on newer actions, resize, epoch, reduced motion and graphics failure without recovery replay (9.7s)
+  ok 215 tests\browser\table-stump.spec.ts:146:3 › projected 4-seat opening retains the old slot and readable owner face at 1280px (9.2s)
+  ok 216 tests\browser\table-stump.spec.ts:146:3 › projected 8-seat opening retains the old slot and readable owner face at 360px (15.9s)
+  ok 217 tests\browser\table-stump.spec.ts:209:1 › real HTTPS/PostgreSQL illegal stump peek remains a dismissible private notice, never opening motion or replay (24.9s)
+15:15:39 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+15:15:39 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 218 tests\browser\table-transfer.spec.ts:59:1 › projected completed donations animate only to donor and recipient after reservations commit, with immediate ownership and no replay (10.3s)
+  ok 219 tests\browser\table-transfer.spec.ts:104:1 › reduced motion and already-unavailable graphics skip completed transfers without revealing them on recovery (10.9s)
+  ok 220 tests\browser\table-transfer.spec.ts:146:3 › projected 4-seat transfer scales the authorized face at 1280px and cancels on resize (9.2s)
+  ok 221 tests\browser\table-transfer.spec.ts:146:3 › projected 8-seat transfer scales the authorized face at 360px and cancels on resize (16.9s)
+  ok 222 tests\browser\table-transfer.spec.ts:200:1 › real HTTPS/PostgreSQL reservations stay private and still until grouped completion, then disconnect/resync removes faces without replay (36.6s)
+Wood framebuffer patches: {
+  upper: {
+    red: 160.45787545787545,
+    green: 104.9032967032967,
+    blue: 61.26739926739927,
+    spread: 8
+  },
+  lower: {
+    red: 132.96043956043957,
+    green: 87.45128205128205,
+    blue: 51.48717948717949,
+    spread: 8
+  }
+}
+  ok 223 tests\browser\table-wood.spec.ts:9:1 › wood has restrained upper-left warmth without tinting faces or changing on reset (10.0s)
+  ok 224 tests\browser\withdrawal.spec.ts:14:3 › real withdrawal approval preserves own ballot and separate deadlines (8.8s)
+  ok 225 tests\browser\withdrawal.spec.ts:14:3 › real withdrawal denial preserves own ballot and separate deadlines (8.4s)
+  ok 226 tests\browser\withdrawal.spec.ts:14:3 › real withdrawal silence preserves own ballot and separate deadlines (18.0s)
+  ok 227 tests\browser\withdrawal.spec.ts:112:1 › real nested disconnect freezes consent and suspended ballot separately; denial resumes original ballot (7.1s)
+  ok 228 tests\browser\withdrawal.spec.ts:148:1 › real delayed withdrawal request cannot cancel punishment after the cutoff (29.7s)
+
+
+  1) tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 2-seat match ──
+
+    AssertionError: Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        'handCount',
+        'id',
+    +   'name',
+        'status',
+        'stumpCount'
+      ]
+
+
+      377 | ) {
+      378 |   const allowed = (value: object, keys: string[]) =>
+    > 379 |     assert.deepEqual(Object.keys(value).sort(), keys.sort());
+          |            ^
+      380 |   function facePaths(value: unknown, path = ''): string[] {
+      381 |     if (!value || typeof value !== 'object') return [];
+      382 |     return Object.entries(value).flatMap(([key, child]) => {
+        at allowed (C:\home\code\vibe\razgildiaj\tests\browser\acceptance.spec.ts:379:12)
+        at privacy (C:\home\code\vibe\razgildiaj\tests\browser\acceptance.spec.ts:407:9)
+        at C:\home\code\vibe\razgildiaj\tests\browser\acceptance.spec.ts:197:9
+
+    Error Context: test-results\acceptance-acceptance-nati-d6bdf-letes-isolated-2-seat-match\error-context.md
+
+  2) tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 4-seat match ──
+
+    AssertionError: Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        'handCount',
+        'id',
+    +   'name',
+        'status',
+        'stumpCount'
+      ]
+
+
+      377 | ) {
+      378 |   const allowed = (value: object, keys: string[]) =>
+    > 379 |     assert.deepEqual(Object.keys(value).sort(), keys.sort());
+          |            ^
+      380 |   function facePaths(value: unknown, path = ''): string[] {
+      381 |     if (!value || typeof value !== 'object') return [];
+      382 |     return Object.entries(value).flatMap(([key, child]) => {
+        at allowed (C:\home\code\vibe\razgildiaj\tests\browser\acceptance.spec.ts:379:12)
+        at privacy (C:\home\code\vibe\razgildiaj\tests\browser\acceptance.spec.ts:407:9)
+        at C:\home\code\vibe\razgildiaj\tests\browser\acceptance.spec.ts:197:9
+
+    Error Context: test-results\acceptance-acceptance-nati-f9614-letes-isolated-4-seat-match\error-context.md
+
+  3) tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 8-seat match ──
+
+    AssertionError: Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        'handCount',
+        'id',
+    +   'name',
+        'status',
+        'stumpCount'
+      ]
+
+
+      377 |   await expect(owner.getByTestId('chat-message')).toHaveText(retained);
+      378 |   await owner.getByRole('button', { name: 'Read chat from beginning', exact: true }).click();
+    > 379 |   await expect(owner.getByTestId('chat-page').getByTestId('chat-message')).toHaveText(retained);
+          |            ^
+      380 | }
+      381 |
+      382 | function privacy(
+        at allowed (C:\home\code\vibe\razgildiaj\tests\browser\acceptance.spec.ts:379:12)
+        at privacy (C:\home\code\vibe\razgildiaj\tests\browser\acceptance.spec.ts:407:9)
+        at C:\home\code\vibe\razgildiaj\tests\browser\acceptance.spec.ts:197:9
+
+    Error Context: test-results\acceptance-acceptance-nati-13cc7-letes-isolated-8-seat-match\error-context.md
+
+  4) tests\browser\drag.spec.ts:249:1 › Chromium touch pipeline: touch drag/cancel, native keyboard alternative and scrolling outside sources
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('penalty-recipient')
+    Expected substring: "play-out-of-turn"
+    Received string:    "Seat 1 receives a penalty. Reason: play out of turn."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('penalty-recipient') with timeout 5000ms
+      - waiting for getByTestId('penalty-recipient')
+        14 × locator resolved to <p class="penalty-recipient" data-testid="penalty-recipient">…</p>
+           - unexpected value "Seat 1 receives a penalty. Reason: play out of turn."
+
+
+      289 |     expect(fixture.commands).toHaveLength(1);
+      290 |     await remaining.press('Space');
+    > 291 |     await expect(page.getByTestId('penalty-recipient')).toContainText('play-out-of-turn');
+          |                                                         ^
+      292 |     expect(fixture.commands).toHaveLength(2);
+      293 |     await page.evaluate(() => window.scrollTo(0, 0));
+      294 |     await touch('touchStart', 8, 650);
+        at C:\home\code\vibe\razgildiaj\tests\browser\drag.spec.ts:291:57
+
+    Error Context: test-results\drag-Chromium-touch-pipeli-962c5-d-scrolling-outside-sources\error-context.md
+
+  5) tests\browser\play.spec.ts:48:1 › real two-seat browser lead, bottom pickup and wrong-turn attempt use committed state
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('penalty-recipient')
+    Expected substring: "play-out-of-turn"
+    Received string:    "Seat 2 — Test-ddc04b0b-ea6c-4fac-a receives a penalty. Reason: play out of turn."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('penalty-recipient') with timeout 5000ms
+      - waiting for getByTestId('penalty-recipient')
+        12 × locator resolved to <p class="penalty-recipient" data-testid="penalty-recipient">…</p>
+           - unexpected value "Seat 2 — Test-ddc04b0b-ea6c-4fac-a receives a penalty. Reason: play out of turn."
+
+
+      80 |     await expect(actor.getByTestId('round-leader')).toHaveText(`Next lead: Seat ${leader + 1}.`);
+      81 |     await other.getByTestId('own-hand').getByRole('button').first().click();
+    > 82 |     await expect(other.getByTestId('penalty-recipient')).toContainText('play-out-of-turn');
+         |                                                          ^
+      83 |     await expect(other.getByTestId('own-hand').getByRole('listitem')).toHaveCount(otherCount + 1);
+      84 |     await refuse(pages, 1 - leader);
+      85 |     await expect(actor.getByTestId('round-leader')).toHaveText(`Next lead: Seat ${leader + 1}.`);
+        at C:\home\code\vibe\razgildiaj\tests\browser\play.spec.ts:82:58
+
+    Error Context: test-results\play-real-two-seat-browser-dfad8-attempt-use-committed-state\error-context.md
+
+  6) tests\browser\play.spec.ts:192:1 › explicit engine/projector wire scenarios 4 and 10: ordered multi-card bottom, six over ace and invalid beat
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('penalty-recipient')
+    Expected substring: "invalid-beat"
+    Received string:    "Seat 3 receives a penalty. Reason: invalid beat."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('penalty-recipient') with timeout 5000ms
+      - waiting for getByTestId('penalty-recipient')
+        14 × locator resolved to <p class="penalty-recipient" data-testid="penalty-recipient">…</p>
+           - unexpected value "Seat 3 receives a penalty. Reason: invalid beat."
+
+
+      211 |     await play(pages[1]!, 'Queen of hearts');
+      212 |     await play(pages[2]!, '8 of clubs');
+    > 213 |     await expect(pages[2]!.getByTestId('penalty-recipient')).toContainText('invalid-beat');
+          |                                                              ^
+      214 |     await expect(pages[0]!.getByTestId('public-table').getByRole('listitem')).toHaveText([
+      215 |       '10 of hearts — bottom',
+      216 |       'Queen of hearts — top',
+        at C:\home\code\vibe\razgildiaj\tests\browser\play.spec.ts:213:62
+
+    Error Context: test-results\play-explicit-engine-proje-44a0b-x-over-ace-and-invalid-beat\error-context.md
+
+  7) tests\browser\play.spec.ts:295:1 › explicit engine/projector wire scenarios 7 and 9: off-turn legal opening and penalty-updated mandatory opening
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('penalty-recipient')
+    Expected substring: "must-open-stump"
+    Received string:    "Seat 1 receives a penalty. Reason: must open stump."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('penalty-recipient') with timeout 5000ms
+      - waiting for getByTestId('penalty-recipient')
+        14 × locator resolved to <p class="penalty-recipient" data-testid="penalty-recipient">…</p>
+           - unexpected value "Seat 1 receives a penalty. Reason: must open stump."
+
+
+      333 |     );
+      334 |     await take(pages[0]!);
+    > 335 |     await expect(pages[0]!.getByTestId('penalty-recipient')).toContainText('must-open-stump');
+          |                                                              ^
+      336 |     await pages[1]!
+      337 |       .getByLabel('Card to reserve (required)')
+      338 |       .selectOption({ label: '7 of diamonds' });
+        at C:\home\code\vibe\razgildiaj\tests\browser\play.spec.ts:335:62
+
+    Error Context: test-results\play-explicit-engine-proje-76a7e-y-updated-mandatory-opening\error-context.md
+
+  7 failed
+    tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 2-seat match ───
+    tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 4-seat match ───
+    tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 8-seat match ───
+    tests\browser\drag.spec.ts:249:1 › Chromium touch pipeline: touch drag/cancel, native keyboard alternative and scrolling outside sources
+    tests\browser\play.spec.ts:48:1 › real two-seat browser lead, bottom pickup and wrong-turn attempt use committed state
+    tests\browser\play.spec.ts:192:1 › explicit engine/projector wire scenarios 4 and 10: ordered multi-card bottom, six over ace and invalid beat
+    tests\browser\play.spec.ts:295:1 › explicit engine/projector wire scenarios 7 and 9: off-turn legal opening and penalty-updated mandatory opening
+  221 passed (45.8m)

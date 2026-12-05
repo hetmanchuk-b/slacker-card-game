@@ -1,0 +1,94 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/acceptance.spec.ts tests/browser/play.spec.ts tests/browser/drag.spec.ts --output=C:/Users/Павел/AppData/Local/Temp/penky-r4r7/final-browser-artifacts
+
+Running 16 tests using 1 worker
+
+{"seats":2,"step":0,"totals":{"play":0,"take":0,"open":0}}
+{"seats":2,"completed":true,"totals":{"play":32,"take":4,"open":2},"nativeRequests":81,"intents":{"resync":6,"start-match":1,"draw-card":36,"play-card":32,"take-bottom":4,"open-stump":2},"acceptedAcksObservedAtProxy":74,"result":"Last player — loser: Seat 1.\n\nWinners: Seat 2.\n\nResults use the current executable rules. No post-game minigame is available. Owner rollback remains server-authorized until an actual next match starts."}
+  ok  1 tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 2-seat match (31.6s)
+{"seats":4,"step":0,"totals":{"play":0,"take":0,"open":0}}
+{"seats":4,"step":50,"totals":{"play":30,"take":20,"open":0}}
+{"seats":4,"step":100,"totals":{"play":56,"take":42,"open":2}}
+{"seats":4,"step":150,"totals":{"play":87,"take":61,"open":2}}
+{"seats":4,"step":200,"totals":{"play":112,"take":80,"open":8}}
+{"seats":4,"completed":true,"totals":{"play":113,"take":82,"open":8},"nativeRequests":270,"intents":{"resync":11,"start-match":1,"post-chat":1,"submit-claim":1,"cast-vote":1,"request-withdrawal":1,"propose-bot":2,"replacement-vote":3,"withdrawal-response":2,"draw-card":37,"penalty-response":3,"play-card":114,"owner-history-page":1,"rollback":1,"chat-history":1,"take-bottom":82,"open-stump":8},"acceptedAcksObservedAtProxy":255,"result":"Last player — loser: Seat 2.\n\nWinners: Seat 1, Seat 3, Seat 4.\n\nResults use the current executable rules. No post-game minigame is available. Owner rollback remains server-authorized until an actual next match starts."}
+  ok  2 tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 4-seat match (2.6m)
+{"seats":8,"step":0,"totals":{"play":0,"take":0,"open":0}}
+{"seats":8,"step":50,"totals":{"play":25,"take":21,"open":4}}
+{"seats":8,"step":100,"totals":{"play":52,"take":43,"open":5}}
+{"seats":8,"step":150,"totals":{"play":77,"take":67,"open":6}}
+{"seats":8,"step":200,"totals":{"play":105,"take":87,"open":8}}
+{"seats":8,"step":250,"totals":{"play":128,"take":112,"open":10}}
+{"seats":8,"step":300,"totals":{"play":153,"take":136,"open":11}}
+{"seats":8,"step":350,"totals":{"play":185,"take":151,"open":14}}
+{"seats":8,"completed":true,"totals":{"play":193,"take":154,"open":16},"nativeRequests":417,"intents":{"resync":17,"start-match":1,"draw-card":36,"play-card":193,"take-bottom":154,"open-stump":16},"acceptedAcksObservedAtProxy":399,"result":"Last player — loser: Seat 6.\n\nWinners: Seat 1, Seat 2, Seat 3, Seat 4, Seat 5, Seat 7, Seat 8.\n\nResults use the current executable rules. No post-game minigame is available. Owner rollback remains server-authorized until an actual next match starts."}
+  ok  3 tests\browser\acceptance.spec.ts:73:3 › acceptance native UI completes isolated 8-seat match (5.4m)
+15:31:28 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+15:31:28 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok  4 tests\browser\drag.spec.ts:46:1 › real deck drag is one draw, including stump passes and deliberate out-of-turn attempts; cancellation never clicks through (4.8s)
+15:31:50 [vite] ws proxy error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+15:31:50 [vite] ws proxy socket error:
+Error: This socket has been ended by the other party
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at TLSSocket.writeAfterFIN [as write] (node:net:857:14)
+    at TLSSocket.ondata (node:internal/streams/readable:1093:24)
+    at TLSSocket.emit (node:events:514:20)
+    at addChunk (node:internal/streams/readable:605:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:556:3)
+    at TLSSocket.Readable.push (node:internal/streams/readable:436:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:194:23)
+  ok  5 tests\browser\drag.spec.ts:104:1 › real hand drag to the table strip uses one authenticated play intent and committed movement (22.6s)
+  ok  6 tests\browser\drag.spec.ts:138:1 › explicit wire fixture: mouse hand drag to table drop strip sends exactly one existing play command (5.1s)
+  ok  7 tests\browser\drag.spec.ts:167:1 › explicit wire fixture: capture loss, resync, same-head epoch and source removal invalidate held gestures (6.1s)
+  ok  8 tests\browser\drag.spec.ts:208:1 › mixed primary pointer event ordering cannot take over or click through a cancelled mouse gesture (4.7s)
+  x   9 tests\browser\drag.spec.ts:249:1 › Chromium touch pipeline: touch drag/cancel, native keyboard alternative and scrolling outside sources (10.0s)
+  ok 10 tests\browser\play.spec.ts:48:1 › real two-seat browser lead, bottom pickup and wrong-turn attempt use committed state (22.7s)
+  ok 11 tests\browser\play.spec.ts:91:1 › real four-seat own-stump peek is actor-only, dismissible, penalty-bound and never replayed (45.3s)
+  ok 12 tests\browser\play.spec.ts:152:1 › explicit engine/projector wire scenarios 2–3: discard, temporary empty hand and final bottom pickup (6.3s)
+  ok 13 tests\browser\play.spec.ts:192:1 › explicit engine/projector wire scenarios 4 and 10: ordered multi-card bottom, six over ace and invalid beat (12.8s)
+  ok 14 tests\browser\play.spec.ts:257:1 › explicit engine/projector wire scenarios 5 and 8: empty active hand peeks without movement and automatically takes bottom (9.4s)
+  ok 15 tests\browser\play.spec.ts:295:1 › explicit engine/projector wire scenarios 7 and 9: off-turn legal opening and penalty-updated mandatory opening (11.9s)
+  ok 16 tests\browser\play.spec.ts:354:1 › explicit engine/projector wire scenario 6: eight-seat frozen target and simultaneous boundary exits (20.6s)
+
+
+  1) tests\browser\drag.spec.ts:249:1 › Chromium touch pipeline: touch drag/cancel, native keyboard alternative and scrolling outside sources
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      295 |     await touch('touchMove', 8, 250);
+      296 |     await touch('touchEnd');
+    > 297 |     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+          |                                                                  ^
+      298 |     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      299 |       true,
+      300 |     );
+        at C:\home\code\vibe\razgildiaj\tests\browser\drag.spec.ts:297:66
+
+    Error Context: ..\..\..\..\Users\Павел\AppData\Local\Temp\penky-r4r7\final-browser-artifacts\drag-Chromium-touch-pipeli-962c5-d-scrolling-outside-sources\error-context.md
+
+  Slow test file: tests\browser\acceptance.spec.ts (8.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    tests\browser\drag.spec.ts:249:1 › Chromium touch pipeline: touch drag/cancel, native keyboard alternative and scrolling outside sources
+  15 passed (11.7m)

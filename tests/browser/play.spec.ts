@@ -79,7 +79,7 @@ test('real two-seat browser lead, bottom pickup and wrong-turn attempt use commi
     await expect(other.getByTestId('own-hand')).toContainText(card.slice(5));
     await expect(actor.getByTestId('round-leader')).toHaveText(`Next lead: Seat ${leader + 1}.`);
     await other.getByTestId('own-hand').getByRole('button').first().click();
-    await expect(other.getByTestId('penalty-recipient')).toContainText('play-out-of-turn');
+    await expect(other.getByTestId('penalty-recipient')).toContainText('Reason: play out of turn.');
     await expect(other.getByTestId('own-hand').getByRole('listitem')).toHaveCount(otherCount + 1);
     await refuse(pages, 1 - leader);
     await expect(actor.getByTestId('round-leader')).toHaveText(`Next lead: Seat ${leader + 1}.`);
@@ -210,7 +210,7 @@ test('explicit engine/projector wire scenarios 4 and 10: ordered multi-card bott
     await play(pages[0]!, '10 of hearts');
     await play(pages[1]!, 'Queen of hearts');
     await play(pages[2]!, '8 of clubs');
-    await expect(pages[2]!.getByTestId('penalty-recipient')).toContainText('invalid-beat');
+    await expect(pages[2]!.getByTestId('penalty-recipient')).toContainText('Reason: invalid beat.');
     await expect(pages[0]!.getByTestId('public-table').getByRole('listitem')).toHaveText([
       '10 of hearts — bottom',
       'Queen of hearts — top',
@@ -332,7 +332,9 @@ test('explicit engine/projector wire scenarios 7 and 9: off-turn legal opening a
       }),
     );
     await take(pages[0]!);
-    await expect(pages[0]!.getByTestId('penalty-recipient')).toContainText('must-open-stump');
+    await expect(pages[0]!.getByTestId('penalty-recipient')).toContainText(
+      'Reason: must open stump.',
+    );
     await pages[1]!
       .getByLabel('Card to reserve (required)')
       .selectOption({ label: '7 of diamonds' });

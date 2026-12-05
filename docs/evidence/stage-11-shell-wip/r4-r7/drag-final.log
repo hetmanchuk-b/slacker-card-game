@@ -1,0 +1,13 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/drag.spec.ts --output=C:/Users/Павел/AppData/Local/Temp/penky-r4r7/drag-settled-artifacts
+
+Running 6 tests using 1 worker
+
+  ok 1 tests\browser\drag.spec.ts:46:1 › real deck drag is one draw, including stump passes and deliberate out-of-turn attempts; cancellation never clicks through (5.1s)
+  ok 2 tests\browser\drag.spec.ts:104:1 › real hand drag to the table strip uses one authenticated play intent and committed movement (22.3s)
+  ok 3 tests\browser\drag.spec.ts:144:1 › explicit wire fixture: mouse hand drag to table drop strip sends exactly one existing play command (4.7s)
+  ok 4 tests\browser\drag.spec.ts:173:1 › explicit wire fixture: capture loss, resync, same-head epoch and source removal invalidate held gestures (5.4s)
+  ok 5 tests\browser\drag.spec.ts:214:1 › mixed primary pointer event ordering cannot take over or click through a cancelled mouse gesture (4.3s)
+  ok 6 tests\browser\drag.spec.ts:255:1 › Chromium touch pipeline: touch drag/cancel, native keyboard alternative and scrolling outside sources (4.5s)
+
+  6 passed (47.3s)

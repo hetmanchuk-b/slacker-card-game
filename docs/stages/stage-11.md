@@ -52,7 +52,7 @@ Subtle bounded offsets/rotations, modestly larger readable faces inside the pile
 
 ### MVP-05 — natural wooden table
 
-Restrained grain/honey-oak tone/dark rim/depth/warm light/contact shadows at existing seams using [approved references](../design/final-assets-proposal.md). No camera/framework/scene redesign, back/face replacement or photorealism campaign. Direction is not old-wood-proof acceptance; imported/replaced wood needs source/license/proof/integration gates. Preserve neutral faces/readable controls/resources/fallback; desktop/narrow running-browser before/after captures and human acceptance required. [Existing-treatment refinement evidence](../evidence/stage-11-shell-wip/wood-treatment/README.md) records procedural/material tuning only, not replacement-asset approval; human visual acceptance remains pending.
+Restrained grain/honey-oak tone/dark rim/depth/warm light/contact shadows at existing seams using [approved references](../design/final-assets-proposal.md). No camera/framework/scene redesign, back/face replacement or photorealism campaign. Direction is not old-wood-proof acceptance; imported/replaced wood needs source/license/proof/integration gates. Preserve neutral faces/readable controls/resources/fallback; desktop/narrow running-browser before/after captures and human acceptance required. [Existing-treatment refinement evidence](../evidence/stage-11-shell-wip/wood-treatment/README.md) records procedural/material tuning only, not replacement-asset approval; the user accepted this bounded wood presentation at `e859dcd`. Whole-shell acceptance and MVP-06 continuation remain open.
 
 ### MVP-06 — visual reveal of the final dealt card (planned)
 

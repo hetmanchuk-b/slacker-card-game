@@ -1,6 +1,6 @@
 # MVP-05 — existing wooden-table finish refinement
 
-**Technically verified and independently reviewed; running-game human visual acceptance remains pending.** [Stage11](../../../stages/stage-11.md#mvp-05--natural-wooden-table) owns requirements. MVP-04 human visual acceptance is approved; this increment does not accept the whole shell or resolve the potential eight-seat claim-disconnect blocker.
+**Technically verified, independently reviewed and human visually accepted.** After the desktop/narrow real-play captures from implementation `e859dcd` were presented, the user replied “Looks good for me”. This accepts MVP-05's existing wooden-table treatment only, not replacement artwork, whole-shell acceptance or MVP-06 continuation. [Stage11](../../../stages/stage-11.md#mvp-05--natural-wooden-table) owns requirements. MVP-04 human visual acceptance is approved; this increment does not accept the whole shell or resolve the potential eight-seat claim-disconnect blocker.
 
 ## Bounded implementation
 
@@ -40,4 +40,4 @@ Docker was initially unavailable; Docker Desktop was started, then a new task-ow
 - Current eight-seat projected checkpoint: [desktop](wood-8-1280.png), [360px](wood-8-360.png).
 - Real UI-dealt two-seat game after accepted play/resync, including a large hand: [desktop](real-wood-1280.png), [360px](real-wood-360.png).
 
-**Next:** human running-game wood visual acceptance or concrete corrections. Stop before MVP-06 final-card reveal. No Stage11 completion, Stage11a or release advancement.
+**Next:** wait for separate continuation approval before MVP-06 final-card reveal. MVP-05 human visual acceptance is recorded above; the separate claim-disconnect investigation and whole-shell/R4/R7 gates remain open. No Stage11 completion, Stage11a or release advancement.

@@ -1,6 +1,6 @@
 # MVP-06 — central final dealt-card disclosure
 
-**Implemented, technically verified and independently reviewed; human running-game visual acceptance remains pending.** [Stage11](../../../stages/stage-11.md#mvp-06--visual-reveal-of-the-final-dealt-card) owns requirements. The user authorized this next bounded increment after MVP-05 human acceptance. No whole-shell/R4/R7 acceptance or later increment is implied.
+**Implemented, technically verified, independently reviewed and human visually accepted at `077679b`.** The initial size concern was withdrawn after clarifying that the enlarged card is the temporary final-deal reveal, not the unchanged normal public pile. The user explicitly confirmed: “this temporary final-deal reveal is good. Accepted”. No size/code change was requested after that clarification. This accepts MVP-06 only, not whole-shell acceptance or R4/R7 continuation. [Stage11](../../../stages/stage-11.md#mvp-06--visual-reveal-of-the-final-dealt-card) owns requirements. The user authorized this next bounded increment after MVP-05 human acceptance. No whole-shell/R4/R7 acceptance or later increment is implied.
 
 ## Small implementation and privacy boundary
 
@@ -50,4 +50,4 @@ These are real UI-dealt games during the authorized reveal, not projected checkp
 - Four seats: [desktop](real-reveal-4-1280.png), [360px](real-reveal-4-360.png).
 - Eight seats: [desktop](real-reveal-8-1280.png), [360px](real-reveal-8-360.png).
 
-**Next:** obtain human final-card reveal visual acceptance or concrete corrections. Stop before final R4/R7 work; no whole-shell/Stage11 completion, Stage11a or release advancement.
+**Next:** wait for separate continuation approval before final R4/R7 work. MVP-06 human visual acceptance is recorded above; the separate claim-disconnect investigation and whole-shell gates remain open. No Stage11 completion, Stage11a or release advancement.

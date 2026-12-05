@@ -56,9 +56,9 @@ Restrained grain/honey-oak tone/dark rim/depth/warm light/contact shadows at exi
 
 ### MVP-06 — visual reveal of the final dealt card
 
-Separate bounded pre-acceptance increment, not MVP-04 pile layout. [Implementation/evidence/captures](../evidence/stage-11-shell-wip/final-card-reveal/README.md) are technically verified/reviewed; human visual acceptance remains pending. Show the authorized final dealt card face-up prominently at the Three.js tabletop center to all participants, with readable rank/suit and short smooth reveal/dismissal. Reuse assets/scene/animation; retain accessible text/reduced motion. No new mechanic/card relocation/lifetime/protocol/persistence change.
+Separate bounded pre-acceptance increment, not MVP-04 pile layout. [Implementation/evidence/captures](../evidence/stage-11-shell-wip/final-card-reveal/README.md) are technically verified/reviewed and human visually accepted at `077679b`. Show the authorized final dealt card face-up prominently at the Three.js tabletop center to all participants, with readable rank/suit and short smooth reveal/dismissal. Reuse assets/scene/animation; retain accessible text/reduced motion. No new mechanic/card relocation/lifetime/protocol/persistence change.
 
-D002/reset invariants apply mid-animation. Verify all-participant visibility, desktop/narrow readability, text/reduced motion, suspension/remaining-time resume, deadline-edge clearing, duplicates/expiry/reconnect/reset privacy; captures/human visual acceptance required. The authorized bounded implementation is delivered; stop before final R4/R7 pending human review/continuation.
+D002/reset invariants apply mid-animation. Verify all-participant visibility, desktop/narrow readability, text/reduced motion, suspension/remaining-time resume, deadline-edge clearing, duplicates/expiry/reconnect/reset privacy; captures/human visual acceptance required. The authorized bounded implementation is delivered; human visual acceptance is recorded, and final R4/R7 still requires separate continuation approval.
 
 ## Mandatory invariants
 

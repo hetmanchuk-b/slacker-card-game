@@ -1,0 +1,149 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/claims.spec.ts -g manual spoken claims
+
+Running 3 tests using 1 worker
+
+CLAIM_STOP_PROBE {"at":3305.1476,"sequence":1,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_RECEIPT_PROBE {"type":"state","sequence":3,"ms":280.7032000000004}
+CLAIM_STOP_PROBE {"at":4777.7513,"sequence":13,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at runNextTicks (node:internal/process/task_queues:69:3)"]}
+CLAIM_STOP_PROBE {"at":4781.846,"sequence":9,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at runNextTicks (node:internal/process/task_queues:69:3)"]}
+  ok 1 tests\browser\claims.spec.ts:14:3 › real 2-seat manual spoken claims, sequential own-only ballots and abstention (4.2s)
+CLAIM_STOP_PROBE {"at":9588.2255,"sequence":1,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":417.21520000000055}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":450.3269}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":485.1392999999989}
+CLAIM_STOP_PROBE {"at":12813.4006,"sequence":17,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":12820.0668,"sequence":21,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":12823.7118,"sequence":21,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":12832.0579,"sequence":21,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at runNextTicks (node:internal/process/task_queues:69:3)"]}
+  ok 2 tests\browser\claims.spec.ts:14:3 › real 4-seat manual spoken claims, sequential own-only ballots and abstention (8.1s)
+CLAIM_STOP_PROBE {"at":21955.6295,"sequence":1,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":344.354800000001}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":515.5957999999991}
+CLAIM_PREPARE_PROBE {"at":22692.9299,"age":564.7488000000012,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":574.5456000000013}
+CLAIM_PREPARE_PROBE {"at":22729.3621,"age":601.1941000000006,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":791.3726000000024}
+CLAIM_PREPARE_PROBE {"at":22946.9861,"age":818.8036000000029,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":828.105599999999}
+CLAIM_PREPARE_PROBE {"at":23006.6663,"age":878.4808999999987,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":914.8073999999979}
+CLAIM_PREPARE_PROBE {"at":23095.9616,"age":967.7656000000025,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":946.9624000000003}
+CLAIM_PREPARE_PROBE {"at":23183.6222,"age":1055.423899999998,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"state","sequence":5,"ms":107.19390000000203}
+CLAIM_PREPARE_PROBE {"at":25132.9866,"age":512.6353999999992,"index":0,"actions":1,"sequence":7}
+CLAIM_PREPARE_PROBE {"at":25212.4533,"age":539.9838000000018,"index":0,"actions":1,"sequence":13}
+CLAIM_PREPARE_PROBE {"at":25277.0912,"age":604.609199999999,"index":0,"actions":1,"sequence":13}
+CLAIM_PREPARE_PROBE {"at":25330.6703,"age":658.1801000000014,"index":0,"actions":1,"sequence":13}
+CLAIM_PREPARE_PROBE {"at":25339.1783,"age":666.6826999999976,"index":0,"actions":1,"sequence":13}
+CLAIM_PREPARE_PROBE {"at":25362.5507,"age":690.0650999999998,"index":0,"actions":1,"sequence":13}
+CLAIM_PREPARE_PROBE {"at":25380.9047,"age":708.4123,"index":0,"actions":1,"sequence":13}
+CLAIM_PREPARE_PROBE {"at":25431.3131,"age":758.8143000000018,"index":0,"actions":1,"sequence":13}
+CLAIM_PREPARE_PROBE {"at":25479.5987,"age":807.0960000000014,"index":0,"actions":1,"sequence":9}
+CLAIM_PREPARE_PROBE {"at":25582.1929,"age":882.9079999999994,"index":0,"actions":1,"sequence":15}
+CLAIM_PREPARE_PROBE {"at":25615.7549,"age":916.4601999999977,"index":0,"actions":1,"sequence":15}
+CLAIM_PREPARE_PROBE {"at":25693.1193,"age":993.8178999999982,"index":0,"actions":1,"sequence":15}
+CLAIM_PREPARE_PROBE {"at":25694.1493,"age":994.8423000000003,"index":0,"actions":1,"sequence":15}
+CLAIM_PREPARE_PROBE {"at":25703.6634,"age":1004.3595999999998,"index":0,"actions":1,"sequence":15}
+CLAIM_PREPARE_PROBE {"at":25710.4969,"age":1011.1995000000024,"index":0,"actions":1,"sequence":15}
+CLAIM_PREPARE_PROBE {"at":25797.248,"age":1097.9386999999988,"index":0,"actions":1,"sequence":15}
+CLAIM_PREPARE_PROBE {"at":25839.0158,"age":1139.7036000000007,"index":0,"actions":1,"sequence":11}
+CLAIM_PREPARE_PROBE {"at":25949.4899,"age":1229.1631000000016,"index":0,"actions":1,"sequence":17}
+CLAIM_PREPARE_PROBE {"at":25990.2553,"age":1269.9187999999995,"index":0,"actions":1,"sequence":17}
+CLAIM_PREPARE_PROBE {"at":26047.3946,"age":1327.0505999999987,"index":0,"actions":1,"sequence":17}
+CLAIM_PREPARE_PROBE {"at":26048.4996,"age":1328.1494999999995,"index":0,"actions":1,"sequence":17}
+CLAIM_PREPARE_PROBE {"at":26076.8523,"age":1356.5060000000012,"index":0,"actions":1,"sequence":17}
+CLAIM_PREPARE_PROBE {"at":26103.2254,"age":1382.8851000000031,"index":0,"actions":1,"sequence":17}
+CLAIM_PREPARE_PROBE {"at":26137.6423,"age":1417.2900999999983,"index":0,"actions":1,"sequence":17}
+CLAIM_PREPARE_PROBE {"at":26177.0103,"age":1456.6543999999994,"index":0,"actions":1,"sequence":13}
+CLAIM_PREPARE_PROBE {"at":26274.1331,"age":1448.8199000000022,"index":0,"actions":1,"sequence":19}
+CLAIM_PREPARE_PROBE {"at":26309.9251,"age":1484.6015999999981,"index":0,"actions":1,"sequence":19}
+CLAIM_PREPARE_PROBE {"at":26347.9569,"age":1522.6273,"index":0,"actions":1,"sequence":19}
+CLAIM_PREPARE_PROBE {"at":26349.9182,"age":1524.5823999999993,"index":0,"actions":1,"sequence":19}
+CLAIM_PREPARE_PROBE {"at":26365.088,"age":1539.7553999999982,"index":0,"actions":1,"sequence":19}
+CLAIM_PREPARE_PROBE {"at":26371.5487,"age":1546.2222999999976,"index":0,"actions":1,"sequence":19}
+CLAIM_PREPARE_PROBE {"at":26438.6696,"age":1613.3320000000022,"index":0,"actions":1,"sequence":19}
+CLAIM_PREPARE_PROBE {"at":26480.8981,"age":1655.5568999999996,"index":0,"actions":1,"sequence":15}
+CLAIM_PREPARE_PROBE {"at":26574.2099,"age":1689.0483999999997,"index":0,"actions":1,"sequence":21}
+CLAIM_PREPARE_PROBE {"at":26604.0195,"age":1718.8345999999983,"index":0,"actions":1,"sequence":21}
+CLAIM_PREPARE_PROBE {"at":26657.7117,"age":1772.516499999998,"index":0,"actions":1,"sequence":21}
+CLAIM_PREPARE_PROBE {"at":26659.3351,"age":1774.1301999999996,"index":0,"actions":1,"sequence":21}
+CLAIM_PREPARE_PROBE {"at":26678.7562,"age":1793.5573000000004,"index":0,"actions":1,"sequence":21}
+CLAIM_PREPARE_PROBE {"at":26698.2179,"age":1813.0283999999992,"index":0,"actions":1,"sequence":21}
+CLAIM_PREPARE_PROBE {"at":26799.5346,"age":1914.3256000000001,"index":0,"actions":1,"sequence":21}
+CLAIM_PREPARE_PROBE {"at":26809.4342,"age":1924.2208999999966,"index":0,"actions":1,"sequence":17}
+CLAIM_PREPARE_PROBE {"at":28206.9224,"age":537.559699999998,"index":0,"actions":1,"sequence":27}
+CLAIM_PREPARE_PROBE {"at":28283.4319,"age":614.0616000000009,"index":0,"actions":1,"sequence":27}
+CLAIM_PREPARE_PROBE {"at":28292.0443,"age":622.6681000000026,"index":0,"actions":1,"sequence":27}
+CLAIM_PREPARE_PROBE {"at":28369.5027,"age":700.1211999999978,"index":0,"actions":1,"sequence":27}
+CLAIM_PREPARE_PROBE {"at":28377.0036,"age":707.6305999999968,"index":0,"actions":1,"sequence":27}
+CLAIM_PREPARE_PROBE {"at":28387.4595,"age":718.081000000002,"index":0,"actions":1,"sequence":27}
+CLAIM_PREPARE_PROBE {"at":28453.9818,"age":784.5953000000009,"index":0,"actions":1,"sequence":23}
+CLAIM_PREPARE_PROBE {"at":28458.1288,"age":788.7453999999998,"index":0,"actions":1,"sequence":27}
+CLAIM_PREPARE_PROBE {"at":28595.3937,"age":907.0216999999975,"index":0,"actions":1,"sequence":29}
+CLAIM_PREPARE_PROBE {"at":28681.3362,"age":992.9556999999986,"index":0,"actions":1,"sequence":29}
+CLAIM_PREPARE_PROBE {"at":28687.2788,"age":998.8919999999998,"index":0,"actions":1,"sequence":29}
+CLAIM_PREPARE_PROBE {"at":28691.0878,"age":1002.6959000000024,"index":0,"actions":1,"sequence":29}
+CLAIM_PREPARE_PROBE {"at":28695.1312,"age":1006.7477999999974,"index":0,"actions":1,"sequence":29}
+CLAIM_PREPARE_PROBE {"at":28761.3225,"age":1072.9333000000006,"index":0,"actions":1,"sequence":29}
+CLAIM_PREPARE_PROBE {"at":28823.9306,"age":1135.533199999998,"index":0,"actions":1,"sequence":25}
+CLAIM_PREPARE_PROBE {"at":28830.2654,"age":1141.8712999999989,"index":0,"actions":1,"sequence":29}
+CLAIM_PREPARE_PROBE {"at":28947.9508,"age":1240.606499999998,"index":0,"actions":1,"sequence":31}
+CLAIM_PREPARE_PROBE {"at":29012.0443,"age":1304.6921000000002,"index":0,"actions":1,"sequence":31}
+CLAIM_PREPARE_PROBE {"at":29030.8251,"age":1323.4608000000007,"index":0,"actions":1,"sequence":31}
+CLAIM_PREPARE_PROBE {"at":29050.5618,"age":1343.2027000000016,"index":0,"actions":1,"sequence":31}
+CLAIM_PREPARE_PROBE {"at":29057.1089,"age":1349.7533000000003,"index":0,"actions":1,"sequence":31}
+CLAIM_PREPARE_PROBE {"at":29138.3383,"age":1430.9769000000015,"index":0,"actions":1,"sequence":31}
+CLAIM_PREPARE_PROBE {"at":29155.0379,"age":1447.6676999999981,"index":0,"actions":1,"sequence":27}
+CLAIM_PREPARE_PROBE {"at":29156.5289,"age":1449.1620000000003,"index":0,"actions":1,"sequence":31}
+CLAIM_PREPARE_PROBE {"at":29263.7426,"age":1480.3892000000014,"index":0,"actions":1,"sequence":33}
+CLAIM_PREPARE_PROBE {"at":29322.5403,"age":1539.1777000000002,"index":0,"actions":1,"sequence":33}
+CLAIM_PREPARE_PROBE {"at":29347.8064,"age":1564.431700000001,"index":0,"actions":1,"sequence":33}
+CLAIM_PREPARE_PROBE {"at":29412.7797,"age":1629.4102999999996,"index":0,"actions":1,"sequence":33}
+CLAIM_PREPARE_PROBE {"at":29414.7863,"age":1631.4207999999999,"index":0,"actions":1,"sequence":33}
+CLAIM_PREPARE_PROBE {"at":29428.1891,"age":1644.8171999999977,"index":0,"actions":1,"sequence":33}
+CLAIM_PREPARE_PROBE {"at":29431.9184,"age":1648.5375999999997,"index":0,"actions":1,"sequence":29}
+CLAIM_PREPARE_PROBE {"at":29541.6558,"age":1758.2785000000003,"index":0,"actions":1,"sequence":33}
+CLAIM_PREPARE_PROBE {"at":29661.1464,"age":1797.2187000000013,"index":0,"actions":1,"sequence":35}
+CLAIM_PREPARE_PROBE {"at":29732.8,"age":1868.8580000000002,"index":0,"actions":1,"sequence":35}
+CLAIM_PREPARE_PROBE {"at":29740.0448,"age":1876.088200000002,"index":0,"actions":1,"sequence":35}
+CLAIM_PREPARE_PROBE {"at":29744.492,"age":1880.5420999999988,"index":0,"actions":1,"sequence":35}
+CLAIM_PREPARE_PROBE {"at":29804.2704,"age":1940.3254000000015,"index":0,"actions":1,"sequence":35}
+CLAIM_STOP_PROBE {"at":29863.3278,"sequence":35,"queued":0,"publications":0,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1322:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":29866.1592,"sequence":34,"queued":0,"publications":1,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1322:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":29866.9482,"sequence":31,"queued":0,"publications":1,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1322:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_OUTBOUND_PROBE {"at":31864.4885,"known":"operation has timed out","stack":["    at Timeout._onTimeout (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\socket.js:242:28)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":33293.6444,"sequence":41,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":33301.6008,"sequence":41,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":33306.4874,"sequence":41,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":33307.6958,"sequence":41,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":33312.7549,"sequence":41,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at runNextTicks (node:internal/process/task_queues:69:3)"]}
+  x  3 tests\browser\claims.spec.ts:14:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention (20.5s)
+
+
+  1) tests\browser\claims.spec.ts:14:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 21
+    Received:    18
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      114 |           expect
+      115 |             .poll(async () => Number(await page.getByTestId('game-version').innerText()))
+    > 116 |             .toBeGreaterThanOrEqual(acceptedVersion),
+          |              ^
+      117 |         ),
+      118 |       );
+      119 |       // Re-entering the same manual key is deliberate, but the server deduplicates it.
+        at map (C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:116:14)
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:113:15
+
+    Error Context: test-results\claims-real-8-seat-manual--6f995-only-ballots-and-abstention\error-context.md
+
+  1 failed
+    tests\browser\claims.spec.ts:14:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention
+  2 passed (34.2s)

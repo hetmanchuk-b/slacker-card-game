@@ -1,7 +1,9 @@
 import { expect } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { legacyChatTest as test } from './fixtures.ts';
 import { setup, initialRecipient, deal } from './dealing-helpers.ts';
+import { watchBootstrap } from './bootstrap-diagnostics.ts';
 
 async function claim(page: Page, accused: string, key: string) {
   await page.getByLabel('Accused seat (required)').selectOption(accused);
@@ -15,6 +17,7 @@ for (const count of [2, 4, 8])
     origin,
     wall,
   }) => {
+    const diagnostics: ReturnType<typeof watchBootstrap>[] = [];
     let acceptedVersion = 0;
     const voteRequests = new Set<string>();
     const acceptedVotes = new Set<string>();
@@ -24,6 +27,7 @@ for (const count of [2, 4, 8])
       wall,
       count,
       async (page) => {
+        diagnostics.push(watchBootstrap(page));
         page.on('websocket', (socket) => {
           socket.on('framesent', ({ payload }) => {
             if (typeof payload !== 'string' || !payload.startsWith('42')) return;
@@ -117,6 +121,22 @@ for (const count of [2, 4, 8])
       await claim(pages[0]!, accused, 'Next manual episode');
       await expect(pages[0]!.getByTestId('claim-result')).toContainText('technically rejected');
       await expect(pages[0]!.getByTestId('claim-ballot')).toHaveCount(0);
+    } catch (error) {
+      try {
+        // Reuse the bounded metadata-only recorder; never archive raw frames,
+        // receipts, credentials, card faces or procedure/ballot payloads.
+        const metadata = await Promise.all(diagnostics.map((read) => read()));
+        console.log(
+          'Claim failure states:',
+          JSON.stringify(metadata.map(({ status, paused }) => ({ status, paused }))),
+        );
+        const path = test.info().outputPath('claim-metadata.json');
+        await writeFile(path, JSON.stringify(metadata, null, 2));
+        await test.info().attach('claim-metadata', { path, contentType: 'application/json' });
+      } catch {
+        // Diagnostic failures must not replace the original behavioral failure.
+      }
+      throw error;
     } finally {
       await Promise.all(contexts.map((c) => c.close()));
     }

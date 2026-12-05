@@ -1,0 +1,288 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/claims.spec.ts -g manual spoken claims
+
+Running 3 tests using 1 worker
+
+CLAIM_STOP_PROBE {"at":3210.8346,"sequence":1,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":210.47789999999986}
+CLAIM_STOP_PROBE {"at":4598.6437,"sequence":13,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at Object.origin [as fn] (file:///C:/home/code/vibe/razgildiaj/tests/browser/fixtures.ts:47:7)"]}
+CLAIM_STOP_PROBE {"at":4601.1547,"sequence":9,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at Object.origin [as fn] (file:///C:/home/code/vibe/razgildiaj/tests/browser/fixtures.ts:47:7)"]}
+  ok 1 tests\browser\claims.spec.ts:14:3 › real 2-seat manual spoken claims, sequential own-only ballots and abstention (4.0s)
+CLAIM_STOP_PROBE {"at":9314.347,"sequence":1,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":427.5010999999995}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":477.46839999999975}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":542.8989999999994}
+CLAIM_PREPARE_PROBE {"at":9945.7459,"age":541.9362000000001,"index":0,"actions":1,"sequence":3}
+CLAIM_STAGE_PROBE {"at":10746.4606,"sequence":4,"index":1,"actions":1,"namesMs":73.70740000000114,"authMs":3.2454999999990832,"hostWaitMs":2.960900000000038}
+CLAIM_STAGE_PROBE {"at":10911.4441,"sequence":9,"index":0,"actions":1,"namesMs":0.00019999999858555384,"authMs":18.74409999999989,"hostWaitMs":53.802300000001196}
+CLAIM_STAGE_PROBE {"at":10948.1197,"sequence":5,"index":0,"actions":1,"namesMs":0.00009999999929277692,"authMs":18.926500000001397,"hostWaitMs":90.28470000000016}
+CLAIM_STAGE_PROBE {"at":10953.6242,"sequence":10,"index":1,"actions":1,"namesMs":3.024199999999837,"authMs":1.5177000000003318,"hostWaitMs":89.59449999999924}
+CLAIM_STAGE_PROBE {"at":10957.6034,"sequence":10,"index":1,"actions":1,"namesMs":13.548699999999371,"authMs":19.056099999999788,"hostWaitMs":55.095500000001266}
+CLAIM_STAGE_PROBE {"at":10999.7994,"sequence":10,"index":1,"actions":1,"namesMs":28.376500000000306,"authMs":2.6212999999988824,"hostWaitMs":47.15180000000146}
+CLAIM_STAGE_PROBE {"at":11021.8521,"sequence":11,"index":0,"actions":1,"namesMs":0.0005000000001018634,"authMs":1.6669999999994616,"hostWaitMs":64.63400000000001}
+CLAIM_STAGE_PROBE {"at":11026.7034,"sequence":11,"index":0,"actions":1,"namesMs":0.0011000000013154931,"authMs":37.08249999999862,"hostWaitMs":30.40229999999974}
+CLAIM_STAGE_PROBE {"at":11099.0376,"sequence":12,"index":1,"actions":1,"namesMs":1.4030999999995402,"authMs":2.0802999999996246,"hostWaitMs":66.77870000000075}
+CLAIM_STAGE_PROBE {"at":11103.3559,"sequence":7,"index":0,"actions":1,"namesMs":0.0005999999993946403,"authMs":3.376400000001013,"hostWaitMs":49.64179999999942}
+CLAIM_STAGE_PROBE {"at":11135.0281,"sequence":12,"index":1,"actions":1,"namesMs":2.404500000000553,"authMs":16.792100000000573,"hostWaitMs":64.95420000000013}
+CLAIM_STAGE_PROBE {"at":11158.334,"sequence":13,"index":0,"actions":1,"namesMs":0.0007999999997991836,"authMs":8.668000000001484,"hostWaitMs":86.04399999999987}
+CLAIM_STAGE_PROBE {"at":11198.263,"sequence":13,"index":0,"actions":1,"namesMs":0.0007999999997991836,"authMs":15.41859999999906,"hostWaitMs":81.35940000000119}
+CLAIM_STAGE_PROBE {"at":11234.3678,"sequence":13,"index":0,"actions":1,"namesMs":0.00019999999858555384,"authMs":8.194600000000719,"hostWaitMs":77.15580000000045}
+CLAIM_STAGE_PROBE {"at":11257.2283,"sequence":8,"index":1,"actions":1,"namesMs":7.986300000000483,"authMs":25.582500000000437,"hostWaitMs":74.8737000000001}
+CLAIM_STAGE_PROBE {"at":11262.8938,"sequence":14,"index":1,"actions":1,"namesMs":24.588200000000143,"authMs":30.44750000000022,"hostWaitMs":37.05459999999948}
+CLAIM_STAGE_PROBE {"at":11278.941,"sequence":14,"index":1,"actions":1,"namesMs":8.667999999999665,"authMs":5.264900000000125,"hostWaitMs":41.587900000000445}
+CLAIM_STAGE_PROBE {"at":11313.273,"sequence":9,"index":0,"actions":1,"namesMs":0.0006999999986874172,"authMs":3.246399999999994,"hostWaitMs":49.58320000000094}
+CLAIM_STAGE_PROBE {"at":11697.7592,"sequence":17,"index":0,"actions":1,"namesMs":0.0005999999993946403,"authMs":16.02810000000136,"hostWaitMs":49.19239999999991}
+CLAIM_STAGE_PROBE {"at":11735.3155,"sequence":14,"index":1,"actions":1,"namesMs":12.499900000000707,"authMs":3.8464999999996508,"hostWaitMs":60.169599999999264}
+CLAIM_STAGE_PROBE {"at":11751.6333,"sequence":19,"index":0,"actions":1,"namesMs":0.0008999999990919605,"authMs":18.697799999999916,"hostWaitMs":55.70260000000053}
+CLAIM_STAGE_PROBE {"at":11794.4828,"sequence":18,"index":1,"actions":1,"namesMs":8.747600000000602,"authMs":19.175599999998667,"hostWaitMs":57.80500000000029}
+CLAIM_STAGE_PROBE {"at":11814.815,"sequence":18,"index":1,"actions":1,"namesMs":19.15940000000046,"authMs":13.401100000000952,"hostWaitMs":65.01649999999972}
+CLAIM_STAGE_PROBE {"at":11838.4666,"sequence":15,"index":0,"actions":1,"namesMs":0.0005000000001018634,"authMs":12.377699999999095,"hostWaitMs":78.19390000000021}
+CLAIM_STAGE_PROBE {"at":11845.5497,"sequence":20,"index":1,"actions":1,"namesMs":14.259500000000116,"authMs":16.274199999999837,"hostWaitMs":49.68279999999868}
+CLAIM_STAGE_PROBE {"at":11897.6555,"sequence":19,"index":0,"actions":1,"namesMs":0.0007000000005064066,"authMs":12.640900000000329,"hostWaitMs":81.64220000000023}
+CLAIM_STAGE_PROBE {"at":11908.0204,"sequence":19,"index":0,"actions":1,"namesMs":0.0005999999993946403,"authMs":9.967099999999846,"hostWaitMs":68.44889999999941}
+CLAIM_STAGE_PROBE {"at":11915.6502,"sequence":16,"index":1,"actions":1,"namesMs":5.779200000000856,"authMs":20.234599999999773,"hostWaitMs":47.944900000000416}
+CLAIM_STOP_PROBE {"at":12124.7226,"sequence":17,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":12131.4185,"sequence":21,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":12135.8661,"sequence":21,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at runNextTicks (node:internal/process/task_queues:69:3)"]}
+CLAIM_STOP_PROBE {"at":12136.5265,"sequence":21,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at runNextTicks (node:internal/process/task_queues:69:3)"]}
+  ok 2 tests\browser\claims.spec.ts:14:3 › real 4-seat manual spoken claims, sequential own-only ballots and abstention (7.6s)
+CLAIM_STOP_PROBE {"at":21015.0978,"sequence":1,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STAGE_PROBE {"at":21050.4175,"sequence":0,"index":0,"actions":0,"namesMs":0.8462999999974272,"authMs":1.2828000000008615,"hostWaitMs":76.24070000000211}
+CLAIM_STAGE_PROBE {"at":21072.3274,"sequence":0,"index":0,"actions":0,"namesMs":1.1752999999989697,"authMs":1.4734000000025844,"hostWaitMs":97.01279999999679}
+CLAIM_STAGE_PROBE {"at":21080.9786,"sequence":0,"index":0,"actions":0,"namesMs":1.2732000000032713,"authMs":1.6810999999979686,"hostWaitMs":102.88220000000001}
+CLAIM_STAGE_PROBE {"at":21210.9769,"sequence":1,"index":0,"actions":1,"namesMs":0.00010000000111176632,"authMs":32.623899999998685,"hostWaitMs":24.9291000000012}
+CLAIM_STAGE_PROBE {"at":21219.9181,"sequence":1,"index":0,"actions":1,"namesMs":0.00020000000222353265,"authMs":35.39929999999731,"hostWaitMs":31.102500000000873}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":387.9152000000031}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":513.6823000000004}
+CLAIM_PREPARE_PROBE {"at":21729.9134,"age":545.9968999999983,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":569.3464999999997}
+CLAIM_PREPARE_PROBE {"at":21783.188,"age":599.255799999999,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":800.5452000000005}
+CLAIM_PREPARE_PROBE {"at":22026.0048,"age":842.0751999999993,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":933.316899999998}
+CLAIM_PREPARE_PROBE {"at":22178.9503,"age":995.0036,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":968.4608000000007}
+CLAIM_PREPARE_PROBE {"at":22209.8343,"age":1025.8947000000007,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"action","sequence":2,"ms":1012.3339000000014}
+CLAIM_STAGE_PROBE {"at":22274.8609,"sequence":4,"index":1,"actions":1,"namesMs":2.8460999999988417,"authMs":33.44289999999819,"hostWaitMs":18.428500000001804}
+CLAIM_STAGE_PROBE {"at":22280.5338,"sequence":2,"index":1,"actions":1,"namesMs":32.466199999998935,"authMs":4.023000000001048,"hostWaitMs":19.809799999999086}
+CLAIM_PREPARE_PROBE {"at":22281.8034,"age":1097.8594999999987,"index":0,"actions":1,"sequence":3}
+CLAIM_RECEIPT_PROBE {"type":"state","sequence":5,"ms":102.29249999999956}
+CLAIM_STAGE_PROBE {"at":22977.154,"sequence":5,"index":0,"actions":1,"namesMs":0.00010000000111176632,"authMs":11.83179999999993,"hostWaitMs":57.20079999999871}
+CLAIM_STAGE_PROBE {"at":22997.9405,"sequence":6,"index":1,"actions":1,"namesMs":5.210500000001048,"authMs":5.285599999999249,"hostWaitMs":43.856800000001385}
+CLAIM_STAGE_PROBE {"at":23330.2589,"sequence":7,"index":0,"actions":1,"namesMs":0.0003999999971711077,"authMs":2.5781999999999243,"hostWaitMs":63.028400000002875}
+CLAIM_STAGE_PROBE {"at":23345.7864,"sequence":7,"index":0,"actions":1,"namesMs":0.0008999999990919605,"authMs":2.677400000000489,"hostWaitMs":78.52709999999934}
+CLAIM_STAGE_PROBE {"at":23353.8836,"sequence":7,"index":0,"actions":1,"namesMs":0.00020000000222353265,"authMs":2.6195000000006985,"hostWaitMs":86.60019999999713}
+CLAIM_STAGE_PROBE {"at":23407.8763,"sequence":7,"index":0,"actions":1,"namesMs":0.00010000000111176632,"authMs":2.634199999996781,"hostWaitMs":140.56230000000141}
+CLAIM_STAGE_PROBE {"at":23422.4677,"sequence":7,"index":0,"actions":1,"namesMs":0.000800000001618173,"authMs":3.1009999999987485,"hostWaitMs":150.91110000000117}
+CLAIM_STAGE_PROBE {"at":23428.8979,"sequence":3,"index":0,"actions":1,"namesMs":0.0007000000005064066,"authMs":5.230600000002596,"hostWaitMs":150.65839999999662}
+CLAIM_STAGE_PROBE {"at":23436.0821,"sequence":8,"index":1,"actions":1,"namesMs":5.926899999998568,"authMs":9.146700000001147,"hostWaitMs":89.20829999999842}
+CLAIM_STAGE_PROBE {"at":23476.5428,"sequence":8,"index":1,"actions":1,"namesMs":2.8365999999987253,"authMs":18.311900000000605,"hostWaitMs":108.46080000000075}
+CLAIM_STAGE_PROBE {"at":23527.8879,"sequence":8,"index":1,"actions":1,"namesMs":17.9458999999988,"authMs":7.9887000000017,"hostWaitMs":110.72979999999734}
+CLAIM_STAGE_PROBE {"at":23563.9067,"sequence":8,"index":1,"actions":1,"namesMs":8.064300000001822,"authMs":6.6208000000005995,"hostWaitMs":140.34539999999834}
+CLAIM_STAGE_PROBE {"at":23593.9604,"sequence":8,"index":1,"actions":1,"namesMs":3.596000000001368,"authMs":3.2903000000005704,"hostWaitMs":163.80189999999857}
+CLAIM_STAGE_PROBE {"at":23602.0334,"sequence":8,"index":1,"actions":1,"namesMs":3.916300000000774,"authMs":19.01209999999992,"hostWaitMs":149.35480000000098}
+CLAIM_STAGE_PROBE {"at":23664.1006,"sequence":8,"index":1,"actions":1,"namesMs":19.061299999997573,"authMs":36.44160000000193,"hostWaitMs":170.1280000000006}
+CLAIM_STAGE_PROBE {"at":23677.3453,"sequence":4,"index":1,"actions":1,"namesMs":25.021700000001147,"authMs":29.03819999999905,"hostWaitMs":119.33669999999984}
+CLAIM_STAGE_PROBE {"at":24086.6758,"sequence":9,"index":0,"actions":1,"namesMs":0.000499999998282874,"authMs":28.912599999999657,"hostWaitMs":181.02740000000267}
+CLAIM_STAGE_PROBE {"at":24088.8812,"sequence":9,"index":0,"actions":1,"namesMs":0.00240000000121654,"authMs":29.192299999998795,"hostWaitMs":183.12870000000112}
+CLAIM_STAGE_PROBE {"at":24092.1594,"sequence":9,"index":0,"actions":1,"namesMs":0.0004000000008090865,"authMs":30.036599999999453,"hostWaitMs":185.356200000002}
+CLAIM_STAGE_PROBE {"at":24096.25,"sequence":9,"index":0,"actions":1,"namesMs":0.0010999999976775143,"authMs":3.878600000000006,"hostWaitMs":186.67929999999978}
+CLAIM_STAGE_PROBE {"at":24100.7665,"sequence":9,"index":0,"actions":1,"namesMs":0.0020000000004074536,"authMs":7.617699999998877,"hostWaitMs":183.64080000000104}
+CLAIM_STAGE_PROBE {"at":24213.0256,"sequence":9,"index":0,"actions":1,"namesMs":0.0010000000002037268,"authMs":1.478900000001886,"hostWaitMs":294.4574999999968}
+CLAIM_STAGE_PROBE {"at":24217.4073,"sequence":9,"index":0,"actions":1,"namesMs":0.0011000000013154931,"authMs":3.4395000000004075,"hostWaitMs":295.5169999999998}
+CLAIM_STAGE_PROBE {"at":24222.7936,"sequence":5,"index":0,"actions":1,"namesMs":0.0004000000008090865,"authMs":1.1523999999990338,"hostWaitMs":134.5663999999997}
+CLAIM_STAGE_PROBE {"at":24228.2123,"sequence":10,"index":1,"actions":1,"namesMs":2.7023000000008324,"authMs":1.6647000000011758,"hostWaitMs":133.66219999999885}
+CLAIM_STAGE_PROBE {"at":24304.785,"sequence":10,"index":1,"actions":1,"namesMs":2.672600000001694,"authMs":16.215299999999843,"hostWaitMs":186.91730000000098}
+CLAIM_STAGE_PROBE {"at":24311.3239,"sequence":10,"index":1,"actions":1,"namesMs":16.81880000000092,"authMs":2.5493999999998778,"hostWaitMs":190.60809999999765}
+CLAIM_STAGE_PROBE {"at":24316.6804,"sequence":10,"index":1,"actions":1,"namesMs":22.991100000002916,"authMs":20.5609000000004,"hostWaitMs":120.77499999999782}
+CLAIM_STAGE_PROBE {"at":24320.0168,"sequence":10,"index":1,"actions":1,"namesMs":1.8720000000030268,"authMs":2.9679999999971187,"hostWaitMs":101.46480000000156}
+CLAIM_STAGE_PROBE {"at":24324.2804,"sequence":11,"index":0,"actions":1,"namesMs":0.00029999999969732016,"authMs":61.614400000002206,"hostWaitMs":22.94959999999992}
+CLAIM_STAGE_PROBE {"at":24385.4704,"sequence":6,"index":1,"actions":1,"namesMs":4.869399999999587,"authMs":4.060600000000704,"hostWaitMs":72.49279999999999}
+CLAIM_STAGE_PROBE {"at":24434.9419,"sequence":10,"index":1,"actions":1,"namesMs":2.115799999999581,"authMs":2.5112000000008265,"hostWaitMs":117.66830000000118}
+CLAIM_PREPARE_PROBE {"at":24439.5734,"age":509.66690000000017,"index":0,"actions":1,"sequence":7}
+CLAIM_STAGE_PROBE {"at":24443.7864,"sequence":11,"index":0,"actions":1,"namesMs":0.0011999999987892807,"authMs":2.407500000001164,"hostWaitMs":123.0844999999972}
+CLAIM_PREPARE_PROBE {"at":24447.0336,"age":517.1340999999993,"index":0,"actions":1,"sequence":11}
+CLAIM_STAGE_PROBE {"at":24449.2747,"sequence":10,"index":1,"actions":1,"namesMs":1.5539999999964493,"authMs":2.3797000000013213,"hostWaitMs":128.25960000000123}
+CLAIM_STAGE_PROBE {"at":24458.1368,"sequence":11,"index":0,"actions":1,"namesMs":0.0006999999968684278,"authMs":2.5600000000013097,"hostWaitMs":134.53830000000016}
+CLAIM_PREPARE_PROBE {"at":24482.9613,"age":553.0587000000014,"index":0,"actions":1,"sequence":11}
+CLAIM_STAGE_PROBE {"at":24540.8602,"sequence":11,"index":0,"actions":1,"namesMs":0.001299999999901047,"authMs":41.22019999999975,"hostWaitMs":175.81069999999818}
+CLAIM_STAGE_PROBE {"at":24549.7646,"sequence":11,"index":0,"actions":1,"namesMs":0.0006999999968684278,"authMs":16.160600000002887,"hostWaitMs":147.49599999999919}
+CLAIM_STAGE_PROBE {"at":24554.5428,"sequence":12,"index":1,"actions":1,"namesMs":17.82259999999951,"authMs":33.804400000000896,"hostWaitMs":118.40279999999984}
+CLAIM_STAGE_PROBE {"at":24559.9526,"sequence":7,"index":0,"actions":1,"namesMs":0.0010999999976775143,"authMs":4.957900000001246,"hostWaitMs":115.18709999999919}
+CLAIM_PREPARE_PROBE {"at":24585.3079,"age":620.9462000000021,"index":0,"actions":1,"sequence":13}
+CLAIM_STAGE_PROBE {"at":24604.0587,"sequence":11,"index":0,"actions":1,"namesMs":0.0006000000030326191,"authMs":2.711799999997311,"hostWaitMs":154.22300000000178}
+CLAIM_STAGE_PROBE {"at":24645.3075,"sequence":12,"index":1,"actions":1,"namesMs":7.2797000000027765,"authMs":22.545099999999366,"hostWaitMs":162.6879000000008}
+CLAIM_STAGE_PROBE {"at":24664.6943,"sequence":11,"index":0,"actions":1,"namesMs":0.009099999999307329,"authMs":57.82459999999992,"hostWaitMs":122.57970000000205}
+CLAIM_PREPARE_PROBE {"at":24665.4674,"age":701.0806000000011,"index":0,"actions":1,"sequence":13}
+CLAIM_STAGE_PROBE {"at":24671.823,"sequence":12,"index":1,"actions":1,"namesMs":1.9939000000013039,"authMs":2.024199999999837,"hostWaitMs":120.67199999999866}
+CLAIM_STAGE_PROBE {"at":24677.5528,"sequence":12,"index":1,"actions":1,"namesMs":1.6383999999998196,"authMs":1.6618999999991502,"hostWaitMs":121.96510000000126}
+CLAIM_PREPARE_PROBE {"at":24700.7972,"age":736.4026000000013,"index":0,"actions":1,"sequence":13}
+CLAIM_STAGE_PROBE {"at":24718.5038,"sequence":12,"index":1,"actions":1,"namesMs":4.47700000000259,"authMs":24.434599999996863,"hostWaitMs":133.27910000000338}
+CLAIM_PREPARE_PROBE {"at":24719.6523,"age":755.2479999999996,"index":0,"actions":1,"sequence":13}
+CLAIM_STAGE_PROBE {"at":24762.7578,"sequence":13,"index":0,"actions":1,"namesMs":0.001299999999901047,"authMs":19.90390000000116,"hostWaitMs":156.75640000000203}
+CLAIM_PREPARE_PROBE {"at":24764.0791,"age":799.678100000001,"index":0,"actions":1,"sequence":13}
+CLAIM_STAGE_PROBE {"at":24784.8136,"sequence":8,"index":1,"actions":1,"namesMs":21.011999999998807,"authMs":15.631499999999505,"hostWaitMs":122.84240000000136}
+CLAIM_STAGE_PROBE {"at":24813.9018,"sequence":13,"index":0,"actions":1,"namesMs":0.0005999999993946403,"authMs":3.198100000001432,"hostWaitMs":145.1340999999993}
+CLAIM_PREPARE_PROBE {"at":24820.2279,"age":855.8084999999992,"index":0,"actions":1,"sequence":9}
+CLAIM_STAGE_PROBE {"at":24838.4106,"sequence":12,"index":1,"actions":1,"namesMs":3.6622999999999593,"authMs":4.628899999999703,"hostWaitMs":165.83350000000064}
+CLAIM_STAGE_PROBE {"at":24892.6881,"sequence":12,"index":1,"actions":1,"namesMs":4.152100000002974,"authMs":5.0996999999988475,"hostWaitMs":209.27479999999923}
+CLAIM_PREPARE_PROBE {"at":24929.1206,"age":964.7121000000006,"index":0,"actions":1,"sequence":13}
+CLAIM_STAGE_PROBE {"at":24962.6818,"sequence":13,"index":0,"actions":1,"namesMs":0.000800000001618173,"authMs":58.116299999997864,"hostWaitMs":203.6149000000005}
+CLAIM_PREPARE_PROBE {"at":24963.4867,"age":999.0741999999991,"index":0,"actions":1,"sequence":13}
+CLAIM_STAGE_PROBE {"at":24971.7767,"sequence":13,"index":0,"actions":1,"namesMs":0.0017000000007101335,"authMs":39.27759999999762,"hostWaitMs":212.62260000000242}
+CLAIM_STAGE_PROBE {"at":24984.8084,"sequence":13,"index":0,"actions":1,"namesMs":0.0005000000019208528,"authMs":18.485199999999168,"hostWaitMs":202.16170000000056}
+CLAIM_STAGE_PROBE {"at":25027.6528,"sequence":14,"index":1,"actions":1,"namesMs":22.589700000000448,"authMs":6.039899999999761,"hostWaitMs":212.73689999999988}
+CLAIM_STAGE_PROBE {"at":25054.0764,"sequence":9,"index":0,"actions":1,"namesMs":0.000999999996565748,"authMs":19.15230000000156,"hostWaitMs":214.56750000000102}
+CLAIM_PREPARE_PROBE {"at":25055.1498,"age":1031.2347000000009,"index":0,"actions":1,"sequence":15}
+CLAIM_STAGE_PROBE {"at":25095.3513,"sequence":14,"index":1,"actions":1,"namesMs":9.713700000000244,"authMs":30.632900000000518,"hostWaitMs":171.0756999999976}
+CLAIM_STAGE_PROBE {"at":25101.9257,"sequence":13,"index":0,"actions":1,"namesMs":0.0011999999987892807,"authMs":32.9249000000018,"hostWaitMs":139.72710000000006}
+CLAIM_PREPARE_PROBE {"at":25104.4346,"age":1080.493599999998,"index":0,"actions":1,"sequence":15}
+CLAIM_STAGE_PROBE {"at":25104.875,"sequence":13,"index":0,"actions":1,"namesMs":0.0012000000024272595,"authMs":4.506600000000617,"hostWaitMs":136.70769999999902}
+CLAIM_STAGE_PROBE {"at":25107.998,"sequence":14,"index":1,"actions":1,"namesMs":6.394100000001345,"authMs":10.806400000001304,"hostWaitMs":118.32289999999921}
+CLAIM_STAGE_PROBE {"at":25111.7664,"sequence":14,"index":1,"actions":1,"namesMs":23.99489999999787,"authMs":21.754899999999907,"hostWaitMs":60.38440000000264}
+CLAIM_PREPARE_PROBE {"at":25135.0496,"age":1111.1038999999982,"index":0,"actions":1,"sequence":15}
+CLAIM_STAGE_PROBE {"at":25136.0972,"sequence":15,"index":0,"actions":1,"namesMs":0.000800000001618173,"authMs":22.045500000000175,"hostWaitMs":58.70390000000043}
+CLAIM_PREPARE_PROBE {"at":25136.6288,"age":1112.6705000000002,"index":0,"actions":1,"sequence":15}
+CLAIM_STAGE_PROBE {"at":25175.3417,"sequence":14,"index":1,"actions":1,"namesMs":23.819000000003143,"authMs":19.280799999996816,"hostWaitMs":78.58500000000276}
+CLAIM_STAGE_PROBE {"at":25197.377,"sequence":10,"index":1,"actions":1,"namesMs":2.1548000000002503,"authMs":1.2418999999972584,"hostWaitMs":93.55490000000282}
+CLAIM_PREPARE_PROBE {"at":25240.701,"age":1216.7474000000002,"index":0,"actions":1,"sequence":15}
+CLAIM_STAGE_PROBE {"at":25259.3919,"sequence":15,"index":0,"actions":1,"namesMs":0.000499999998282874,"authMs":1.9769000000014785,"hostWaitMs":152.90659999999843}
+CLAIM_PREPARE_PROBE {"at":25263.6404,"age":1239.6584000000003,"index":0,"actions":1,"sequence":11}
+CLAIM_STAGE_PROBE {"at":25267.3727,"sequence":14,"index":1,"actions":1,"namesMs":1.369300000002113,"authMs":2.237699999997858,"hostWaitMs":158.51130000000194}
+CLAIM_STAGE_PROBE {"at":25272.4612,"sequence":14,"index":1,"actions":1,"namesMs":2.314300000001822,"authMs":20.03019999999742,"hostWaitMs":139.90560000000187}
+CLAIM_PREPARE_PROBE {"at":25275.9062,"age":1251.9401999999973,"index":0,"actions":1,"sequence":15}
+CLAIM_STAGE_PROBE {"at":25289.3785,"sequence":15,"index":0,"actions":1,"namesMs":0.0012000000024272595,"authMs":17.117299999998068,"hostWaitMs":137.07930000000124}
+CLAIM_STAGE_PROBE {"at":25326.6006,"sequence":15,"index":0,"actions":1,"namesMs":0.0004000000008090865,"authMs":15.673500000000786,"hostWaitMs":174.2606999999989}
+CLAIM_PREPARE_PROBE {"at":25327.3809,"age":1303.4081000000006,"index":0,"actions":1,"sequence":15}
+CLAIM_STAGE_PROBE {"at":25368.5477,"sequence":16,"index":1,"actions":1,"namesMs":4.581399999999121,"authMs":20.092899999999645,"hostWaitMs":168.10420000000158}
+CLAIM_STAGE_PROBE {"at":25374.0449,"sequence":15,"index":0,"actions":1,"namesMs":0.001799999998183921,"authMs":19.453700000001845,"hostWaitMs":113.68409999999858}
+CLAIM_STAGE_PROBE {"at":25376.9285,"sequence":11,"index":0,"actions":1,"namesMs":0.0014000000010128133,"authMs":4.3796000000002095,"hostWaitMs":108.79649999999674}
+CLAIM_PREPARE_PROBE {"at":25377.46,"age":1322.2557000000015,"index":0,"actions":1,"sequence":17}
+CLAIM_STAGE_PROBE {"at":25382.4784,"sequence":16,"index":1,"actions":1,"namesMs":1.6847999999990861,"authMs":2.9813000000031025,"hostWaitMs":107.82619999999952}
+CLAIM_STAGE_PROBE {"at":25416.5322,"sequence":15,"index":0,"actions":1,"namesMs":0.001299999999901047,"authMs":21.87199999999939,"hostWaitMs":118.58750000000146}
+CLAIM_PREPARE_PROBE {"at":25435.7982,"age":1380.5861000000004,"index":0,"actions":1,"sequence":17}
+CLAIM_STAGE_PROBE {"at":25449.6129,"sequence":15,"index":0,"actions":1,"namesMs":0.0007000000005064066,"authMs":20.816100000000006,"hostWaitMs":101.34120000000257}
+CLAIM_STAGE_PROBE {"at":25496.0374,"sequence":16,"index":1,"actions":1,"namesMs":2.4733999999989464,"authMs":3.1503000000011525,"hostWaitMs":121.36969999999928}
+CLAIM_STAGE_PROBE {"at":25499.9959,"sequence":17,"index":0,"actions":1,"namesMs":0.0005999999993946403,"authMs":3.2135999999991327,"hostWaitMs":119.20420000000013}
+CLAIM_PREPARE_PROBE {"at":25503.8575,"age":1448.642100000001,"index":0,"actions":1,"sequence":17}
+CLAIM_STAGE_PROBE {"at":25504.3699,"sequence":16,"index":1,"actions":1,"namesMs":2.527699999998731,"authMs":3.0244000000020606,"hostWaitMs":123.53069999999934}
+CLAIM_STAGE_PROBE {"at":25509.5906,"sequence":16,"index":1,"actions":1,"namesMs":5.741900000000896,"authMs":30.8096000000005,"hostWaitMs":90.92469999999958}
+CLAIM_PREPARE_PROBE {"at":25511.9429,"age":1456.7197000000015,"index":0,"actions":1,"sequence":17}
+CLAIM_STAGE_PROBE {"at":25514.157,"sequence":12,"index":1,"actions":1,"namesMs":5.356099999997241,"authMs":30.49330000000191,"hostWaitMs":95.3778999999995}
+CLAIM_PREPARE_PROBE {"at":25517.625,"age":1462.4051999999974,"index":0,"actions":1,"sequence":17}
+CLAIM_STAGE_PROBE {"at":25520.38,"sequence":17,"index":0,"actions":1,"namesMs":0.0014000000010128133,"authMs":14.94419999999809,"hostWaitMs":69.38760000000184}
+CLAIM_PREPARE_PROBE {"at":25525.8666,"age":1470.6325999999972,"index":0,"actions":1,"sequence":13}
+CLAIM_STAGE_PROBE {"at":25544.4502,"sequence":16,"index":1,"actions":1,"namesMs":2.1062000000019907,"authMs":2.6476000000002387,"hostWaitMs":46.366799999999785}
+CLAIM_STAGE_PROBE {"at":25614.1774,"sequence":16,"index":1,"actions":1,"namesMs":2.4746999999988475,"authMs":1.9523000000008324,"hostWaitMs":111.41019999999844}
+CLAIM_PREPARE_PROBE {"at":25620.9283,"age":1565.7012000000032,"index":0,"actions":1,"sequence":17}
+CLAIM_STAGE_PROBE {"at":25642.6622,"sequence":17,"index":0,"actions":1,"namesMs":0.000800000001618173,"authMs":3.2390999999988708,"hostWaitMs":135.46429999999964}
+CLAIM_PREPARE_PROBE {"at":25643.8162,"age":1588.586299999999,"index":0,"actions":1,"sequence":17}
+CLAIM_STAGE_PROBE {"at":25665.0437,"sequence":18,"index":1,"actions":1,"namesMs":2.2206999999980326,"authMs":3.434900000000198,"hostWaitMs":154.6085000000021}
+CLAIM_STAGE_PROBE {"at":25685.403,"sequence":17,"index":0,"actions":1,"namesMs":0.0005000000019208528,"authMs":2.958999999998923,"hostWaitMs":170.41059999999925}
+CLAIM_PREPARE_PROBE {"at":25686.2595,"age":1600.9623999999967,"index":0,"actions":1,"sequence":19}
+CLAIM_STAGE_PROBE {"at":25692.2034,"sequence":17,"index":0,"actions":1,"namesMs":0.0006000000030326191,"authMs":3.5067999999992026,"hostWaitMs":170.98259999999937}
+CLAIM_STAGE_PROBE {"at":25697.6008,"sequence":13,"index":0,"actions":1,"namesMs":0.0014999999984866008,"authMs":17.66149999999834,"hostWaitMs":153.87000000000262}
+CLAIM_STAGE_PROBE {"at":25730.5271,"sequence":18,"index":1,"actions":1,"namesMs":26.248999999999796,"authMs":43.71069999999963,"hostWaitMs":115.31550000000061}
+CLAIM_STAGE_PROBE {"at":25768.5587,"sequence":17,"index":0,"actions":1,"namesMs":0.000800000001618173,"authMs":20.959799999996903,"hostWaitMs":126.55630000000019}
+CLAIM_PREPARE_PROBE {"at":25769.3204,"age":1684.0148000000008,"index":0,"actions":1,"sequence":19}
+CLAIM_STAGE_PROBE {"at":25776.3303,"sequence":17,"index":0,"actions":1,"namesMs":0.0007000000005064066,"authMs":5.388100000000122,"hostWaitMs":127.01310000000012}
+CLAIM_STAGE_PROBE {"at":25795.0051,"sequence":18,"index":1,"actions":1,"namesMs":11.615999999998166,"authMs":7.117099999999482,"hostWaitMs":110.12900000000081}
+CLAIM_STAGE_PROBE {"at":25826.9702,"sequence":19,"index":0,"actions":1,"namesMs":0.0017000000007101335,"authMs":2.8122000000003027,"hostWaitMs":137.76889999999912}
+CLAIM_PREPARE_PROBE {"at":25831.3003,"age":1745.991900000001,"index":0,"actions":1,"sequence":19}
+CLAIM_STAGE_PROBE {"at":25831.9252,"sequence":18,"index":1,"actions":1,"namesMs":2.7756999999983236,"authMs":3.084900000001653,"hostWaitMs":133.2443999999996}
+CLAIM_STAGE_PROBE {"at":25850.5999,"sequence":18,"index":1,"actions":1,"namesMs":17.28570000000036,"authMs":30.940300000002026,"hostWaitMs":88.29809999999998}
+CLAIM_PREPARE_PROBE {"at":25884.3714,"age":1799.0561000000016,"index":0,"actions":1,"sequence":19}
+CLAIM_STAGE_PROBE {"at":25888.9388,"sequence":19,"index":0,"actions":1,"namesMs":0.0004000000008090865,"authMs":4.521499999998923,"hostWaitMs":115.01929999999993}
+CLAIM_PREPARE_PROBE {"at":25892.7953,"age":1807.4831000000013,"index":0,"actions":1,"sequence":19}
+CLAIM_STAGE_PROBE {"at":25909.9971,"sequence":14,"index":1,"actions":1,"namesMs":5.637399999999616,"authMs":3.3881000000001222,"hostWaitMs":132.8764999999985}
+CLAIM_STAGE_PROBE {"at":25929.6868,"sequence":18,"index":1,"actions":1,"namesMs":2.5037999999985914,"authMs":13.62420000000202,"hostWaitMs":121.94449999999779}
+CLAIM_PREPARE_PROBE {"at":25942.8504,"age":1857.5234999999993,"index":0,"actions":1,"sequence":15}
+CLAIM_STAGE_PROBE {"at":25943.6894,"sequence":18,"index":1,"actions":1,"namesMs":4.41019999999844,"authMs":2.282600000002276,"hostWaitMs":113.48339999999735}
+CLAIM_PREPARE_PROBE {"at":25944.3206,"age":1859.0010000000002,"index":0,"actions":1,"sequence":19}
+CLAIM_STAGE_PROBE {"at":25948.9698,"sequence":19,"index":0,"actions":1,"namesMs":0.001299999999901047,"authMs":16.28200000000288,"hostWaitMs":101.28769999999713}
+CLAIM_PREPARE_PROBE {"at":25949.8146,"age":1864.4923000000017,"index":0,"actions":1,"sequence":19}
+CLAIM_STAGE_PROBE {"at":25955.3989,"sequence":20,"index":1,"actions":1,"namesMs":14.744399999999587,"authMs":7.056300000000192,"hostWaitMs":100.94070000000283}
+CLAIM_STAGE_PROBE {"at":25994.2549,"sequence":19,"index":0,"actions":1,"namesMs":0.0020000000004074536,"authMs":5.1119999999973516,"hostWaitMs":104.51699999999983}
+CLAIM_PREPARE_PROBE {"at":26020.197,"age":1812.169600000001,"index":0,"actions":1,"sequence":21}
+CLAIM_STAGE_PROBE {"at":26032.2564,"sequence":19,"index":0,"actions":1,"namesMs":0.0014999999984866008,"authMs":18.65100000000166,"hostWaitMs":120.67900000000009}
+CLAIM_STAGE_PROBE {"at":26051.7521,"sequence":20,"index":1,"actions":1,"namesMs":16.202800000002753,"authMs":8.630599999996775,"hostWaitMs":112.55780000000232}
+CLAIM_STAGE_PROBE {"at":26056.0976,"sequence":15,"index":0,"actions":1,"namesMs":0.0015999999995983671,"authMs":3.9412000000011176,"hostWaitMs":109.14389999999912}
+CLAIM_PREPARE_PROBE {"at":26075.0976,"age":1867.0577000000012,"index":0,"actions":1,"sequence":21}
+CLAIM_STAGE_PROBE {"at":26076.1676,"sequence":19,"index":0,"actions":1,"namesMs":0.0005999999993946403,"authMs":2.561600000000908,"hostWaitMs":129.1836000000003}
+CLAIM_STAGE_PROBE {"at":26096.5968,"sequence":19,"index":0,"actions":1,"namesMs":0.0005999999993946403,"authMs":4.056799999998475,"hostWaitMs":142.51120000000083}
+CLAIM_STAGE_PROBE {"at":26125.9528,"sequence":20,"index":1,"actions":1,"namesMs":22.199099999997998,"authMs":17.654600000001665,"hostWaitMs":130.21819999999934}
+CLAIM_STAGE_PROBE {"at":26143.4555,"sequence":21,"index":0,"actions":1,"namesMs":0.000800000001618173,"authMs":11.167899999996735,"hostWaitMs":111.97850000000108}
+CLAIM_PREPARE_PROBE {"at":26144.4879,"age":1936.4441000000006,"index":0,"actions":1,"sequence":21}
+CLAIM_STAGE_PROBE {"at":26161.5255,"sequence":20,"index":1,"actions":1,"namesMs":14.472900000000664,"authMs":4.671800000000076,"hostWaitMs":109.16860000000088}
+CLAIM_STAGE_PROBE {"at":26177.43,"sequence":20,"index":1,"actions":1,"namesMs":3.463400000000547,"authMs":14.174999999999272,"hostWaitMs":105.63899999999921}
+CLAIM_PREPARE_PROBE {"at":26180.3465,"age":1972.2946999999986,"index":0,"actions":1,"sequence":21}
+CLAIM_STAGE_PROBE {"at":26183.4343,"sequence":21,"index":0,"actions":1,"namesMs":0.0018999999992956873,"authMs":18.399900000000343,"hostWaitMs":89.65950000000157}
+CLAIM_PREPARE_PROBE {"at":26185.3358,"age":1977.2870999999977,"index":0,"actions":1,"sequence":21}
+CLAIM_STAGE_PROBE {"at":26187.187,"sequence":16,"index":1,"actions":1,"namesMs":16.485000000000582,"authMs":1.9487000000008265,"hostWaitMs":91.40989999999874}
+CLAIM_STAGE_PROBE {"at":26191.8874,"sequence":20,"index":1,"actions":1,"namesMs":12.901200000000244,"authMs":15.401299999997718,"hostWaitMs":66.37410000000091}
+CLAIM_STOP_PROBE {"at":26209.3046,"sequence":21,"queued":0,"publications":0,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1322:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":26213.4572,"sequence":20,"queued":0,"publications":1,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1322:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":26214.6371,"sequence":17,"queued":0,"publications":0,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1322:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STAGE_PROBE {"at":26227.1648,"sequence":0,"index":1,"actions":1,"namesMs":2.838999999999942,"authMs":13.651000000001659,"hostWaitMs":84.21189999999842}
+CLAIM_STAGE_PROBE {"at":26259.1974,"sequence":21,"index":0,"actions":1,"namesMs":0.0007000000005064066,"authMs":14.956699999998818,"hostWaitMs":99.60009999999966}
+CLAIM_STAGE_PROBE {"at":26265.198,"sequence":22,"index":1,"actions":1,"namesMs":11.798499999997148,"authMs":4.428400000000693,"hostWaitMs":86.71520000000237}
+CLAIM_STAGE_PROBE {"at":26283.6033,"sequence":21,"index":0,"actions":1,"namesMs":0.0007000000005064066,"authMs":3.637699999999313,"hostWaitMs":99.4874000000018}
+CLAIM_STAGE_PROBE {"at":26306.8662,"sequence":21,"index":0,"actions":1,"namesMs":0.0008999999990919605,"authMs":2.3335000000006403,"hostWaitMs":119.10719999999856}
+CLAIM_STAGE_PROBE {"at":26406.1301,"sequence":22,"index":1,"actions":1,"namesMs":2.6591999999982363,"authMs":23.159999999999854,"hostWaitMs":190.41589999999997}
+CLAIM_STAGE_PROBE {"at":26409.1074,"sequence":22,"index":1,"actions":1,"namesMs":1.3814999999995052,"authMs":3.3171999999976833,"hostWaitMs":142.47100000000137}
+CLAIM_STAGE_PROBE {"at":26411.8563,"sequence":22,"index":1,"actions":1,"namesMs":21.379400000001624,"authMs":18.40299999999843,"hostWaitMs":84.70390000000043}
+CLAIM_STAGE_PROBE {"at":26416.4993,"sequence":22,"index":1,"actions":1,"namesMs":7.145700000000943,"authMs":27.509699999998702,"hostWaitMs":62.07020000000193}
+CLAIM_STAGE_PROBE {"at":26481.5308,"sequence":23,"index":0,"actions":1,"namesMs":0.0005000000019208528,"authMs":3.251399999997375,"hostWaitMs":64.46430000000328}
+CLAIM_STAGE_PROBE {"at":26486.7599,"sequence":23,"index":0,"actions":1,"namesMs":0.0005999999993946403,"authMs":2.182300000000396,"hostWaitMs":65.59909999999945}
+CLAIM_STAGE_PROBE {"at":26508.6494,"sequence":24,"index":1,"actions":1,"namesMs":9.403399999999237,"authMs":10.603800000000774,"hostWaitMs":66.21579999999813}
+CLAIM_STAGE_PROBE {"at":26547.2619,"sequence":24,"index":1,"actions":1,"namesMs":12.878300000000309,"authMs":2.763199999997596,"hostWaitMs":65.01430000000255}
+CLAIM_STAGE_PROBE {"at":26569.2523,"sequence":24,"index":1,"actions":1,"namesMs":2.7006000000001222,"authMs":16.78689999999915,"hostWaitMs":59.541500000003}
+CLAIM_STAGE_PROBE {"at":26587.1014,"sequence":24,"index":1,"actions":1,"namesMs":15.604999999999563,"authMs":20.568200000001525,"hostWaitMs":53.762299999998504}
+CLAIM_STAGE_PROBE {"at":26605.5051,"sequence":25,"index":0,"actions":0,"namesMs":18.638499999997293,"authMs":13.965000000000146,"hostWaitMs":58.75940000000264}
+CLAIM_STAGE_PROBE {"at":26623.7883,"sequence":24,"index":1,"actions":1,"namesMs":14.030600000001868,"authMs":2.702999999997701,"hostWaitMs":74.59460000000036}
+CLAIM_STAGE_PROBE {"at":26629.3231,"sequence":25,"index":0,"actions":0,"namesMs":14.91439999999784,"authMs":13.820800000001327,"hostWaitMs":48.11189999999988}
+CLAIM_STAGE_PROBE {"at":26652.9316,"sequence":25,"index":0,"actions":0,"namesMs":4.1362999999983,"authMs":19.843199999999342,"hostWaitMs":51.06490000000122}
+CLAIM_STAGE_PROBE {"at":26668.1277,"sequence":25,"index":0,"actions":0,"namesMs":3.3673999999991793,"authMs":19.365200000000186,"hostWaitMs":46.72030000000086}
+CLAIM_STAGE_PROBE {"at":26686.6803,"sequence":26,"index":0,"actions":0,"namesMs":5.905399999999645,"authMs":2.8575999999993655,"hostWaitMs":62.075800000002346}
+CLAIM_STAGE_PROBE {"at":26690.5332,"sequence":25,"index":0,"actions":0,"namesMs":4.2432000000007974,"authMs":19.134799999999814,"hostWaitMs":41.32999999999811}
+CLAIM_STAGE_PROBE {"at":26695.2352,"sequence":26,"index":0,"actions":0,"namesMs":17.145300000000134,"authMs":2.846799999999348,"hostWaitMs":43.13199999999779}
+CLAIM_STOP_PROBE {"at":29873.1922,"sequence":27,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":29881.6563,"sequence":27,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":29889.5492,"sequence":27,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:796:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":29892.913,"sequence":27,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at runNextTicks (node:internal/process/task_queues:69:3)"]}
+CLAIM_STOP_PROBE {"at":29893.5368,"sequence":27,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:816:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at runNextTicks (node:internal/process/task_queues:69:3)"]}
+  x  3 tests\browser\claims.spec.ts:14:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention (17.8s)
+
+
+  1) tests\browser\claims.spec.ts:14:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention
+
+    Error: expect(locator).not.toHaveText(expected) failed
+
+    Locator: getByTestId('claim-ballot').locator('p').first()
+    Expected: not "Claim 12abe5e4-ce82-45b4-b655-a360dd385e01:claim: 590f40aa-cd43-43a6-bbf9-e690be5b1cf5 accuses c6387072-8359-4879-872f-22f0e214b1f5: <spoken social allegation>"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "not toHaveText" getByTestId('claim-ballot').locator('p').first() with timeout 5000ms
+      - waiting for getByTestId('claim-ballot').locator('p').first()
+        4 × locator resolved to <p>…</p>
+          - unexpected value "Claim 12abe5e4-ce82-45b4-b655-a360dd385e01:claim: 590f40aa-cd43-43a6-bbf9-e690be5b1cf5 accuses c6387072-8359-4879-872f-22f0e214b1f5: <spoken social allegation>"
+
+
+      93 |         pages.map(async (page) => {
+      94 |           await expect(page.getByTestId('claim-ballot')).toContainText('spoken social allegation');
+    > 95 |           await expect(page.getByTestId('claim-ballot').locator('p').first()).not.toHaveText(
+         |                                                                                   ^
+      96 |             firstClaim,
+      97 |           );
+      98 |         }),
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:95:83
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:92:7
+
+    Error Context: test-results\claims-real-8-seat-manual--6f995-only-ballots-and-abstention\error-context.md
+
+  1 failed
+    tests\browser\claims.spec.ts:14:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention
+  2 passed (30.5s)

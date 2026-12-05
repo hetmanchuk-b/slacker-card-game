@@ -1,0 +1,58 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/claims.spec.ts -g manual spoken claims
+
+Running 3 tests using 1 worker
+
+CLAIM_STOP_PROBE {"at":4062.7241,"sequence":1,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:794:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":5722.3139,"sequence":13,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at runNextTicks (node:internal/process/task_queues:69:3)"]}
+CLAIM_STOP_PROBE {"at":5724.9981,"sequence":9,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at runNextTicks (node:internal/process/task_queues:69:3)"]}
+  ok 1 tests\browser\claims.spec.ts:14:3 › real 2-seat manual spoken claims, sequential own-only ballots and abstention (5.1s)
+CLAIM_STOP_PROBE {"at":10951.8046,"sequence":1,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:794:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":14434.2481,"sequence":17,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:794:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":14466.9834,"sequence":21,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at Object.origin [as fn] (file:///C:/home/code/vibe/razgildiaj/tests/browser/fixtures.ts:47:7)"]}
+CLAIM_STOP_PROBE {"at":14467.7914,"sequence":21,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at Object.origin [as fn] (file:///C:/home/code/vibe/razgildiaj/tests/browser/fixtures.ts:47:7)"]}
+CLAIM_STOP_PROBE {"at":14468.4895,"sequence":21,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at PenkyTransport.close (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:362:47)","    at file:///C:/home/code/vibe/razgildiaj/src/dev/server.ts:64:28","    at processTicksAndRejections (node:internal/process/task_queues:104:5)","    at Object.origin [as fn] (file:///C:/home/code/vibe/razgildiaj/tests/browser/fixtures.ts:47:7)"]}
+  ok 2 tests\browser\claims.spec.ts:14:3 › real 4-seat manual spoken claims, sequential own-only ballots and abstention (8.8s)
+CLAIM_STOP_PROBE {"at":24401.5446,"sequence":1,"queued":0,"publications":0,"publishing":false,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at Socket.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:794:47)","    at Socket.wrapper (node:events:639:12)","    at Socket.emit (node:events:514:20)","    at Socket.emitReserved (C:\\home\\code\\vibe\\razgildiaj\\node_modules\\socket.io\\dist\\typed-events.js:56:22)"]}
+CLAIM_STOP_PROBE {"at":29768.8773,"sequence":19,"queued":0,"publications":1,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1320:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":29805.4573,"sequence":18,"queued":0,"publications":2,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1320:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":29806.5518,"sequence":14,"queued":0,"publications":2,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1320:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":29845.1043,"sequence":20,"queued":0,"publications":1,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1320:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":29852.3595,"sequence":19,"queued":0,"publications":1,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1320:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":29854.0701,"sequence":19,"queued":0,"publications":1,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1320:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":29858.1774,"sequence":19,"queued":0,"publications":1,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1320:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+CLAIM_STOP_PROBE {"at":29860.8761,"sequence":19,"queued":0,"publications":1,"publishing":true,"stack":["    at PenkyTransport.#stop (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:814:211)","    at expire (file:///C:/home/code/vibe/razgildiaj/src/server/transport.ts:1320:39)","    at Timeout._onTimeout (file:///C:/home/code/vibe/razgildiaj/src/server/queued-deadline.ts:20:7)","    at listOnTimeout (node:internal/timers:685:17)","    at processTimers (node:internal/timers:618:7)"]}
+  x  3 tests\browser\claims.spec.ts:14:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention (19.0s)
+
+
+  1) tests\browser\claims.spec.ts:14:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention
+
+    Error: expect(locator).not.toHaveText(expected) failed
+
+    Locator: getByTestId('claim-ballot').locator('p').first()
+    Expected: not "Claim 9e447031-8560-4dba-a8e3-92278eff3cb1:claim: d577424c-2322-48ff-b7f9-a5593a6f8fdb accuses e816b261-679a-4b3c-b092-269c878f88b5: <spoken social allegation>"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "not toHaveText" getByTestId('claim-ballot').locator('p').first() with timeout 5000ms
+      - waiting for getByTestId('claim-ballot').locator('p').first()
+        3 × locator resolved to <p>…</p>
+          - unexpected value "Claim 9e447031-8560-4dba-a8e3-92278eff3cb1:claim: d577424c-2322-48ff-b7f9-a5593a6f8fdb accuses e816b261-679a-4b3c-b092-269c878f88b5: <spoken social allegation>"
+
+
+      93 |         pages.map(async (page) => {
+      94 |           await expect(page.getByTestId('claim-ballot')).toContainText('spoken social allegation');
+    > 95 |           await expect(page.getByTestId('claim-ballot').locator('p').first()).not.toHaveText(
+         |                                                                                   ^
+      96 |             firstClaim,
+      97 |           );
+      98 |         }),
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:95:83
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:92:7
+
+    Error Context: test-results\claims-real-8-seat-manual--6f995-only-ballots-and-abstention\error-context.md
+
+  1 failed
+    tests\browser\claims.spec.ts:14:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention
+  2 passed (33.9s)

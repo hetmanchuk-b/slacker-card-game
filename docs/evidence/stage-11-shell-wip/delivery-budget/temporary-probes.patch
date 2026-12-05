@@ -1,0 +1,268 @@
+diff --git a/src/server/game-host.ts b/src/server/game-host.ts
+index c985d9c..3b88ee8 100644
+--- a/src/server/game-host.ts
++++ b/src/server/game-host.ts
+@@ -1,3 +1,4 @@
++import { metric, peak } from './delivery-investigation.ts';
+ import { PreparationScheduler } from './preparation-scheduler.ts';
+ import { CaptureStore } from './capture-store.ts';
+ import type { CaptureHandle, CaptureWriter } from './capture-store.ts';
+@@ -41,6 +42,7 @@ export type OwnerRollbackRequest = Readonly<{
+ }>;
+
+ const hostedCaptures = new CaptureStore();
++export const diagnosticLedger = () => hostedCaptures.stats();
+ const poolPreparations = new WeakMap<Pool, PreparationScheduler>();
+ function preparations(pool: Pool): PreparationScheduler {
+   let scheduler = poolPreparations.get(pool);
+@@ -130,6 +132,7 @@ export class PostgresGameHost {
+     oldest: () => number | null,
+     evict: () => void,
+   ): () => void {
++    for (const [key,value] of Object.entries(this.#captures.stats())) peak(`store:${key}`, value);
+     return this.#captures.watchPressure(gameId, peerId, oldest, evict);
+   }
+
+@@ -466,8 +469,13 @@ export class PostgresGameHost {
+     expectedGameId: GameId,
+     operation: (entry: Entry) => Promise<T>,
+   ): Promise<T> {
++    const queuedAt = performance.now();
+     return this.#enqueue(async () => {
++      metric('hostTailWaitMs', performance.now() - queuedAt);
++      const lookupStart = performance.now();
+       const entry = await this.#current(lobbyId, expectedGameId);
++      metric('currentLookupMs', performance.now() - lookupStart);
++      for (const [key,value] of Object.entries(this.#captures.stats())) peak(`store:${key}`, value);
+       if (!entry) throw new GameHostError('wrong-game');
+       try {
+         return await operation(entry);
+diff --git a/src/server/outbound.ts b/src/server/outbound.ts
+index 9f8713a..60a019f 100644
+--- a/src/server/outbound.ts
++++ b/src/server/outbound.ts
+@@ -1,6 +1,8 @@
++import { metric, peak } from './delivery-investigation.ts';
+ import type { ServerMessage } from '../protocol/contracts.ts';
+
+ type Packet = {
++  diagnosticQueuedAt?: number;
+   work: (emit: (message: ServerMessage) => void) => void | Promise<void>;
+   bytes: number;
+   generation?: number | undefined;
+@@ -55,7 +57,9 @@ export class AcknowledgedOutbound {
+       done = resolve;
+     });
+     this.#bytes += bytes;
+-    this.#queue.push({ work, bytes, generation, done });
++    this.#queue.push({ work, bytes, generation, done, diagnosticQueuedAt: performance.now() });
++    peak('wirePackets', this.#queue.length + Number(this.#active));
++    peak('wireBytes', this.#bytes);
+     if (!this.#active) this.#pending = this.#pump();
+     return completion;
+   }
+@@ -98,7 +102,10 @@ export class AcknowledgedOutbound {
+         const packet = this.#queue.shift()!;
+         let receipt: Promise<void> | null = null;
+         try {
++          metric('wireSlotWaitMs', performance.now() - packet.diagnosticQueuedAt!);
++          const schedulerStart = performance.now();
+           await this.#prepare(async () => {
++            metric('schedulerWaitMs', performance.now() - schedulerStart);
+             await packet.work((message) => {
+               if (
+                 this.#closed ||
+diff --git a/src/server/transport.ts b/src/server/transport.ts
+index 673972f..5202538 100644
+--- a/src/server/transport.ts
++++ b/src/server/transport.ts
+@@ -1,3 +1,4 @@
++import { metric, peak, count } from './delivery-investigation.ts';
+ import { QueuedDeadline } from './queued-deadline.ts';
+ import { PlayerAuthError } from './player-auth.ts';
+ import { decodePlayerAuth } from '../protocol/player-auth.ts';
+@@ -169,7 +170,7 @@ const DELIVERY = {
+   messages: 32,
+   bytes: 262144,
+   ackTimeoutMs: 2000,
+-  queuedAgeMs: 2000,
++  queuedAgeMs: Number(process.env.PENKY_DIAGNOSTIC_AGE ?? 2000),
+ };
+ export type TransportOptions = Readonly<{
+   tls: Pick<ServerOptions, 'key' | 'cert'>;
+@@ -759,9 +760,11 @@ export class PenkyTransport {
+           // Socket.IO numeric ack IDs are predictable. Require an unpredictable
+           // per-emission receipt so speculative acks cannot fill socket buffers.
+           const receipt = randomUUID();
++          const receiptStart = performance.now();
+           const echoed = await socket
+             .timeout(this.#delivery.ackTimeoutMs)
+             .emitWithAck('server-message', message, receipt);
++          metric('receiptMs', performance.now() - receiptStart);
+           if (echoed !== receipt) throw new Error('Invalid delivery receipt');
+         },
+         () => this.#stop(peer),
+@@ -811,6 +814,7 @@ export class PenkyTransport {
+
+   #stop(peer: Peer, finalError?: TechnicalError): void {
+     if (peer.closed) return;
++    count('stop');
+     peer.closed = true;
+     this.#unwatch(peer);
+     if (finalError && peer.socket.connected) {
+@@ -1316,7 +1320,7 @@ export class PenkyTransport {
+     }
+     peer.publicationBytes += bytes;
+     const deadline = new QueuedDeadline(this.#delivery.queuedAgeMs, () => {
+-      if (this.#live(peer)) this.#stop(peer);
++      if (this.#live(peer)) { count('queuedAgeStop'); metric('expiredAgeMs', performance.now() - deadline.since); this.#stop(peer); }
+     });
+     peer.publications.push({
+       capture,
+@@ -1328,6 +1332,8 @@ export class PenkyTransport {
+       generation: peer.generation,
+       bytes,
+     });
++    peak('publicationJobs', peer.publications.length + Number(peer.publishing));
++    peak('peerCaptureDebtBytes', peer.publicationBytes);
+     if (!peer.publishing) void this.#track(this.#publish(peer));
+   }
+
+@@ -1344,16 +1350,21 @@ export class PenkyTransport {
+             if (item.generation !== peer.generation || !this.#live(peer)) break;
+             if (index > 0)
+               item.deadline = new QueuedDeadline(this.#delivery.queuedAgeMs, () => {
+-                if (item.generation === peer.generation && this.#live(peer)) this.#stop(peer);
++                if (item.generation === peer.generation && this.#live(peer)) { count('queuedAgeStop'); metric('expiredAgeMs',performance.now()-item.deadline.since); this.#stop(peer); }
+               });
++            let emittedAt = 0;
+             await peer.outbound.prepare(
+               async (emit) => {
++                metric('queuedAgeMs', performance.now() - item.deadline.since);
++                const prepStart = performance.now();
+                 item.deadline.started();
+                 if (item.generation !== peer.generation || !this.#live(peer)) return;
+                 const names =
+                   index === actions.length + noticeCount
+                     ? await this.#options.access.seatNames(peer.lobbyId!)
+                     : [];
++                const namesEnd = performance.now();
++                metric('nameLookupMs', namesEnd - prepStart);
+                 const binding = await this.#options.access.inspectSeat(
+                   peer.token,
+                   peer.lobbyId!,
+@@ -1369,11 +1380,14 @@ export class PenkyTransport {
+                 }
+                 if (item.generation !== peer.generation || !this.#live(peer)) return;
+                 if (binding.currentGameId !== item.publication.snapshot.head.gameId) return;
++                const authEnd = performance.now();
++                metric('credentialLookupMs', authEnd - namesEnd);
+                 await this.#options.host.withCurrent(
+                   peer.lobbyId!,
+                   binding.currentGameId!,
+                   (runtime, epoch) =>
+                     runtime.observe(async (current, nowMs) => {
++                      metric('hostCurrentObserveMs', performance.now() - authEnd);
+                       if (
+                         item.generation !== peer.generation ||
+                         !this.#live(peer) ||
+@@ -1440,6 +1454,9 @@ export class PenkyTransport {
+                             },
+                           };
+                       }
++                      emittedAt = performance.now();
++                      metric('enqueueToEmissionMs', emittedAt - item.pinnedAt);
++                      metric('preparationMs', emittedAt - prepStart);
+                       emit(message); // projection and actual emission share this prefix
+                     }),
+                 );
+@@ -1447,6 +1464,10 @@ export class PenkyTransport {
+               Math.min(65536, this.#delivery.bytes),
+               item.generation,
+             );
++            if (emittedAt && this.#live(peer) && item.generation === peer.generation) {
++              metric('enqueueToPacketReceiptMs', performance.now() - item.pinnedAt);
++              if (index === actions.length + noticeCount) metric('publicationCompletionMs', performance.now() - item.pinnedAt);
++            }
+           }
+         } catch {
+           if (item.generation === peer.generation && this.#live(peer)) this.#stop(peer);
+diff --git a/tests/browser/claims.spec.ts b/tests/browser/claims.spec.ts
+index b59dfdd..91d53c3 100644
+--- a/tests/browser/claims.spec.ts
++++ b/tests/browser/claims.spec.ts
+@@ -1,3 +1,4 @@
++import { endScenario } from '../../src/server/delivery-investigation.ts';
+ import { expect } from '@playwright/test';
+ import { writeFile } from 'node:fs/promises';
+ import type { Page } from '@playwright/test';
+@@ -138,6 +139,7 @@ for (const count of [2, 4, 8])
+       }
+       throw error;
+     } finally {
++      endScenario();
+       await Promise.all(contexts.map((c) => c.close()));
+     }
+   });
+diff --git a/tests/browser/fixtures.ts b/tests/browser/fixtures.ts
+index b0f60a7..75402b3 100644
+--- a/tests/browser/fixtures.ts
++++ b/tests/browser/fixtures.ts
+@@ -1,3 +1,5 @@
++import { begin, finish } from '../../src/server/delivery-investigation.ts';
++import { diagnosticLedger } from '../../src/server/game-host.ts';
+ import { test as base } from '@playwright/test';
+ import { readFileSync } from 'node:fs';
+ import { Pool } from 'pg';
+@@ -34,6 +36,7 @@ export const test = base.extend<{
+     }
+   },
+   origin: async ({ wall, pool, retainedChatTestUi }, use) => {
++    begin(() => ({ ...Object.fromEntries(Object.entries(diagnosticLedger()).map(([k,v]) => [`store:${k}`,v])), poolTotal: pool.totalCount, poolCheckedOut: pool.totalCount-pool.idleCount, poolWaiting: pool.waitingCount }));
+     const server = await startBrowserDevServer({
+       pool,
+       tls,
+@@ -45,6 +48,7 @@ export const test = base.extend<{
+       await use(server.origin);
+     } finally {
+       await server.close();
++      finish(base.info().title, diagnosticLedger());
+     }
+   },
+ });
+diff --git a/src/server/delivery-investigation.ts b/src/server/delivery-investigation.ts
+new file mode 100644
+index 0000000..910615f
+--- /dev/null
++++ b/src/server/delivery-investigation.ts
+@@ -0,0 +1,30 @@
++// TEMPORARY metadata-only bounded experiment; removed before publication.
++import { monitorEventLoopDelay } from 'node:perf_hooks';
++import { writeFileSync } from 'node:fs';
++const values = new Map<string, number[]>();
++const peaks: Record<string, number> = {};
++const counts: Record<string, number> = {};
++let ended = false;
++let start = 0;
++let cpu = process.cpuUsage();
++const loop = monitorEventLoopDelay({ resolution: 20 });
++let timer: ReturnType<typeof setInterval>;
++export function metric(key: string, value: number) {
++  const list = values.get(key) ?? [];
++  if (list.length < 20000) list.push(value);
++  values.set(key, list);
++}
++export function peak(key: string, value: number) { peaks[key] = Math.max(peaks[key] ?? 0, value); }
++export function count(key: string) { counts[key + (ended ? ':teardown' : ':scenario')] = (counts[key + (ended ? ':teardown' : ':scenario')] ?? 0) + 1; }
++export function endScenario() { ended = true; }
++export function begin(sample: () => Record<string,number>) {
++  values.clear(); Object.keys(peaks).forEach(k => delete peaks[k]); Object.keys(counts).forEach(k => delete counts[k]);
++  ended = false; start = performance.now(); cpu = process.cpuUsage(); loop.reset(); loop.enable();
++  timer = setInterval(() => { const m = process.memoryUsage(); for (const [k,v] of Object.entries(m)) peak(k,v); for (const [k,v] of Object.entries(sample())) peak(k,v); },20);
++}
++export function finish(title: string, ledger: unknown) {
++  clearInterval(timer); loop.disable();
++  const distributions = Object.fromEntries([...values].map(([key,list]) => { list.sort((a,b)=>a-b); return [key,{ n:list.length,p50:list[Math.floor(list.length*.5)],p95:list[Math.floor(list.length*.95)],p99:list[Math.floor(list.length*.99)],max:list.at(-1) }]; }));
++  const result = {title,budget:process.env.PENKY_DIAGNOSTIC_AGE,elapsedMs:performance.now()-start,cpu:process.cpuUsage(cpu),loop:{p99Ms:loop.percentile(99)/1e6,maxMs:loop.max/1e6},counts,peaks,distributions,postClose:{memory:process.memoryUsage(),ledger}};
++  writeFileSync(`${process.env.PENKY_DIAGNOSTIC_OUT}-${title.match(/real (\d+)/)?.[1]}.json`,JSON.stringify(result,null,2));
++}

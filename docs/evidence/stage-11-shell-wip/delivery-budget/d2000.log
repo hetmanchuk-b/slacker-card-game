@@ -1,0 +1,40 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/claims.spec.ts --grep manual spoken claims
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\browser\claims.spec.ts:16:3 › real 2-seat manual spoken claims, sequential own-only ballots and abstention (4.0s)
+  ok 2 tests\browser\claims.spec.ts:16:3 › real 4-seat manual spoken claims, sequential own-only ballots and abstention (7.6s)
+Claim failure states: [{"status":["disconnected"],"paused":[]},{"status":["observing"],"paused":["Paused"]},{"status":["disconnected"],"paused":[]},{"status":["disconnected"],"paused":[]},{"status":["disconnected"],"paused":[]},{"status":["disconnected"],"paused":[]},{"status":["disconnected"],"paused":[]},{"status":["disconnected"],"paused":[]}]
+  x  3 tests\browser\claims.spec.ts:16:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention (19.0s)
+
+
+  1) tests\browser\claims.spec.ts:16:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 21
+    Received:    18
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      116 |           expect
+      117 |             .poll(async () => Number(await page.getByTestId('game-version').innerText()))
+    > 118 |             .toBeGreaterThanOrEqual(acceptedVersion),
+          |              ^
+      119 |         ),
+      120 |       );
+      121 |       // Re-entering the same manual key is deliberate, but the server deduplicates it.
+        at map (C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:118:14)
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:115:15
+
+    attachment #1: claim-metadata (application/json) ───────────────────────────────────────────────
+    test-results\claims-real-8-seat-manual--6f995-only-ballots-and-abstention\attachments\claim-metadata-1e8b8f9e18f7ee9ecdd891f1f11f1ac616621bf1.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\claims-real-8-seat-manual--6f995-only-ballots-and-abstention\error-context.md
+
+  1 failed
+    tests\browser\claims.spec.ts:16:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention
+  2 passed (31.7s)

@@ -1,0 +1,46 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/claims.spec.ts --grep manual spoken claims
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\browser\claims.spec.ts:16:3 › real 2-seat manual spoken claims, sequential own-only ballots and abstention (4.9s)
+  ok 2 tests\browser\claims.spec.ts:16:3 › real 4-seat manual spoken claims, sequential own-only ballots and abstention (8.0s)
+Claim failure states: [{"status":["observing"],"paused":["Paused"]},{"status":["observing"],"paused":["Paused"]},{"status":["observing"],"paused":["Paused"]},{"status":["observing"],"paused":["Paused"]},{"status":["observing"],"paused":["Paused"]},{"status":["observing"],"paused":["Paused"]},{"status":["observing"],"paused":["Paused"]},{"status":["disconnected"],"paused":[]}]
+  x  3 tests\browser\claims.spec.ts:16:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention (17.5s)
+
+
+  1) tests\browser\claims.spec.ts:16:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention
+
+    Error: expect(locator).not.toHaveText(expected) failed
+
+    Locator: getByTestId('claim-ballot').locator('p').first()
+    Expected: not "Claim 939d0647-522d-4b41-95bf-adbf8cfe5669:claim: a3c16f89-02cc-4249-bc68-8335a224c791 accuses fd7854c7-366a-45e9-a8d6-feb14fe260b0: <spoken social allegation>"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "not toHaveText" getByTestId('claim-ballot').locator('p').first() with timeout 5000ms
+      - waiting for getByTestId('claim-ballot').locator('p').first()
+        5 × locator resolved to <p>…</p>
+          - unexpected value "Claim 939d0647-522d-4b41-95bf-adbf8cfe5669:claim: a3c16f89-02cc-4249-bc68-8335a224c791 accuses fd7854c7-366a-45e9-a8d6-feb14fe260b0: <spoken social allegation>"
+
+
+       95 |         pages.map(async (page) => {
+       96 |           await expect(page.getByTestId('claim-ballot')).toContainText('spoken social allegation');
+    >  97 |           await expect(page.getByTestId('claim-ballot').locator('p').first()).not.toHaveText(
+          |                                                                                   ^
+       98 |             firstClaim,
+       99 |           );
+      100 |         }),
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:97:83
+        at C:\home\code\vibe\razgildiaj\tests\browser\claims.spec.ts:94:7
+
+    attachment #1: claim-metadata (application/json) ───────────────────────────────────────────────
+    test-results\claims-real-8-seat-manual--6f995-only-ballots-and-abstention\attachments\claim-metadata-1e8b8f9e18f7ee9ecdd891f1f11f1ac616621bf1.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\claims-real-8-seat-manual--6f995-only-ballots-and-abstention\error-context.md
+
+  1 failed
+    tests\browser\claims.spec.ts:16:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention
+  2 passed (32.7s)

@@ -1,0 +1,10 @@
+npm notice run penky@0.1.0 test:browser
+npm notice run playwright test tests/browser/claims.spec.ts --grep manual spoken claims
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\browser\claims.spec.ts:16:3 › real 2-seat manual spoken claims, sequential own-only ballots and abstention (4.2s)
+  ok 2 tests\browser\claims.spec.ts:16:3 › real 4-seat manual spoken claims, sequential own-only ballots and abstention (7.8s)
+  ok 3 tests\browser\claims.spec.ts:16:3 › real 8-seat manual spoken claims, sequential own-only ballots and abstention (17.4s)
+
+  3 passed (30.5s)

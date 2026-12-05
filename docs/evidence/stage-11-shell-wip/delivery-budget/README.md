@@ -1,6 +1,6 @@
 # R4 delivery budget — bounded experiment and proposal
 
-**Recommendation only; production remains unchanged.** User approval superseded the previous diagnosis's instruction to preserve2000ms for this diagnostic experiment. Scope: evaluate a temporary5000ms queued-age budget against the original legitimate simultaneous-vote scenario, then stop for implementation approval. No architecture, protocol, receipt timeout, cap, authorization, persistence or gameplay change is delivered.
+**Historical proposal; subsequently approved and implemented in the [localized correction](correction/README.md).** The experiment/results below remain unchanged evidence, not the current production default. At proposal delivery, production remained unchanged. User approval superseded the previous diagnosis's instruction to preserve2000ms for this diagnostic experiment. Scope: evaluate a temporary5000ms queued-age budget against the original legitimate simultaneous-vote scenario, then stop for implementation approval. No architecture, protocol, receipt timeout, cap, authorization, persistence or gameplay change is delivered.
 
 ## Recommendation
 

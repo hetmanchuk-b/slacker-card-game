@@ -169,7 +169,7 @@ const DELIVERY = {
   messages: 32,
   bytes: 262144,
   ackTimeoutMs: 2000,
-  queuedAgeMs: 2000,
+  queuedAgeMs: 5000,
 };
 export type TransportOptions = Readonly<{
   tls: Pick<ServerOptions, 'key' | 'cert'>;

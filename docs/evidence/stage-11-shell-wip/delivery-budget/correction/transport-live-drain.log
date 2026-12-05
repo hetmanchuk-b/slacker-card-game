@@ -1,0 +1,42 @@
+▶ HTTPS and Socket.IO authenticated resync
+  ✖ default coupled quotas sustain an offered eight-seat burst with delayed auth and one withheld receipt (3023.4037ms)
+✖ HTTPS and Socket.IO authenticated resync (3063.491ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3394.892
+
+✖ failing tests:
+
+test at src\server\transport.postgres.test.ts:3060:11
+✖ default coupled quotas sustain an offered eight-seat burst with delayed auth and one withheld receipt (3023.4037ms)
+  AssertionError [ERR_ASSERTION]: live idle retention stays settled
+  + actual - expected
+
+    {
+  +   bytes: 46500,
+  -   bytes: 45794,
+      constructing: 0,
+      games: 1,
+      handles: 1,
+      publications: 1,
+      roots: 1
+
+      at TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.postgres.test.ts:3163:16)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processTimers (node:internal/timers:615:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///C:/home/code/vibe/razgildiaj/src/server/transport.postgres.test.ts:3060:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { bytes: 46500, roots: 1, publications: 1, handles: 1, games: 1, constructing: 0 },
+    expected: { bytes: 45794, roots: 1, publications: 1, handles: 1, games: 1, constructing: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

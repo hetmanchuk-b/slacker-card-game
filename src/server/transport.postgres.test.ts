@@ -2952,101 +2952,110 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
     },
   );
 
-  await t.test(
-    'each later packet gets a queued-age deadline after the previous receipt settles',
-    async (t) => {
-      const context = await fixture(t, 2, 60000, { ackTimeoutMs: 5000 });
-      const sockets = await Promise.all([context.connect(), context.connect(1)]);
-      const socket = sockets[0]!;
-      for (const current of sockets) await message(current, resync(context.members[0]!.lobbyId));
-      await until(async () => context.captures.stats().handles === 1);
-      let capacity = 1,
-        blockFinal = false;
-      const scheduler = new PreparationScheduler(() => capacity);
-      const prepare = context.host.prepareDelivery.bind(context.host);
-      const queued = Promise.withResolvers<void>(),
-        settling = Promise.withResolvers<void>();
-      const release = Promise.withResolvers<void>();
-      t.mock.method(context.host, 'prepareDelivery', (...args: Parameters<typeof prepare>) => {
-        const [game, peer, work, signal] = args;
-        if (peer !== socket.id) return prepare(...args);
-        const pending = scheduler.run(game, peer, work, signal);
-        if (!blockFinal) return pending;
-        queued.resolve();
-        return pending.then(async () => {
-          settling.resolve();
-          await release.promise;
+  for (const queuedAgeMs of [2000, undefined])
+    await t.test(
+      queuedAgeMs === undefined
+        ? 'default five-second queued age expires a final packet without new arrivals'
+        : 'each later packet gets a queued-age deadline after the previous receipt settles',
+      async (t) => {
+        const context = await fixture(t, 2, 60000, {
+          ackTimeoutMs: 5000,
+          ...(queuedAgeMs === undefined ? {} : { queuedAgeMs }),
         });
-      });
-      const firstAction = Promise.withResolvers<void>();
-      let acknowledgeHeld: (() => void) | undefined;
-      const emitted: ServerMessage[] = [];
-      receiptEnabled.set(socket, false);
-      socket.on(
-        'server-message',
-        (value: ServerMessage, receipt: string, ack: (value: string) => void) => {
-          emitted.push(value);
-          if (value.type === 'action' && !acknowledgeHeld) {
-            acknowledgeHeld = () => ack(receipt);
-            firstAction.resolve();
-          }
-        },
-      );
-      try {
-        const result = await context.host.withCurrent(
-          context.members[0]!.lobbyId,
-          context.start.gameId,
-          async (runtime) => {
-            const phase = runtime.read().state!.phase;
-            if (phase.type !== 'dealing') assert.fail();
-            return runtime.dispatch({
-              type: 'draw-card',
-              id: id('command', randomUUID()),
-              actorId: phase.nextSeatId,
-            });
+        const sockets = await Promise.all([context.connect(), context.connect(1)]);
+        const socket = sockets[0]!;
+        for (const current of sockets) await message(current, resync(context.members[0]!.lobbyId));
+        await until(async () => context.captures.stats().handles === 1);
+        let capacity = 1,
+          blockFinal = false;
+        const scheduler = new PreparationScheduler(() => capacity);
+        const prepare = context.host.prepareDelivery.bind(context.host);
+        const queued = Promise.withResolvers<void>(),
+          settling = Promise.withResolvers<void>();
+        const release = Promise.withResolvers<void>();
+        t.mock.method(context.host, 'prepareDelivery', (...args: Parameters<typeof prepare>) => {
+          const [game, peer, work, signal] = args;
+          if (peer !== socket.id) return prepare(...args);
+          const pending = scheduler.run(game, peer, work, signal);
+          if (!blockFinal) return pending;
+          queued.resolve();
+          return pending.then(async () => {
+            settling.resolve();
+            await release.promise;
+          });
+        });
+        const firstAction = Promise.withResolvers<void>();
+        let acknowledgeHeld: (() => void) | undefined;
+        const emitted: ServerMessage[] = [];
+        receiptEnabled.set(socket, false);
+        socket.on(
+          'server-message',
+          (value: ServerMessage, receipt: string, ack: (value: string) => void) => {
+            emitted.push(value);
+            if (value.type === 'action' && !acknowledgeHeld) {
+              acknowledgeHeld = () => ack(receipt);
+              firstAction.resolve();
+            }
           },
         );
-        assert.equal(result.type, 'accepted');
-        await firstAction.promise;
-        await until(async () => scheduler.active === 0 && context.captures.stats().handles === 2);
-        capacity = 0;
-        blockFinal = true;
-        const waitingSince = performance.now();
-        acknowledgeHeld!();
-        await queued.promise;
-        assert.deepEqual(
-          emitted.map((value) => value.type),
-          ['action'],
-        );
-        assert.equal(socket.connected, true, 'packet preparation is queued without an emission');
-        await until(async () => !socket.connected);
-        await settling.promise;
-        assert.ok(
-          performance.now() - waitingSince >= 1900,
-          'queued wait uses the two-second bound',
-        );
-        assert.deepEqual(
-          emitted.map((value) => value.type),
-          ['action'],
-          'no state emission or receipt timer was needed',
-        );
-        sockets[1]!.disconnect();
-        await until(async () => context.captures.stats().handles === 1);
-        assert.ok(
-          context.captures.stats().bytes > 0,
-          'active publication remains charged until preparation settlement',
-        );
-        release.resolve();
-        await until(async () => context.captures.stats().bytes === 0);
-        assert.equal(context.captures.stats().roots, 0);
-      } finally {
-        sockets.forEach((current) => current.disconnect());
-        release.resolve();
-        capacity = 1;
-        scheduler.wake();
-      }
-    },
-  );
+        try {
+          const result = await context.host.withCurrent(
+            context.members[0]!.lobbyId,
+            context.start.gameId,
+            async (runtime) => {
+              const phase = runtime.read().state!.phase;
+              if (phase.type !== 'dealing') assert.fail();
+              return runtime.dispatch({
+                type: 'draw-card',
+                id: id('command', randomUUID()),
+                actorId: phase.nextSeatId,
+              });
+            },
+          );
+          assert.equal(result.type, 'accepted');
+          await firstAction.promise;
+          await until(async () => scheduler.active === 0 && context.captures.stats().handles === 2);
+          capacity = 0;
+          blockFinal = true;
+          const waitingSince = performance.now();
+          const disconnected = once(socket, 'disconnect');
+          acknowledgeHeld!();
+          await queued.promise;
+          assert.deepEqual(
+            emitted.map((value) => value.type),
+            ['action'],
+          );
+          assert.equal(socket.connected, true, 'packet preparation is queued without an emission');
+          await disconnected;
+          await settling.promise;
+          assert.ok(
+            performance.now() - waitingSince >= (queuedAgeMs ?? 5000) - 100,
+            queuedAgeMs === undefined
+              ? 'queued wait uses the default five-second bound'
+              : 'queued wait uses the two-second bound',
+          );
+          assert.deepEqual(
+            emitted.map((value) => value.type),
+            ['action'],
+            'no state emission or receipt timer was needed',
+          );
+          sockets[1]!.disconnect();
+          await until(async () => context.captures.stats().handles === 1);
+          assert.ok(
+            context.captures.stats().bytes > 0,
+            'active publication remains charged until preparation settlement',
+          );
+          release.resolve();
+          await until(async () => context.captures.stats().bytes === 0);
+          assert.equal(context.captures.stats().roots, 0);
+        } finally {
+          sockets.forEach((current) => current.disconnect());
+          release.resolve();
+          capacity = 1;
+          scheduler.wake();
+        }
+      },
+    );
 
   await t.test(
     'default coupled quotas sustain an offered eight-seat burst with delayed auth and one withheld receipt',
@@ -3069,6 +3078,10 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
         return inspect(...args);
       });
       const slow = sockets[7]!;
+      let slowEmittedAt = 0;
+      slow.on('server-message', () => {
+        slowEmittedAt ||= performance.now();
+      });
       receiptEnabled.set(slow, false);
       const ended = once(slow, 'disconnect');
       const started = performance.now();
@@ -3134,7 +3147,33 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
           }
         }
         await ended;
+        const slowResetMs = performance.now() - started;
+        const slowReceiptTimeoutMs = performance.now() - slowEmittedAt;
+        assert.ok(slowEmittedAt > 0);
+        assert.ok(slowReceiptTimeoutMs >= 1900 && slowReceiptTimeoutMs < 4500);
         assert.ok(sockets.slice(0, 7).every((socket) => socket.connected));
+        // Socket closure precedes the committed detach publication. Settle
+        // that normal presence update before checking a stable idle owner.
+        await until(async () =>
+          sockets
+            .slice(0, 7)
+            .every((socket) =>
+              latestState
+                .get(socket)
+                ?.view.control.connections.some(
+                  (seat) => seat.seatId === context.members[7]!.seatId && !seat.connected,
+                ),
+            ),
+        );
+        // One idle host owner, no queued/active delivery handles, while all
+        // healthy peers and the authoritative match remain live.
+        await until(async () => context.captures.stats().handles === 1);
+        const drained = context.captures.stats();
+        assert.equal(drained.publications, 1);
+        assert.equal(drained.constructing, 0);
+        const postBurstDrainMs = performance.now() - started;
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        assert.deepEqual(context.captures.stats(), drained, 'live idle retention stays settled');
         t.diagnostic(
           JSON.stringify({
             offered: 12,
@@ -3145,8 +3184,11 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
             usefulActionsPerHealthyPeer: 12,
             healthyMs,
             usefulActionsPerSecondPerPeer: 12000 / healthyMs,
-            slowResetMs: performance.now() - started,
+            slowResetMs,
+            slowReceiptTimeoutMs,
+            postBurstDrainMs,
             retainedHighWater: highWater,
+            livePostDrain: drained,
             caveat: 'Short dealing burst under default quotas, not long-game fleet capacity.',
           }),
         );

@@ -2,6 +2,8 @@
 
 Stage10 and shared-capture migration increment5 are complete within the approved functional/operational acceptance envelope. Stage11 and revision1.4/minigame work are **not started**. This is not a claim of unrestricted production capacity, manual usability or physical-memory certification.
 
+**Subsequent bounded adjustment:** Stage11's [approved voting-burst correction](evidence/stage-11-shell-wip/delivery-budget/correction/README.md) changes only the default per-packet queued age from2000 to5000ms. Receipt timeout/caps and all ordering, authorization, privacy, cancellation, accounting and recovery guarantees remain unchanged. The Stage10.9 results and original2-second budget below remain historical evidence, not a claim of fresh acceptance for today's shell.
+
 ## Adopted coupled defaults
 
 The operator approved these four limits together; all other production behavior is unchanged:

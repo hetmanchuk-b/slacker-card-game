@@ -1,0 +1,28 @@
+▶ HTTPS and Socket.IO authenticated resync
+  ✔ a later same-branch claim hides a reveal in an older state waiting on delivery authorization (3946.8124ms)
+  ✔ fresh peeks and completed transfers remain seat-private; resync and writer recovery do not replay them (5347.1048ms)
+  ✔ rollback and explicit resync invalidate private observations still awaiting delivery authorization (3694.7095ms)
+  ✔ resync keeps invalidated receipt work charged until acknowledgment settles, then drains roots (294.4793ms)
+  ✔ forged transport receipts disconnect only their sender and never credit additional buffered frames (244.3937ms)
+  ✔ logical capture debt refusal disconnects only delivery and releases the idle owner (157.0201ms)
+  ✔ concurrent matches progress while another match awaits a slow receipt (1947.1377ms)
+  ✔ queued age resets an idle reader before its independent receipt deadline (1782.5809ms)
+  ✔ each later packet gets a queued-age deadline after the previous receipt settles (2268.8954ms)
+  ✔ default five-second queued age expires a final packet without new arrivals (5240.6476ms)
+  ✔ default coupled quotas sustain an offered eight-seat burst with delayed auth and one withheld receipt (2954.2629ms)
+  ℹ {"offered":12,"offeredCadenceMs":20,"senders":6,"maxPendingPerSender":1,"healthyPeers":7,"usefulActionsPerHealthyPeer":12,"healthyMs":581.4729000000007,"usefulActionsPerSecondPerPeer":20.637247238865278,"slowResetMs":2024.5368999999992,"slowReceiptTimeoutMs":2002.8875999999982,"postBurstDrainMs":2088.1716000000015,"retainedHighWater":{"bytes":8728690,"roots":13,"publications":13,"handles":78,"games":1,"constructing":0},"livePostDrain":{"bytes":46500,"roots":1,"publications":1,"handles":1,"games":1,"constructing":0},"caveat":"Short dealing burst under default quotas, not long-game fleet capacity."}
+  ✔ bounded private capture overflow drops one slow reader without blocking a fast reader (2243.6021ms)
+  ✔ failed durable gameplay sends no accepted ack; recovery and original-ID retry discard the uncommitted draft (2315.6604ms)
+  ✔ revocation disconnects all tabs, including a resync waiting for attachment (212.2765ms)
+  ✔ idle validation never extends expiry; external revoke and expiry close sockets (157.5651ms)
+  ✔ a resync delayed across atomic handoff cannot deliver a predecessor or silently switch games (5900.6692ms)
+  ✔ resync projects at emission after delayed authentication, never replaying an expired reveal (2925.6228ms)
+✔ HTTPS and Socket.IO authenticated resync (41682.6623ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42101.2642

@@ -1,0 +1,46 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-reveal.spec.ts
+
+Running 5 tests using 1 worker
+
+  ok 1 tests\browser\table-reveal.spec.ts:38:3 › real 2-seat final deal presents one readable central face to every seat without extending disclosure (12.3s)
+  x  2 tests\browser\table-reveal.spec.ts:38:3 › real 4-seat final deal presents one readable central face to every seat without extending disclosure (14.6s)
+  x  3 tests\browser\table-reveal.spec.ts:38:3 › real 8-seat final deal presents one readable central face to every seat without extending disclosure (27.9s)
+  ok 4 tests\browser\table-reveal.spec.ts:104:1 › projected reveal duplicates, epoch resets, suspension and expiry cancel faces even during dismissal (6.2s)
+  ok 5 tests\browser\table-reveal.spec.ts:167:1 › projected reveal stays static with reduced motion or missing animation API, and art failure retains text (4.6s)
+
+
+  1) tests\browser\table-reveal.spec.ts:38:3 › real 4-seat final deal presents one readable central face to every seat without extending disclosure 
+
+    TypeError: Cannot read properties of null (reading 'width')
+
+      68 |         const bounds = (await face.boundingBox())!;
+      69 |         const canvas = (await page.locator('.table-field canvas').boundingBox())!;
+    > 70 |         expect(bounds.width).toBeGreaterThanOrEqual(130);
+         |                       ^
+      71 |         expect(bounds.height).toBeGreaterThanOrEqual(180);
+      72 |         expect(Math.abs(bounds.x + bounds.width / 2 - canvas.x - canvas.width / 2)).toBeLessThan(3);
+      73 |         // The fixed camera aims slightly below the tabletop origin.
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-reveal.spec.ts:70:23
+
+    Error Context: test-results\table-reveal-real-4-seat-f-049ca-ithout-extending-disclosure\error-context.md
+
+  2) tests\browser\table-reveal.spec.ts:38:3 › real 8-seat final deal presents one readable central face to every seat without extending disclosure 
+
+    TypeError: Cannot read properties of null (reading 'width')
+
+      68 |         const bounds = (await face.boundingBox())!;
+      69 |         const canvas = (await page.locator('.table-field canvas').boundingBox())!;
+    > 70 |         expect(bounds.width).toBeGreaterThanOrEqual(130);
+         |                       ^
+      71 |         expect(bounds.height).toBeGreaterThanOrEqual(180);
+      72 |         expect(Math.abs(bounds.x + bounds.width / 2 - canvas.x - canvas.width / 2)).toBeLessThan(3);
+      73 |         // The fixed camera aims slightly below the tabletop origin.
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-reveal.spec.ts:70:23
+
+    Error Context: test-results\table-reveal-real-8-seat-f-14c51-ithout-extending-disclosure\error-context.md
+
+  2 failed
+    tests\browser\table-reveal.spec.ts:38:3 › real 4-seat final deal presents one readable central face to every seat without extending disclosure 
+    tests\browser\table-reveal.spec.ts:38:3 › real 8-seat final deal presents one readable central face to every seat without extending disclosure 
+  3 passed (1.1m)

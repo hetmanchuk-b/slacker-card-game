@@ -1,0 +1,36 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-play.spec.ts -g projected 8-seat play face
+
+Running 1 test using 1 worker
+
+Public play pose probe: {"playState":"paused","currentTime":219,"keyframes":[{"transform":"translate(-50%, -50%)","offset":null},{"transform":"translate(calc(-50% + 0px), calc(-50% - 200.408px)) matrix(1, 0, 0, 1, 0, 0)","offset":null}],"transform":"matrix(1, 0, 0, 1, -39, -245.721)"}
+  x  1 tests\browser\table-play.spec.ts:280:3 › projected 8-seat play face stays within its scaled card at 360px (21.5s)
+
+
+  1) tests\browser\table-play.spec.ts:280:3 › projected 8-seat play face stays within its scaled card at 360px 
+
+    Error: Committed play ends at the rotated public-card pose
+
+    Committed play ends at the rotated public-card pose
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0.02
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      339 |           { message: 'Committed play ends at the rotated public-card pose' },
+      340 |         )
+    > 341 |         .toBeGreaterThan(0.02);
+          |          ^
+      342 |       await overlay.evaluate((el) => {
+      343 |         el.getAnimations()[0]!.currentTime = 110;
+      344 |       });
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-play.spec.ts:341:10
+
+    Error Context: test-results\table-play-projected-8-sea-29d34-in-its-scaled-card-at-360px\error-context.md
+
+  1 failed
+    tests\browser\table-play.spec.ts:280:3 › projected 8-seat play face stays within its scaled card at 360px 

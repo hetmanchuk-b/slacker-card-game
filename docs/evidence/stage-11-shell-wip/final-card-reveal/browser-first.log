@@ -1,0 +1,28 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-reveal.spec.ts
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-reveal.spec.ts:5:1 › real final deal presents one readable central face to both seats, without extending its disclosure (8.7s)
+
+
+  1) tests\browser\table-reveal.spec.ts:5:1 › real final deal presents one readable central face to both seats, without extending its disclosure 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 10
+    Received:   48.109375
+
+      32 |         expect(bounds.height).toBeGreaterThanOrEqual(180);
+      33 |         expect(Math.abs(bounds.x + bounds.width / 2 - canvas.x - canvas.width / 2)).toBeLessThan(3);
+    > 34 |         expect(Math.abs(bounds.y + bounds.height / 2 - canvas.y - canvas.height / 2)).toBeLessThan(
+         |                                                                                       ^
+      35 |           10,
+      36 |         );
+      37 |         await page.screenshot({ path: info.outputPath(`real-reveal-${viewport.width}.png`) });
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-reveal.spec.ts:34:87
+
+    Error Context: test-results\table-reveal-real-final-de-02f16-ut-extending-its-disclosure\error-context.md
+
+  1 failed
+    tests\browser\table-reveal.spec.ts:5:1 › real final deal presents one readable central face to both seats, without extending its disclosure 

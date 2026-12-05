@@ -344,8 +344,20 @@ test('real final deal still explains the last committed hand draw when the deck 
       expect(
         await page
           .getByTestId('table-presentation')
-          .evaluate((el) => el.getAnimations({ subtree: true }).length),
+          .evaluate(
+            (el) =>
+              el
+                .getAnimations({ subtree: true })
+                .filter(
+                  (animation) =>
+                    !(
+                      (animation.effect as KeyframeEffect | null)?.target as Element | null
+                    )?.matches('.table-reveal-card'),
+                ).length,
+          ),
       ).toBe(0);
+      // Draw completion must not clear the independent live disclosure.
+      await expect(page.getByTestId('table-reveal-card')).toBeVisible();
     }
   } finally {
     await Promise.all(contexts.map((context) => context.close()));

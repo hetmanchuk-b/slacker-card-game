@@ -1,0 +1,8 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-reveal.spec.ts
+
+Running 1 test using 1 worker
+
+  ok 1 tests\browser\table-reveal.spec.ts:5:1 › real final deal presents one readable central face to both seats, without extending its disclosure (9.8s)
+
+  1 passed (11.1s)

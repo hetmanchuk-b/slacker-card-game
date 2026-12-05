@@ -330,6 +330,7 @@ export function GameConnectionView({
         <TablePresentation
           key={connection.interactionRevision}
           view={tableDisplay.current}
+          reveal={view?.reveal ?? null}
           updating={updating}
           seatId={membership.seatId}
           motion={motion}

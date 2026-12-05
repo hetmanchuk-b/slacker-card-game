@@ -52,13 +52,13 @@ Subtle bounded offsets/rotations, modestly larger readable faces inside the pile
 
 ### MVP-05 — natural wooden table
 
-Restrained grain/honey-oak tone/dark rim/depth/warm light/contact shadows at existing seams using [approved references](../design/final-assets-proposal.md). No camera/framework/scene redesign, back/face replacement or photorealism campaign. Direction is not old-wood-proof acceptance; imported/replaced wood needs source/license/proof/integration gates. Preserve neutral faces/readable controls/resources/fallback; desktop/narrow running-browser before/after captures and human acceptance required. [Existing-treatment refinement evidence](../evidence/stage-11-shell-wip/wood-treatment/README.md) records procedural/material tuning only, not replacement-asset approval; the user accepted this bounded wood presentation at `e859dcd`. Whole-shell acceptance and MVP-06 continuation remain open.
+Restrained grain/honey-oak tone/dark rim/depth/warm light/contact shadows at existing seams using [approved references](../design/final-assets-proposal.md). No camera/framework/scene redesign, back/face replacement or photorealism campaign. Direction is not old-wood-proof acceptance; imported/replaced wood needs source/license/proof/integration gates. Preserve neutral faces/readable controls/resources/fallback; desktop/narrow running-browser before/after captures and human acceptance required. [Existing-treatment refinement evidence](../evidence/stage-11-shell-wip/wood-treatment/README.md) records procedural/material tuning only, not replacement-asset approval; the user accepted this bounded wood presentation at `e859dcd`. Whole-shell acceptance remains open; the subsequently authorized MVP-06 delivery is recorded below.
 
-### MVP-06 — visual reveal of the final dealt card (planned)
+### MVP-06 — visual reveal of the final dealt card
 
-Separate bounded pre-acceptance increment, not MVP-04 pile layout. Show the authorized final dealt card face-up prominently at the Three.js tabletop center to all participants, with readable rank/suit and short smooth reveal/dismissal. Reuse assets/scene/animation; retain accessible text/reduced motion. No new mechanic/card relocation/lifetime/protocol/persistence change.
+Separate bounded pre-acceptance increment, not MVP-04 pile layout. [Implementation/evidence/captures](../evidence/stage-11-shell-wip/final-card-reveal/README.md) are technically verified/reviewed; human visual acceptance remains pending. Show the authorized final dealt card face-up prominently at the Three.js tabletop center to all participants, with readable rank/suit and short smooth reveal/dismissal. Reuse assets/scene/animation; retain accessible text/reduced motion. No new mechanic/card relocation/lifetime/protocol/persistence change.
 
-D002/reset invariants apply mid-animation. Verify all-participant visibility, desktop/narrow readability, text/reduced motion, suspension/remaining-time resume, deadline-edge clearing, duplicates/expiry/reconnect/reset privacy; captures/human visual acceptance required. Planning is not implementation permission.
+D002/reset invariants apply mid-animation. Verify all-participant visibility, desktop/narrow readability, text/reduced motion, suspension/remaining-time resume, deadline-edge clearing, duplicates/expiry/reconnect/reset privacy; captures/human visual acceptance required. The authorized bounded implementation is delivered; stop before final R4/R7 pending human review/continuation.
 
 ## Mandatory invariants
 

@@ -1,0 +1,35 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-reveal.spec.ts
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-reveal.spec.ts:5:1 › real final deal presents one readable central face to both seats, without extending its disclosure (14.4s)
+
+
+  1) tests\browser\table-reveal.spec.ts:5:1 › real final deal presents one readable central face to both seats, without extending its disclosure 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('table-reveal-card')
+    Expected: "7 of spades"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByTestId('table-reveal-card') with timeout 5000ms
+      - waiting for getByTestId('table-reveal-card')
+
+
+      17 |       const label = (await text.innerText()).match(/^Final card: (.+)\. Remember/)![1]!;
+      18 |       const face = page.getByTestId('table-reveal-card');
+    > 19 |       await expect(face).toHaveText(label);
+         |                          ^
+      20 |       await expect(face).toHaveAttribute('aria-hidden', 'true');
+      21 |       await expect(face.locator('img')).toBeVisible();
+      22 |       for (const viewport of [
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-reveal.spec.ts:19:26
+
+    Error Context: test-results\table-reveal-real-final-de-02f16-ut-extending-its-disclosure\error-context.md
+
+  1 failed
+    tests\browser\table-reveal.spec.ts:5:1 › real final deal presents one readable central face to both seats, without extending its disclosure 

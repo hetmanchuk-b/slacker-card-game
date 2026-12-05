@@ -1,0 +1,126 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-.*.spec.ts tests/browser/dealing.spec.ts
+
+Running 90 tests using 1 worker
+
+  ok  1 tests\browser\dealing.spec.ts:5:1 › a lost draw acknowledgment clears disclosures and resync never replays the attempt (5.5s)
+  ok  2 tests\browser\dealing.spec.ts:53:3 › 2 independent browser seats manually deal with private cards, observed actors and bounded D002 reveals (22.6s)
+  ok  3 tests\browser\dealing.spec.ts:53:3 › 4 independent browser seats manually deal with private cards, observed actors and bounded D002 reveals (31.9s)
+  ok  4 tests\browser\dealing.spec.ts:53:3 › 8 independent browser seats manually deal with private cards, observed actors and bounded D002 reveals (39.0s)
+  ok  5 tests\browser\table-click.spec.ts:29:1 › real raycast deck clicks send one existing draw, including a deliberate wrong-turn attempt (3.5s)
+  ok  6 tests\browser\table-click.spec.ts:69:1 › real own-stump ray click is one deliberate punishable private peek, not a confirmation (27.2s)
+  ok  7 tests\browser\table-click.spec.ts:109:1 › projected legal stump opening and native table-hand Space reuse open/play commands once (4.3s)
+  ok  8 tests\browser\table-click.spec.ts:142:1 › held mesh presses cancel on movement, Escape, competing contacts, publications, resize and graphics loss (5.5s)
+  ok  9 tests\browser\table-click.spec.ts:235:1 › real touch deck taps send once at wide and narrow safe targets; native alternatives remain available (3.5s)
+  ok 10 tests\browser\table-click.spec.ts:293:1 › mixed canvas and native-hand primary contacts cancel the whole cohort before fresh input (4.3s)
+  ok 11 tests\browser\table-click.spec.ts:346:1 › table-hand clicks permit punishable out-of-turn play without optimistic movement (4.2s)
+  ok 12 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440) (5.7s)
+  ok 13 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440) (25.6s)
+  ok 14 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (360) (5.9s)
+  ok 15 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (360) (20.0s)
+  ok 16 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440 hidden) (6.1s)
+  ok 17 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440 hidden) (22.9s)
+03:58:58 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+03:58:58 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 18 tests\browser\table-continuity.spec.ts:35:5 › real draw preserves the committed table across an ordinary state gap with input blocked (1440 resync) (6.5s)
+  ok 19 tests\browser\table-continuity.spec.ts:35:5 › real play preserves the committed table across an ordinary state gap with input blocked (1440 resync) (25.4s)
+  ok 20 tests\browser\table-dealing.spec.ts:28:1 › real committed dealing moves only a back to the observed actor, without locking input or replay on resync (3.9s)
+  ok 21 tests\browser\table-dealing.spec.ts:100:1 › real dealing overlays snap on resize, graphics loss, hidden state and reduced motion; rejected draws never move a card (5.4s)
+  ok 22 tests\browser\table-dealing.spec.ts:212:1 › draws received while already offscreen or graphics-unavailable are not replayed on return or recovery (3.8s)
+  ok 23 tests\browser\table-dealing.spec.ts:259:3 › real 4-seat dealing uses a scaled back at 1280px without changing the local orientation (6.2s)
+  ok 24 tests\browser\table-dealing.spec.ts:259:3 › real 8-seat dealing uses a scaled back at 360px without changing the local orientation (11.8s)
+  ok 25 tests\browser\table-dealing.spec.ts:309:1 › real final deal still explains the last committed hand draw when the deck mesh disappears (12.5s)
+  ok 26 tests\browser\table-discard.spec.ts:51:1 › projected discard is one back-only committed stack cue alongside the fresh played face, never delaying input or replaying (4.5s)
+  ok 27 tests\browser\table-discard.spec.ts:101:1 › projected pickup-empty boundary never becomes discard motion, including automatic pickup chains (9.0s)
+  ok 28 tests\browser\table-discard.spec.ts:131:3 › projected 4-seat discard retains fixed N through exits and a back-only path at 1280px (9.3s)
+  ok 29 tests\browser\table-discard.spec.ts:131:3 › projected 8-seat discard retains fixed N through exits and a back-only path at 360px (17.9s)
+  ok 30 tests\browser\table-discard.spec.ts:207:1 › real HTTPS/PostgreSQL native play reaches a committed discard with immediate input and state-only resync without replay (24.3s)
+  ok 31 tests\browser\table-discard.spec.ts:317:1 › projected final discard survives match completion only as a fresh cue and clears on reduced motion and graphics recovery (4.5s)
+  ok 32 tests\browser\table-drag.spec.ts:22:1 › real mesh deck drag previews only a back, leaves ownership unchanged and draws once on release (4.3s)
+  ok 33 tests\browser\table-drag.spec.ts:139:1 › table hand preview uses only the authorized face and disappears on every publication, Escape and invalid drop (5.3s)
+  ok 34 tests\browser\table-face-art.spec.ts:17:1 › all 36 authorized hand faces render the accepted Variant A artwork without face asset requests (7.6s)
+  ok 35 tests\browser\table-face-art.spec.ts:103:3 › face asset failure preserves fallback or releases stale decoding without GPU resurrection (4.2s)
+  ok 36 tests\browser\table-face-art.spec.ts:103:3 › face asset late preserves fallback or releases stale decoding without GPU resurrection (4.5s)
+  ok 37 tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (wide) (22.7s)
+  ok 38 tests\browser\table-feedback.spec.ts:10:3 › real pending play never paints unfocused native source masks over the scene (narrow) (19.0s)
+  ok 39 tests\browser\table-hand.spec.ts:9:1 › overlapping fan pointer targets agree with the frontmost projected card and send its exact opaque handle (4.3s)
+  ok 40 tests\browser\table-hand.spec.ts:66:1 › all 36 full-size hand sources remain reachable on narrow touch layout without scroll or focus commands (5.7s)
+  ok 41 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 360x800 (7.4s)
+  ok 42 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 800x360 (8.9s)
+  ok 43 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 360x320 (8.2s)
+  ok 44 tests\browser\table-hand.spec.ts:131:3 › sequential keyboard traversal reveals all 36 hand sources without moves at 320x640 (8.3s)
+  ok 45 tests\browser\table-hand.spec.ts:213:1 › same-count state-only hand replacement and reorder repaint current faces, cancel held input and release obsolete textures without idle redraws (5.1s)
+  ok 46 tests\browser\table-hand.spec.ts:306:1 › projected hand keyboard input waits for the current painted baseline, including same-head updates (4.3s)
+  ok 47 tests\browser\table-pickup.spec.ts:34:1 › projected manual bottom pickup commits ownership before motion, with only the recipient face and no replay (4.5s)
+  ok 48 tests\browser\table-pickup.spec.ts:84:1 › projected play and two automatic pickups share one atomic lifetime across the empty-table round boundary (9.0s)
+  ok 49 tests\browser\table-pickup.spec.ts:119:1 › new pickup supersedes the old group; reduced motion cancels and never replays skipped travel (9.3s)
+  ok 50 tests\browser\table-pickup.spec.ts:166:3 › projected 4-seat pickup uses the old bottom position and scales its face at 1280px (9.9s)
+  ok 51 tests\browser\table-pickup.spec.ts:166:3 › projected 8-seat pickup uses the old bottom position and scales its face at 360px (15.5s)
+  ok 52 tests\browser\table-pickup.spec.ts:230:1 › real HTTPS/PostgreSQL bottom pickup uses one native command, immediate receipts and state-only resync without replay (23.8s)
+  ok 53 tests\browser\table-play.spec.ts:56:1 › projected legal play explains the fresh public face once without moving ownership optimistically or delaying receipts (4.2s)
+  ok 54 tests\browser\table-play.spec.ts:108:1 › explicit technical-refusal fixture settles only the attempted own slot, never a public or opponent face (4.3s)
+  ok 55 tests\browser\table-play.spec.ts:156:1 › local rejection faces cancel on preference, resize, graphics failure and epoch reset, without replaying skipped attempts (5.2s)
+  ok 56 tests\browser\table-play.spec.ts:219:1 › projected play faces survive an atomic discard only as fresh feedback, then cancel on epoch reset and procedure suspension (6.3s)
+Public play pose probe: {"playState":"paused","currentTime":219,"keyframes":[{"transform":"translate(-50%, -50%)","offset":null},{"transform":"translate(calc(-50% + 15.75px), calc(-50% - 665.524px)) matrix(0.999608, 0.02324, -0.0337261, 0.999608, 0, 0)","offset":null}],"transform":"matrix(0.999608, 0.0232391, -0.0337248, 0.999608, -29.2506, -717.787)","table":"Ace of hearts — bottom6 of hearts — top","observations":"Seat 1 played 6 of hearts."}
+  ok 57 tests\browser\table-play.spec.ts:280:3 › projected 4-seat play face stays within its scaled card at 1280px (8.3s)
+Public play pose probe: {"playState":"paused","currentTime":219,"keyframes":[{"transform":"translate(-50%, -50%)","offset":null},{"transform":"translate(calc(-50% + 8.66095px), calc(-50% - 200.047px)) matrix(0.999608, 0.02324, -0.0337261, 0.999608, 0, 0)","offset":null}],"transform":"matrix(0.999608, 0.0232391, -0.0337248, 0.999608, -30.3394, -245.359)","table":"Ace of hearts — bottom6 of hearts — top","observations":"Seat 1 played 6 of hearts."}
+  ok 58 tests\browser\table-play.spec.ts:280:3 › projected 8-seat play face stays within its scaled card at 360px (15.7s)
+  ok 59 tests\browser\table-play.spec.ts:367:1 › real HTTPS/PostgreSQL play animates its authorized public face once, with native input and receipt independent of motion (24.1s)
+  ok 60 tests\browser\table-presentation.spec.ts:8:1 › real two-seat table is idle, locally oriented and clears on disconnect (3.3s)
+  ok 61 tests\browser\table-presentation.spec.ts:71:3 › 3-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (7.1s)
+  ok 62 tests\browser\table-presentation.spec.ts:71:3 › 4-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (9.2s)
+  ok 63 tests\browser\table-presentation.spec.ts:71:3 › 5-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (13.4s)
+  ok 64 tests\browser\table-presentation.spec.ts:71:3 › 6-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (15.6s)
+  ok 65 tests\browser\table-presentation.spec.ts:71:3 › 7-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (17.8s)
+  ok 66 tests\browser\table-presentation.spec.ts:71:3 › 8-seat real bootstrap / projected scenario: readable private tray, ordered public table, resize and context recovery (20.6s)
+  ok 67 tests\browser\table-presentation.spec.ts:178:1 › large private hands remain reachable and state-only resets rebuild without commands (6.3s)
+04:07:15 [vite] (client) [console.error] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.
+  ok 68 tests\browser\table-presentation.spec.ts:212:1 › WebGL initialization failure leaves real HTML drawing operational (3.0s)
+  ok 69 tests\browser\table-public.spec.ts:9:1 › large-hand focus scrolling and panels preserve the public pile without commands (6.2s)
+  ok 70 tests\browser\table-public.spec.ts:51:3 › 2-seat public faces stay hand-readable and their label identifies the pile, not local stumps (7.6s)
+04:07:43 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+04:07:43 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok 71 tests\browser\table-public.spec.ts:51:3 › 4-seat public faces stay hand-readable and their label identifies the pile, not local stumps (13.8s)
+  ok 72 tests\browser\table-public.spec.ts:51:3 › 8-seat public faces stay hand-readable and their label identifies the pile, not local stumps (33.3s)
+  ok 73 tests\browser\table-resources.spec.ts:5:1 › partial graphics initialization releases renderer listeners and leaves HTML usable (2.9s)
+  ok 74 tests\browser\table-reveal.spec.ts:38:3 › real 2-seat final deal presents one readable central face to every seat without extending disclosure (10.9s)
+  ok 75 tests\browser\table-reveal.spec.ts:38:3 › real 4-seat final deal presents one readable central face to every seat without extending disclosure (14.6s)
+  ok 76 tests\browser\table-reveal.spec.ts:38:3 › real 8-seat final deal presents one readable central face to every seat without extending disclosure (26.4s)
+  ok 77 tests\browser\table-reveal.spec.ts:111:1 › projected reveal duplicates, epoch resets, suspension and expiry cancel faces even during dismissal (6.3s)
+  ok 78 tests\browser\table-reveal.spec.ts:176:1 › projected reveal stays static with reduced motion or missing animation API, and art failure retains text (4.6s)
+  ok 79 tests\browser\table-reveal.spec.ts:226:1 › projected reveal survives non-layout resize and hidden return but clears on graphics loss and expired resync (5.9s)
+  ok 80 tests\browser\table-stump.spec.ts:29:1 › projected off-turn legal opening uses the chosen old own slot, only owner face and immediate committed hand without replay (4.6s)
+  ok 81 tests\browser\table-stump.spec.ts:90:1 › opening travel cancels on newer actions, resize, epoch, reduced motion and graphics failure without recovery replay (9.8s)
+  ok 82 tests\browser\table-stump.spec.ts:146:3 › projected 4-seat opening retains the old slot and readable owner face at 1280px (9.3s)
+  ok 83 tests\browser\table-stump.spec.ts:146:3 › projected 8-seat opening retains the old slot and readable owner face at 360px (16.1s)
+  ok 84 tests\browser\table-stump.spec.ts:209:1 › real HTTPS/PostgreSQL illegal stump peek remains a dismissible private notice, never opening motion or replay (24.9s)
+  ok 85 tests\browser\table-transfer.spec.ts:59:1 › projected completed donations animate only to donor and recipient after reservations commit, with immediate ownership and no replay (10.7s)
+  ok 86 tests\browser\table-transfer.spec.ts:104:1 › reduced motion and already-unavailable graphics skip completed transfers without revealing them on recovery (9.8s)
+  ok 87 tests\browser\table-transfer.spec.ts:146:3 › projected 4-seat transfer scales the authorized face at 1280px and cancels on resize (10.5s)
+  ok 88 tests\browser\table-transfer.spec.ts:146:3 › projected 8-seat transfer scales the authorized face at 360px and cancels on resize (16.3s)
+  ok 89 tests\browser\table-transfer.spec.ts:200:1 › real HTTPS/PostgreSQL reservations stay private and still until grouped completion, then disconnect/resync removes faces without replay (38.0s)
+Wood framebuffer patches: {
+  upper: {
+    red: 160.45787545787545,
+    green: 104.9032967032967,
+    blue: 61.26739926739927,
+    spread: 8
+  },
+  lower: {
+    red: 132.96043956043957,
+    green: 87.45128205128205,
+    blue: 51.48717948717949,
+    spread: 8
+  }
+}
+  ok 90 tests\browser\table-wood.spec.ts:9:1 › wood has restrained upper-left warmth without tinting faces or changing on reset (10.4s)
+
+  90 passed (17.2m)

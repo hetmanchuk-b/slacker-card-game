@@ -55,6 +55,9 @@ for (const count of [2, 4, 8]) {
     origin,
     wall,
   }) => {
+    // Real bootstrap + 36 draws + the real host's 10s reveal expiry need
+    // the same bounded whole-test budget as the graphical multi-seat suite.
+    test.setTimeout(120000);
     const { contexts, pages } = await setup(browser, origin, wall, count);
     try {
       await pages[0]!.setViewportSize({ width: 360, height: 800 });
@@ -145,7 +148,15 @@ for (const count of [2, 4, 8]) {
       await pages[0]!.reload();
       await pages[0]!.getByRole('button', { name: 'Restore my seat', exact: true }).click();
       await pages[0]!.getByRole('button', { name: 'Connect game', exact: true }).click();
-      await expect(pages[0]!.getByTestId('game-phase')).toBeVisible();
+      // The accepted shell keeps raw phase metadata hidden in every mode.
+      // Verify the exact restored phase AND its visible player-facing HUD state.
+      await expect(pages[0]!.getByTestId('game-phase')).toHaveText(
+        count === 4 ? 'pre-game-penalties' : 'between-rounds',
+      );
+      await expect(pages[0]!.locator('.game-hud')).toBeVisible();
+      await expect(pages[0]!.locator('.game-hud')).toContainText(
+        count === 4 ? 'Procedure active' : 'Next lead: Seat',
+      );
       await expect(pages[0]!.getByTestId('final-reveal')).toHaveCount(0);
       await expect(pages[0]!.getByTestId('draw-actor')).toBeEmpty();
     } finally {

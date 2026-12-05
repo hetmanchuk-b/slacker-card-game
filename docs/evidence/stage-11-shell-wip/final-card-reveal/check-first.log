@@ -1,0 +1,21 @@
+npm notice run penky@0.1.0 check
+npm notice run npm run format:check && npm run lint && npm run typecheck && npm test && npm run build
+npm warn Unknown env config "global-ignore-file". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> penky@0.1.0 format:check
+> prettier --check "src/**/*.{ts,tsx,css,html}" "tests/**/*.ts" "*.ts" "*.json" "*.mjs" "*.yml" ".github/**/*.yml"
+
+Checking formatting...
+All matched files use Prettier code style!
+npm warn Unknown env config "global-ignore-file". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> penky@0.1.0 lint
+> eslint src tests *.ts
+
+npm warn Unknown env config "global-ignore-file". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> penky@0.1.0 typecheck
+> tsc --noEmit && tsc -p tsconfig.client.json
+
+tests/browser/table-reveal.spec.ts(130,66): error TS2339: Property 'getKeyframes' does not exist on type 'AnimationEffect'.
+tests/browser/table-reveal.spec.ts(246,66): error TS2339: Property 'getKeyframes' does not exist on type 'AnimationEffect'.

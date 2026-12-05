@@ -305,7 +305,8 @@ textarea:user-invalid {
   pointer-events: none;
   z-index: 2;
 }
-.table-motion-card {
+.table-motion-card,
+.table-reveal-card {
   position: absolute;
   inline-size: 36px;
   block-size: 50px;
@@ -314,6 +315,7 @@ textarea:user-invalid {
   outline: 1px solid #243b53;
   pointer-events: none;
 }
+.table-reveal-card,
 .table-play-card,
 .table-pickup-card[data-face='front'],
 .table-open-card[data-face='front'],
@@ -329,6 +331,11 @@ textarea:user-invalid {
     serif;
   text-align: center;
 }
+.table-reveal-card {
+  box-shadow: 3px 6px 12px #1b120b55;
+}
+.table-reveal-card[data-suit='hearts'],
+.table-reveal-card[data-suit='diamonds'],
 .table-play-card[data-suit='hearts'],
 .table-play-card[data-suit='diamonds'],
 .table-transfer-card[data-suit='hearts'],

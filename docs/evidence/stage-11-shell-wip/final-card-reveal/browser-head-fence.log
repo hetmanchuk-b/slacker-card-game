@@ -1,0 +1,28 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-play.spec.ts tests/browser/table-reveal.spec.ts tests/browser/table-dealing.spec.ts
+
+Running 19 tests using 1 worker
+
+  ok  1 tests\browser\table-dealing.spec.ts:28:1 › real committed dealing moves only a back to the observed actor, without locking input or replay on resync (4.2s)
+  ok  2 tests\browser\table-dealing.spec.ts:100:1 › real dealing overlays snap on resize, graphics loss, hidden state and reduced motion; rejected draws never move a card (6.6s)
+  ok  3 tests\browser\table-dealing.spec.ts:212:1 › draws received while already offscreen or graphics-unavailable are not replayed on return or recovery (4.0s)
+  ok  4 tests\browser\table-dealing.spec.ts:259:3 › real 4-seat dealing uses a scaled back at 1280px without changing the local orientation (6.8s)
+  ok  5 tests\browser\table-dealing.spec.ts:259:3 › real 8-seat dealing uses a scaled back at 360px without changing the local orientation (12.0s)
+  ok  6 tests\browser\table-dealing.spec.ts:309:1 › real final deal still explains the last committed hand draw when the deck mesh disappears (10.9s)
+  ok  7 tests\browser\table-play.spec.ts:56:1 › projected legal play explains the fresh public face once without moving ownership optimistically or delaying receipts (5.1s)
+  ok  8 tests\browser\table-play.spec.ts:108:1 › explicit technical-refusal fixture settles only the attempted own slot, never a public or opponent face (4.7s)
+  ok  9 tests\browser\table-play.spec.ts:156:1 › local rejection faces cancel on preference, resize, graphics failure and epoch reset, without replaying skipped attempts (5.5s)
+  ok 10 tests\browser\table-play.spec.ts:219:1 › projected play faces survive an atomic discard only as fresh feedback, then cancel on epoch reset and procedure suspension (7.9s)
+Public play pose probe: {"playState":"paused","currentTime":219,"keyframes":[{"transform":"translate(-50%, -50%)","offset":null},{"transform":"translate(calc(-50% + 15.75px), calc(-50% - 665.524px)) matrix(0.999608, 0.02324, -0.0337261, 0.999608, 0, 0)","offset":null}],"transform":"matrix(0.999608, 0.0232391, -0.0337248, 0.999608, -29.2506, -717.787)","table":"Ace of hearts — bottom6 of hearts — top","observations":"Seat 1 played 6 of hearts."}
+  ok 11 tests\browser\table-play.spec.ts:280:3 › projected 4-seat play face stays within its scaled card at 1280px (10.6s)
+Public play pose probe: {"playState":"paused","currentTime":219,"keyframes":[{"transform":"translate(-50%, -50%)","offset":null},{"transform":"translate(calc(-50% + 8.66095px), calc(-50% - 200.047px)) matrix(0.999608, 0.02324, -0.0337261, 0.999608, 0, 0)","offset":null}],"transform":"matrix(0.999608, 0.0232391, -0.0337248, 0.999608, -30.3394, -245.359)","table":"Ace of hearts — bottom6 of hearts — top","observations":"Seat 1 played 6 of hearts."}
+  ok 12 tests\browser\table-play.spec.ts:280:3 › projected 8-seat play face stays within its scaled card at 360px (16.1s)
+  ok 13 tests\browser\table-play.spec.ts:367:1 › real HTTPS/PostgreSQL play animates its authorized public face once, with native input and receipt independent of motion (25.0s)
+  ok 14 tests\browser\table-reveal.spec.ts:38:3 › real 2-seat final deal presents one readable central face to every seat without extending disclosure (11.1s)
+  ok 15 tests\browser\table-reveal.spec.ts:38:3 › real 4-seat final deal presents one readable central face to every seat without extending disclosure (14.7s)
+  ok 16 tests\browser\table-reveal.spec.ts:38:3 › real 8-seat final deal presents one readable central face to every seat without extending disclosure (27.2s)
+  ok 17 tests\browser\table-reveal.spec.ts:111:1 › projected reveal duplicates, epoch resets, suspension and expiry cancel faces even during dismissal (6.4s)
+  ok 18 tests\browser\table-reveal.spec.ts:176:1 › projected reveal stays static with reduced motion or missing animation API, and art failure retains text (4.7s)
+  ok 19 tests\browser\table-reveal.spec.ts:226:1 › projected reveal survives non-layout resize and hidden return but clears on graphics loss and expired resync (6.3s)
+
+  19 passed (3.2m)

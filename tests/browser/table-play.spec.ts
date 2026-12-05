@@ -314,11 +314,28 @@ for (const [count, width, height] of [
           (el) => el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth,
         ),
       ).toBe(true);
-      await overlay.evaluate(async (el) => {
+      const poseProbe = await overlay.evaluate(async (el) => {
         const animation = el.getAnimations()[0]!;
         await animation.ready;
         animation.currentTime = 219;
+        return {
+          playState: animation.playState,
+          currentTime: animation.currentTime,
+          keyframes: (animation.effect as KeyframeEffect)
+            .getKeyframes()
+            .map(({ transform, offset }) => ({ transform, offset })),
+          transform: getComputedStyle(el).transform,
+        };
       });
+      // Numeric pose evidence survives whole-test teardown if this gate stalls.
+      console.log(
+        'Public play pose probe:',
+        JSON.stringify({
+          ...poseProbe,
+          table: await page.getByTestId('public-table').innerText(),
+          observations: await page.getByTestId('play-observations').innerText(),
+        }),
+      );
       await expect
         .poll(
           () =>

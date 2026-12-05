@@ -1,0 +1,35 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-reveal.spec.ts -g non-layout resize
+
+Running 1 test using 1 worker
+
+  x  1 tests\browser\table-reveal.spec.ts:214:1 › projected reveal survives non-layout resize and hidden return but clears on graphics loss and expired resync (10.0s)
+
+
+  1) tests\browser\table-reveal.spec.ts:214:1 › projected reveal survives non-layout resize and hidden return but clears on graphics loss and expired resync 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('table-reveal-card')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('table-reveal-card') with timeout 5000ms
+      - waiting for getByTestId('table-reveal-card')
+
+
+      225 |     await expect(face).toBeVisible();
+      226 |     await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+    > 227 |     await expect(face).toBeVisible();
+          |                        ^
+      228 |     await page.evaluate(() => {
+      229 |       Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+      230 |       document.dispatchEvent(new Event('visibilitychange'));
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-reveal.spec.ts:227:24
+
+    Error Context: test-results\table-reveal-projected-rev-a1987-ics-loss-and-expired-resync\error-context.md
+
+  1 failed
+    tests\browser\table-reveal.spec.ts:214:1 › projected reveal survives non-layout resize and hidden return but clears on graphics loss and expired resync 

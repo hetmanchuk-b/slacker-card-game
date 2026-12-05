@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { useTableClick } from './use-table-click.ts';
 import type { TableHit, HandTarget } from './table-scene.ts';
-import type { GameSnapshot } from './game-stream.ts';
+import type { GameSnapshot, Reveal } from './game-stream.ts';
 import { createTableScene } from './table-scene.ts';
 import type { TableSeat } from './table-scene.ts';
 import { cardLabel } from './DealingView.tsx';
@@ -14,6 +14,7 @@ import type { TableMotion, TableMove, PickupMove } from './table-motion.ts';
 export function TablePresentation({
   view,
   updating,
+  reveal,
   seatId,
   motion,
   drawEnabled,
@@ -31,6 +32,7 @@ export function TablePresentation({
 }: Readonly<{
   view: GameSnapshot | null;
   updating: boolean;
+  reveal: Reveal | null;
   seatId: string;
   motion: TableMotion;
   drawEnabled: boolean;
@@ -49,9 +51,11 @@ export function TablePresentation({
   const canvas = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const effects = useRef<HTMLDivElement>(null);
+  const revealEffects = useRef<HTMLDivElement>(null);
   const latest = useRef({
     view,
     updating,
+    reveal,
     seatId,
     drawEnabled,
     moveEnabled,
@@ -94,6 +98,112 @@ export function TablePresentation({
     let animations: Animation[] = [];
     let motionKey: string | null = null;
     const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    let revealCard: HTMLDivElement | null = null;
+    let revealKey: string | null = null;
+    let revealDeadline = 0;
+    let revealAnimation: Animation | null = null;
+    let revealRemoval: ReturnType<typeof setTimeout> | null = null;
+    const clearReveal = () => {
+      if (revealRemoval !== null) clearTimeout(revealRemoval);
+      revealRemoval = null;
+      revealAnimation?.cancel();
+      revealAnimation = null;
+      const image = revealCard?.querySelector('img');
+      if (image) {
+        image.onload = image.onerror = null;
+        image.removeAttribute('src');
+      }
+      revealCard?.replaceChildren();
+      revealCard?.remove();
+      revealCard = null;
+      revealKey = null;
+      revealDeadline = 0;
+    };
+    const syncReveal = () => {
+      const { reveal, view, updating } = latest.current;
+      const remaining = reveal ? reveal.expiresAt - performance.now() : 0;
+      if (
+        !reveal ||
+        !view ||
+        updating ||
+        view.paused ||
+        view.hasProcedure ||
+        remaining <= 0 ||
+        !current ||
+        failed ||
+        !visible ||
+        document.hidden
+      ) {
+        clearReveal();
+        return;
+      }
+      const key = JSON.stringify([view.head.gameId, view.head.branchId, reveal.card.id]);
+      if (revealKey === key && revealDeadline === reveal.expiresAt) return;
+      const move = motion.current;
+      const entering =
+        revealKey !== key &&
+        move?.type === 'draw' &&
+        move.head.gameId === view.head.gameId &&
+        move.head.branchId === view.head.branchId &&
+        move.head.version === view.head.version;
+      clearReveal();
+      revealKey = key;
+      revealDeadline = reveal.expiresAt;
+      const layer = revealEffects.current!;
+      const field = container.getBoundingClientRect();
+      const box = layer.getBoundingClientRect();
+      const point = current.tableAnchor();
+      const width = Math.min(180, Math.max(134, field.width * 0.4), field.height * 0.32);
+      const card = document.createElement('div');
+      card.className = 'table-reveal-card';
+      card.dataset.testid = 'table-reveal-card';
+      card.setAttribute('aria-hidden', 'true');
+      card.textContent = cardLabel(reveal.card);
+      card.dataset.suit = reveal.card.face.suit;
+      card.style.left = `${field.left - box.left + point.x}px`;
+      card.style.top = `${field.top - box.top + point.y}px`;
+      card.style.width = `${width}px`;
+      card.style.height = `${width * 1.4}px`;
+      card.style.fontSize = `${width * 0.2}px`;
+      card.style.transform = 'translate(-50%, -50%)';
+      const source = cardFaceArt(reveal.card);
+      if (source) {
+        const image = new Image();
+        image.className = 'card-face-art';
+        image.alt = '';
+        image.onload = () => {
+          image.style.opacity = '1';
+        };
+        image.onerror = () => {
+          image.style.opacity = '0';
+        };
+        image.src = source;
+        card.append(image);
+      }
+      revealCard = card;
+      layer.append(card);
+      // The existing absolute disclosure cutoff owns removal, never animation finish.
+      revealRemoval = setTimeout(clearReveal, remaining);
+      if (!motionPreference.matches && typeof card.animate === 'function') {
+        const enter = entering ? Math.min(220, remaining / 3) : 0;
+        const exit = Math.min(160, remaining / 3);
+        revealAnimation = card.animate(
+          [
+            {
+              opacity: entering ? 0 : 1,
+              transform: entering
+                ? 'translate(-50%, calc(-50% + 10px)) scale(0.94)'
+                : 'translate(-50%, -50%)',
+              offset: 0,
+            },
+            { opacity: 1, transform: 'translate(-50%, -50%)', offset: enter / remaining },
+            { opacity: 1, transform: 'translate(-50%, -50%)', offset: 1 - exit / remaining },
+            { opacity: 0, transform: 'translate(-50%, -50%) scale(0.96)', offset: 1 },
+          ],
+          { duration: remaining, easing: 'ease-out', fill: 'both' },
+        );
+      }
+    };
     const stopMotion = () => {
       for (const animation of animations) {
         animation.onfinish = null;
@@ -105,6 +215,7 @@ export function TablePresentation({
       effects.current?.replaceChildren();
     };
     const cancelMotion = () => {
+      clearReveal();
       // A retiring table can become nonvisible during an action/state gap.
       // Consume its current overlay, not the next baseline's pending draw.
       const move = motion.current;
@@ -246,7 +357,18 @@ export function TablePresentation({
     };
     const animateMove = () => {
       const move = motion.current;
-      if (!move || motionKey === move.key) return;
+      const head = latest.current.view?.head;
+      // A queued paint may run after receipt processing but before React commits
+      // that receipt's view. Never consume a fresh move against the retiring scene.
+      if (
+        !move ||
+        motionKey === move.key ||
+        !head ||
+        move.head.gameId !== head.gameId ||
+        move.head.branchId !== head.branchId ||
+        move.head.version !== head.version
+      )
+        return;
       stopMotion();
       motionKey = move.key;
       if (!motionPreference.matches) {
@@ -315,6 +437,18 @@ export function TablePresentation({
     };
     const draw = () => {
       if (!active) return;
+      // Disclosure changes are independent of the retained static table reference.
+      // Clear synchronously before any coalesced graphics work or reset paint.
+      const reveal = latest.current.reveal;
+      if (
+        !reveal ||
+        reveal.expiresAt <= performance.now() ||
+        latest.current.updating ||
+        !latest.current.view ||
+        latest.current.view.paused ||
+        latest.current.view.hasProcedure
+      )
+        clearReveal();
       if (latest.current.updating) stopMotion();
       if (!latest.current.view) {
         // No safe committed display is available (reset or nonordinary source).
@@ -368,6 +502,7 @@ export function TablePresentation({
           setStatus('Table ready');
           if (!latest.current.updating) {
             motion.setAvailable(latest.current.view, true);
+            syncReveal();
             animateMove();
           }
         } catch {
@@ -400,6 +535,7 @@ export function TablePresentation({
       current.scrollHand(delta, index);
       setHandTargets(current.handTargets());
       setSeats(current.render());
+      syncReveal();
     };
     recoveryRef.current = () => {
       setStatus('Preparing table');
@@ -438,10 +574,14 @@ export function TablePresentation({
       if (document.hidden) cancelMotion();
       else draw();
     };
+    const layoutChanged = () => {
+      cancelMotion();
+      draw();
+    };
     element.addEventListener('webglcontextlost', lost);
     document.addEventListener('visibilitychange', hidden);
-    window.addEventListener('resize', cancelMotion);
-    motionPreference.addEventListener('change', cancelMotion);
+    window.addEventListener('resize', layoutChanged);
+    motionPreference.addEventListener('change', layoutChanged);
     observer.observe(container);
     visibility.observe(container);
     refresh.current = draw;
@@ -454,14 +594,15 @@ export function TablePresentation({
       recoveryRef.current = () => {};
       input.cancel();
       stopMotion();
+      clearReveal();
       refresh.current = () => {};
       if (pending !== null) clearTimeout(pending);
       observer.disconnect();
       visibility.disconnect();
       element.removeEventListener('webglcontextlost', lost);
       document.removeEventListener('visibilitychange', hidden);
-      window.removeEventListener('resize', cancelMotion);
-      motionPreference.removeEventListener('change', cancelMotion);
+      window.removeEventListener('resize', layoutChanged);
+      motionPreference.removeEventListener('change', layoutChanged);
       current?.dispose();
       current = null;
     };
@@ -470,6 +611,7 @@ export function TablePresentation({
     latest.current = {
       view,
       updating,
+      reveal,
       seatId,
       drawEnabled,
       moveEnabled,
@@ -477,7 +619,7 @@ export function TablePresentation({
       onUnavailable: latest.current.onUnavailable,
     };
     refresh.current();
-  }, [view, updating, seatId, drawEnabled, moveEnabled, handEnabled, generation]);
+  }, [view, updating, reveal, seatId, drawEnabled, moveEnabled, handEnabled, generation]);
   useLayoutEffect(() => {
     latest.current.onUnavailable = onUnavailable;
   }, [onUnavailable]);
@@ -492,6 +634,7 @@ export function TablePresentation({
       inert={blocked || updating}
     >
       <div ref={effects} className="table-motion-effects" aria-hidden="true" />
+      <div ref={revealEffects} className="table-motion-effects" aria-hidden="true" />
       <h4>At the table</h4>
       <p data-testid="table-render-status">{status}</p>
       {unavailable ? (

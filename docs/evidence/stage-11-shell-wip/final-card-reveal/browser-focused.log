@@ -1,0 +1,25 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-reveal.spec.ts tests/browser/table-dealing.spec.ts
+
+Running 12 tests using 1 worker
+
+  ok  1 tests\browser\table-dealing.spec.ts:28:1 › real committed dealing moves only a back to the observed actor, without locking input or replay on resync (4.1s)
+  ok  2 tests\browser\table-dealing.spec.ts:100:1 › real dealing overlays snap on resize, graphics loss, hidden state and reduced motion; rejected draws never move a card (5.3s)
+  ok  3 tests\browser\table-dealing.spec.ts:212:1 › draws received while already offscreen or graphics-unavailable are not replayed on return or recovery (3.8s)
+  ok  4 tests\browser\table-dealing.spec.ts:259:3 › real 4-seat dealing uses a scaled back at 1280px without changing the local orientation (6.0s)
+  ok  5 tests\browser\table-dealing.spec.ts:259:3 › real 8-seat dealing uses a scaled back at 360px without changing the local orientation (11.1s)
+  ok  6 tests\browser\table-dealing.spec.ts:309:1 › real final deal still explains the last committed hand draw when the deck mesh disappears (9.0s)
+  ok  7 tests\browser\table-reveal.spec.ts:38:3 › real 2-seat final deal presents one readable central face to every seat without extending disclosure (9.9s)
+  ok  8 tests\browser\table-reveal.spec.ts:38:3 › real 4-seat final deal presents one readable central face to every seat without extending disclosure (14.2s)
+03:04:07 [vite] ws proxy error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+03:04:07 [vite] ws proxy socket error:
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:221:20)
+  ok  9 tests\browser\table-reveal.spec.ts:38:3 › real 8-seat final deal presents one readable central face to every seat without extending disclosure (23.0s)
+  ok 10 tests\browser\table-reveal.spec.ts:111:1 › projected reveal duplicates, epoch resets, suspension and expiry cancel faces even during dismissal (6.5s)
+  ok 11 tests\browser\table-reveal.spec.ts:174:1 › projected reveal stays static with reduced motion or missing animation API, and art failure retains text (4.2s)
+  ok 12 tests\browser\table-reveal.spec.ts:221:1 › projected reveal survives non-layout resize and hidden return but clears on graphics loss and expired resync (5.2s)
+
+  12 passed (1.7m)

@@ -1,0 +1,9 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-play.spec.ts -g projected 8-seat play face
+
+Running 1 test using 1 worker
+
+Public play pose probe: {"playState":"paused","currentTime":219,"keyframes":[{"transform":"translate(-50%, -50%)","offset":null},{"transform":"translate(calc(-50% + 8.66095px), calc(-50% - 200.047px)) matrix(0.999608, 0.02324, -0.0337261, 0.999608, 0, 0)","offset":null}],"transform":"matrix(0.999608, 0.0232391, -0.0337248, 0.999608, -30.3394, -245.359)","table":"Ace of hearts — bottom6 of hearts — top","observations":"Seat 1 played 6 of hearts."}
+  ok 1 tests\browser\table-play.spec.ts:280:3 › projected 8-seat play face stays within its scaled card at 360px (16.9s)
+
+  1 passed (18.0s)

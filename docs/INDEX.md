@@ -25,10 +25,10 @@
 
 | Document | Purpose / owner | When to read | Class |
 | --- | --- | --- | --- |
-| [Stage11](stages/stage-11.md) | Existing shell/presentation requirements, MVP priorities, retained visual backlog and approval/exit gates | Stage11 planning or approved increment; not implicit implementation permission | Authoritative planned |
+| [Stage11](stages/stage-11.md) | Accepted/closed MVP shell requirements and retained regression/evidence boundaries | Concrete regression or acceptance provenance; do not reopen completed increments by default | Authoritative; approved MVP closed |
 | [Table presentation](table-presentation.md) | Stage11 approved visual/interaction specification, P1–P6 decisions, cosmetic tuning latitude and drag-preview guarantees | An explicitly authorized Stage11 increment; design approval is not implementation permission | Authoritative approved presentation specification; 11.1 complete |
 | [Stage11a](stages/stage-11a.md) | Preserved post-MVP result/minigame requirements, approved parameters and unresolved gates; not an MVP dependency | Only relevant post-game planning/decision work | Authoritative post-MVP, partially decision-gated |
-| [Stage12](stages/stage-12.md) | Mandatory MVP release/security/deployment/manual acceptance separated from post-MVP hardening | Release planning after dependencies; existing checks do not waive these | Authoritative planned |
+| [Stage12](stages/stage-12.md) | Ordered target/startup/verification/deployment/real-playtest plan and approval gates | Current planning; implementation/deployment require explicit approval | Authoritative planned; execution not authorized |
 | [Completion gates](stages/completion-gates.md) | MVP milestones and concise release checklist; preserved post-MVP obligations | Scope/exit review for a remaining stage | Authoritative cross-stage |
 
 ## Gameplay and decisions

@@ -1,46 +1,37 @@
 # Penky — fresh-session handoff
 
-## Objective and stopping boundary
+## Current status and approval boundary
 
-**R4/R7 technical campaign is reconciled within the approved MVP scope; stop for explicit human whole-shell acceptance. Stage11 remains active. Do not start Stage12 without separate explicit approval.** No new feature, transport optimization, architecture/public-contract/persistence change or reopening of accepted increments is authorized absent concrete regression evidence.
+**Stage11 is human-accepted and formally closed for the approved MVP scope at candidate `847fa53`.** The user explicitly approved whole-shell acceptance and requested closure plus a Stage12 deployment/real multiplayer playtest plan. [D014](docs/open-decisions.md#stage11-whole-shell-acceptance-and-stage12-planning) owns that decision.
 
-Start with [final evidence and human checklist](docs/evidence/stage-11-shell-wip/r4-r7/README.md), [roadmap](IMPLEMENTATION_PLAN.md#ordered-remaining-increments), [Stage11](docs/stages/stage-11.md#acceptance-work-and-mandatory-gates) and [INDEX](docs/INDEX.md). Reuse valid unchanged evidence rather than repeating completed investigations.
+**Stage12 planning only is authorized. No implementation, provisioning, live migrations, deployment or release approval is granted. Do not deploy without explicit approval.** Preserve the accepted MVP; no additional features, architectural changes, speculative optimization or expanded certification. Reopen completed work only for concrete regression evidence.
 
-## Delivered scope
+## Exact next action
 
-No production, shared browser fixture/helper, configuration, dependency or timeout change. The approved5000ms queued-age correction at `9be7d2f` remains untouched;2000ms receipts, caps, privacy, ordering, durability/recovery and live-drain evidence remain intact.
+Present/review the [Stage12 plan](docs/stages/stage-12.md), then obtain operator target/operating decisions and explicit approval of one bounded implementation increment. Needed choices: hosting/access/budget, exact HTTPS origin/domain/certificates, Node24+ and PostgreSQL18 persistent storage, data inventory, runtime/migration/backup permissions, secret locations, backup retention/restore owner, rollout/rollback window and human playtest roster. Do not infer choices or access permission from available credentials.
 
-Only three browser test files changed:
+The plan separates:
 
-- `acceptance.spec.ts`: exact public-player key allowlist includes the approved `name`; every participant ID/name must match its registered-session DOM identity.
-- `play.spec.ts` / `drag.spec.ts`: obsolete hyphenated penalty-text expectations now require the specific approved human-readable reasons.
-- `drag.spec.ts`: touch scrolling asserts actual native Controls-panel scrolling with zero document scroll, using current panel padding outside gesture sources. A separately observed zero hand-count baseline now samples label/count atomically from one attached source after enabled readiness, explicitly requiring a positive baseline; exact decrement/public-card/single-command checks remain. Subtree replacement around resync/resize is a code-supported diagnosis, not an independently observed cause.
+1. Target/operating decisions and approval of minimal production composition at existing seams.
+2. Separately approved startup/asset/configuration/operations preparation, focused verification/review and disposable backup/restore rehearsal.
+3. A candidate deployment approval packet; **wait for explicit deployment approval** before any rollout/live migration.
+4. Approved deployment smoke/restart/recovery checks, real human match→interruption/rejoin→successor with bounded procedure/violation/withdrawal/bot/rollback follow-ups, then explicit release approval.
 
-Owning current-status docs and the shared checklist are reconciled; prior failed/partial evidence remains unchanged. Fresh captures are retained in the final evidence packet with real/projected, default-no-Chat/opt-in-Chat and mid-motion/asset-readiness limits labelled.
+`npm run build` is not a production launcher. Existing `src/dev` is loopback Vite/TLS development composition, excluded from the server build. Transport requires real TLS/exact origins and has no insecure/proxy-trust mode. Reuse `PostgresGameHost`, `PostgresGuestAccess`, `PenkyTransport`, existing static assets and SQL; stop for approval if an essential change would affect architecture/public contracts/persistence/dependencies. Do not expose development fixtures or enable player-facing Chat.
 
-## Actual verification
+## Stage11 acceptance and preserved evidence
 
-- Initial full browser: **221 passed /7 failed**,228 leaves, one worker/no retries. All seven failures were stale name/reason expectations; not a clean full gate.
-- All three affected suites: **15 passed /1 failed**,16 leaves; native full2/4/8-seat matches and privacy/resync passed. The remaining touch case exposed its obsolete document-scroll assumption.
-- Next complete drag suite: **5 passed /1 failed**; panel-scrolling passed; another test sampled0 before observing16→15 cards, creating impossible expected−1. This failed run is retained.
-- Final complete drag suite: **6/6 passed** after atomic baseline correction, no retries.
-- **Composite228 unique browser leaves passed:**212 unchanged-suite passes +10 acceptance/play follow-up passes +6 final drag passes. This is **not one clean228-test run**. No production/helper/configuration change invalidates reuse; focused independent review approved this bounded evidence composition.
-- Standalone real PostgreSQL/HTTPS/Socket.IO: **233 passes /2 optional capacity skips**, no failures/cancellation. Both skips are opt-in extra mixed8 capacity campaigns, not MVP requirements.
-- Fresh final `npm run check`: **591 passes /18 explicit DB skips**, formatting/lint/types and both builds passed. Existing>500KB bundle warning remains. DB skips are not DB verification; the standalone real gate above is separate.
-- Independent read-only gap/test/diff and final result/documentation reviews found no remaining technical issues; the reviewer ran no tests. A premature publication-status statement was removed before publication. Evidence qualifications, including the zero-baseline diagnosis limit, are incorporated. Final documentation/result review and publication accompany this checkpoint.
+[Final R4/R7 packet](docs/evidence/stage-11-shell-wip/r4-r7/README.md) retains the technical campaign, failures, captures, review and subsequent human decision. Reuse it; do not rerun completed gates for this documentation-only closure.
 
-No unresolved confirmed production MVP blocker was found. Do not infer global latency/capacity certification, universal fixes for past intermittent failures, human usability approval or Stage11 exit.
+- Repository:591 passes/18 explicit DB skips, format/lint/types and builds passed.
+- Standalone real PostgreSQL/HTTPS/Socket.IO:233 passes/2 optional capacity skips.
+- Browser:228 unique leaves in a reviewed composite (212 unchanged suites +10 acceptance/play follow-up +6 final drag), **not one clean228-test run**. Initial221/7, affected15/1 and intermediate drag5/1 failures remain retained; final drag6/6 passed.
+- No unresolved confirmed production MVP blocker. The5000ms queued-age default,2000ms receipts/caps and all privacy/order/durability/recovery guarantees remain unchanged.
 
-## Remaining blockers and exact next action
+The user's overall approval closes the prior pending whole-shell/R2 keyboard/large-hand setup requests as Stage11 acceptance blockers. It does **not** fabricate separately reported per-row human sessions; the earlier interactive35/36-card setup and environment details were not supplied as new evidence. Physical devices/LAN, native touch/virtual-keyboard/AT/other-engine certification, fleet/capacity work, replacement art, Stage11a/revision1.4 minigame/results remain deferred—not passed. Existing scoped face/flicker/auth/penalty/public-placement/wood/reveal approvals remain intact. Deployed real multiplayer release acceptance is still pending Stage12.
 
-Obtain the human whole-shell decision using the [pending checklist](docs/evidence/stage-11-shell-wip/r4-r7/README.md#human-whole-shell-acceptance-checklist--pending): room/start, ordinary play/coherence, sequential keyboard/exact activation, large-hand/narrow access, procedures/privacy, recovery/HTML fallback and results/successor reachability. Record candidate commit, environment, real-game versus fixture setup and pass/fail/unavailable.
+## This increment and verification
 
-The R2 desktop keyboard observations and human35/36-card setup remain open. Existing automated projector fixtures are not an interactive launcher. If real play/existing approved tooling cannot supply that human setup, record unavailable and agree it before implementation; do not invent a debug endpoint or silently waive the row.
+Documentation only: acceptance/closure and the remaining Stage12 plan. No code/configuration/dependency/test change, runtime/DB/browser operation, provisioning or deployment. Existing behavioral/integration results above are reused, not fresh executions. Local checks:222 Markdown targets exist (anchors not validated), `git diff --check` and targeted Prettier checks passed; code/tests/configuration/dependencies are unchanged. Focused independent read-only review approved this scope with one wording finding: the technical campaign's earlier Stage12 exclusion needed explicit historical/execution wording. That sentence now distinguishes historical execution limits from newly authorized planning. Reviewer ran no tests. Final agent report/live Git own actual commit/push status. [Roadmap](IMPLEMENTATION_PLAN.md), [Stage11](docs/stages/stage-11.md), [shared gates](docs/stages/completion-gates.md) and [INDEX](docs/INDEX.md) route current status/contracts.
 
-Preserve bounded human approvals for corrected auth, penalty presentation, public placement, existing wood, final reveal and face/flicker. Whole-shell approval is distinct. Physical devices/private-LAN HTTPS, native touch/virtual-keyboard/AT/other-engine certification, additional capacity work, replacement art, Stage11a and release/deployment remain deferred or separately gated—not passed. No task app is left running; any next human launcher session needs safe agreed test setup.
-
-## Environment and publication
-
-Node26.13.1; task-owned disposable PostgreSQL18.7 `penky-r4-claims-test` / `penky_r4_claims_test`, loopback55440, retained volume `penky-r4-claims-test-data`. Identity/binding and zero other clients confirmed before serial mutating runners. All runners settled; final SQL again showed zero other clients. Container stopped, volume retained. No unrelated database/account/match was started/deleted/reset. Reconfirm [DB safety](docs/postgres.md) before another mutating runner.
-
-This checkpoint accompanies publication. Verify the actual commit/push status from live Git and the final agent report; this document alone is not proof of publication. The configured upstream is `origin/main`; no force push. The exact next action is the human checklist/decision, not another technical increment or Stage12.
+No task app or DB is left running from prior work. The previous task-owned disposable PostgreSQL18.7 `penky-r4-claims-test` / `penky_r4_claims_test`, loopback55440, retained volume `penky-r4-claims-test-data` was stopped after zero-other-client verification. This increment did not start it. Reconfirm [DB safety](docs/postgres.md) before any future mutating runner; never run destructive tests on intended live/shared storage.

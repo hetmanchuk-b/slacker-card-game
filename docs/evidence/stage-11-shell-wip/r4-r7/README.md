@@ -1,6 +1,6 @@
 # R4/R7 — final MVP technical campaign and human boundary
 
-**R4/R7 technical campaign complete within the approved MVP scope; human whole-shell acceptance remains open.** The user authorized the remaining R4/R7 acceptance work after the localized queued-age correction at `9be7d2f`. No Stage12, new feature, transport optimization or reopening of accepted presentation increments is authorized.
+**Stage11/R4/R7 closed for the approved MVP scope.** Following publication of `847fa53`, the user explicitly approved human whole-shell acceptance and requested formal closure; [D014](../../../open-decisions.md#stage11-whole-shell-acceptance-and-stage12-planning) records that decision. The technical evidence below is retained unchanged. The user authorized the remaining R4/R7 acceptance work after the localized queued-age correction at `9be7d2f`. That technical campaign authorized no Stage12 execution, new feature, transport optimization or reopening of accepted presentation increments. The subsequent closure request authorizes Stage12 planning only.
 
 ## Reconciliation and reused evidence
 
@@ -14,7 +14,7 @@ The owning [Stage11 requirements](../../../stages/stage-11.md) and [shared check
 | Claim-delivery prerequisite | [Approved delivered correction](../delivery-budget/correction/README.md):5000ms queued age,2000ms receipts, unchanged caps/security/durability. Retain focused17-leaf transport, probe-free2/4/8 voting and bounded live-drain evidence; no renewed capacity/latency claims. |
 | MVP-04/05/06 | [Public placement](../public-placement/README.md), [existing wood](../wood-treatment/README.md), [final reveal](../final-card-reveal/README.md); bounded human approvals retained. No replacement artwork or new visual work. |
 | R2/R3 accessibility/input/layout/resources | [R2 reconciliation](../r2-acceptance.md), [compact keyboard](../keyboard-compact/README.md) and existing table/shell suites. Large hands and late states may use labelled engine/projector fixtures; automated keyboard/CDP emulation is not human/native-touch/AT certification. |
-| Whole-shell acceptance | Still requires the human session below; prior bounded visual approvals do not imply whole-shell approval. |
+| Whole-shell acceptance | Explicitly approved by the user following `847fa53`; the earlier pending acceptance boundary is closed, without inventing per-row session results or deployed release acceptance. |
 
 ## Fresh gates and confirmed findings
 
@@ -49,11 +49,15 @@ Copied outside disposable test output from the full campaign; no production chan
 - Real ordinary play from the continuity suite: [desktop](captures/settled-play-1440.png), [360px](captures/settled-play-360.png), potentially during committed motion.
 - Labelled projected35-card setup: [narrow hand/scroll controls](captures/running-large-hand.png), not naturally accumulated gameplay or an interactive human fixture.
 
-Main-agent pixel inspection of4/8 desktop, narrow, panel, large-hand and ordinary-play captures found no concrete new MVP-blocking visual regression. Automated input/geometry/resource assertions and previously accepted scoped visual evidence remain distinct from the pending human judgment below.
+Main-agent pixel inspection of4/8 desktop, narrow, panel, large-hand and ordinary-play captures found no concrete new MVP-blocking visual regression. Automated input/geometry/resource assertions and scoped visual evidence remain distinct from the subsequent explicit human acceptance decision below.
 
-## Human whole-shell acceptance checklist — pending
+<a id="human-whole-shell-acceptance-checklist--pending"></a>
 
-Record reviewer/date, candidate commit, OS/browser/version, viewport/zoom and real-game versus labelled fixture setup. Mark each row pass/fail/unavailable and describe any defect; screenshots alone do not establish interaction acceptance. Use private test data and the existing local launcher; do not expose fixtures or disable global TLS verification.
+## Human whole-shell acceptance — approved
+
+**Decision:** the user explicitly approved the whole Stage11 shell following candidate `847fa53` and instructed formal closure. This closes the earlier pending R2/whole-shell acceptance/setup requests as Stage11 exit blockers. No new browser/device/viewport or individual keyboard/35–36-card session report was supplied; these are not retroactively claimed as executed observations. The previously proposed checklist below is retained for provenance, not a remaining acceptance demand. Its unchecked task rows mean no separately itemized human results were supplied, **not that Stage11 remains open**. Physical-device/LAN/AT/other-engine limitations and all technical/fixture qualifications remain unchanged; Stage12 deployed playtesting is still required.
+
+Original proposed observation protocol: record reviewer/date, candidate commit, OS/browser/version, viewport/zoom and real-game versus labelled fixture setup. Mark each row pass/fail/unavailable and describe any defect; screenshots alone do not establish interaction acceptance. Use private test data and the existing local launcher; do not expose fixtures or disable global TLS verification.
 
 - [ ] **Room and entry:** register/sign in as needed; create/share/join, agree terms and explicitly start. Connected participants enter the running shell automatically; restore/recovery controls and status are understandable. No player-facing Chat.
 - [ ] **Ordinary play and coherence:** play deliberately from the graphical hand/deck/stumps, use panels and return. Readable state/cards, natural targets, comfortable full-screen wood/HUD/panels and no disruptive flicker; one deliberate activation produces one result. Preserve existing bounded face/wood/reveal/penalty approvals unless a concrete regression appears.
@@ -62,7 +66,7 @@ Record reviewer/date, candidate commit, OS/browser/version, viewport/zoom and re
 - [ ] **Procedures:** reach claims/withdrawal/penalty from the actual shell panels. Offender/reason/countdown and contribution/Reject/waiting states are clear; hand and private-peek dismissal remain reachable; another participant sees no private choice or face.
 - [ ] **Recovery and fallback:** ordinary disconnect/rejoin and resync leave current private state without duplicate action or replayed disclosure. Check native Controls/HTML fallback with graphics unavailable using an agreed local setup, then graphical recovery without replayed input. Record the method and unavailable coverage.
 - [ ] **Results/successor:** results are understandable and the existing next-match consent/start flow is reachable. Distinguish human observations from automated full matches and Node-precondition successor evidence; deployment multiplayer certification belongs to separately authorized Stage12.
-- [ ] **Explicit decision:** accept/reject the whole Stage11 shell and record remaining findings. No automatic Stage12 advancement, even after acceptance.
+- [x] **Explicit decision:** the user approved whole-shell acceptance and Stage11 closure following `847fa53`. Stage12 planning is requested; implementation/deployment/release remain separately gated.
 
 ## Review and stopping boundary
 
@@ -82,4 +86,4 @@ env -u PENKY_TEST_DATABASE_URL npm run check
 
 The full/first affected/intermediate drag commands above have retained failed results, not universal reproduction promises. The final passing drag command ran after the atomic baseline correction; repository checks were repeated after the last test edit. Logs retain intentional WebGL-failure and socket teardown diagnostics without inventing a universal transport diagnosis. Archived logs normalize trailing whitespace only.
 
-Stop after this bounded verification/reconciliation publication and report actual gates, unresolved blockers and human acceptance. Stage11 exit remains open until required technical gates and explicit human whole-shell acceptance are satisfied. Stage12 requires separate approval.
+The technical campaign at `847fa53` and subsequent explicit human whole-shell approval close Stage11/R4/R7 within the accepted MVP scope. No runtime/test/DB gate was repeated for the documentation-only closure. Historical failures, composite228-leaf coverage (not one clean full run), skips and observation limits remain unchanged. The only next authorized work is preparing the [Stage12 plan](../../../stages/stage-12.md); implementation, provisioning, deployment and release require separate explicit approval.

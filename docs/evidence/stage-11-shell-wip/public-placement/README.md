@@ -1,6 +1,6 @@
 # MVP-04 — stable public-card placement and readability
 
-**Technical implementation/review only; human visual acceptance remains pending.** [Stage11](../../../stages/stage-11.md#mvp-04--natural-public-card-placementreadability) owns requirements. MVP-03b human acceptance is already recorded at `3b0db58` in `d0466cc`; penalties were not reopened. Its49/50 gate remains incomplete, and the eight-seat claim disconnect remains a **potential MVP blocker requiring targeted investigation before final R4/R7 acceptance**, not permission for broad transport redesign.
+**Technical implementation/review complete; human visual acceptance approved.** After the retained desktop, narrow, large-hand and real-play captures were presented, the user replied “Approved”. This accepts MVP-04 only and authorizes proceeding toward MVP-05 subject to its existing wood source/proof/integration gates; it does not accept the whole shell. [Stage11](../../../stages/stage-11.md#mvp-04--natural-public-card-placementreadability) owns requirements. MVP-03b human acceptance is already recorded at `3b0db58` in `d0466cc`; penalties were not reopened. Its49/50 gate remains incomplete, and the eight-seat claim disconnect remains a **potential MVP blocker requiring targeted investigation before final R4/R7 acceptance**, not permission for broad transport redesign.
 
 ## Small implementation
 
@@ -40,7 +40,7 @@ Independent read-only review of layout, projections, motion and tests found no i
 
 Verification used only task-created disposable PostgreSQL18 `penky-mvp04-test` / `penky_mvp04_test`, loopback55437. At task resume Docker was unavailable and this own container had exited255; no task writer remained, it was restarted and SQL identity reconfirmed before further runners. No existing account/database/match data was reset/deleted. Runners were serialized. The container is stopped with its volume retained, not erased; no task app/browser-test/DB writer remains. Documentation links/diff checks passed.
 
-MVP-04 visual review and whole-shell/R4/R7 obligations remain open. Stop before MVP-05 wood; no automatic final-reveal, Stage11a or release work.
+MVP-04 human visual acceptance is now recorded above. Whole-shell/R4/R7 obligations remain open. The subsequent [MVP-05 refinement](../wood-treatment/README.md) tunes the existing procedural finish/materials; wood proof acceptance/integration approval remains required before importing/replacing wood assets. No automatic final-reveal, Stage11a or release work.
 
 ## Durable browser captures
 

@@ -1,0 +1,44 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-wood.spec.ts
+
+Running 1 test using 1 worker
+
+Wood framebuffer patches: {
+  upper: {
+    red: 123.51135531135532,
+    green: 77.06666666666666,
+    blue: 43.844688644688645,
+    spread: 15
+  },
+  lower: {
+    red: 132.88571428571427,
+    green: 82.5956043956044,
+    blue: 46.82344322344322,
+    spread: 14
+  }
+}
+  x  1 tests\browser\table-wood.spec.ts:9:1 › wood has restrained upper-left warmth without tinting faces or changing on reset (8.9s)
+
+
+  1) tests\browser\table-wood.spec.ts:9:1 › wood has restrained upper-left warmth without tinting faces or changing on reset 
+
+    Error: Gentle upper-left wood illumination
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 10
+    Received:   -9.374358974358955
+
+      70 |       sample.upper.red - sample.lower.red,
+      71 |       'Gentle upper-left wood illumination',
+    > 72 |     ).toBeGreaterThan(10);
+         |       ^
+      73 |     for (const patch of [sample.upper, sample.lower]) {
+      74 |       expect(patch.red).toBeGreaterThan(patch.green + 20);
+      75 |       expect(patch.green).toBeGreaterThan(patch.blue + 15);
+        at C:\home\code\vibe\razgildiaj\tests\browser\table-wood.spec.ts:72:7
+
+    Error Context: test-results\table-wood-wood-has-restra-f4a95--faces-or-changing-on-reset\error-context.md
+
+  1 failed
+    tests\browser\table-wood.spec.ts:9:1 › wood has restrained upper-left warmth without tinting faces or changing on reset 

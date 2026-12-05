@@ -84,39 +84,42 @@ export function createTableScene(canvas: HTMLCanvasElement) {
       textures.add(result);
       return result;
     }
-    // Provisional, original deterministic grain. No final artwork or remote texture.
+    // Tune the existing procedural finish, not the separately gated W-A artwork.
+    // Fixed surface coordinates only: no state, clock or randomness; paint once.
     const wood = texture((c) => {
       const image = c.createImageData(512, 512);
       for (let y = 0; y < 512; y++)
         for (let x = 0; x < 512; x++) {
-          const warp = x + 18 * Math.sin(y / 110) + 5 * Math.sin(y / 31 + x / 170);
-          const vein = Math.sin(warp / 3.2 + 2 * Math.sin(warp / 19));
-          const fiber = Math.sin(warp * 2.1 + Math.sin(y / 17)) * 0.025;
-          const tone = 0.9 + vein * 0.045 + Math.sin(warp / 40) * 0.065 + fiber;
+          const warp = x + 12 * Math.sin(y / 137) + 7 * Math.sin(y / 53 + x / 191);
+          const vein = Math.sin(warp / 4.6 + 2 * Math.sin(warp / 23 + y / 157));
+          const fiber = Math.sin(warp * 1.7 + Math.sin(y / 29)) * 0.008;
+          // Broad upper-left finish stays on the wood; faces remain neutral.
+          const warmth = 0.12 * ((256 - x) / 256 + (256 - y) / 256);
+          const tone = 0.98 + warmth + vein * 0.023 + Math.sin(warp / 47) * 0.02 + fiber;
           const i = (y * 512 + x) * 4;
-          image.data[i] = 150 * tone;
-          image.data[i + 1] = 98 * tone;
-          image.data[i + 2] = 61 * tone;
+          image.data[i] = 156 * tone;
+          image.data[i + 1] = 108 * tone;
+          image.data[i + 2] = 70 * tone;
           image.data[i + 3] = 255;
         }
       c.putImageData(image, 0, 0);
     }, true);
     const rim = new THREE.Mesh(
-      geometry(new THREE.CylinderGeometry(9.4, 9.4, 0.35, 96)),
-      material(new THREE.MeshStandardMaterial({ color: '#493021', roughness: 0.82 })),
+      geometry(new THREE.CylinderGeometry(9.4, 9.4, 0.42, 96)),
+      material(new THREE.MeshStandardMaterial({ color: '#4e3526', roughness: 0.84 })),
     );
     rim.rotation.x = Math.PI / 2;
-    rim.position.z = -0.2;
+    rim.position.z = -0.24;
     scene.add(rim);
     scene.add(
       new THREE.Mesh(
         geometry(new THREE.CircleGeometry(9, 96)),
-        material(new THREE.MeshStandardMaterial({ map: wood, roughness: 0.9 })),
+        material(new THREE.MeshStandardMaterial({ map: wood, roughness: 0.86 })),
       ),
     );
     const lip = new THREE.Mesh(
       geometry(new THREE.TorusGeometry(9.08, 0.17, 12, 96)),
-      material(new THREE.MeshStandardMaterial({ color: '#69462f', roughness: 0.72 })),
+      material(new THREE.MeshStandardMaterial({ color: '#765437', roughness: 0.82 })),
     );
     lip.position.z = -0.04;
     scene.add(lip);
@@ -173,9 +176,9 @@ export function createTableScene(canvas: HTMLCanvasElement) {
       new THREE.MeshBasicMaterial({
         map: texture((c) => {
           c.clearRect(0, 0, 256, 356);
-          c.shadowColor = '#1b120bc0';
-          c.shadowBlur = 20;
-          c.fillStyle = '#1b120b38';
+          c.shadowColor = '#1b120b90';
+          c.shadowBlur = 26;
+          c.fillStyle = '#1b120b28';
           c.beginPath();
           c.roundRect(20, 28, 216, 300, 16);
           c.fill();
@@ -268,8 +271,8 @@ export function createTableScene(canvas: HTMLCanvasElement) {
     function cardAt(x: number, y: number, z: number, rotation = 0, visible?: Card) {
       const mesh = new THREE.Mesh(cardGeometry, visible ? face(visible) : back);
       const shade = new THREE.Mesh(cardGeometry, shadow);
-      shade.position.set(0.055, -0.08, -0.045);
-      shade.scale.set(1.24, 1.18, 1);
+      shade.position.set(0.045, -0.065, -0.045);
+      shade.scale.set(1.2, 1.16, 1);
       mesh.add(shade, new THREE.Mesh(edgeGeometry, edge));
       mesh.position.set(x, y, z);
       mesh.rotation.z = rotation;

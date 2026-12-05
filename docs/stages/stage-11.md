@@ -52,7 +52,7 @@ Subtle bounded offsets/rotations, modestly larger readable faces inside the pile
 
 ### MVP-05 — natural wooden table
 
-Restrained grain/honey-oak tone/dark rim/depth/warm light/contact shadows at existing seams using [approved references](../design/final-assets-proposal.md). No camera/framework/scene redesign, back/face replacement or photorealism campaign. Direction is not old-wood-proof acceptance; imported/replaced wood needs source/license/proof/integration gates. Preserve neutral faces/readable controls/resources/fallback; desktop/narrow running-browser before/after captures and human acceptance required.
+Restrained grain/honey-oak tone/dark rim/depth/warm light/contact shadows at existing seams using [approved references](../design/final-assets-proposal.md). No camera/framework/scene redesign, back/face replacement or photorealism campaign. Direction is not old-wood-proof acceptance; imported/replaced wood needs source/license/proof/integration gates. Preserve neutral faces/readable controls/resources/fallback; desktop/narrow running-browser before/after captures and human acceptance required. [Existing-treatment refinement evidence](../evidence/stage-11-shell-wip/wood-treatment/README.md) records procedural/material tuning only, not replacement-asset approval; human visual acceptance remains pending.
 
 ### MVP-06 — visual reveal of the final dealt card (planned)
 
@@ -101,4 +101,4 @@ Post-MVP: R5 full art/R6 perfection, expanded certification/fleet stress/specula
 - VF03 pre-game/VF06 entry: [room](../evidence/stage-11-shell-wip/room-shell/README.md); human confirmation open.
 - VF04 outside UI: R3a/R3b/[accessibility](../evidence/stage-11-shell-wip/panel-accessibility/README.md).
 - VF05 names/PIN, names in chat/table: MVP-02; Chat excluded.
-- VF07 small public value: MVP-04/[readability](../evidence/stage-11-shell-wip/public-readability/README.md); human confirmation open.
+- VF07 small public value: [MVP-04](../evidence/stage-11-shell-wip/public-placement/README.md) is human visually accepted; [earlier readability evidence](../evidence/stage-11-shell-wip/public-readability/README.md) retains its original scope.

@@ -393,6 +393,14 @@ test('real HTTPS/PostgreSQL play animates its authorized public face once, with 
     await expect(actor.getByTestId('public-table')).toContainText(label);
     expect(sent.filter((type) => type === 'play-card')).toHaveLength(1);
     await actor.screenshot({ path: info.outputPath('real-public-play.png') });
+    for (const viewport of [
+      { width: 1280, height: 1000 },
+      { width: 360, height: 800 },
+    ]) {
+      await actor.setViewportSize(viewport);
+      await expect(actor.locator('.table-field')).toHaveAttribute('aria-busy', 'false');
+      await actor.screenshot({ path: info.outputPath(`real-wood-${viewport.width}.png`) });
+    }
   } finally {
     await Promise.all(contexts.map((context) => context.close()));
   }

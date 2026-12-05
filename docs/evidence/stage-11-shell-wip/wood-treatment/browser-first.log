@@ -1,0 +1,22 @@
+npm notice run penky@0.1.0 npx
+npm notice run ^"playwright^" test tests/browser/table-wood.spec.ts
+
+Running 1 test using 1 worker
+
+Wood framebuffer patches: {
+  upper: {
+    red: 160.45787545787545,
+    green: 104.9032967032967,
+    blue: 61.26739926739927,
+    spread: 8
+  },
+  lower: {
+    red: 132.96043956043957,
+    green: 87.45128205128205,
+    blue: 51.48717948717949,
+    spread: 8
+  }
+}
+  ok 1 tests\browser\table-wood.spec.ts:9:1 › wood has restrained upper-left warmth without tinting faces or changing on reset (10.2s)
+
+  1 passed (11.2s)

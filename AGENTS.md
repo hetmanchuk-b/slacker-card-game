@@ -56,9 +56,20 @@ Applies to all coding agents and subagents. This file owns working practices, no
 - Keep `HANDOFF.md` a compact, replaceable checkpoint with the exact next action.
 - Store verification evidence and historical diagnostics separately. Link rather than duplicate them; preserve unique findings and failed-run qualifications.
 - Update affected contracts, roadmap, decisions and rule-to-test coverage only when materially necessary.
-- After each verified increment, commit related changes and push to the configured upstream. Preserve unrelated work; never force-push without approval.
+- After each verified increment, commit and push related changes to the assigned task branch and open a pull request. Follow the Collaboration policy.
 - Report changes, actual verification, independent review, commit/push status, unresolved risks and the next step.
 - Stop at the agreed boundary. Do not claim completion while required gates or human acceptance remain open.
+
+## Collaboration
+
+- Work on an explicitly assigned GitHub issue in a dedicated branch.
+- Never commit or push directly to `main`.
+- Synchronize with the latest `main` before starting work.
+- Do not modify files owned by another active task without coordination.
+- Commit and push verified changes to the task branch, then open a pull request.
+- Require review and applicable CI checks before merging.
+- Update shared roadmap and HANDOFF status only within the assigned task and with the integration owner's approval.
+- Never merge independently or expand the assigned scope without approval.
 
 ## 7. Language
 

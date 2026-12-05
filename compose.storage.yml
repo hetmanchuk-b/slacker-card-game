@@ -1,0 +1,119 @@
+x-database-environment: &database-environment
+  PENKY_DATABASE: ${PENKY_DATABASE:-penky_playtest}
+  PENKY_DATABASE_OWNER: ${PENKY_DATABASE_OWNER:-penky_owner}
+
+x-client: &client
+  image: postgres:18-alpine
+  profiles: [ops]
+  user: '${PENKY_OPS_UID:-1000}:${PENKY_OPS_GID:-1000}'
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  environment: *database-environment
+  networks: [storage]
+  depends_on:
+    postgres:
+      condition: service_healthy
+  secrets: [owner_password]
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin_password
+    secrets: [admin_password]
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks: [storage]
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'postgres', '-d', 'postgres']
+      interval: 1s
+      timeout: 3s
+      retries: 30
+    stop_grace_period: 30s
+
+  tools:
+    profiles: [ops]
+    build:
+      context: .
+      dockerfile: Dockerfile.tools
+    image: ${COMPOSE_PROJECT_NAME:-penky-storage}-tools:local
+    pull_policy: never
+    user: '${PENKY_OPS_UID:-1000}:${PENKY_OPS_GID:-1000}'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    environment: *database-environment
+    secrets: [admin_password, owner_password]
+    networks: [storage]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  backup:
+    <<: *client
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        test -f /ops/backup.sh && test -f /ops/storage-common.sh ||
+        { echo 'Storage scripts unavailable' >&2; exit 1; };
+        exec sh /ops/backup.sh "$$@"
+      - --
+    volumes:
+      - type: bind
+        source: ./deploy/storage-common.sh
+        target: /ops/storage-common.sh
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./deploy/backup.sh
+        target: /ops/backup.sh
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${PENKY_BACKUP_DIR:?Set PENKY_BACKUP_DIR}
+        target: /backups
+        bind: { create_host_path: false }
+
+  restore:
+    <<: *client
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        test -f /ops/restore.sh && test -f /ops/storage-common.sh ||
+        { echo 'Storage scripts unavailable' >&2; exit 1; };
+        exec sh /ops/restore.sh "$$@"
+      - --
+    volumes:
+      - type: bind
+        source: ./deploy/storage-common.sh
+        target: /ops/storage-common.sh
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./deploy/restore.sh
+        target: /ops/restore.sh
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${PENKY_BACKUP_DIR:?Set PENKY_BACKUP_DIR}
+        target: /backups
+        read_only: true
+        bind: { create_host_path: false }
+
+networks:
+  storage:
+    internal: true
+
+volumes:
+  pgdata:
+
+secrets:
+  admin_password:
+    file: ${PENKY_ADMIN_PASSWORD_FILE:?Set PENKY_ADMIN_PASSWORD_FILE}
+  owner_password:
+    file: ${PENKY_OWNER_PASSWORD_FILE:?Set PENKY_OWNER_PASSWORD_FILE}

@@ -7,6 +7,8 @@ test-results/
 .env
 .env.*
 !.env.example
+.local/
+deploy/local/
 .agents/
 .claude/
 skills-lock.json

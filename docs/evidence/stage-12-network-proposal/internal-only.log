@@ -1,0 +1,16 @@
+HostConfig.PortBindings={"8443/tcp":[{"HostIp":"127.0.0.1","HostPort":""}],"8444/tcp":[{"HostIp":"127.0.0.1","HostPort":""}]}
+NetworkSettings.Ports={"8443/tcp":[],"8444/tcp":[]}
+file:///C:/Users/vebko/Desktop/Rspzd/slacker-card-game/.local/network-probe.mjs:67
+if(failure||cleanup.length)throw new AggregateError([failure,...cleanup].filter(Boolean),'Disposable network probe failed');
+                                 ^
+
+AggregateError: Disposable network probe failed
+    at file:///C:/Users/vebko/Desktop/Rspzd/slacker-card-game/.local/network-probe.mjs:67:34
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  [errors]: [
+    TypeError: Cannot read properties of undefined (reading 'HostIp')
+        at file:///C:/Users/vebko/Desktop/Rspzd/slacker-card-game/.local/network-probe.mjs:45:104
+  ]
+}
+
+Node.js v24.22.3

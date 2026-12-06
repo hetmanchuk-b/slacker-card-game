@@ -2,6 +2,8 @@
 
 **Status:** proposal prepared at the owner's request after merged [12.1b PR #2](https://github.com/hetmanchuk-b/slacker-card-game/pull/2), baseline `a019fe1`, tracking [issue #3](https://github.com/hetmanchuk-b/slacker-card-game/issues/3). This document requests the concrete implementation approval below; it does not grant it. [Stage12](stage-12.md), [D014](../open-decisions.md#stage12-windows-quick-tunnel-preparation) and [operations](../deployment.md) retain deployment/trust gates. No application implementation or public exposure is performed by this proposal.
 
+**Subsequent owner decision:** a bounded [two-player temporary session](../evidence/two-player-playtest/README.md) is now running through shared app/connector networking with the existing loopback listener and no header trust. Its record reconciles the CI signal below as a test delivery-synchronization race and records focused verification. This proposal remains a separate future design, not a blocker or implicit implementation permission for the current session.
+
 ## Recommendation and reason
 
 Implement **12.1c as local application packaging/reachability only**, then stop. Preserve the existing host launcher default and private storage. Defer trusted Cloudflare client-IP handling to a separately approved12.1d; do not combine a new listener, Docker packaging and proxy trust in one increment.
@@ -50,7 +52,7 @@ One validated client resolver must feed every existing IP bucket: transport conn
 
 Cloudflared must use HTTPS to Node with an operator CA bundle and expected certificate hostname; keep TLS verification enabled. Current upstream [origin parameters](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/) document `caPool`, `originServerName` and verification settings. [Header documentation](https://developers.cloudflare.com/fundamentals/reference/http-headers/) describes client-IP behavior and Worker/Pseudo-IPv4 caveats. Neither these docs nor this inert probe proves Quick Tunnel behavior for an uninstalled connector. Check a pinned connector version's local help/config and private TLS routing without starting a tunnel before proposing its exact commands. Any real public-path verification requires separate deployment approval; never run a tunnel simply to discover a temporary hostname.
 
-## Current evidence limits and decision requested
+## Evidence at proposal preparation and decision requested
 
 Merged12.1b has local595 passes/19 DB skips, successful full storage rehearsal and production audit0; preserve its recorded dev-only audit findings. All four repository CI matrix variants passed. However, [PR-event CI run47598782131](https://github.com/hetmanchuk-b/slacker-card-game/actions/runs/47598782131) failed the PostgreSQL24 `owner history and rollback...` assertion at `transport.postgres.test.ts:2055`: rollback-notice count1 versus expected2;833 tests reported829 passes,2 failures including the containing test,2 skips. PostgreSQL26 was cancelled in that run. A separate same-head [push run47598777821](https://github.com/hetmanchuk-b/slacker-card-game/actions/runs/47598777821) passed its DB/check stages and was executing browser gates when inspected. No cause or fix is claimed here. Merging was performed externally; this agent did not merge PR#2. This signal blocks claiming clean candidate CI and must be reconciled before12.1c implementation exit.
 

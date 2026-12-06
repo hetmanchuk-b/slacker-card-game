@@ -2,7 +2,7 @@
 
 **Owner:** production startup/configuration and operator instructions. [Stage12](stages/stage-12.md) owns execution/acceptance gates; [D014](open-decisions.md#stage12-windows-quick-tunnel-preparation) owns the current approval.
 
-**Delivered preparation scope:** 12.1a supplies the provider-independent built-client + existing backend on one **loopback HTTPS** listener. 12.1b supplies separate private PostgreSQL storage and explicit operator tooling below. No Vite, reverse proxy, plaintext backend, implicit migrations or forwarded-header trust. **No public deployment is approved. Do not run cloudflared yet.**
+**Delivered preparation scope:** 12.1a supplies the provider-independent built-client + existing backend on one **loopback HTTPS** listener. 12.1b supplies separate private PostgreSQL storage and explicit operator tooling below. No Vite, reverse proxy, plaintext backend, implicit migrations or forwarded-header trust. **General public deployment remains gated.** The owner separately approved the current [named two-player temporary session](evidence/two-player-playtest/README.md); that evidence/private operator record owns its exact composition, URL and stop procedure. The preparation commands below do not authorize starting another tunnel.
 
 The accepted target is the operator's Windows PC with Cloudflare Quick Tunnel, no paid host/VPS/domain. Private storage is not yet connected to the launcher: the storage network is internal and PostgreSQL publishes no host port. Application packaging/reachability and the verified tunnel/client-IP trust policy require separate approved work. Only disposable databases are used by the storage rehearsal; no actual deployment database has been provisioned by this work.
 

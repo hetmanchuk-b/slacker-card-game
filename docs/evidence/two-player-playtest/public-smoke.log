@@ -1,0 +1,2 @@
+PASS: two isolated certificate-verified browser sessions register, create/join, accept, start and draw with matching game/deck
+PASS: both WSS clients, authenticated polling handshake, wrong-Origin denial and zero page JS errors

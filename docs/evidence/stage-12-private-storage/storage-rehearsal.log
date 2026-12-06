@@ -1,0 +1,15 @@
+npm notice run penky@0.1.0 test:storage
+npm notice run node tests/deployment/storage-rehearsal.ts
+Disposable project identities/configuration confirmed: internal network, no published DB/app ports
+Non-root tools artifact inspected; Node v24.23.0
+Trusted account/lobby/game/frame/receipt fixture seeded; private values not logged
+Explicit init/migrations are repeatable; limited owner can commit a durable fixture
+Private table fingerprints unchanged
+Named-volume persistence survived container/network recreation
+Private table fingerprints unchanged
+Restore database remains empty
+Restored tables match; Unicode login identity, exact replay and duplicate receipt recovered
+Private table fingerprints unchanged
+Private table fingerprints unchanged
+Isolated restore, checksum rejection, no overwrite and source preservation passed
+Only task-owned disposable projects/volumes/private files removed

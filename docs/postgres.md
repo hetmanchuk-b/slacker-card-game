@@ -32,7 +32,7 @@ The256-entry FIFO bounds knowledge checkpoints independently of retained history
 
 ## Migrations
 
-Stage12.1a's local launcher uses `verifyMigrations(pool)` only as a **read-only** startup/readiness check: PostgreSQL18 minimum and the exact versions/checksums from the same manifest used by `migrate`. It rejects absent, mismatched or extra migration records and never runs DDL, resets data or repairs a schema. Keep the root `migrations/` directory with emitted server code. [Production operations](deployment.md) distinguish separate deployment storage from disposable test databases; Compose/backup/restore tooling remains a later increment.
+Stage12.1a's local launcher uses `verifyMigrations(pool)` only as a **read-only** startup/readiness check: PostgreSQL18 minimum and the exact versions/checksums from the same manifest used by `migrate`. It rejects absent, mismatched or extra migration records and never runs DDL, resets data or repairs a schema. Keep the root `migrations/` directory with emitted server code. [Private storage operations](deployment.md#windows-private-storage-and-operator-runbook--121b) cover Stage12.1b's separate persistent Compose storage and explicit init/migration/backup/isolated restore. That internal database has no host port or application connection; it is not the test Compose database above. Restore only trusted archives into an initialized but unmigrated empty isolated target. Manifest verification is not complete replay/recovery validation; see the [scoped rehearsal evidence](evidence/stage-12-private-storage/README.md).
 
 Run migrations explicitly before opening a durable session:
 

@@ -1,10 +1,10 @@
-# Production preparation — local Windows launcher
+# Production preparation — local Windows launcher and private storage
 
 **Owner:** production startup/configuration and operator instructions. [Stage12](stages/stage-12.md) owns execution/acceptance gates; [D014](open-decisions.md#stage12-windows-quick-tunnel-preparation) owns the current approval.
 
-**First increment only (12.1a):** provider-independent built-client + existing backend on one **loopback HTTPS** listener. No Vite, reverse proxy, plaintext backend, implicit migrations or forwarded-header trust. **No public deployment is approved. Do not run cloudflared yet.**
+**Delivered preparation scope:** 12.1a supplies the provider-independent built-client + existing backend on one **loopback HTTPS** listener. 12.1b supplies separate private PostgreSQL storage and explicit operator tooling below. No Vite, reverse proxy, plaintext backend, implicit migrations or forwarded-header trust. **No public deployment is approved. Do not run cloudflared yet.**
 
-The accepted target is the operator's Windows PC with Cloudflare Quick Tunnel, no paid host/VPS/domain. This increment supplies the prerequisite launcher; Compose app/PostgreSQL packaging, durable-volume/backup/isolated-restore tooling and the verified tunnel/client-IP trust policy are subsequent increments, not claimed delivered here. No deployment database is created or altered by this increment's tests.
+The accepted target is the operator's Windows PC with Cloudflare Quick Tunnel, no paid host/VPS/domain. Private storage is not yet connected to the launcher: the storage network is internal and PostgreSQL publishes no host port. Application packaging/reachability and the verified tunnel/client-IP trust policy require separate approved work. Only disposable databases are used by the storage rehearsal; no actual deployment database has been provisioned by this work.
 
 ## Current configuration and behavior
 
@@ -28,7 +28,7 @@ The accepted target is the operator's Windows PC with Cloudflare Quick Tunnel, n
 
 ## Windows / PowerShell — local operation only
 
-Prerequisites: installed Node24+, npm and a separately provisioned local PostgreSQL18 deployment database with persistent storage. That storage/backup setup is **not provisioned by this increment**; do not point these commands at unrelated data. Keep DB inaccessible publicly; never tunnel its port. Until the next storage/backup increment is verified, do not use this launcher for valuable playtest data.
+Prerequisites: installed Node24+, npm and a separately provisioned local PostgreSQL18 deployment database reachable by the loopback launcher, with persistent storage. The private Compose database below deliberately has no host endpoint and cannot serve this host launcher yet. Do not add a database port or change application binding to connect them under this increment. Do not point these commands at unrelated data. Keep DB inaccessible publicly; never tunnel its port. Valuable playtest data still requires approved connectivity, backup ownership/retention and deployment gates.
 
 Provide your own local PEM key/certificate with SAN `localhost` (and optionally `127.0.0.1`). Use your chosen local CA/certificate tooling; protect the private key and DB credentials with your Windows account permissions and keep both outside Git. Do not use `src/server/testing` material, `--insecure`, `NODE_TLS_REJECT_UNAUTHORIZED=0` or a globally disabled certificate check. For local browser use, explicitly trust only your own local certificate/CA according to your tooling; automation's isolated test-context certificate exception is not deployment advice.
 
@@ -69,13 +69,129 @@ If using a separate local CA, `--cacert` points to that CA bundle instead of the
 
 **Restart:** run the same built launcher/configuration after it has fully stopped. Keep the same DB and matching migration files. Players restore/connect using existing identity/seat/match bindings; a network interruption never permits replaying uncertain actions under new request IDs.
 
-**Update:** stop admission/launcher, take and verify the agreed backup, select the reviewed compatible candidate, `npm ci`, `npm run build`, explicitly migrate only if the reviewed runbook requires it, then start and check readiness/recovery. Backup/restore tooling and rollback rehearsal remain pending the next increment; **do not perform a valuable-data update before those gates**. Do not downgrade schema/history formats or delete branches/frames; ambiguous commits recover via existing durable receipts, not retries under new IDs.
+**Update:** stop admission/launcher, take and verify the agreed backup, select the reviewed compatible candidate, `npm ci`, `npm run build`, explicitly migrate only if the reviewed runbook requires it, then start and check readiness/recovery. The private storage tooling below has a disposable restore rehearsal; this does not verify an update of a connected deployment. **Do not perform a valuable-data update before the deployment-specific gates.** Do not downgrade schema/history formats or delete branches/frames; ambiguous commits recover via existing durable receipts, not retries under new IDs.
+
+## Windows private storage and operator runbook — 12.1b
+
+Use PowerShell 7, Docker Desktop in Linux-container mode with Compose, and the repository root. `compose.storage.yml` provides PostgreSQL18 on one internal network, no published ports and a named `pgdata` volume mounted at `/var/lib/postgresql`. It is separate from the disposable tmpfs in `compose.test.yml`. Opt-in `tools`, `backup` and `restore` clients run non-root with read-only root filesystems. `Dockerfile.tools` is an operator image, not an application service; it excludes source/tests/dev fixtures/secrets from the final image. Images track major tags (`postgres:18-alpine`, `node:24-alpine`), not immutable release digests; record resolved image IDs for a later deployment candidate.
+
+### Private files and explicit project identity
+
+These examples prepare files only; the operator must approve the actual storage identity and inventory existing data before provisioning. Use a fresh private terminal: inherited `PENKY_*`/`COMPOSE_*` environment values override an env file. Stop if any are set; also reject `DOCKER_HOST` and confirm a local `npipe://` or `unix://` Docker context. Never select a remote/shared daemon for rehearsal. Do not print expanded Compose configuration or secret values into reports.
+
+```powershell
+if (Get-ChildItem Env: | Where-Object Name -Match '^(PENKY_|COMPOSE_)') {
+  throw 'Use a fresh terminal without inherited PENKY/COMPOSE overrides'
+}
+if ($env:DOCKER_HOST) { throw 'Select a local Docker context; remove DOCKER_HOST' }
+$endpoint = docker context inspect --format '{{json .Endpoints.docker.Host}}'
+if ($LASTEXITCODE -ne 0 -or ($endpoint | ConvertFrom-Json) -notmatch '^(npipe|unix)://') {
+  throw 'A local Docker Desktop/Engine context is required'
+}
+$storageRoot = Join-Path $PWD 'deploy/local'
+if (Test-Path -LiteralPath $storageRoot) {
+  throw 'Existing private configuration: inspect it; never overwrite secrets or adopt storage'
+}
+New-Item -ItemType Directory -Path $storageRoot | Out-Null
+# Restrict Windows host access; Compose file secrets do not encrypt the host files.
+$accountSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+icacls.exe $storageRoot /inheritance:r /grant:r "*${accountSid}:(OI)(CI)F" '*S-1-5-18:(OI)(CI)F' | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Private directory ACL setup failed' }
+New-Item -ItemType Directory -Path (Join-Path $storageRoot 'backups') | Out-Null
+function New-PenkySecret([string]$Path) {
+  $bytes = [byte[]]::new(32)
+  $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+  try { $rng.GetBytes($bytes) } finally { $rng.Dispose() }
+  $hex = [BitConverter]::ToString($bytes).Replace('-', '').ToLowerInvariant()
+  # Exactly 64 ASCII hex bytes, no BOM/newline; exclusive creation.
+  $stream = [IO.File]::Open($Path, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write)
+  try { $stream.Write([Text.Encoding]::ASCII.GetBytes($hex), 0, 64) }
+  finally { $stream.Dispose(); [Array]::Clear($bytes, 0, $bytes.Length); $hex = $null }
+}
+New-PenkySecret (Join-Path $storageRoot 'admin-password.txt')
+New-PenkySecret (Join-Path $storageRoot 'owner-password.txt')
+Copy-Item -LiteralPath deploy/storage.env.example -Destination (Join-Path $storageRoot 'storage.env')
+
+$storageProject = 'penky-storage'
+$storageEnv = Join-Path $storageRoot 'storage.env'
+function Invoke-PenkyStorage([string]$Project, [string]$EnvFile, [string[]]$Command) {
+  docker compose --project-directory "$PWD" -p $Project --env-file $EnvFile -f compose.storage.yml @Command
+  if ($LASTEXITCODE -ne 0) { throw "Storage command failed for $Project; stop and inspect privately" }
+}
+```
+
+Keep the same project name, env file, database and role names for every restart/update. Review `storage.env` before proceeding: paths are relative to the repository project directory; use forward slashes for absolute Windows paths. Defaults are `penky_playtest` / `penky_owner`, with non-root UID/GID1000 on Docker Desktop. On Linux use the intended non-root account's UID/GID and give that account access to the backup directory/files; Windows ACLs require native Windows validation, not POSIX `chmod`. Docker Desktop must be able to read the protected bind files. Do not solve permissions failures by publishing ports, using privileged/root operator clients or making private files public.
+
+Secret files are mounted read-only at `/run/secrets`; they remain readable by the appropriate container processes and host Docker administrators. Keep them out of Git, shell history, screenshots and shared logs. The admin password initializes a new cluster; changing its file does not rotate an existing cluster password. `tools init` also refuses mismatched existing owner credentials or conflicting database ownership; it never rotates passwords or silently adopts privileged roles. Rotation/recovery requires a separately reviewed operation. Do not erase a volume to fix authentication.
+
+### Initialize, migrate, verify and stop
+
+Only for the intended, inventoried private project:
+
+```powershell
+Invoke-PenkyStorage $storageProject $storageEnv @('build', 'tools')
+Invoke-PenkyStorage $storageProject $storageEnv @('up', '-d', '--wait', 'postgres')
+Invoke-PenkyStorage $storageProject $storageEnv @('run', '--rm', 'tools', 'init')
+Invoke-PenkyStorage $storageProject $storageEnv @('run', '--rm', 'tools', 'migrate')
+Invoke-PenkyStorage $storageProject $storageEnv @('run', '--rm', 'tools', 'verify')
+# Normal storage stop/restart preserves the named volume:
+Invoke-PenkyStorage $storageProject $storageEnv @('stop', 'postgres')
+Invoke-PenkyStorage $storageProject $storageEnv @('up', '-d', '--wait', 'postgres')
+```
+
+`init` explicitly creates a restricted login/database owner (no superuser, role/database creation, replication, bypass-RLS or role memberships). `migrate` reuses the existing checksum/advisory-lock transaction; `verify` is read-only and checks the exact manifest/PostgreSQL minimum. Repeat init/migrate with the same valid identity is supported. `verify` alone does not validate every stored match or prove replay/recovery. No startup auto-migration or application connection is introduced.
+
+`stop` or `down` without volume deletion retains data; preserve the project identity when bringing it back. **Never use `down --volumes`, `docker volume rm`, general prune or test runners against this storage.** The automated rehearsal's deletion is limited to its own newly created disposable projects. Do not copy raw live PostgreSQL volume files as a logical backup.
+
+### Quiescent private backup
+
+Schedule a maintenance window, stop admission and gracefully stop/checkpoint every application writer, then keep all database clients stopped until backup ends. The script checks for other clients, but that check is a point-in-time guard, not an admission lock. Prevent reconnecting clients and concurrent init/migrate/restore/backup jobs. Never force-terminate another writer to make the check pass.
+
+```powershell
+$backupName = 'penky-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss').ToLowerInvariant()
+Invoke-PenkyStorage $storageProject $storageEnv @('run', '--rm', 'backup', $backupName)
+```
+
+Success creates a new exclusive `backups/<name>/archive.dump` plus `sha256.txt`, directly through a bind mount. Names must start `penky-`, contain only lowercase letters/digits/hyphens and be7–80 characters. No binary data crosses PowerShell redirection or a text pipeline. The custom archive is checked with `pg_restore --list`; an existing destination is never overwritten. A failed operation removes only its newly created partial destination; a pre-existing destination is preserved. A checksum detects corruption, not provenance, authenticity or executable-SQL safety. Backups contain private accounts, credential hashes, hidden cards and complete histories; protect the entire directory and any copies with restricted ACLs and encrypted storage/transfer. Backups themselves are not encrypted by these scripts.
+
+Before valuable data is admitted, assign a backup/restore owner, frequency, retention period, protected off-host copy destination and periodic isolated-restore schedule. Keep a known-restorable copy before maintenance and retain older compatible candidates/backups until the replacement is verified. No automatic retention/deletion or frame/branch compaction is implemented. A same-PC backup does not survive loss of that PC/disk. Delete only explicitly inventoried expired backup directories under the agreed retention policy; never reset a database to reclaim backup space.
+
+### Trusted archive to a separate empty restore project
+
+Restore only archives produced by this trusted operator workflow. `pg_restore` executes archive SQL; never restore an untrusted user-supplied archive. Use a separate project, network, volume and database ending `_restore` or `_restore_test`. Leave the source stopped/quiescent and keep the target disconnected from applications. The target is initialized but **must not be migrated** before restore, because a populated target is refused. The archive excludes owner/privilege restoration and role credentials, so create the restricted target owner with its own secrets first. Keep the backup mount read-only for restore.
+
+```powershell
+New-PenkySecret (Join-Path $storageRoot 'restore-admin-password.txt')
+New-PenkySecret (Join-Path $storageRoot 'restore-owner-password.txt')
+$restoreProject = 'penky-restore'
+$restoreEnv = Join-Path $storageRoot 'restore.env'
+if (Test-Path -LiteralPath $restoreEnv) { throw 'Inspect the existing restore target first' }
+$restoreSettings = (Get-Content -LiteralPath $storageEnv) -replace '^PENKY_DATABASE=.*$', 'PENKY_DATABASE=penky_playtest_restore'
+$restoreSettings = $restoreSettings -replace '^PENKY_ADMIN_PASSWORD_FILE=.*$', 'PENKY_ADMIN_PASSWORD_FILE=./deploy/local/restore-admin-password.txt'
+$restoreSettings = $restoreSettings -replace '^PENKY_OWNER_PASSWORD_FILE=.*$', 'PENKY_OWNER_PASSWORD_FILE=./deploy/local/restore-owner-password.txt'
+[IO.File]::WriteAllLines($restoreEnv, $restoreSettings, [Text.UTF8Encoding]::new($false))
+Invoke-PenkyStorage $restoreProject $restoreEnv @('build', 'tools')
+Invoke-PenkyStorage $restoreProject $restoreEnv @('up', '-d', '--wait', 'postgres')
+Invoke-PenkyStorage $restoreProject $restoreEnv @('run', '--rm', 'tools', 'init')
+# Use the trusted existing backup name from above; no migrate before restore.
+Invoke-PenkyStorage $restoreProject $restoreEnv @('run', '--rm', 'restore', $backupName)
+Invoke-PenkyStorage $restoreProject $restoreEnv @('run', '--rm', 'tools', 'verify')
+Invoke-PenkyStorage $restoreProject $restoreEnv @('stop', 'postgres')
+```
+
+Restore validates the checksum/regular files, restricted owner, absent clients and empty target, then uses `--single-transaction --exit-on-error --no-owner --no-privileges`; it has no `--clean`, `--create`, forced termination or source replacement. On failure stop and inspect privately; do not rerun migrations, empty the source or add destructive flags. Preserve the failed isolated target until diagnosed. On success, manifest verification is only the first check: validate expected data, current-format replay, identity/seat continuity and retained duplicate receipts in an isolated compatible application environment before considering promotion. The automated [storage evidence](evidence/stage-12-private-storage/README.md) establishes those properties for a trusted disposable fixture, not arbitrary live archives or a human-completed match.
+
+There is no automatic restore promotion, schema downgrade or live rollback. Keep source storage intact; a later approved recovery plan must name the compatible candidate, target and exact cutover. Native Windows ACL handling, host console shutdown and a connected application's recovery remain operator/deployment checks, not claims made by this runbook's syntax validation.
+
+### Disposable rehearsal
+
+`npm run test:storage` builds the tools image and creates fresh random `penky-storage-test-*` / `penky-restore-test-*` projects with dedicated `_test` databases, private files and volumes. It strips inherited `PENKY_*`/`COMPOSE_*`, validates local Docker context/configuration, checks persistence/private topology, archive/refusals, full public-table fingerprints, Unicode login, replay/reconnect/duplicate receipts, then deletes only its owned disposable resources. Run it alone on the local daemon; never overlap mutating runners. Failed runs retain private `.local/storage-test-*` files and report cleanup errors: settle all child/container work and inspect exact ownership before cleanup. Docker images/build cache are retained. Existing CI does not run this gate; read the linked evidence and its limitations rather than treating ordinary unit/build success as storage integration evidence.
 
 ## Tunnel and Compose work remaining — stop before public exposure
 
 The subsequent bounded increment must establish and test the following before an exposure command is documented/approved:
 
-1. Minimal portable Compose app + PostgreSQL18 on a private network, dedicated persistent volume/database, explicit migration command, protected secrets, backup and actual isolated restore; publish only the application endpoint on host loopback, never PostgreSQL. Do not reuse the test Compose file's disposable tmpfs.
+1. Propose application packaging/reachability compatible with the existing loopback TLS launcher and the delivered private PostgreSQL storage. Ordinary bridge publishing cannot reach a container listener bound to `127.0.0.1`; resolve that decision explicitly before implementation. Preserve the dedicated persistent volume, restricted secrets and explicit migration/backup/restore tooling. Do not publish PostgreSQL or reuse test tmpfs.
 2. A local, non-public Docker Desktop topology check: the container's observed peer may be a bridge/backend address, not host loopback. A gateway address alone is not proof a request came from cloudflared. Define and independently review the exact trusted-ingress policy before changing the current no-proxy-trust contract.
 3. Preserve TLS to the Node origin. Cloudflared supports an HTTPS origin with a private CA bundle and expected certificate hostname; retain origin certificate verification. Do not add insecure backend mode or an unnecessary reverse proxy. Verify installed cloudflared version/flags locally before publishing an operator command.
 4. Trust a single validated `CF-Connecting-IP` **only after** proving the restricted ingress hop; ignore `X-Forwarded-For`/scheme/Host as authority, reject ambiguous/malformed IP values, and use the result consistently for all connection/HTTP/issuance/auth buckets. Test spoofed/untrusted peers and both Socket.IO transports. Provider-specific configuration stays outside engine/runtime/persistence.

@@ -55,7 +55,7 @@ Rules express approved product behavior, not automatic shipped status. The MVP e
 | [Protocol](protocol.md) | Exact external DTOs, validators, safe envelopes, staleness/retry responsibilities | Wire input/output or client decoder | Active authoritative contract |
 | [Transport](transport.md) | HTTPS/socket authentication/origin, admission, ordered-or-reset delivery and bounds | Network, reconnect, auth/receipt/overflow behavior | Active authoritative contract |
 | [Browser client](browser-client.md) | Identity/workflow/card/drag/procedure/history/reset privacy and local HTTPS setup | UI/presentation integration; read relevant interaction headings | Active authoritative contract + operations |
-| [Production operations](deployment.md) | Local built-assets HTTPS launcher/configuration, Windows lifecycle and pending Compose/tunnel trust | Production preparation only; no public exposure before approval | Active operations; first bounded increment |
+| [Production operations](deployment.md)    | Local HTTPS launcher, private persistent Compose storage, Windows secret/init/migration/backup/isolated-restore runbook and pending app/tunnel trust | Production preparation only; no public exposure before approval | Active operations                          |
 
 Do not shorten these contracts merely to fit a context budget. A module's non-goal means another implemented module owns it; it does not imply the whole system lacks the feature. Component origin-stage labels are provenance. Preserve behavior and use section-based reads.
 
@@ -64,6 +64,7 @@ Do not shorten these contracts merely to fit a context budget. A module's non-go
 | Document | Purpose / owner | When to read | Class |
 | --- | --- | --- | --- |
 | [Rule/test matrix](rule-test-matrix.md) | Complete spec/scenario-to-test index, real versus fixture boundaries | Acceptance planning, regression test selection and coverage updates | Current supporting index |
+| [Stage12.1b storage evidence](evidence/stage-12-private-storage/README.md) | Private Compose rehearsal, repository/audit checks, independent review and historical evidence qualifications                | Verify storage/operator scope; not application connectivity or deployment readiness                    | Supporting increment evidence            |
 | [Stage10 acceptance](stage-10-acceptance.md) | Final executed gates, genuine seed/multi-match/burst metrics, failed-run diagnoses and exclusions | Verify Stage10 claims or bounded operational evidence | Supporting acceptance evidence |
 | [Stage11.2 acceptance](stage-11-2-acceptance.md) | Read-only static table scope, executed gates, failed runs, review fixes and exclusions | Verify static presentation claims; not full Stage11 or native/manual certification | Supporting increment acceptance evidence |
 | [Stage11.3 acceptance](stage-11-3-acceptance.md) | Raycast/native click equivalence, shared contact cohort, gates and review fixes | Verify that click increment's input/reset/privacy claims | Supporting increment acceptance evidence |

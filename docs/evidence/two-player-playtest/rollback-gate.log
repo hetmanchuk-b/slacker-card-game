@@ -1,0 +1,50 @@
+Confirmed newly owned tmpfs *_test database; loopback-only random test port; no deployment storage
+Pass 1:
+▶ HTTPS and Socket.IO authenticated resync
+  ✔ owner history and rollback enforce ownership, warning, exact heads and canonical retries across forks/recovery (2632.043ms)
+  ✔ 2 seats receive a safe rollback notice, while only owner receives metadata history (2205.3339ms)
+  ✔ 4 seats receive a safe rollback notice, while only owner receives metadata history (2300.2778ms)
+  ✔ 8 seats receive a safe rollback notice, while only owner receives metadata history (2540.6887ms)
+✔ HTTPS and Socket.IO authenticated resync (9793.1778ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10240.0658
+
+Pass 2:
+▶ HTTPS and Socket.IO authenticated resync
+  ✔ owner history and rollback enforce ownership, warning, exact heads and canonical retries across forks/recovery (2635.7664ms)
+  ✔ 2 seats receive a safe rollback notice, while only owner receives metadata history (2190.7254ms)
+  ✔ 4 seats receive a safe rollback notice, while only owner receives metadata history (2288.7141ms)
+  ✔ 8 seats receive a safe rollback notice, while only owner receives metadata history (2542.8174ms)
+✔ HTTPS and Socket.IO authenticated resync (9702.5929ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10130.4035
+
+Pass 3:
+▶ HTTPS and Socket.IO authenticated resync
+  ✔ owner history and rollback enforce ownership, warning, exact heads and canonical retries across forks/recovery (2660.0433ms)
+  ✔ 2 seats receive a safe rollback notice, while only owner receives metadata history (2197.7088ms)
+  ✔ 4 seats receive a safe rollback notice, while only owner receives metadata history (2300.2619ms)
+  ✔ 8 seats receive a safe rollback notice, while only owner receives metadata history (2576.4346ms)
+✔ HTTPS and Socket.IO authenticated resync (9784.7838ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10241.3819
+
+Owned disposable tmpfs test container removed

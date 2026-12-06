@@ -2008,6 +2008,8 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
         if (value.type === 'rollback-notice') notice.push(value);
       });
       const first = accepted(await message(sockets[0]!, request), 'control');
+      // ACK commits the rollback; observe delivery before invalidating its stream.
+      await until(async () => notice.length === 1);
       reject(await message(sockets[0]!, { ...request, requestId: randomUUID() }), 'wrong-branch');
       reject(
         await message(sockets[0]!, {
@@ -2042,6 +2044,7 @@ test('HTTPS and Socket.IO authenticated resync', { skip: !url, timeout: 240000 }
         }),
         'control',
       );
+      await until(async () => notice.length === 2);
       assert.ok(await context.host.recover(lobbyId));
       await message(sockets[0]!, resync(lobbyId));
       assert.deepEqual(accepted(await message(sockets[0]!, request), 'control').result, {

@@ -63,6 +63,7 @@ Do not shorten these contracts merely to fit a context budget. A module's non-go
 
 | Document | Purpose / owner | When to read | Class |
 | --- | --- | --- | --- |
+| [Two-player playtest](evidence/two-player-playtest/README.md) | Explicit owner-approved temporary deployment, public smoke, rollback-test synchronization and operation limits | Current playtest evidence; not formal release or general proxy-trust approval | Supporting deployment evidence |
 | [Rule/test matrix](rule-test-matrix.md) | Complete spec/scenario-to-test index, real versus fixture boundaries | Acceptance planning, regression test selection and coverage updates | Current supporting index |
 | [Stage12.1b storage evidence](evidence/stage-12-private-storage/README.md) | Private Compose rehearsal, repository/audit checks, independent review and historical evidence qualifications                | Verify storage/operator scope; not application connectivity or deployment readiness                    | Supporting increment evidence            |
 | [Stage10 acceptance](stage-10-acceptance.md) | Final executed gates, genuine seed/multi-match/burst metrics, failed-run diagnoses and exclusions | Verify Stage10 claims or bounded operational evidence | Supporting acceptance evidence |

@@ -1,0 +1,9 @@
+HostConfig.PortBindings={"8443/tcp":[{"HostIp":"127.0.0.1","HostPort":""}],"8444/tcp":[{"HostIp":"127.0.0.1","HostPort":""}]}
+NetworkSettings.Ports={"8443/tcp":[{"HostIp":"127.0.0.1","HostPort":"54456"}],"8444/tcp":[{"HostIp":"127.0.0.1","HostPort":"54455"}]}
+PASS: container loopback listener is unreachable through host loopback port publishing
+PASS: explicit container-interface listener reachable with verified TLS; host peer=172.20.0.1
+OBSERVED: a direct host request can supply CF-Connecting-IP; header presence is not trust
+PASS: wrong TLS name and untrusted CA rejected
+PASS: adjacent disposable container has a distinct peer=172.20.0.3; network internal=false
+LIMIT: no real cloudflared, public tunnel, app, DB or authenticated transport was exercised
+PASS: owned disposable fixture container/network removed

@@ -23,6 +23,8 @@ The latest bounded implementation is [MVP-06 central final-card reveal](docs/evi
 
 The owner subsequently requested an actual two-player session on this Windows PC and accepted a temporary HTTPS Quick Tunnel. [The bounded deployment/evidence](docs/evidence/two-player-playtest/README.md) supersedes the earlier no-exposure boundary for that named session only. It preserves the existing loopback listener and no-header-trust policy through shared app/connector networking, with unchanged shared IP limits. No generic12.1c container listener or12.1d trust implementation is claimed. Keep the session running for the owner; no automatic next increment or formal release.
 
+The earlier [general12.1c packaging/reachability proposal](docs/stages/stage-12-network-proposal.md), now preserved from merged PR#4, remains a separate future design. The current shared-namespace playtest does not implement or approve its container listener/trusted-ingress changes.
+
 ## Ordered remaining increments
 
 **Items1–10 below are delivered/closed history within their evidence limits.** The user accepted12.1a at `07fb853`;12.1b completion is published in merged PR#2 with [storage evidence](docs/evidence/stage-12-private-storage/README.md). The owner later requested and explicitly approved the current [bounded two-player temporary playtest](docs/evidence/two-player-playtest/README.md). Preserve its unchanged loopback/no-header-trust implementation, private persistent data and evidence limits. Keep it running for the owner; stop after the narrow test fix/evidence publication. Generic application-container listener and precise connector trust proposals remain separate; no formal release or next increment is implied.

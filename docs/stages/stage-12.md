@@ -16,6 +16,8 @@ Initial seam inspection and the first implementation boundary:
 - Shutdown ownership already requires transport close before host checkpoint/close and pool close. PostgreSQL migrations are an explicit operator action, not automatic startup DDL. Name uniqueness requires PostgreSQL18's existing Unicode case-folding contract.
 - Existing CI runs repository checks, PostgreSQL/browser gates and `npm audit --omit=dev`; it is evidence only when the candidate's actual jobs pass. The first launcher increment uses local/disposable verification only; it runs no public deployment commands and does not establish release acceptance.
 
+The earlier [12.1c general packaging/reachability proposal](stage-12-network-proposal.md) remains available for later explicit implementation approval. The named temporary session uses unchanged loopback/no-trust code and is not implementation of that proposal.
+
 ## Ordered bounded increments and approval gates
 
 Execute one approved increment at a time. **12.1a is accepted** and **12.1b private storage/operator tooling is published in merged PR#2**, with its evidence qualifications retained. The owner subsequently approved the named [two-player Windows Quick Tunnel session](../evidence/two-player-playtest/README.md), now running with unchanged loopback/no-header-trust application code. Keep that session available and publish only the narrow test synchronization correction/evidence. This does not authorize general listener/proxy-trust implementation, another deployment target or a formal release. Do not automatically advance beyond the named playtest.

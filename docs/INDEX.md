@@ -28,7 +28,8 @@
 | [Stage11](stages/stage-11.md) | Accepted/closed MVP shell requirements and retained regression/evidence boundaries | Concrete regression or acceptance provenance; do not reopen completed increments by default | Authoritative; approved MVP closed |
 | [Table presentation](table-presentation.md) | Stage11 approved visual/interaction specification, P1–P6 decisions, cosmetic tuning latitude and drag-preview guarantees | An explicitly authorized Stage11 increment; design approval is not implementation permission | Authoritative approved presentation specification; 11.1 complete |
 | [Stage11a](stages/stage-11a.md) | Preserved post-MVP result/minigame requirements, approved parameters and unresolved gates; not an MVP dependency | Only relevant post-game planning/decision work | Authoritative post-MVP, partially decision-gated |
-| [Stage12](stages/stage-12.md) | Ordered preparation/deployment/real-playtest plan and approval gates | Local launcher preparation approved; stop between increments; no public deployment | Authoritative; preparation active |
+| [Stage12](stages/stage-12.md) | Ordered preparation/deployment/real-playtest plan and approval gates | Local preparation; stop between increments; no public deployment | Authoritative; preparation active |
+| [Stage12 network proposal](stages/stage-12-network-proposal.md) | Concrete12.1c app packaging/reachability scope, later trust boundary and outstanding CI signal | Review/approve next bounded implementation; no tunnel activation | Proposal; implementation approval pending |
 | [Completion gates](stages/completion-gates.md) | MVP milestones and concise release checklist; preserved post-MVP obligations | Scope/exit review for a remaining stage | Authoritative cross-stage |
 
 ## Gameplay and decisions

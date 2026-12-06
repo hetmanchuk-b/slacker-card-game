@@ -62,13 +62,14 @@ Applies to all coding agents and subagents. This file owns working practices, no
 
 ## Collaboration
 
-- Work on an explicitly assigned GitHub issue in a dedicated branch.
-- Never commit or push directly to `main`.
+- Work on an explicitly assigned task in a dedicated branch.
 - Synchronize with the latest `main` before starting work.
-- Do not modify files owned by another active task without coordination.
+- Never commit or push directly to `main`.
+- Coordinate task ownership before parallel implementation.
+- Avoid overlapping changes without coordination.
 - Commit and push verified changes to the task branch, then open a pull request.
 - Require review and applicable CI checks before merging.
-- Update shared roadmap and HANDOFF status only within the assigned task and with the integration owner's approval.
+- Update shared planning documents only within the assigned scope and with the integration owner's approval.
 - Never merge independently or expand the assigned scope without approval.
 
 ## 7. Language
